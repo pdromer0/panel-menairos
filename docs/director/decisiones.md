@@ -1,5 +1,16 @@
 # Decisiones
 
+## 2026-12-30 · Decisiones técnicas de las fases 4 y 5
+- **Qué:** React Router 8 en modo SPA (el recomendado de la plantilla); markdown-it sin HTML
+  incrustado; las dependencias entran con `/preparar-entorno` (ninguna tarea en modo manual por
+  ellas); puerto 4317; caché de 5 minutos; comprobación del `Host` y solo `GET`; lista de repos en
+  `~/.config/panel-menairos/repos` con carpeta local opcional; tipo «Otro» para filas «esperando a
+  Pedro» que no encajan; respuestas grabadas para tests y CI (`PANEL_RESPUESTAS`).
+- **Por qué:** stack en nivel alto; lo que Pedro no nota al usar el panel lo decide el director.
+- **Quién:** director
+- **Peso:** menor
+- **Se puede cambiar hasta:** publicar el hito 1.
+
 ## 2026-12-30 · Servidor del panel: Hono 4 con su adaptador de Node
 - **Qué:** el servidor Node usa Hono 4 (la 5 aún no tiene 7 días publicada).
 - **Por qué:** rutas claras y fáciles de probar con pocas dependencias. Pedro dijo que la pregunta
