@@ -1,6 +1,6 @@
 # Lo escribe «menairos spec»: no se edita a mano.
 version = 1
-fase_actual = 8
+fase_actual = 9
 
 [fase.1]
 estado = "cerrada"
@@ -31,4 +31,5 @@ estado = "cerrada"
 resumen = "Hito 0 entorno; hito 1 lo que me toca y cómo va cada proyecto (5 tareas y prueba del director); hito 2 consumos, errores y recomendaciones, sin especificar"
 
 [fase.8]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Hito 1: T-01 servidor, T-02 página base, T-03 lo que le toca, T-04 proyectos, T-05 documentos, T-06 prueba del director; formatos de Menairos 3.2.1 y tablas de estados"
