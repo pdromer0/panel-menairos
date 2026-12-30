@@ -1,0 +1,24 @@
+# Decisiones
+
+## 2026-12-30 · Stack: TypeScript con Vite y React
+- **Qué:** plantilla `typescript-node`; página con Vite y React y servidor Node que llama a `gh`.
+- **Por qué:** interfaz más rica y vistosa, y crece bien hacia los gráficos del hito 2. Pedro la
+  prefirió a Python con `uv` (la recomendada) y a la página estática.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** cerrar la fase 4 de la especificación.
+
+## 2026-12-30 · Los repos, en una lista que edita Pedro
+- **Qué:** el panel lee los repos de un fichero de configuración local, fuera del repo.
+- **Por qué:** simple y sin colar repos de prueba; no descubre repos solo.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar el hito 1.
+
+## 2026-12-30 · Alcance partido en dos hitos
+- **Qué:** hito 1, la pantalla con lo que le toca a Pedro y el estado de cada proyecto (tareas,
+  documentos, decisiones, enlaces); hito 2, consumos, errores y recomendaciones.
+- **Por qué:** todo junto pasaba de 8 tareas; así lo de cada día llega antes.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar el hito 1.
