@@ -1,5 +1,14 @@
 # Decisiones
 
+## 2026-12-30 · Especificación del hito 1 en nivel alto
+- **Qué:** la especificación pasa de medio a alto: de 3 a 5 preguntas a Pedro antes del primer
+  bloque; el resto lo decide el director, con cada supuesto marcado y avisado. El stack sigue en
+  medio (fase 4 con opciones para Pedro).
+- **Por qué:** lo pide Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** en cualquier momento; vale desde que se cambie.
+
 ## 2026-12-30 · Stack: TypeScript con Vite y React
 - **Qué:** plantilla `typescript-node`; página con Vite y React y servidor Node que llama a `gh`.
 - **Por qué:** interfaz más rica y vistosa, y crece bien hacia los gráficos del hito 2. Pedro la
