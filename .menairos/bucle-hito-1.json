@@ -3,7 +3,7 @@
   "hito": 1,
   "validacion": 1,
   "estado": "vuelta-3",
-  "paso": "revisar",
+  "paso": "clasificar",
   "vueltas": [
     {
       "estado": "vuelta-1",
@@ -302,8 +302,31 @@
     },
     {
       "estado": "vuelta-3",
-      "inicio": null,
-      "revision": null,
+      "inicio": "68872d745c7e5ec7afd19918b6fc36a955129a8d",
+      "revision": [
+        {
+          "id": "V1-R-26",
+          "section": "Bloqueantes",
+          "document": "docs/diseno.md",
+          "heading": "Contrato de la API",
+          "problem": "(B1) La nueva regla exige que cada documento y ADR sea un objeto con los datos de la tabla, pero la respuesta de `/api/proyectos/REPO` no incluye la ruta de ninguno. T-05 exige abrir el documento elegido y la ruta de lectura requiere `RUTA`. Ni el número ni el título de un ADR determinan su ruta según el contrato.",
+          "change": "Incluir en cada documento y ADR la ruta que admite `/api/proyectos/REPO/documento?ruta=RUTA`.",
+          "case": "B1",
+          "no_converge": true,
+          "big": null
+        },
+        {
+          "id": "V1-R-27",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-05",
+          "problem": "El nuevo criterio excluye las celdas «Se ignora». En «Estados de un documento», si el proyecto desaparece durante la carga, una respuesta tardía llega en Vacía y se ignora. La prueba de esa transición podría terminar al pasar a Vacía sin comprobar el descarte que acaba de añadirse.",
+          "change": "Exigir que la prueba de desaparición del proyecto haga llegar después la respuesta pendiente y compruebe que el documento sigue ausente.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        }
+      ],
       "cuentan": null,
       "evento": null,
       "aplicar": [],
