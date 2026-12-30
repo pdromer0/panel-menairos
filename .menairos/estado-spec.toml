@@ -1,6 +1,6 @@
 # Lo escribe «menairos spec»: no se edita a mano.
 version = 1
-fase_actual = 3
+fase_actual = 4
 
 [fase.1]
 estado = "cerrada"
@@ -11,7 +11,8 @@ estado = "cerrada"
 resumen = "Un usuario, Pedro; CU-01 a CU-10: lo que le toca con filtro y orden para copiar, proyectos, documentos, especificación, ADR, hitos cerrados, recargar y lista de repos"
 
 [fase.3]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Hito 1: lo de cada día; fuera actuar, consumos (hito 2), avisos, móvil y descubrimiento; solo lectura, solo 127.0.0.1, sin coste, lista fuera del repo"
 
 [fase.4]
 estado = "pendiente"
