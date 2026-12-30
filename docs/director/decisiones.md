@@ -1,5 +1,13 @@
 # Decisiones
 
+## 2026-12-30 · El aspecto se elige en la especificación, con dos maquetas
+- **Qué:** el director hace dos maquetas en HTML con datos de ejemplo; Pedro las abre en su
+  navegador y elige. El aspecto queda en `diseno.md` y T-02 ya no escala. Límite de 21 a 20.
+- **Por qué:** decisión de Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** cerrar la fase 5 de la especificación.
+
 ## 2026-12-30 · Especificación: cinco preguntas previas del nivel alto
 - **Qué:** P1 «lo que me toca» incluye lo que marca Menairos en GitHub (escalados, PRs retenidos,
   cierres listos, paradas, «Prueba del director» abierta) y el «Esperando a Pedro» del director.

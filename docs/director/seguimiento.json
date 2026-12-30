@@ -2,7 +2,7 @@
   "version": 1,
   "hito": 1,
   "desde": "2026-12-30",
-  "limite_sesiones": 21,
+  "limite_sesiones": 20,
   "resumen_diario": "21:00",
   "esperas": []
 }

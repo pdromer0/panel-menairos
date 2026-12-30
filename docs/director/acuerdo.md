@@ -35,11 +35,14 @@ que llama a `gh`.
 
 **Tamaño del hito:** mediano, unas 5 tareas más la «Prueba del director»:
 1. Servidor Node, lista de repos y lectura de GitHub con caché.
-2. Página base con Vite y React y diseño visual (escalado previsto: dos propuestas de diseño).
+2. Página base con Vite y React y el diseño visual elegido en la especificación.
 3. Lo que le toca a Pedro.
 4. Proyectos: hitos, tareas, issues y PRs.
 5. Documentos, especificación y decisiones.
 
-**Límite de sesiones del hito:** 21 (3 × 5 + 1 escalado previsto + 3 del cierre + 2 del director).
+**Límite de sesiones del hito:** 20 (3 × 5 + 3 del cierre + 2 del director).
 
 **Niveles:** especificación medio · stack medio · construcción alto.
+
+**Cambio del 2026-12-30 (D-01, Pedro):** el aspecto se elige en la especificación con dos
+maquetas en HTML que hace el director; T-02 ya no escala. El límite baja de 21 a 20 sesiones.
