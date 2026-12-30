@@ -8,5 +8,15 @@
       "respondido": "2026-12-30T18:16:02Z"
     }
   ],
-  "revocados": []
+  "revocados": [],
+  "preguntas": [
+    "V1-R-14",
+    "V1-R-15",
+    "V1-R-16"
+  ],
+  "escaladas": [
+    "V1-R-14",
+    "V1-R-15",
+    "V1-R-16"
+  ]
 }
