@@ -184,7 +184,7 @@ con «Ver en GitHub».
 | Estado | Se elige el documento | Llega el documento | Llega sin documento | Falla la carga | Se pulsa «Reintentar» | Llega un resumen nuevo |
 | --- | --- | --- | --- | --- | --- | --- |
 | Vacía | Lo pide; pasa a Cargando | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía |
-| Cargando | Pide el nuevo y descarta el anterior; sigue en Cargando | Lo muestra formateado; pasa a Con datos | Dice que no está; pasa a Vacía | Muestra el motivo y «Reintentar»; pasa a Con error | Se ignora; sigue en Cargando | Si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo, descarta la respuesta anterior y sigue en Cargando |
+| Cargando | Pide el nuevo y descarta el anterior; sigue en Cargando | Lo muestra formateado; pasa a Con datos | Dice que no está; pasa a Vacía | Muestra el motivo y «Reintentar»; pasa a Con error | Se ignora; sigue en Cargando | Descarta la respuesta pendiente; si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo y sigue en Cargando |
 | Con datos | Lo pide; pasa a Cargando | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo y pasa a Cargando |
 | Con error | Lo pide; pasa a Cargando | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Lo pide; pasa a Cargando | Si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo y pasa a Cargando |
 

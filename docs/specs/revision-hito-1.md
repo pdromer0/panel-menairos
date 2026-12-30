@@ -9,7 +9,7 @@
 - **Pasadas:** 0
 - **Hallazgos:** 25 (refuerza 5, contradiccion-interna 4, mejora 4, alcance-coste-autonomia 2, opciones 3, duda 2, no-converge 5)
 - **Hallazgos que le llegaron a Pedro:** 12
-- **Revocado por Pedro:** 0 de 6 (0 %)
+- **Revocado por Pedro:** 0 de 9 (0 %)
 - **Preguntas que escaló la CLI:** 4 (0 con la propuesta del solucionador)
 
 ## De Pedro
@@ -283,33 +283,43 @@
   **Revisión completa:** no
   **Mirar:** sin revisión completa
   **Estado:** resuelto
+- **V1-R-21** · `docs/specs/hito-1.md` § Estados de un documento
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** En «Cargando × Llega un resumen nuevo», si desaparece el proyecto, se quita el documento pero no se indica que se descarte la respuesta pendiente. Si se abre otro documento antes de que llegue, la respuesta antigua puede mostrarse en el nuevo estado Cargando.
+  **Cambio:** En docs/specs/hito-1.md, «Estados de un documento», la celda Cargando × «Llega un resumen nuevo» dice ahora: "Descarta la respuesta pendiente; si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo y sigue en Cargando". La respuesta antigua se descarta en los dos casos, así que no puede aparecer en un documento que se abra después.
+  **Apoyo:** Regla de contenido 3. Cuesta una frase y evita un fallo probable (que se muestre una respuesta antigua). Es la única mejora de esta vuelta.
+  **Depende de:** ninguno
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 
-## Sin resolver
+### no-converge
 
 - **V1-R-20** · `docs/diseno.md` § Contrato de la API
   **Clase:** no-converge
   **Bloqueante:** B1
   **Qué pasa:** (B1) El cambio exige definir una sola vez los campos y tipos de cada respuesta, pero el contrato sigue describiendo las respuestas de éxito en prosa. No determina, por ejemplo, si los estados de las tareas son una lista de cadenas o de objetos. T-01 deja esa decisión a quien implemente el servidor.
-  **Cambio:** En lugar de añadir al contrato un esquema campo a campo, que volvería a dar hallazgos, propongo cambiar en docs/diseno.md, «Contrato de la API», la frase "La forma de cada respuesta (sus campos y sus tipos) se define una sola vez y la usan el servidor y la página." por esta: "La tabla fija qué datos lleva cada respuesta. Los nombres de los campos y su estructura los fija la tarea que crea la ruta, en una sola definición que comparten el servidor y la página; las tareas que amplían una ruta la amplían en esa misma definición. Cada elemento de una lista (repo, elemento de lo que le toca, proyecto, tarea, documento, ADR, hito cerrado) es un objeto con los datos que dice la tabla." Detrás sigue, igual que ahora, la frase de las fechas ISO 8601 y el `null`. Así queda resuelto el ejemplo del revisor: el estado de cada tarea es un objeto de la lista de tareas. Lo que queda por decidir es el cómo, y lo decide T-01, que ya tiene el criterio "la forma de las respuestas queda definida una sola vez, para el servidor y para la página".
-  **Apoyo:** Regla de contenido 1 (la especificación dice qué; el cómo y los nombres internos los decide quien implementa) y el último criterio de T-01 en docs/specs/hito-1.tareas.yaml.
+  **Cambio:** Cambiada en docs/diseno.md, «Contrato de la API», la frase sobre la forma de las respuestas por: "La tabla fija qué datos lleva cada respuesta. Los nombres de los campos y su estructura los fija la tarea que crea la ruta, en una sola definición que comparten el servidor y la página; las tareas que amplían una ruta la amplían en esa misma definición. Cada elemento de una lista (repo, elemento de lo que le toca, proyecto, tarea, documento, ADR, hito cerrado) es un objeto con los datos que dice la tabla." La frase de las fechas ISO 8601 y el `null` sigue detrás, sin cambios. Así cada estado de tarea es un objeto de la lista de tareas, y el cómo lo decide T-01, que ya tiene el criterio de una sola definición de la forma de las respuestas.
+  **Apoyo:** Regla de contenido 1 (el qué, no el cómo; los nombres internos no van en ningún sitio). Es una simplificación en vez de un esquema campo a campo, porque el hallazgo trae no_converge y la pieza ya tuvo hallazgos en la vuelta anterior. No cambia nada que vea el usuario.
   **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
-- **V1-R-21** · `docs/specs/hito-1.md` § Estados de un documento
-  **Clase:** mejora
-  **Bloqueante:** no
-  **Qué pasa:** En «Cargando × Llega un resumen nuevo», si desaparece el proyecto, se quita el documento pero no se indica que se descarte la respuesta pendiente. Si se abre otro documento antes de que llegue, la respuesta antigua puede mostrarse en el nuevo estado Cargando.
-  **Cambio:** En docs/specs/hito-1.md, «Estados de un documento», fila Cargando × «Llega un resumen nuevo», pondría: "Descarta la respuesta pendiente; si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo y sigue en Cargando". Así la respuesta antigua tampoco se descarta solo cuando el proyecto sigue en la lista, y no puede aparecer en un documento que se abra después. Es la única mejora de esta vuelta.
-  **Apoyo:** Regla de contenido 3: cuesta una frase y evita un fallo probable. La celda Cargando × «Llega un resumen nuevo» de «Estados del detalle de un proyecto» ya empieza por "Descarta la respuesta anterior".
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 - **V1-R-22** · `docs/specs/hito-1.tareas.yaml` § T-04
   **Clase:** no-converge
   **Bloqueante:** no
   **Qué pasa:** El criterio de un test por fila permite cubrir las cuatro filas sin comprobar ninguna de las transiciones de la nueva columna «Llega un resumen nuevo».
-  **Cambio:** En vez de enumerar casos sueltos en T-04, propongo cambiar en docs/specs/hito-1.tareas.yaml el "con un test por fila" de los criterios de tabla de T-01 («Estados de una lectura»), T-02 («Estados de la pantalla»), T-04 («Estados del detalle de un proyecto») y T-05 («Estados de un documento») por "con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas". Con esa regla común quedan obligados la conservación del proyecto, su desaparición, la lista vacía y el descarte de la respuesta anterior, y ninguna columna nueva queda sin probar. Ninguna tarea cambia su número de criterios.
-  **Apoyo:** Regla de contenido 4: la tabla de estados es lo comprobable de cada pieza con estados, y la regla 1 manda lo comprobable a los criterios.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, cambiado "con un test por fila" por "con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas" en los criterios de tabla de T-01 («Estados de una lectura»), T-02 («Estados de la pantalla»), T-04 («Estados del detalle de un proyecto») y T-05 («Estados de un documento»). Ninguna tarea cambia su número de criterios.
+  **Apoyo:** Regla de contenido 4 (tablas de estados) y criterios comprobables (regla 1). Una regla común simplifica en vez de añadir casos sueltos en T-04, porque el hallazgo trae no_converge. No cambia el alcance ni qué tareas son críticas.
   **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
+
+## Sin resolver
+
+Ninguno.

@@ -14,7 +14,7 @@ tareas:
       - "Una sola pieza ejecuta gh y solo con métodos de lectura: un test comprueba que pedirle otro método falla sin ejecutar nada"
       - "La lista de repos se lee en cada lectura de ~/.config/panel-menairos/repos con el formato de diseno.md «Datos» (comentarios, líneas vacías, repetidos y carpeta opcional); con tests"
       - "Los fallos de gh se traducen a gh-no-instalado, gh-sin-sesion, repo-no-encontrado y github-no-responde, y el fallo de un repo no impide leer los demás; con tests"
-      - "La caché sigue la tabla «Estados de una lectura» de hito-1.md (5 minutos, una sola lectura a la vez por repo, ?recargar=1 la descarta), con un test por fila"
+      - "La caché sigue la tabla «Estados de una lectura» de hito-1.md (5 minutos, una sola lectura a la vez por repo, ?recargar=1 la descarta), con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas"
       - "Con PANEL_RESPUESTAS no se ejecuta gh y cada respuesta sale del fichero de su ruta; el repositorio incluye el juego de respuestas grabadas e inventadas que describe hito-1.md, con cada tipo de lo que le toca, un proyecto sin hito en curso, uno sin rama director, uno con formato no reconocido y un ADR"
       - "GET /api/resumen devuelve la hora de lectura y el estado de cada repo de la lista según el contrato de diseno.md, también sin fichero de lista y con la lista vacía, y 500 lista-no-legible si no se entiende; con tests; la forma de las respuestas queda definida una sola vez, para el servidor y para la página"
   - id: T-02
@@ -26,7 +26,7 @@ tareas:
     criterios_aceptacion:
       - "El servidor sirve en / la página construida con React 19 y React Router 8 en modo SPA; las rutas son las de hito-1.md «Página base» y una desconocida lleva a /; con tests"
       - "La cabecera muestra «Panel Menairos», «Leído de GitHub hace …» con la hora exacta al pasar por encima y «Recargar», que pide /api/resumen?recargar=1; con tests"
-      - "La pantalla sigue la tabla «Estados de la pantalla» de hito-1.md, con un test por fila"
+      - "La pantalla sigue la tabla «Estados de la pantalla» de hito-1.md, con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas"
       - "Sin lista de repos explica dónde va el fichero y su formato, con un ejemplo; un repo que no se pudo leer sale en una línea con su código y un texto para Pedro; con tests"
       - "Colores, tipografía y disposición son los de diseno.md «Aspecto»: tema claro u oscuro según prefers-color-scheme, sin selector, y Geist con fuentes de reserva; una prueba de Playwright comprueba el fondo de los dos temas"
       - "Todo se usa con el teclado, con foco visible, objetivos de 44 px y sin movimiento con prefers-reduced-motion, y sin desbordamiento horizontal a 400 px de ancho; con pruebas de Playwright"
@@ -59,7 +59,7 @@ tareas:
       - "El detalle y la pestaña Tareas muestran lo que dice hito-1.md «Proyectos», con «esperando a Pedro» en el color de acento; con tests"
       - "La pestaña Hitos cerrados lista versión, hito, fecha y enlace, de la más reciente a la más antigua, o «Aún no hay hitos cerrados»; con tests"
       - "Sin hito en curso el detalle lo dice y muestra los hitos cerrados, y con un formato no reconocido muestra el aviso; con tests"
-      - "El detalle sigue la tabla «Estados del detalle de un proyecto» de hito-1.md, con un test por fila"
+      - "El detalle sigue la tabla «Estados del detalle de un proyecto» de hito-1.md, con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas"
       - "Elegir un proyecto lleva a /proyecto/DUEÑO/REPO/tareas, y abrir esa dirección muestra ese proyecto; prueba de Playwright"
   - id: T-05
     titulo: "Documentos, especificación y decisiones"
@@ -74,7 +74,7 @@ tareas:
       - "La pestaña Decisiones lista los ADR con número, título, tipo, decidido por y fecha, del más reciente al más antiguo, y al elegir uno se lee entero; con tests"
       - "El Markdown se muestra formateado, sin HTML incrustado y con enlaces solo http o https; un test con un documento que lleva <script> y un enlace javascript: lo comprueba"
       - "Cada documento lleva «Ver en GitHub» con su enlace; con tests"
-      - "La carga de un documento sigue la tabla «Estados de un documento» de hito-1.md, con un test por fila"
+      - "La carga de un documento sigue la tabla «Estados de un documento» de hito-1.md, con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas"
       - "Cada pestaña tiene su dirección (/proyecto/DUEÑO/REPO/PESTAÑA); una prueba de Playwright recorre las cinco"
   - id: T-06
     titulo: "Prueba del director"

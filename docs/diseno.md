@@ -79,8 +79,11 @@ Todas las rutas son `GET`, devuelven JSON y solo las puede llamar la página ser
 
 Los errores llevan `{ "error": "código", "detalle": "texto para Pedro" }`.
 
-La forma de cada respuesta (sus campos y sus tipos) se define una sola vez y la usan el servidor y
-la página. Las fechas van en ISO 8601 con zona, y un dato que falta va como `null`; no se omite.
+La tabla fija qué datos lleva cada respuesta. Los nombres de los campos y su estructura los fija la
+tarea que crea la ruta, en una sola definición que comparten el servidor y la página; las tareas que
+amplían una ruta la amplían en esa misma definición. Cada elemento de una lista (repo, elemento de lo
+que le toca, proyecto, tarea, documento, ADR, hito cerrado) es un objeto con los datos que dice la
+tabla. Las fechas van en ISO 8601 con zona, y un dato que falta va como `null`; no se omite.
 
 ### Aspecto
 
