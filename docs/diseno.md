@@ -73,11 +73,14 @@ Todas las rutas son `GET`, devuelven JSON y solo las puede llamar la página ser
 
 | Ruta | Devuelve | Errores |
 | --- | --- | --- |
-| `/api/resumen` (con `?recargar=1`, descarta la caché) | Cuándo se leyó; por repo, si se pudo leer y, si no, el código del error; lo que le toca a Pedro (tabla de arriba), de lo que más espera a lo que menos; por proyecto, nombre, hito en curso (número y título), tareas hechas y totales, sesiones gastadas y límite (si lo hay) y cuántas cosas le tocan | 500 `lista-no-legible` si el fichero de la lista existe pero no se entiende; `gh-no-instalado` y `gh-sin-sesion` como error de todos los repos |
+| `/api/resumen` (con `?recargar=1`, descarta la caché) | Cuándo se leyó; por repo, si se pudo leer y, si no, el código del error; lo que le toca a Pedro (tabla de arriba), de lo que más espera a lo que menos; por proyecto, nombre, hito en curso (número y título), tareas hechas y totales y el estado de cada tarea, en el orden del issue de seguimiento, sesiones gastadas y límite (si lo hay) y cuántas cosas le tocan | 500 `lista-no-legible` si el fichero de la lista existe pero no se entiende; `gh-no-instalado` y `gh-sin-sesion` como error de todos los repos |
 | `/api/proyectos/REPO` | El hito en curso con sus tareas (id, título, estado, paso, sesiones, tiempo, issue y PR); los documentos del director que existan; el extracto de la especificación (objetivo, criterios de salida, validación funcional); los ADR (número, título, tipo, quién decidió, fecha); los hitos cerrados (número, título, versión, fecha, release); los enlaces a issues y PRs del repo | 404 `repo-fuera-de-la-lista`; 502 `github-no-responde`, `repo-no-encontrado` |
 | `/api/proyectos/REPO/documento?ruta=RUTA` | Título, Markdown y enlace a GitHub del documento | 400 `ruta-no-permitida` si `RUTA` no es de `docs/director/` en la rama `director`, de `docs/decisiones/` o de `docs/specs/`; 404 `documento-no-encontrado` |
 
 Los errores llevan `{ "error": "código", "detalle": "texto para Pedro" }`.
+
+La forma de cada respuesta (sus campos y sus tipos) se define una sola vez y la usan el servidor y
+la página. Las fechas van en ISO 8601 con zona, y un dato que falta va como `null`; no se omite.
 
 ### Aspecto
 

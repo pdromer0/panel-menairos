@@ -42,7 +42,7 @@ lee cada respuesta de un fichero de esa carpeta, según la ruta de la API de Git
 pedido. Si falta el fichero de una ruta, es como `github-no-responde`. El repositorio incluye un
 juego de respuestas grabadas, inventadas, con la forma de Menairos 3.2.1 (sección siguiente), que
 cubre cada tipo de «lo que le toca a Pedro», un proyecto sin hito en curso, uno sin rama
-`director` y uno con un formato que no se reconoce.
+`director`, uno con un formato que no se reconoce y un ADR.
 
 ### Estados de una lectura
 
@@ -89,6 +89,9 @@ Lo que el intérprete reconoce, tal como lo deja Menairos 3.2.1. Solo vale lo de
 - **Rama `director`:** `docs/director/` con `acuerdo.md`, `niveles.md`, `decisiones.md`,
   `siguiente.md`, `hallazgos.md` (si los hay) y `seguimiento.json` (`limite_sesiones`). En
   `siguiente.md`, la línea `- **Esperando a Pedro:** pregunta` solo existe si hay pregunta.
+- **ADR:** `docs/decisiones/NNNN-titulo.md`, con las líneas de metadatos de la plantilla de ADR de
+  Menairos 3.2.1 (sirve de ejemplo `docs/decisiones/0001-typescript-react-y-hono.md` de este
+  repositorio); un ADR sin esas líneas da el aviso de formato no reconocido.
 
 ## Página base
 
@@ -152,12 +155,12 @@ tiene `seguimiento.json`) y enlaces a sus issues y PRs.
 
 ### Estados del detalle de un proyecto
 
-| Estado | Se elige el proyecto | Llegan los datos | Llega sin hito en curso | Falla la carga | Se pulsa «Reintentar» |
-| --- | --- | --- | --- | --- | --- |
-| Vacía | Pide el detalle; pasa a Cargando | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía |
-| Cargando | Pide el del nuevo y descarta el anterior; sigue en Cargando | Muestra el detalle; pasa a Con datos | Lo dice y muestra los hitos cerrados; pasa a Con datos | Muestra el motivo y «Reintentar»; pasa a Con error | Se ignora; sigue en Cargando |
-| Con datos | Pide el detalle; pasa a Cargando | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos |
-| Con error | Pide el detalle; pasa a Cargando | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Pide el detalle; pasa a Cargando |
+| Estado | Se elige el proyecto | Llegan los datos | Llega sin hito en curso | Falla la carga | Se pulsa «Reintentar» | Llega un resumen nuevo |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vacía | Pide el detalle; pasa a Cargando | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Si hay proyectos, pide el del primero y pasa a Cargando; si no, sigue en Vacía |
+| Cargando | Pide el del nuevo y descarta el anterior; sigue en Cargando | Muestra el detalle; pasa a Con datos | Lo dice y muestra los hitos cerrados; pasa a Con datos | Muestra el motivo y «Reintentar»; pasa a Con error | Se ignora; sigue en Cargando | Descarta la respuesta anterior; si el proyecto sigue en la lista, lo pide de nuevo y, si no, pide el del primero; sigue en Cargando (sin proyectos, pasa a Vacía) |
+| Con datos | Pide el detalle; pasa a Cargando | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Si el proyecto sigue en la lista, lo pide de nuevo y, si no, pide el del primero; pasa a Cargando (sin proyectos, pasa a Vacía) |
+| Con error | Pide el detalle; pasa a Cargando | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Pide el detalle; pasa a Cargando | Si el proyecto sigue en la lista, lo pide de nuevo y, si no, pide el del primero; pasa a Cargando (sin proyectos, pasa a Vacía) |
 
 ## Documentos, especificación y decisiones
 
@@ -178,12 +181,14 @@ con «Ver en GitHub».
 
 ### Estados de un documento
 
-| Estado | Se elige el documento | Llega el documento | Llega sin documento | Falla la carga | Se pulsa «Reintentar» |
-| --- | --- | --- | --- | --- | --- |
-| Vacía | Lo pide; pasa a Cargando | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía |
-| Cargando | Pide el nuevo y descarta el anterior; sigue en Cargando | Lo muestra formateado; pasa a Con datos | Dice que no está; pasa a Vacía | Muestra el motivo y «Reintentar»; pasa a Con error | Se ignora; sigue en Cargando |
-| Con datos | Lo pide; pasa a Cargando | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos |
-| Con error | Lo pide; pasa a Cargando | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Lo pide; pasa a Cargando |
+| Estado | Se elige el documento | Llega el documento | Llega sin documento | Falla la carga | Se pulsa «Reintentar» | Llega un resumen nuevo |
+| --- | --- | --- | --- | --- | --- | --- |
+| Vacía | Lo pide; pasa a Cargando | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía |
+| Cargando | Pide el nuevo y descarta el anterior; sigue en Cargando | Lo muestra formateado; pasa a Con datos | Dice que no está; pasa a Vacía | Muestra el motivo y «Reintentar»; pasa a Con error | Se ignora; sigue en Cargando | Si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo, descarta la respuesta anterior y sigue en Cargando |
+| Con datos | Lo pide; pasa a Cargando | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo y pasa a Cargando |
+| Con error | Lo pide; pasa a Cargando | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Lo pide; pasa a Cargando | Si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo y pasa a Cargando |
+
+Un documento que ya no existe tras el resumen nuevo lo cubre «Llega sin documento».
 
 ## Validación funcional
 

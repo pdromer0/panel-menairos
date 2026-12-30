@@ -15,8 +15,8 @@ tareas:
       - "La lista de repos se lee en cada lectura de ~/.config/panel-menairos/repos con el formato de diseno.md «Datos» (comentarios, líneas vacías, repetidos y carpeta opcional); con tests"
       - "Los fallos de gh se traducen a gh-no-instalado, gh-sin-sesion, repo-no-encontrado y github-no-responde, y el fallo de un repo no impide leer los demás; con tests"
       - "La caché sigue la tabla «Estados de una lectura» de hito-1.md (5 minutos, una sola lectura a la vez por repo, ?recargar=1 la descarta), con un test por fila"
-      - "Con PANEL_RESPUESTAS no se ejecuta gh y cada respuesta sale del fichero de su ruta; el repositorio incluye el juego de respuestas grabadas e inventadas que describe hito-1.md, con cada tipo de lo que le toca, un proyecto sin hito en curso, uno sin rama director y uno con formato no reconocido"
-      - "GET /api/resumen devuelve la hora de lectura y el estado de cada repo de la lista según el contrato de diseno.md, también sin fichero de lista y con la lista vacía, y 500 lista-no-legible si no se entiende; con tests"
+      - "Con PANEL_RESPUESTAS no se ejecuta gh y cada respuesta sale del fichero de su ruta; el repositorio incluye el juego de respuestas grabadas e inventadas que describe hito-1.md, con cada tipo de lo que le toca, un proyecto sin hito en curso, uno sin rama director, uno con formato no reconocido y un ADR"
+      - "GET /api/resumen devuelve la hora de lectura y el estado de cada repo de la lista según el contrato de diseno.md, también sin fichero de lista y con la lista vacía, y 500 lista-no-legible si no se entiende; con tests; la forma de las respuestas queda definida una sola vez, para el servidor y para la página"
   - id: T-02
     titulo: "Página base con el aspecto de la maqueta A"
     rama: feat/h1-pagina-base
@@ -49,11 +49,11 @@ tareas:
   - id: T-04
     titulo: "Proyectos: hito, tareas e hitos cerrados"
     rama: feat/h1-proyectos
-    depende_de: [T-01, T-02]
+    depende_de: [T-01, T-02, T-03]
     area: proyectos
     especificacion: ["hito-1.md#proyectos"]
     criterios_aceptacion:
-      - "/api/resumen devuelve por proyecto nombre, hito en curso (el de diseno.md), tareas hechas y totales, sesiones gastadas y límite (de seguimiento.json del director, si lo hay) y cuántas cosas le tocan a Pedro; con tests"
+      - "/api/resumen devuelve por proyecto nombre, hito en curso (el de diseno.md), tareas hechas y totales y el estado de cada tarea en el orden del seguimiento, sesiones gastadas y límite (de seguimiento.json del director, si lo hay) y cuántas cosas le tocan a Pedro; con tests"
       - "/api/proyectos/REPO devuelve el hito, sus tareas del issue de seguimiento con issue y PR, los hitos cerrados de las releases de cierre y los enlaces a issues y PRs, según el contrato de diseno.md, y 404 repo-fuera-de-la-lista; con tests"
       - "La lista de proyectos va en el orden de la lista de repos, cada uno con nombre, hito, una barra con un tramo por tarea según su estado y la cuenta de lo que le toca a Pedro; con tests"
       - "El detalle y la pestaña Tareas muestran lo que dice hito-1.md «Proyectos», con «esperando a Pedro» en el color de acento; con tests"
@@ -84,4 +84,4 @@ tareas:
     area: general
     especificacion: ["hito-1.md#validación-funcional"]
     criterios_aceptacion:
-      - "Prueba de usuario y de romper sin hallazgos altos ni medios abiertos"
+      - "Prueba de usuario y de romper sin hallazgos altos ni medios abiertos; con los repos reales, se contrasta repo a repo lo que le toca a Pedro con GitHub y con el director, y el anexo anota cuántas omisiones y cuántos falsos hubo"

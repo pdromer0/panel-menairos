@@ -7,9 +7,9 @@
 - **Tiempo de Pedro:** 22 min (medido: cota superior)
 - **Vueltas:** 0
 - **Pasadas:** 0
-- **Hallazgos:** 19 (detalle 2, refuerza 2, contradiccion-interna 6, mejora 2, alcance-coste-autonomia 2, opciones 3, duda 2)
+- **Hallazgos:** 19 (refuerza 5, contradiccion-interna 4, mejora 3, alcance-coste-autonomia 2, opciones 3, duda 2)
 - **Hallazgos que le llegaron a Pedro:** 10
-- **Revocado por Pedro:** sin dato
+- **Revocado por Pedro:** 0 de 6 (0 %)
 - **Preguntas que escaló la CLI:** 3 (0 con la propuesta del solucionador)
 
 ## De Pedro
@@ -176,61 +176,78 @@
 
 ## Resuelto
 
-Ninguno.
-
-## Sin resolver
+### refuerza
 
 - **V1-R-01** · `docs/diseno.md` § Contrato de la API
-  **Clase:** detalle
+  **Clase:** refuerza
   **Bloqueante:** B1
   **Qué pasa:** (B1) Las respuestas correctas se describen en prosa, sin nombres de campos JSON, tipos, formatos de fecha ni representación de valores ausentes. T-01 a T-05 pueden cumplir sus criterios por separado y producir respuestas incompatibles con la página.
-  **Cambio:** En docs/diseno.md, «Contrato de la API», tras «Los errores llevan…», escribiría: "La forma de cada respuesta (sus campos y sus tipos) se define una sola vez y la usan el servidor y la página. Las fechas van en ISO 8601 con zona, y un dato que falta va como `null`; no se omite." En docs/specs/hito-1.tareas.yaml, T-01, criterio 8, añadiría al final "; la forma de las respuestas queda definida una sola vez, para el servidor y para la página". Lo amplío en vez de añadir un criterio, para no pasar de 8. Los nombres de los campos los decide la tarea.
-  **Apoyo:** Regla de contenido 1: los contratos van en diseno.md y los nombres internos en ningún sitio. Contrato de la API de docs/diseno.md (el estado por repo ya cubre los errores parciales).
+  **Cambio:** Añadido en docs/diseno.md, «Contrato de la API», tras «Los errores llevan…»: "La forma de cada respuesta (sus campos y sus tipos) se define una sola vez y la usan el servidor y la página. Las fechas van en ISO 8601 con zona, y un dato que falta va como `null`; no se omite." En docs/specs/hito-1.tareas.yaml, T-01, criterio 8, añadido al final "; la forma de las respuestas queda definida una sola vez, para el servidor y para la página". Amplío el criterio en vez de añadir otro para no pasar de 8. Los nombres de los campos los decide la tarea.
+  **Apoyo:** Regla de contenido 1 (los contratos van en diseno.md) y bloqueante B1 del hallazgo; docs/diseno.md, «Contrato de la API».
   **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 - **V1-R-02** · `docs/diseno.md` § Contrato de la API
-  **Clase:** contradiccion-interna
+  **Clase:** refuerza
   **Bloqueante:** B1
   **Qué pasa:** (B1) El resumen devuelve tareas hechas y totales, pero T-04 exige una barra con un tramo por tarea según su estado para cada proyecto. Los totales no permiten distinguir, por ejemplo, una tarea pendiente de otra en revisión.
-  **Cambio:** En docs/diseno.md, «Contrato de la API», fila `/api/resumen`, cambiaría «tareas hechas y totales» por «tareas hechas y totales y el estado de cada tarea, en el orden del issue de seguimiento». En docs/specs/hito-1.tareas.yaml, T-04, criterio 1, añadiría «y el estado de cada tarea en el orden del seguimiento» detrás de «tareas hechas y totales».
-  **Apoyo:** docs/specs/hito-1.md «Proyectos» (la barra lleva un tramo por tarea según su estado) frente al contrato de docs/diseno.md. Lo que ve el usuario ya está decidido; solo faltaba el dato en el contrato.
+  **Cambio:** En docs/diseno.md, «Contrato de la API», fila `/api/resumen`: «tareas hechas y totales» pasa a «tareas hechas y totales y el estado de cada tarea, en el orden del issue de seguimiento». En docs/specs/hito-1.tareas.yaml, T-04, criterio 1: añadido «y el estado de cada tarea en el orden del seguimiento» detrás de «tareas hechas y totales».
+  **Apoyo:** docs/specs/hito-1.md, «Proyectos» (barra con un tramo por tarea según su estado) y T-04, criterio 3; el contrato tenía que dar lo que la página pinta.
   **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 - **V1-R-07** · `docs/specs/hito-1.tareas.yaml` § T-04
-  **Clase:** contradiccion-interna
+  **Clase:** refuerza
   **Bloqueante:** B1
   **Qué pasa:** (B1) T-04 debe devolver y comprobar cuántas cosas le tocan a Pedro por proyecto. Depende de T-01 y T-02, que no reconocen los siete tipos. Puede ejecutarse antes de T-03, que aporta esa interpretación.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-04, cambiaría `depende_de: [T-01, T-02]` por `depende_de: [T-01, T-02, T-03]`. T-04 usa la interpretación de los siete tipos que hace T-03. No cambia ni el alcance ni qué tareas son críticas, y evita que T-03 y T-04 toquen /api/resumen a la vez.
-  **Apoyo:** T-04, criterio 1 (cuántas cosas le tocan a Pedro), y T-03, criterio 1 (los siete tipos), en hito-1.tareas.yaml.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-04, `depende_de: [T-01, T-02]` pasa a `depende_de: [T-01, T-02, T-03]`. Así T-04 usa la interpretación de los siete tipos que hace T-03 y las dos no tocan /api/resumen a la vez. No cambia el alcance ni qué tareas son críticas (no hay ninguna marcada).
+  **Apoyo:** T-04, criterio 1 (cuántas cosas le tocan a Pedro) depende de T-03, criterio 1 (los siete tipos de docs/diseno.md, «Intérprete de Menairos 3.2.1»).
   **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 - **V1-R-08** · `docs/specs/hito-1.md` § Estados del detalle de un proyecto
   **Clase:** refuerza
   **Bloqueante:** B1
   **Qué pasa:** (B1) Falta el evento de recarga del resumen en las tablas del detalle y del documento. «Recargar» solo pide el resumen. No se determina qué ocurre con el detalle abierto, el documento visible o sus peticiones pendientes si cambia el hito o desaparece el repo de la lista. La pantalla puede mezclar lecturas distintas tras la recarga de CU-09.
-  **Cambio:** En docs/specs/hito-1.md añadiría a las dos tablas la columna «Llega un resumen nuevo», sin celdas vacías. En «Estados del detalle de un proyecto»: - Vacía: si hay proyectos, pide el del primero y pasa a Cargando; si no, sigue en Vacía. - Cargando: si el proyecto sigue en la lista, lo pide de nuevo, descarta la respuesta anterior y sigue en Cargando; si ya no está, pide el del primero (sin proyectos, pasa a Vacía). - Con datos y Con error: si el proyecto sigue en la lista, lo pide de nuevo y pasa a Cargando; si no, pide el del primero (sin proyectos, pasa a Vacía). En «Estados de un documento»: - Vacía: se ignora; sigue en Vacía. - Cargando: si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo, descarta la respuesta anterior y sigue en Cargando. - Con datos y Con error: si su proyecto ya no está, lo quita y pasa a Vacía; si está, lo pide de nuevo y pasa a Cargando. Un documento que ya no existe lo cubre «Llega sin documento».
-  **Apoyo:** Regla de contenido 4 (falta un evento en las tablas), CU-09 de producto.md (Recargar vuelve a leer GitHub) y hito-1.md «Proyectos» (el primero, si no se ha elegido ninguno).
+  **Cambio:** En docs/specs/hito-1.md he añadido la columna «Llega un resumen nuevo» a las dos tablas, sin celdas vacías. En «Estados del detalle de un proyecto»: Vacía, si hay proyectos pide el del primero y pasa a Cargando, y si no sigue en Vacía. Cargando descarta la respuesta anterior; pide otra vez el mismo proyecto si sigue en la lista o, si no, el primero, y sigue en Cargando (sin proyectos pasa a Vacía). Con datos y Con error piden otra vez el mismo proyecto o, si ya no está, el primero, y pasan a Cargando (sin proyectos, a Vacía). En «Estados de un documento»: Vacía lo ignora y sigue en Vacía. Cargando, si su proyecto ya no está, lo quita y pasa a Vacía; si está, lo pide otra vez, descarta la respuesta anterior y sigue en Cargando. Con datos y Con error, si su proyecto ya no está, lo quitan y pasan a Vacía; si está, lo piden otra vez y pasan a Cargando. Bajo esa tabla he añadido: "Un documento que ya no existe tras el resumen nuevo lo cubre «Llega sin documento»." Un cambio pequeño frente a lo clasificado: en Cargando, cuando el proyecto ya no está, también descarta la respuesta anterior, para que la pantalla no mezcle lecturas.
+  **Apoyo:** Regla de contenido 4 (tabla de estados sin celdas vacías: faltaba un evento) y «Estados de la pantalla» de docs/specs/hito-1.md («Recargar» sustituye lo que se ve).
   **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
+
+### mejora
+
 - **V1-R-13** · `docs/specs/hito-1.tareas.yaml` § T-06
   **Clase:** mejora
   **Bloqueante:** no
   **Qué pasa:** Su único criterio exige cerrar los hallazgos altos y medios, pero no exige comprobar los dos recuentos de salida. Sin contrastar la lista con GitHub y el director, una omisión puede pasar inadvertida.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-06, criterio único, añadiría: «; con los repos reales, se contrasta repo a repo lo que le toca a Pedro con GitHub y con el director, y el anexo anota cuántas omisiones y cuántos falsos hubo».
-  **Apoyo:** hitos.md, Hito 1, «Criterios de salida» (0 omisiones y 0 falsos en la «Prueba del director»), y regla de contenido 3. Mejora 2 de 5.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-06, criterio único, añadido al final: "; con los repos reales, se contrasta repo a repo lo que le toca a Pedro con GitHub y con el director, y el anexo anota cuántas omisiones y cuántos falsos hubo". Es la mejora 1 de 2 de esta vuelta.
+  **Apoyo:** Regla de contenido 3 (un criterio que evita un fallo probable); docs/specs/hito-1.md, «Validación funcional» («Pedro ve todo lo que le espera y nada ya resuelto»).
   **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 - **V1-R-18** · `docs/specs/hito-1.md` § Documentos, especificación y decisiones
-  **Clase:** detalle
+  **Clase:** mejora
   **Bloqueante:** no
   **Qué pasa:** T-05 debe extraer tipo, autor de la decisión y fecha de las líneas de metadatos de los ADR. El encargo no da sus etiquetas, formato de fecha ni un ejemplo, y el juego de respuestas de T-01 tampoco exige un ADR.
-  **Cambio:** En docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», añadiría: "**ADR:** `docs/decisiones/NNNN-titulo.md`, con las líneas de metadatos de la plantilla de ADR de Menairos 3.2.1 (sirve de ejemplo `docs/decisiones/0001-typescript-react-y-hono.md` de este repositorio); un ADR sin esas líneas da el aviso de formato no reconocido." En «Respuestas grabadas» de hito-1.md y en T-01, criterio 7, añadiría «un ADR» a lo que cubre el juego de respuestas.
-  **Apoyo:** hito-1.md «Documentos, especificación y decisiones» y «Formato que no reconoce» de diseno.md. Regla de contenido 1: el formato concreto lo saca la tarea de la plantilla.
+  **Cambio:** En docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», añadida la viñeta: "**ADR:** `docs/decisiones/NNNN-titulo.md`, con las líneas de metadatos de la plantilla de ADR de Menairos 3.2.1 (sirve de ejemplo `docs/decisiones/0001-typescript-react-y-hono.md` de este repositorio); un ADR sin esas líneas da el aviso de formato no reconocido." En «Respuestas grabadas» de hito-1.md y en T-01, criterio 7, del YAML, añadido «un ADR» a lo que cubre el juego de respuestas. Es la mejora 2 de 2 de esta vuelta.
+  **Apoyo:** Regla de contenido 3; docs/specs/hito-1.md, «Documentos, especificación y decisiones» (los ADR se leen de sus líneas de metadatos) y T-05, criterio 4.
   **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
+
+## Sin resolver
+
+Ninguno.
