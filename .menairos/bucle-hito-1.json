@@ -3,7 +3,7 @@
   "hito": 1,
   "validacion": 1,
   "estado": "vuelta-2",
-  "paso": "revisar",
+  "paso": "clasificar",
   "vueltas": [
     {
       "estado": "vuelta-1",
@@ -226,8 +226,75 @@
     },
     {
       "estado": "vuelta-2",
-      "inicio": null,
-      "revision": null,
+      "inicio": "856f60461fd6d1097767cb0f6e3c1658b9c4cdd3",
+      "revision": [
+        {
+          "id": "V1-R-20",
+          "section": "Bloqueantes",
+          "document": "docs/diseno.md",
+          "heading": "Contrato de la API",
+          "problem": "(B1) El cambio exige definir una sola vez los campos y tipos de cada respuesta, pero el contrato sigue describiendo las respuestas de éxito en prosa. No determina, por ejemplo, si los estados de las tareas son una lista de cadenas o de objetos. T-01 deja esa decisión a quien implemente el servidor.",
+          "change": "Especificar en esta sección los campos, tipos y estructura de las respuestas de éxito de las tres rutas, incluidos los datos que admiten `null`.",
+          "case": "B1",
+          "no_converge": true,
+          "big": null
+        },
+        {
+          "id": "V1-R-21",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.md",
+          "heading": "Estados de un documento",
+          "problem": "En «Cargando × Llega un resumen nuevo», si desaparece el proyecto, se quita el documento pero no se indica que se descarte la respuesta pendiente. Si se abre otro documento antes de que llegue, la respuesta antigua puede mostrarse en el nuevo estado Cargando.",
+          "change": "Indicar que se descarta la respuesta pendiente también cuando desaparece el proyecto.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-22",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-04",
+          "problem": "El criterio de un test por fila permite cubrir las cuatro filas sin comprobar ninguna de las transiciones de la nueva columna «Llega un resumen nuevo».",
+          "change": "Exigir que las pruebas cubran también la conservación del proyecto, su desaparición, la lista vacía y el descarte de una respuesta anterior al renovar el resumen.",
+          "case": "no",
+          "no_converge": true,
+          "big": null
+        },
+        {
+          "id": "V1-R-23",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-06",
+          "problem": "El nuevo contraste exige contar omisiones y falsos, pero no determina cómo afectan al resultado de la prueba. Se podría dar por superada con omisiones registradas como hallazgos bajos.",
+          "change": "Exigir cero omisiones y cero falsos para superar el contraste con los repos reales.",
+          "case": "no",
+          "no_converge": true,
+          "big": null
+        },
+        {
+          "id": "V1-R-24",
+          "section": "Preguntas para Pedro",
+          "document": "docs/specs/hito-1.md",
+          "heading": "Estados del detalle de un proyecto",
+          "problem": "La nueva celda «Vacía × Llega un resumen nuevo» pide el primer proyecto, mientras que T-04 exige que abrir `/proyecto/DUEÑO/REPO/tareas` muestre el proyecto de la dirección. Si el primer resumen llega con el detalle vacío y la dirección apunta a otro proyecto, falta decidir cuál prevalece.",
+          "change": "Dar prioridad al proyecto de la dirección si sigue en la lista y elegir el primero solo si no hay selección válida.",
+          "case": "no",
+          "no_converge": true,
+          "big": null
+        },
+        {
+          "id": "V1-R-25",
+          "section": "Predicción de paradas",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-06",
+          "problem": "El nuevo contraste requiere consultar GitHub y el director de cada repo real. El juego de respuestas inventadas de T-01 no permite completarlo y no se identifica qué repos reales forman la muestra de aceptación.",
+          "change": "¿Qué repos debe incluir el contraste real y qué se hace si alguno no es accesible? Recomiendo usar todos los de la lista de Pedro al iniciar la prueba y dejar el contraste pendiente si alguno no se puede verificar.",
+          "case": "no",
+          "no_converge": true,
+          "big": null
+        }
+      ],
       "cuentan": null,
       "evento": null,
       "aplicar": [],
