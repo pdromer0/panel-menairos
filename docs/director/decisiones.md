@@ -1,5 +1,24 @@
 # Decisiones
 
+## 2026-12-30 · Servidor del panel: Hono 4 con su adaptador de Node
+- **Qué:** el servidor Node usa Hono 4 (la 5 aún no tiene 7 días publicada).
+- **Por qué:** rutas claras y fáciles de probar con pocas dependencias. Pedro dijo que la pregunta
+  sobraba: lo decide el director.
+- **Quién:** director
+- **Peso:** importante
+- **Se puede cambiar hasta:** que empiece T-01.
+
+## 2026-12-30 · Stack en nivel alto y qué se le pregunta a Pedro
+- **Qué:** el stack sube a alto para lo que queda del hito 1. Lo técnico que Pedro no notaría al
+  usar el panel (librerías del servidor, herramientas, estructura del código) lo decide el
+  director y lo avisa en una línea. Solo se le pregunta si cambia lo que ve o puede hacer, cuesta
+  dinero, pide una cuenta, afecta a la seguridad o es difícil de deshacer. En la hoja de
+  comparación, solo decisiones de producto o de plan.
+- **Por qué:** lo pide Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** en cualquier momento.
+
 ## 2026-12-30 · Supuestos del bloque de producto (fases 1 a 3)
 - **Qué:** rapidez con 5 repos: primera lectura en menos de 10 s y recarga con caché en menos de
   1 s; si el formato de Menairos cambia, el panel lo dice en vez de mostrar algo falso; en un
