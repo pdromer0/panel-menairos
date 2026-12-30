@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel Menairos · propuesta A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#e9eaec,#141517);--panel:light-dark(#f6f6f7,#1c1d20);--line:light-dark(#cfd1d5,#2c2e33);
+--ink:light-dark(#0c0d0f,#ecedef);--mute:light-dark(#5d6168,#9a9ea6);--acc:#ff4f00;--acc2:light-dark(#c23c00,#ff7a3d);
+--ok:light-dark(#2f6b3a,#7fc48b);--warn:light-dark(#8a5a00,#f0b44c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding-block:14px}
+header h1{font-size:20px;font-weight:600;margin:0;letter-spacing:-.01em}
+header h1 i{display:inline-block;width:10px;height:10px;background:var(--acc);border-radius:50%;margin-right:10px}
+.leido{color:var(--mute);font-size:14px;margin-left:auto}
+button{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.tema{display:flex;gap:4px;font-size:13px;color:var(--mute);align-items:center}
+.tema button{min-height:32px;padding:0 10px;font-size:13px}
+.tema button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.lectura{padding-block:clamp(24px,4vw,48px) 8px}
+.lectura h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0;font-weight:600;letter-spacing:-.02em}
+.lectura p{margin:10px 0 0;color:var(--mute)}
+.filtro{display:flex;gap:6px;flex-wrap:wrap;margin-top:22px}
+.filtro button{min-height:36px;padding:0 12px;font-size:14px}
+.filtro button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filtro button em{font-style:normal;font:500 12px Geist Mono,monospace;margin-left:6px;opacity:.7}
+.escala{position:relative;margin:28px 0 8px;height:118px}
+.regla{position:absolute;left:0;right:0;top:64px;height:2px;background:var(--ink)}
+.marca{position:absolute;top:58px;width:1px;height:14px;background:var(--ink)}
+.marca span{position:absolute;top:18px;left:50%;transform:translateX(-50%);font:12px Geist Mono,monospace;color:var(--mute);white-space:nowrap}
+.aguja{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink)}
+.aguja b{font:500 12px Geist Mono,monospace;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.aguja i{width:2px;height:30px;background:var(--acc);margin-top:2px}
+.aguja.alta b{position:relative;top:-26px}.aguja.alta i{height:56px;margin-top:-24px}
+.aguja:hover b{border-color:var(--acc)}
+.lista{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.lista li{display:grid;grid-template-columns:150px minmax(0,1fr) 84px;gap:8px 20px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
+.tipo{font-size:13px;font-weight:600}
+.tipo.escalado,.tipo.director{color:var(--acc2)}
+.lista .que{font-weight:500}
+.lista .meta{font-size:14px;color:var(--mute)}
+.lista .meta a{color:inherit}
+.lista .t{font:500 15px Geist Mono,monospace;text-align:right}
+.orden{grid-column:2/4;display:flex;gap:8px;align-items:center}
+.orden code{flex:1;font:13px/1.4 Geist Mono,monospace;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;overflow-x:auto;white-space:nowrap}
+.orden button{min-height:40px;font-size:14px}
+.nota{grid-column:2/4;font-size:13px;color:var(--mute);margin-top:-4px}
+.proy{display:grid;grid-template-columns:320px minmax(0,1fr);gap:24px;padding-block:48px 64px}
+.proy h3{font-size:13px;color:var(--mute);font-weight:500;margin:0 0 10px}
+.plist{display:flex;flex-direction:column;gap:8px}
+.pbtn{text-align:left;padding:14px 16px;min-height:0;display:block;width:100%}
+.pbtn[aria-current=true]{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--acc)}
+.pbtn .n{font-weight:600;display:flex;justify-content:space-between;gap:8px}
+.pbtn .n em{font-style:normal;font:500 12px Geist Mono,monospace;color:#fff;background:var(--acc);border-radius:99px;padding:1px 8px}
+.pbtn .h{font-size:14px;color:var(--mute);margin:2px 0 10px}
+.seg{display:flex;gap:3px}
+.seg span{flex:1;height:6px;border-radius:2px;background:var(--line)}
+.seg .hecha{background:var(--ink)}.seg .esp{background:var(--acc)}.seg .cur{background:var(--mute)}
+.det{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:clamp(16px,3vw,28px)}
+.det h4{font-size:28px;line-height:1.1;margin:0;font-weight:600;letter-spacing:-.01em}
+.det .sub{color:var(--mute);margin:6px 0 18px;display:flex;gap:16px;flex-wrap:wrap;font-size:14px}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tabs button{border:0;border-radius:0;background:none;border-bottom:2px solid transparent;padding:0 12px;flex:none}
+.tabs button[aria-selected=true]{border-bottom-color:var(--acc);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-weight:500;color:var(--mute);border-bottom:1px solid var(--line);padding:8px 10px 8px 0}
+td{border-bottom:1px solid var(--line);padding:10px 10px 10px 0;vertical-align:top}
+.est{white-space:nowrap;font-weight:500}
+.est.esperando{color:var(--acc2)}.est.hecha{color:var(--ok)}.est.en{color:var(--warn)}
+.docs{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px}
+.docs nav{display:flex;flex-direction:column;gap:4px}
+.docs nav button{text-align:left;min-height:40px}
+.docs nav button[aria-current=true]{border-color:var(--ink)}
+.md h3,.md h4,.md h5{font-size:17px;margin:18px 0 6px}.md h3:first-child,.md h4:first-child{margin-top:0}
+.md p,.md ul{margin:6px 0}.md code{font:13px Geist Mono,monospace}
+.ver{font-size:14px;margin-top:14px;display:inline-block;color:var(--ink)}
+.spec h5{font-size:13px;color:var(--mute);font-weight:500;margin:18px 0 6px}
+.spec p{font-size:20px;line-height:1.35;margin:0;font-weight:500}
+.spec ul{margin:0;padding-left:20px}
+.cerr{list-style:none;padding:0;margin:0}
+.cerr li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.cerr b{font:500 14px Geist Mono,monospace}
+.pie{color:var(--mute);font-size:13px;padding-bottom:32px}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.proy{grid-template-columns:minmax(0,1fr)}.docs{grid-template-columns:minmax(0,1fr)}.docs nav{flex-direction:row;overflow-x:auto}.docs nav button{flex:none}}
+@media(max-width:600px){.lista li{grid-template-columns:minmax(0,1fr) auto}.lista .tipo{grid-column:1/3}.orden,.nota{grid-column:1/3}.leido{margin-left:0;width:100%}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+@media(prefers-reduced-motion:no-preference){button{transition:border-color .15s}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1><i></i>Panel Menairos</h1>
+  <div class="tema" role="group" aria-label="Tema de la maqueta">Tema (solo en la maqueta):
+    <button id="t-sis" aria-pressed="true">Sistema</button><button id="t-cla" aria-pressed="false">Claro</button><button id="t-osc" aria-pressed="false">Oscuro</button></div>
+  <span class="leido" id="leido"></span>
+  <button id="recargar">Recargar</button>
+</div></header>
+
+<main>
+<section class="wrap lectura" aria-labelledby="toca-t">
+  <h2 id="toca-t"></h2>
+  <p id="toca-p"></p>
+  <div class="filtro" id="filtro" role="group" aria-label="Filtrar por proyecto"></div>
+  <div class="escala" id="escala" aria-hidden="true"></div>
+  <ul class="lista" id="lista"></ul>
+</section>
+
+<section class="wrap proy" aria-label="Proyectos">
+  <div><h3>Proyectos</h3><div class="plist" id="plist"></div></div>
+  <div class="det" id="det"></div>
+</section>
+<p class="wrap pie">Propuesta A · «Instrumento». Datos de ejemplo, inventados.</p>
+</main>
+
+<script src="datos.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const D = DATOS;
+let actual = 0, pest = "Tareas", doc = "Acuerdo";
+
+$("#leido").textContent = "Leído de GitHub " + D.leido;
+let filtro = "";
+// La escala: cada cosa pendiente, colocada por lo que lleva esperando (escala logarítmica).
+const marcas = [[10, "10 min"], [60, "1 h"], [360, "6 h"], [1440, "1 d"], [4320, "3 d"]];
+const pos = m => (Math.log(m / 10) / Math.log(4320 / 10)) * 92 + 4;
+function toca() {
+  const vis = D.toca.map((c, i) => [c, i]).filter(([c]) => !filtro || c.proyecto === filtro);
+  const nombres = [...new Set(D.toca.map(c => c.proyecto))];
+  $("#filtro").innerHTML = [["", "Todos", D.toca.length], ...nombres.map(n => [n, n, D.toca.filter(c => c.proyecto === n).length])]
+    .map(([v, t, k]) => `<button data-f="${v}" aria-pressed="${v === filtro}">${t}<em>${k}</em></button>`).join("");
+  const c0 = vis[0]?.[0];
+  $("#toca-t").textContent = filtro ? `Te tocan ${vis.length} en ${filtro}` : `Te tocan ${vis.length} cosas`;
+  $("#toca-p").textContent = c0 ? `La que más lleva esperando: ${c0.etiqueta.toLowerCase()} en ${c0.proyecto}, ${c0.espera}.` : "";
+  $("#escala").innerHTML = `<div class="regla"></div>` +
+    marcas.map(([m, t]) => `<div class="marca" style="left:${pos(m)}%"><span>${t}</span></div>`).join("") +
+    vis.map(([c, i], k) => `<a class="aguja ${k % 2 ? "alta" : ""}" href="#c${i}" style="left:${pos(c.minutos)}%"><b>${c.ref.split(" · ")[0]}</b><i></i></a>`).join("");
+  $("#lista").innerHTML = vis.map(([c, i]) => `
+  <li id="c${i}">
+    <span class="tipo ${c.tipo}">${c.etiqueta}</span>
+    <div><div class="que">${c.que}</div><div class="meta">${c.proyecto} · <a href="${c.url}">${c.ref}</a></div></div>
+    <span class="t" title="Esperando">${c.espera}</span>
+    <div class="orden"><code>${c.orden}</code><button data-copia="${i}">Copiar</button></div>
+    <div class="nota">${c.nota}</div>
+  </li>`).join("");
+}
+$("#filtro").addEventListener("click", e => { const b = e.target.closest("[data-f]"); if (b) { filtro = b.dataset.f; toca(); } });
+
+$("#lista").addEventListener("click", e => {
+  const b = e.target.closest("[data-copia]"); if (!b) return;
+  navigator.clipboard?.writeText(D.toca[b.dataset.copia].orden);
+  b.textContent = "Copiada"; setTimeout(() => b.textContent = "Copiar", 1500);
+});
+
+const clase = e => e === "hecha" ? "hecha" : e === "esperando a Pedro" ? "esp" : e === "pendiente" ? "" : "cur";
+function lista() {
+  $("#plist").innerHTML = D.proyectos.map((p, i) => `
+    <button class="pbtn" data-p="${i}" aria-current="${i === actual}">
+      <div class="n">${p.nombre}${p.toca ? `<em>${p.toca}</em>` : ""}</div>
+      <div class="h">Hito ${p.hito} · ${p.titulo}</div>
+      <div class="seg">${p.tareas.map(t => `<span class="${clase(t[2])}" title="${t[0]} ${t[2]}"></span>`).join("")}</div>
+    </button>`).join("");
+}
+$("#plist").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { actual = +b.dataset.p; lista(); detalle(); } });
+
+function detalle() {
+  const p = D.proyectos[actual];
+  const hechas = p.tareas.filter(t => t[2] === "hecha").length;
+  const tabs = ["Tareas", "Documentos", "Especificación", "Decisiones", "Hitos cerrados"];
+  let cuerpo = "";
+  if (pest === "Tareas") cuerpo = `<div class="scroll"><table class="stack"><thead><tr><th>Tarea</th><th>Estado</th><th>Paso</th><th>Sesiones</th><th>Tiempo</th></tr></thead><tbody>${
+    p.tareas.map(t => `<tr><td><a href="#">${t[0]}</a> ${t[1]}</td><td class="est ${t[2].startsWith("esperando") ? "esperando" : t[2] === "hecha" ? "hecha" : t[2].startsWith("en") ? "en" : ""}">${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td><td>${t[5]}</td></tr>`).join("")}</tbody></table></div>`;
+  if (pest === "Documentos") cuerpo = `<div class="docs"><nav>${Object.keys(D.docs).map(k => `<button data-doc="${k}" aria-current="${k === doc}">${k}</button>`).join("")}</nav><div class="md">${md(D.docs[doc])}<a class="ver" href="#">Ver en GitHub ↗</a></div></div>`;
+  if (pest === "Especificación") cuerpo = `<div class="spec"><h5>Objetivo</h5><p>${D.spec.objetivo}</p><h5>Criterios de salida</h5><ul>${D.spec.criterios.map(c => `<li>${c}</li>`).join("")}</ul><h5>Validación funcional</h5><ul>${D.spec.validacion.map(v => `<li>${v[0]} ${v[1]}${v[2] ? ` — <code>${v[2]}</code>` : ""}</li>`).join("")}</ul><a class="ver" href="#">Especificación completa en GitHub ↗</a></div>`;
+  if (pest === "Decisiones") cuerpo = `<div class="scroll"><table class="stack"><thead><tr><th>ADR</th><th>Título</th><th>Tipo</th><th>Decidido por</th><th>Fecha</th></tr></thead><tbody>${D.adrs.map(a => `<tr><td><a href="#">${a[0]}</a></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td>${a[4]}</td></tr>`).join("")}</tbody></table></div>`;
+  if (pest === "Hitos cerrados") cuerpo = p.cerrados.length ? `<ul class="cerr">${p.cerrados.map(c => `<li><b>${c[2]}</b><span>${c[0]} · ${c[1]}</span><span style="color:var(--mute)">${c[3]}</span><a href="#">Release ↗</a></li>`).join("")}</ul>` : `<p style="color:var(--mute)">Aún no hay hitos cerrados.</p>`;
+  $("#det").innerHTML = `
+    <h4>${p.nombre}</h4>
+    <div class="sub"><span>Hito ${p.hito} · ${p.titulo}</span><span>${hechas} de ${p.tareas.length} tareas hechas</span><span>Sesiones ${p.sesiones[0]} / ${p.sesiones[1]}</span><a href="#" style="color:inherit">Issues</a><a href="#" style="color:inherit">PRs</a></div>
+    <div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" data-tab="${t}" aria-selected="${t === pest}">${t}</button>`).join("")}</div>
+    ${cuerpo}`;
+}
+$("#det").addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]"); if (t) { pest = t.dataset.tab; detalle(); }
+  const d = e.target.closest("[data-doc]"); if (d) { doc = d.dataset.doc; detalle(); }
+});
+
+const temas = { "t-sis": "", "t-cla": "light", "t-osc": "dark" };
+document.querySelector(".tema").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const v = temas[b.id]; v ? document.documentElement.dataset.theme = v : delete document.documentElement.dataset.theme;
+  document.querySelectorAll(".tema button").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+$("#recargar").addEventListener("click", () => { $("#leido").textContent = "Leído de GitHub ahora mismo"; });
+
+new MutationObserver(() => { for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let i = 0, q = c; while (q = q.previousElementSibling) i += q.colSpan; c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || ""; } }).observe(document, { childList: true, subtree: true });
+toca(); lista(); detalle();
+}
+</script>
+</body>
+</html>

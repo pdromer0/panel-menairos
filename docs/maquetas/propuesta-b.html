@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panel Menairos · propuesta B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sky:light-dark(#4fb3e8,#123a57);--skyink:light-dark(#0b2236,#e6f3fb);--bg:light-dark(#ffffff,#0b1726);--card:light-dark(#ffffff,#13243a);
+--soft:light-dark(#eef6fb,#102035);--line:light-dark(#d9e3ea,#22364f);--ink:light-dark(#10223a,#e4ecf4);--mute:light-dark(#566579,#93a6bb);
+--acc:#ff7a1a;--acc2:light-dark(#c45500,#ff9a4d);--ok:light-dark(#1f7a4d,#6fd3a0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{background:var(--sky);color:var(--skyink);padding-block:20px clamp(28px,4vw,56px)}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top h1{font-size:18px;margin:0;margin-right:auto}
+.top span{font-size:14px;opacity:.85}
+button{font:inherit;color:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tema{display:flex;gap:4px;align-items:center;font-size:13px}
+.tema button{min-height:32px;padding:0 12px;font-size:13px}
+.tema button[aria-pressed=true]{background:var(--skyink);color:var(--sky);border-color:var(--skyink)}
+.hallazgo{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:clamp(24px,4vw,48px)}
+.hallazgo h2{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0}
+.hallazgo h2 em{font-style:normal;color:light-dark(#fff,var(--acc))}
+.hallazgo p{margin:12px 0 0;font-size:17px;max-width:46ch}
+.cifras{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cifra{background:light-dark(rgba(255,255,255,.35),rgba(255,255,255,.06));border-radius:14px;padding:12px 14px}
+.cifra b{display:block;font:600 32px/1 Outfit,sans-serif}
+.cifra span{font-size:13px}
+.tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;margin-top:28px}
+.tj{background:var(--card);color:var(--ink);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.tj .cab{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.chip{font-weight:600;border-radius:999px;padding:2px 10px;background:var(--soft)}
+.chip.urg{background:var(--acc);color:#fff}
+.tj .espera{color:var(--mute);white-space:nowrap}
+.tj h3{font-size:19px;line-height:1.25;margin:0}
+.tj .meta{font-size:14px;color:var(--mute)}
+.tj .meta a{color:inherit}
+.orden{display:flex;gap:6px;align-items:center;margin-top:auto;background:var(--soft);border-radius:10px;padding:4px 4px 4px 12px}
+.orden code{flex:1;font:13px/1.4 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap;padding-block:8px}
+.orden button{min-height:36px;padding:0 14px;font-size:14px}
+.nota{font-size:13px;color:var(--mute)}
+section.proy{padding-block:clamp(32px,5vw,64px)}
+section.proy>h2{font-size:32px;margin:0 0 18px}
+.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:14px}
+.pc{text-align:left;border-radius:16px;padding:18px;display:block;width:100%;min-height:0;background:var(--card)}
+.pc[aria-current=true]{border:2px solid var(--ink);padding:17px}
+.pc h3{font-size:20px;margin:0;display:flex;justify-content:space-between;gap:8px}
+.pc h3 em{font:600 13px Inter,sans-serif;font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:2px 9px;align-self:center}
+.pc .h{color:var(--mute);font-size:14px;margin:2px 0 14px}
+.barra{display:flex;height:10px;border-radius:99px;overflow:hidden;background:var(--soft)}
+.barra i{display:block}
+.leyenda{display:flex;gap:12px;font-size:13px;color:var(--mute);margin-top:8px;flex-wrap:wrap}
+.det{margin-top:24px;border-top:4px solid var(--sky);padding-top:24px}
+.det h3{font-size:clamp(28px,4vw,40px);line-height:1.05;margin:0}
+.det .sub{color:var(--mute);margin:8px 0 20px;display:flex;gap:18px;flex-wrap:wrap;font-size:15px}
+.det .sub a{color:var(--ink)}
+.tabs{display:flex;gap:8px;margin-bottom:20px;overflow-x:auto;padding-bottom:4px}
+.tabs button{flex:none}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);padding:8px 12px 8px 0;border-bottom:2px solid var(--line)}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.est{font-weight:600;white-space:nowrap}
+.est.esperando{color:var(--acc2)}.est.hecha{color:var(--ok)}
+.docs{display:grid;grid-template-columns:200px minmax(0,1fr);gap:24px}
+.docs nav{display:flex;flex-direction:column;gap:6px}
+.docs nav button{text-align:left;border-radius:12px}
+.docs nav button[aria-current=true]{background:var(--soft);border-color:var(--sky)}
+.md{background:var(--soft);border-radius:16px;padding:20px 24px;max-width:72ch}
+.md h3,.md h4,.md h5{font-size:18px;margin:18px 0 6px}.md :first-child{margin-top:0}
+.md p,.md ul{margin:6px 0}
+.ver{display:inline-block;margin-top:14px;color:var(--ink);font-weight:500}
+.spec{max-width:72ch}
+.spec h4{font-size:14px;color:var(--mute);font-family:Inter,sans-serif;margin:20px 0 6px}
+.spec p.obj{font:600 24px/1.25 Outfit,sans-serif;margin:0}
+.spec ul{padding-left:20px;margin:0}
+.cerr{display:flex;gap:14px;flex-wrap:wrap}
+.cerr div{background:var(--soft);border-radius:14px;padding:14px 18px}
+.cerr b{font:600 22px Outfit,sans-serif;display:block}
+footer{color:var(--mute);font-size:13px;padding-bottom:32px}
+.scroll{overflow-x:auto}
+@media(max-width:860px){.hallazgo{grid-template-columns:minmax(0,1fr)}.docs{grid-template-columns:minmax(0,1fr)}.docs nav{flex-direction:row;overflow-x:auto}.docs nav button{flex:none}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--mute)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <div class="top">
+      <h1>Panel Menairos</h1>
+      <div class="tema" role="group" aria-label="Tema de la maqueta">Tema (solo en la maqueta):
+        <button id="t-sis" aria-pressed="true">Sistema</button><button id="t-cla" aria-pressed="false">Claro</button><button id="t-osc" aria-pressed="false">Oscuro</button></div>
+      <span id="leido"></span>
+      <button id="recargar">Recargar</button>
+    </div>
+    <div class="hallazgo">
+      <div><h2 id="toca-t"></h2><p id="toca-p"></p></div>
+      <div class="cifras" id="cifras"></div>
+    </div>
+    <div class="tarjetas" id="tarjetas"></div>
+  </div>
+</header>
+
+<main>
+<section class="wrap proy" aria-labelledby="pt">
+  <h2 id="pt">Cómo va cada proyecto</h2>
+  <div class="multi" id="multi"></div>
+  <div class="det" id="det"></div>
+</section>
+<footer class="wrap">Propuesta B · «Informe». Datos de ejemplo, inventados.</footer>
+</main>
+
+<script src="datos.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const D = DATOS;
+let actual = 0, pest = "Tareas", doc = "Acuerdo";
+const urgentes = ["escalado", "director", "parada"];
+
+$("#leido").textContent = "Leído de GitHub " + D.leido;
+$("#toca-t").innerHTML = `Te tocan <em>${D.toca.length}</em> cosas`;
+$("#toca-p").textContent = `La más antigua, un ${D.toca[0].etiqueta.toLowerCase()} en ${D.toca[0].proyecto}, lleva ${D.toca[0].espera} esperando.`;
+const cuenta = t => D.toca.filter(c => t.includes(c.tipo)).length;
+$("#cifras").innerHTML = [["Preguntas", ["escalado", "director"]], ["Aprobaciones", ["retenido", "prueba"]], ["Paradas y cierres", ["parada", "cierre"]]]
+  .map(([n, t]) => `<div class="cifra"><b>${cuenta(t)}</b><span>${n}</span></div>`).join("");
+
+$("#tarjetas").innerHTML = D.toca.map((c, i) => `
+  <article class="tj">
+    <div class="cab"><span class="chip ${urgentes.includes(c.tipo) ? "urg" : ""}">${c.etiqueta}</span><span class="espera">esperando ${c.espera}</span></div>
+    <h3>${c.que}</h3>
+    <div class="meta">${c.proyecto} · <a href="${c.url}">${c.ref}</a></div>
+    <div class="orden"><code>${c.orden}</code><button data-copia="${i}">Copiar</button></div>
+    <div class="nota">${c.nota}</div>
+  </article>`).join("");
+$("#tarjetas").addEventListener("click", e => {
+  const b = e.target.closest("[data-copia]"); if (!b) return;
+  navigator.clipboard?.writeText(D.toca[b.dataset.copia].orden);
+  b.textContent = "Copiada"; setTimeout(() => b.textContent = "Copiar", 1500);
+});
+
+const color = { "hecha": "var(--ok)", "esperando a Pedro": "var(--acc)", "pendiente": "transparent" };
+function multi() {
+  $("#multi").innerHTML = D.proyectos.map((p, i) => {
+    const n = p.tareas.length, c = e => p.tareas.filter(t => t[2] === e).length;
+    const otras = n - c("hecha") - c("esperando a Pedro") - c("pendiente");
+    const tramos = [["hecha", c("hecha")], ["esperando a Pedro", c("esperando a Pedro")], ["otras", otras]];
+    return `<button class="pc" data-p="${i}" aria-current="${i === actual}">
+      <h3>${p.nombre}${p.toca ? `<em>${p.toca}</em>` : ""}</h3>
+      <div class="h">Hito ${p.hito} · ${p.titulo}</div>
+      <div class="barra">${tramos.map(([e, k]) => `<i style="width:${k / n * 100}%;background:${color[e] || "var(--sky)"}"></i>`).join("")}</div>
+      <div class="leyenda"><span>${c("hecha")} de ${n} hechas</span>${c("esperando a Pedro") ? `<span style="color:var(--acc2)">${c("esperando a Pedro")} te espera${c("esperando a Pedro") > 1 ? "n" : ""}</span>` : ""}<span>Sesiones ${p.sesiones[0]}/${p.sesiones[1]}</span></div>
+    </button>`;
+  }).join("");
+}
+$("#multi").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (b) { actual = +b.dataset.p; multi(); detalle(); } });
+
+function detalle() {
+  const p = D.proyectos[actual];
+  const tabs = ["Tareas", "Documentos", "Especificación", "Decisiones", "Hitos cerrados"];
+  let cuerpo = "";
+  if (pest === "Tareas") cuerpo = `<div class="scroll"><table class="stack"><thead><tr><th>Tarea</th><th>Estado</th><th>Paso</th><th>Sesiones</th><th>Tiempo</th></tr></thead><tbody>${
+    p.tareas.map(t => `<tr><td><a href="#">${t[0]}</a> · ${t[1]}</td><td class="est ${t[2].startsWith("esperando") ? "esperando" : t[2] === "hecha" ? "hecha" : ""}">${t[2]}</td><td>${t[3]}</td><td>${t[4]}</td><td>${t[5]}</td></tr>`).join("")}</tbody></table></div>`;
+  if (pest === "Documentos") cuerpo = `<div class="docs"><nav>${Object.keys(D.docs).map(k => `<button data-doc="${k}" aria-current="${k === doc}">${k}</button>`).join("")}</nav><div><div class="md">${md(D.docs[doc])}</div><a class="ver" href="#">Ver en GitHub ↗</a></div></div>`;
+  if (pest === "Especificación") cuerpo = `<div class="spec"><h4>Objetivo</h4><p class="obj">${D.spec.objetivo}</p><h4>Criterios de salida</h4><ul>${D.spec.criterios.map(c => `<li>${c}</li>`).join("")}</ul><h4>Validación funcional</h4><ul>${D.spec.validacion.map(v => `<li>${v[0]} ${v[1]}${v[2] ? ` — <code>${v[2]}</code>` : ""}</li>`).join("")}</ul><a class="ver" href="#">Especificación completa en GitHub ↗</a></div>`;
+  if (pest === "Decisiones") cuerpo = `<div class="scroll"><table class="stack"><thead><tr><th>ADR</th><th>Título</th><th>Tipo</th><th>Decidido por</th><th>Fecha</th></tr></thead><tbody>${D.adrs.map(a => `<tr><td><a href="#">${a[0]}</a></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td>${a[4]}</td></tr>`).join("")}</tbody></table></div>`;
+  if (pest === "Hitos cerrados") cuerpo = p.cerrados.length ? `<div class="cerr">${p.cerrados.map(c => `<div><b>${c[2]}</b>${c[0]} · ${c[1]}<br><span style="color:var(--mute)">${c[3]}</span> · <a href="#">Release ↗</a></div>`).join("")}</div>` : `<p style="color:var(--mute)">Aún no hay hitos cerrados.</p>`;
+  $("#det").innerHTML = `<h3>${p.nombre}</h3>
+    <div class="sub"><span>Hito ${p.hito} · ${p.titulo}</span><span>Última versión ${p.version}</span><a href="#">Issues</a><a href="#">PRs</a><a href="#">Repo ↗</a></div>
+    <div class="tabs" role="tablist">${tabs.map(t => `<button role="tab" data-tab="${t}" aria-selected="${t === pest}">${t}</button>`).join("")}</div>${cuerpo}`;
+}
+$("#det").addEventListener("click", e => {
+  const t = e.target.closest("[data-tab]"); if (t) { pest = t.dataset.tab; detalle(); }
+  const d = e.target.closest("[data-doc]"); if (d) { doc = d.dataset.doc; detalle(); }
+});
+
+const temas = { "t-sis": "", "t-cla": "light", "t-osc": "dark" };
+document.querySelector(".tema").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const v = temas[b.id]; v ? document.documentElement.dataset.theme = v : delete document.documentElement.dataset.theme;
+  document.querySelectorAll(".tema button").forEach(x => x.setAttribute("aria-pressed", x === b));
+});
+$("#recargar").addEventListener("click", () => { $("#leido").textContent = "Leído de GitHub ahora mismo"; });
+
+new MutationObserver(() => { for (const c of document.querySelectorAll(".stack td:not([data-l])")) { let i = 0, q = c; while (q = q.previousElementSibling) i += q.colSpan; c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || ""; } }).observe(document, { childList: true, subtree: true });
+multi(); detalle();
+}
+</script>
+</body>
+</html>
