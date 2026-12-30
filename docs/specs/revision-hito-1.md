@@ -7,10 +7,10 @@
 - **Tiempo de Pedro:** 22 min (medido: cota superior)
 - **Vueltas:** 0
 - **Pasadas:** 0
-- **Hallazgos:** 19 (refuerza 5, contradiccion-interna 4, mejora 3, alcance-coste-autonomia 2, opciones 3, duda 2)
-- **Hallazgos que le llegaron a Pedro:** 10
+- **Hallazgos:** 25 (refuerza 5, contradiccion-interna 4, mejora 4, alcance-coste-autonomia 2, opciones 3, duda 2, no-converge 5)
+- **Hallazgos que le llegaron a Pedro:** 12
 - **Revocado por Pedro:** 0 de 6 (0 %)
-- **Preguntas que escaló la CLI:** 3 (0 con la propuesta del solucionador)
+- **Preguntas que escaló la CLI:** 4 (0 con la propuesta del solucionador)
 
 ## De Pedro
 
@@ -173,6 +173,42 @@
   **Depende de:** ninguno
   **Decidido por:** sin-decidir
   **Estado:** de-pedro
+- **V1-R-23** · `docs/specs/hito-1.tareas.yaml` § T-06
+  **Clase:** no-converge
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo contraste exige contar omisiones y falsos, pero no determina cómo afectan al resultado de la prueba. Se podría dar por superada con omisiones registradas como hallazgos bajos.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-06, cambiaría la segunda mitad del criterio por esta: "con los repos reales, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; el anexo anota el contraste de cada repo". Así T-06 repite la condición que ya fija el hito en lugar de dejar el contraste sin consecuencia, y una omisión ya no se puede anotar como hallazgo bajo.
+  **Apoyo:** docs/hitos.md, Hito 1, «Criterios de salida» ("0 omisiones y 0 falsos en la «Prueba del director»"), y docs/producto.md, «Criterios de éxito», «Nada se escapa».
+  **Depende de:** V1-R-25
+  **Decidido por:** sin-decidir
+  **Estado:** aparcado
+- **V1-R-24** · `docs/specs/hito-1.md` § Estados del detalle de un proyecto
+  **Clase:** no-converge
+  **Bloqueante:** no
+  **Qué pasa:** La nueva celda «Vacía × Llega un resumen nuevo» pide el primer proyecto, mientras que T-04 exige que abrir `/proyecto/DUEÑO/REPO/tareas` muestre el proyecto de la dirección. Si el primer resumen llega con el detalle vacío y la dirección apunta a otro proyecto, falta decidir cuál prevalece. Contexto: La CLI te lo pasa: el revisor lo planteó como pregunta para Pedro.
+  **Cambio:** ¿Vale lo que propone el solucionador (la opción a)?
+  **Opciones:**
+  - **a)** En vez de parchear otra celda, propongo definir una sola vez cuál es el proyecto elegido y que la tabla lo use. En docs/specs/hito-1.md, «Proyectos», justo antes de «Estados del detalle de un proyecto», añadiría: "El proyecto elegido es el de la dirección (`/proyecto/DUEÑO/REPO/…`) si está en la lista; si no hay ninguno o ya no está, el primero de la lista." En la columna «Llega un resumen nuevo», las celdas quedarían así. Vacía: "Si hay proyectos, pide el del elegido y pasa a Cargando; si no, sigue en Vacía". Cargando: "Descarta la respuesta anterior y pide el del elegido; sigue en Cargando (sin proyectos, pasa a Vacía)". Con datos y Con error: "Pide el del elegido; pasa a Cargando (sin proyectos, pasa a Vacía)". No cambia lo que ve el usuario respecto de lo que ya está escrito: solo quita la contradicción con el texto y con T-04. **Consecuencia:** Se escribe en la pasada, como propone el solucionador.
+  - **b)** Dejar los documentos como están **Consecuencia:** No cambia nada: lo que señala el hallazgo sigue como está.
+  **Recomendación:** a), es lo que propone el solucionador: docs/specs/hito-1.md, «Proyectos» ("el detalle del elegido (el primero, si no se ha elegido ninguno)"), «Página base» (rutas /proyecto/DUEÑO/REPO/PESTAÑA) y el criterio de T-04 "abrir esa dirección muestra ese proyecto".
+  **Apoyo:** docs/specs/hito-1.md, «Proyectos» ("el detalle del elegido (el primero, si no se ha elegido ninguno)"), «Página base» (rutas /proyecto/DUEÑO/REPO/PESTAÑA) y el criterio de T-04 "abrir esa dirección muestra ese proyecto".
+  **Depende de:** ninguno
+  **Decidido por:** sin-decidir
+  **Estado:** de-pedro
+- **V1-R-25** · `docs/specs/hito-1.tareas.yaml` § T-06
+  **Clase:** no-converge
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo contraste requiere consultar GitHub y el director de cada repo real. El juego de respuestas inventadas de T-01 no permite completarlo y no se identifica qué repos reales forman la muestra de aceptación. Contexto: hitos.md pide el contraste con los repos reales de Pedro y producto.md, con un proyecto real; nada dice qué pasa si un repo no se puede leer. T-06 es manual: la hacen Pedro y el director con su gh real, no con las respuestas grabadas.
+  **Cambio:** ¿Con qué repos reales se hace el contraste de la «Prueba del director» y qué pasa si alguno no se puede leer? Propuesta: en docs/specs/hito-1.tareas.yaml, T-06, el criterio diría "el contraste usa todos los repos de la lista real de Pedro al empezar la prueba; si alguno no se puede leer o verificar, el contraste queda pendiente y la prueba no se cierra", y en docs/producto.md, «Criterios de éxito», «con un proyecto real de su lista» pasaría a «con los repos reales de su lista».
+  **Opciones:**
+  - **a)** Todos los repos de su lista al empezar; si alguno no se puede verificar, el contraste queda pendiente **Consecuencia:** Es la garantía más fuerte de «Nada se escapa»; un repo caído retrasa el cierre del hito.
+  - **b)** Todos los repos que se puedan leer; los que no, se anotan en el anexo y no bloquean **Consecuencia:** El hito se cierra antes; un repo sin contrastar puede esconder omisiones.
+  - **c)** Basta con un proyecto real de su lista, como dice producto.md **Consecuencia:** La prueba es más corta; la garantía de 0 omisiones queda probada en un solo repo.
+  **Recomendación:** a), porque el criterio de salida del hito habla de los repos reales de Pedro y el riesgo que se quiere evitar es justo una omisión.
+  **Apoyo:** docs/hitos.md («Con los repos reales de Pedro») y docs/producto.md («con un proyecto real de su lista») no dicen lo mismo, y la respuesta cambia cuándo se da por superada una tarea que cierra Pedro.
+  **Depende de:** ninguno
+  **Decidido por:** sin-decidir
+  **Estado:** de-pedro
 
 ## Resuelto
 
@@ -250,4 +286,30 @@
 
 ## Sin resolver
 
-Ninguno.
+- **V1-R-20** · `docs/diseno.md` § Contrato de la API
+  **Clase:** no-converge
+  **Bloqueante:** B1
+  **Qué pasa:** (B1) El cambio exige definir una sola vez los campos y tipos de cada respuesta, pero el contrato sigue describiendo las respuestas de éxito en prosa. No determina, por ejemplo, si los estados de las tareas son una lista de cadenas o de objetos. T-01 deja esa decisión a quien implemente el servidor.
+  **Cambio:** En lugar de añadir al contrato un esquema campo a campo, que volvería a dar hallazgos, propongo cambiar en docs/diseno.md, «Contrato de la API», la frase "La forma de cada respuesta (sus campos y sus tipos) se define una sola vez y la usan el servidor y la página." por esta: "La tabla fija qué datos lleva cada respuesta. Los nombres de los campos y su estructura los fija la tarea que crea la ruta, en una sola definición que comparten el servidor y la página; las tareas que amplían una ruta la amplían en esa misma definición. Cada elemento de una lista (repo, elemento de lo que le toca, proyecto, tarea, documento, ADR, hito cerrado) es un objeto con los datos que dice la tabla." Detrás sigue, igual que ahora, la frase de las fechas ISO 8601 y el `null`. Así queda resuelto el ejemplo del revisor: el estado de cada tarea es un objeto de la lista de tareas. Lo que queda por decidir es el cómo, y lo decide T-01, que ya tiene el criterio "la forma de las respuestas queda definida una sola vez, para el servidor y para la página".
+  **Apoyo:** Regla de contenido 1 (la especificación dice qué; el cómo y los nombres internos los decide quien implementa) y el último criterio de T-01 en docs/specs/hito-1.tareas.yaml.
+  **Depende de:** ninguno
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
+- **V1-R-21** · `docs/specs/hito-1.md` § Estados de un documento
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** En «Cargando × Llega un resumen nuevo», si desaparece el proyecto, se quita el documento pero no se indica que se descarte la respuesta pendiente. Si se abre otro documento antes de que llegue, la respuesta antigua puede mostrarse en el nuevo estado Cargando.
+  **Cambio:** En docs/specs/hito-1.md, «Estados de un documento», fila Cargando × «Llega un resumen nuevo», pondría: "Descarta la respuesta pendiente; si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo y sigue en Cargando". Así la respuesta antigua tampoco se descarta solo cuando el proyecto sigue en la lista, y no puede aparecer en un documento que se abra después. Es la única mejora de esta vuelta.
+  **Apoyo:** Regla de contenido 3: cuesta una frase y evita un fallo probable. La celda Cargando × «Llega un resumen nuevo» de «Estados del detalle de un proyecto» ya empieza por "Descarta la respuesta anterior".
+  **Depende de:** ninguno
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
+- **V1-R-22** · `docs/specs/hito-1.tareas.yaml` § T-04
+  **Clase:** no-converge
+  **Bloqueante:** no
+  **Qué pasa:** El criterio de un test por fila permite cubrir las cuatro filas sin comprobar ninguna de las transiciones de la nueva columna «Llega un resumen nuevo».
+  **Cambio:** En vez de enumerar casos sueltos en T-04, propongo cambiar en docs/specs/hito-1.tareas.yaml el "con un test por fila" de los criterios de tabla de T-01 («Estados de una lectura»), T-02 («Estados de la pantalla»), T-04 («Estados del detalle de un proyecto») y T-05 («Estados de un documento») por "con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas". Con esa regla común quedan obligados la conservación del proyecto, su desaparición, la lista vacía y el descarte de la respuesta anterior, y ninguna columna nueva queda sin probar. Ninguna tarea cambia su número de criterios.
+  **Apoyo:** Regla de contenido 4: la tabla de estados es lo comprobable de cada pieza con estados, y la regla 1 manda lo comprobable a los criterios.
+  **Depende de:** ninguno
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
