@@ -1,5 +1,17 @@
 # Decisiones
 
+## 2026-12-30 · Aspecto: propuesta A, «Instrumento», con filtro por proyecto
+- **Qué:** el panel sigue la maqueta A (`docs/maquetas/propuesta-a.html`): fondo aluminio o casi
+  negro, Geist, acento naranja, escala de tiempo con lo que espera y lista con la orden; proyectos
+  a la izquierda y detalle con pestañas a la derecha. Añadido: un filtro por proyecto que afecta a
+  la escala de tiempo y a la lista de debajo.
+- **Por qué:** decisión de Pedro tras ver las dos maquetas.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** cerrar la fase 5 de la especificación.
+- **Nota:** en la hoja de comparación, esta decisión está en la hoja `.director` (D-01), no en
+  `panel-menairos`.
+
 ## 2026-12-30 · El aspecto se elige en la especificación, con dos maquetas
 - **Qué:** el director hace dos maquetas en HTML con datos de ejemplo; Pedro las abre en su
   navegador y elige. El aspecto queda en `diseno.md` y T-02 ya no escala. Límite de 21 a 20.
