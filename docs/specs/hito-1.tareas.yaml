@@ -1,14 +1,87 @@
-# Tareas del hito 1. Formato: tareas.schema.json; lo comprueba `menairos spec validar`.
+# Tareas del hito 1 (lo que me toca y cómo va cada proyecto). Formato: tareas.schema.json.
 hito: 1
-titulo: "Primer hito"
-tareas: []
-# Tarea de ejemplo: cambia «tareas: []» por «tareas:» y añade cada tarea con esta forma.
-# Opcionales: critica (con motivo_critica), complejidad, donde, quien y modo.
-#  - id: T-01
-#    titulo: "Primera tarea del hito"
-#    rama: feat/h1-primera-tarea
-#    depende_de: []
-#    area: general
-#    especificacion: ["hito-1.md#objetivo"]
-#    criterios_aceptacion:
-#      - "Un criterio que se pueda comprobar"
+titulo: "Hito 1 — Lo que me toca y cómo va cada proyecto"
+tareas:
+  - id: T-01
+    titulo: "Servidor local y lectura de GitHub"
+    rama: feat/h1-servidor
+    depende_de: []
+    area: servidor
+    especificacion: ["hito-1.md#servidor-y-lectura-de-github", "hito-1.md#formatos-de-menairos-321"]
+    criterios_aceptacion:
+      - "«npm start» construye la página y arranca el servidor solo en 127.0.0.1, en el puerto 4317 o en el de PANEL_PUERTO, y escribe la dirección en el terminal; con el puerto ocupado termina con un mensaje que lo dice; con tests"
+      - "Responde 403 si el Host no es 127.0.0.1:PUERTO ni localhost:PUERTO, y 405 a cualquier método que no sea GET; con tests"
+      - "Una sola pieza ejecuta gh y solo con métodos de lectura: un test comprueba que pedirle otro método falla sin ejecutar nada"
+      - "La lista de repos se lee en cada lectura de ~/.config/panel-menairos/repos con el formato de diseno.md «Datos» (comentarios, líneas vacías, repetidos y carpeta opcional); con tests"
+      - "Los fallos de gh se traducen a gh-no-instalado, gh-sin-sesion, repo-no-encontrado y github-no-responde, y el fallo de un repo no impide leer los demás; con tests"
+      - "La caché sigue la tabla «Estados de una lectura» de hito-1.md (5 minutos, una sola lectura a la vez por repo, ?recargar=1 la descarta), con un test por fila"
+      - "Con PANEL_RESPUESTAS no se ejecuta gh y cada respuesta sale del fichero de su ruta; el repositorio incluye el juego de respuestas grabadas e inventadas que describe hito-1.md, con cada tipo de lo que le toca, un proyecto sin hito en curso, uno sin rama director y uno con formato no reconocido"
+      - "GET /api/resumen devuelve la hora de lectura y el estado de cada repo de la lista según el contrato de diseno.md, también sin fichero de lista y con la lista vacía, y 500 lista-no-legible si no se entiende; con tests"
+  - id: T-02
+    titulo: "Página base con el aspecto de la maqueta A"
+    rama: feat/h1-pagina-base
+    depende_de: [T-01]
+    area: pagina
+    especificacion: ["hito-1.md#página-base"]
+    criterios_aceptacion:
+      - "El servidor sirve en / la página construida con React 19 y React Router 8 en modo SPA; las rutas son las de hito-1.md «Página base» y una desconocida lleva a /; con tests"
+      - "La cabecera muestra «Panel Menairos», «Leído de GitHub hace …» con la hora exacta al pasar por encima y «Recargar», que pide /api/resumen?recargar=1; con tests"
+      - "La pantalla sigue la tabla «Estados de la pantalla» de hito-1.md, con un test por fila"
+      - "Sin lista de repos explica dónde va el fichero y su formato, con un ejemplo; un repo que no se pudo leer sale en una línea con su código y un texto para Pedro; con tests"
+      - "Colores, tipografía y disposición son los de diseno.md «Aspecto»: tema claro u oscuro según prefers-color-scheme, sin selector, y Geist con fuentes de reserva; una prueba de Playwright comprueba el fondo de los dos temas"
+      - "Todo se usa con el teclado, con foco visible, objetivos de 44 px y sin movimiento con prefers-reduced-motion, y sin desbordamiento horizontal a 400 px de ancho; con pruebas de Playwright"
+      - "Las pruebas de Playwright arrancan el servidor con PANEL_RESPUESTAS y nunca llaman a GitHub"
+  - id: T-03
+    titulo: "Lo que le toca a Pedro"
+    rama: feat/h1-lo-que-me-toca
+    depende_de: [T-01, T-02]
+    area: toca
+    especificacion: ["hito-1.md#lo-que-le-toca-a-pedro", "hito-1.md#formatos-de-menairos-321"]
+    criterios_aceptacion:
+      - "/api/resumen devuelve lo que le toca a Pedro con los siete tipos de diseno.md «Intérprete de Menairos 3.2.1», cada uno con su condición y su «desde»; un test por tipo sobre las respuestas grabadas, con un caso en que no debe aparecer"
+      - "Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot con los formatos de hito-1.md; lo que no se reconoce da el aviso «Formato de Menairos no reconocido» en su proyecto y no genera elementos; con tests"
+      - "Cada orden es la de la tabla de diseno.md, con número, -R DUEÑO/REPO y SHA reales de la misma lectura; con aprobado-pedro ya puesta, antes va la orden que la quita; sin valores reales no hay orden y la nota dice por qué; con tests"
+      - "La lista va de lo que más espera a lo que menos, y cada elemento muestra tipo, qué hacer, proyecto, referencia con enlace, tiempo esperando con el formato de hito-1.md, orden, «Copiar» y nota; con tests"
+      - "«Copiar» copia la orden exacta al portapapeles y pasa a «Copiada» un momento; prueba de Playwright"
+      - "El titular sigue hito-1.md «Lo que le toca a Pedro» en plural, en singular, sin ninguna y con un proyecto filtrado; con tests"
+      - "El filtro por proyecto («Todos» y cada proyecto con su cuenta) cambia titular, escala y lista, y queda en la dirección como ?proyecto=DUEÑO/REPO; prueba de Playwright"
+      - "La escala va de 10 minutos a 3 días en logarítmica, cada elemento en su sitio y los de fuera del rango en los bordes, y su marca lleva a su elemento de la lista; con tests"
+  - id: T-04
+    titulo: "Proyectos: hito, tareas e hitos cerrados"
+    rama: feat/h1-proyectos
+    depende_de: [T-01, T-02]
+    area: proyectos
+    especificacion: ["hito-1.md#proyectos"]
+    criterios_aceptacion:
+      - "/api/resumen devuelve por proyecto nombre, hito en curso (el de diseno.md), tareas hechas y totales, sesiones gastadas y límite (de seguimiento.json del director, si lo hay) y cuántas cosas le tocan a Pedro; con tests"
+      - "/api/proyectos/REPO devuelve el hito, sus tareas del issue de seguimiento con issue y PR, los hitos cerrados de las releases de cierre y los enlaces a issues y PRs, según el contrato de diseno.md, y 404 repo-fuera-de-la-lista; con tests"
+      - "La lista de proyectos va en el orden de la lista de repos, cada uno con nombre, hito, una barra con un tramo por tarea según su estado y la cuenta de lo que le toca a Pedro; con tests"
+      - "El detalle y la pestaña Tareas muestran lo que dice hito-1.md «Proyectos», con «esperando a Pedro» en el color de acento; con tests"
+      - "La pestaña Hitos cerrados lista versión, hito, fecha y enlace, de la más reciente a la más antigua, o «Aún no hay hitos cerrados»; con tests"
+      - "Sin hito en curso el detalle lo dice y muestra los hitos cerrados, y con un formato no reconocido muestra el aviso; con tests"
+      - "El detalle sigue la tabla «Estados del detalle de un proyecto» de hito-1.md, con un test por fila"
+      - "Elegir un proyecto lleva a /proyecto/DUEÑO/REPO/tareas, y abrir esa dirección muestra ese proyecto; prueba de Playwright"
+  - id: T-05
+    titulo: "Documentos, especificación y decisiones"
+    rama: feat/h1-documentos
+    depende_de: [T-04]
+    area: documentos
+    especificacion: ["hito-1.md#documentos-especificación-y-decisiones"]
+    criterios_aceptacion:
+      - "/api/proyectos/REPO/documento devuelve título, Markdown y enlace de una ruta de docs/director/ (rama director), docs/decisiones/ o docs/specs/; cualquier otra, también con .. o absoluta, da 400 ruta-no-permitida, y una que no existe, 404 documento-no-encontrado; con tests"
+      - "La pestaña Documentos lista los documentos del director que existan, en el orden de hito-1.md, abre el acuerdo y, sin rama director, dice «Este proyecto no tiene director»; con tests"
+      - "La pestaña Especificación muestra tal cual el objetivo, los criterios de salida y la validación funcional del hito en curso, con el enlace a la especificación completa, y dice en su sitio la sección que falte; con tests"
+      - "La pestaña Decisiones lista los ADR con número, título, tipo, decidido por y fecha, del más reciente al más antiguo, y al elegir uno se lee entero; con tests"
+      - "El Markdown se muestra formateado, sin HTML incrustado y con enlaces solo http o https; un test con un documento que lleva <script> y un enlace javascript: lo comprueba"
+      - "Cada documento lleva «Ver en GitHub» con su enlace; con tests"
+      - "La carga de un documento sigue la tabla «Estados de un documento» de hito-1.md, con un test por fila"
+      - "Cada pestaña tiene su dirección (/proyecto/DUEÑO/REPO/PESTAÑA); una prueba de Playwright recorre las cinco"
+  - id: T-06
+    titulo: "Prueba del director"
+    rama: chore/h1-prueba-director
+    modo: manual
+    depende_de: [T-01, T-02, T-03, T-04, T-05]
+    area: general
+    especificacion: ["hito-1.md#validación-funcional"]
+    criterios_aceptacion:
+      - "Prueba de usuario y de romper sin hallazgos altos ni medios abiertos"

@@ -1,6 +1,6 @@
 # Lo escribe «menairos spec»: no se edita a mano.
 version = 1
-fase_actual = 7
+fase_actual = 8
 
 [fase.1]
 estado = "cerrada"
@@ -27,7 +27,8 @@ estado = "cerrada"
 resumen = "Repo pdromer0/panel-menairos público; modo automático en Actions; uso en el PC de Pedro (WSL y navegador de Windows); tests y CI con respuestas grabadas"
 
 [fase.7]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Hito 0 entorno; hito 1 lo que me toca y cómo va cada proyecto (5 tareas y prueba del director); hito 2 consumos, errores y recomendaciones, sin especificar"
 
 [fase.8]
 estado = "pendiente"
