@@ -1,5 +1,17 @@
 # Decisiones
 
+## 2026-12-30 · Especificación del hito 1 completa
+- **Qué:** repo `pdromer0/panel-menairos` público (Pedro). Seis tareas: T-01 servidor y lectura
+  de GitHub, T-02 página base, T-03 lo que le toca, T-04 proyectos, T-05 documentos,
+  especificación y decisiones, T-06 «Prueba del director». Ninguna crítica ni escalado previsto.
+  Supuestos del director en la fase 8: los formatos de Menairos 3.2.1 van escritos en
+  `hito-1.md`; rutas con la pestaña y el filtro en la dirección; textos del titular («Nada te
+  espera», singular y plural); formato del tiempo esperando (min, h, d).
+- **Por qué:** especificación y stack en nivel alto; la visibilidad la decidió Pedro.
+- **Quién:** director (y Pedro, la visibilidad)
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar el hito 1.
+
 ## 2026-12-30 · Decisiones técnicas de las fases 4 y 5
 - **Qué:** React Router 8 en modo SPA (el recomendado de la plantilla); markdown-it sin HTML
   incrustado; las dependencias entran con `/preparar-entorno` (ninguna tarea en modo manual por

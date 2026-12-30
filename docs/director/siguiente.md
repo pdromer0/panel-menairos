@@ -1,4 +1,4 @@
 # Siguiente paso
-- **Qué:** especificar el hito 1 con Menairos (especificación alta, stack medio).
+- **Qué:** revisar la especificación del hito 1 con Menairos.
 - **Quién:** Pedro, en esta sesión del director
-- **Cómo:** `/menairos:crear-spec`
+- **Cómo:** `/menairos:validar-spec`
