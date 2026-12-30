@@ -1,6 +1,6 @@
 # Lo escribe «menairos spec»: no se edita a mano.
 version = 1
-fase_actual = 6
+fase_actual = 7
 
 [fase.1]
 estado = "cerrada"
@@ -23,7 +23,8 @@ estado = "cerrada"
 resumen = "Servidor local en 127.0.0.1 con API GET de solo lectura sobre gh; intérprete único de Menairos 3.2.1; aspecto de la maqueta A; lista de repos en ~/.config; sin datos propios"
 
 [fase.6]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "Repo pdromer0/panel-menairos público; modo automático en Actions; uso en el PC de Pedro (WSL y navegador de Windows); tests y CI con respuestas grabadas"
 
 [fase.7]
 estado = "pendiente"
