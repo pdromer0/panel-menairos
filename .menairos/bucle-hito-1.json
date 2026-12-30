@@ -2,8 +2,8 @@
   "version": 1,
   "hito": 1,
   "validacion": 1,
-  "estado": "vuelta-3",
-  "paso": "clasificar",
+  "estado": "informe",
+  "paso": null,
   "vueltas": [
     {
       "estado": "vuelta-1",
@@ -327,10 +327,10 @@
           "big": null
         }
       ],
-      "cuentan": null,
-      "evento": null,
+      "cuentan": 1,
+      "evento": "esos bloqueantes no bajan respecto a la vuelta anterior",
       "aplicar": [],
-      "paro": false
+      "paro": true
     }
   ]
 }

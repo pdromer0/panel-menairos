@@ -1,13 +1,14 @@
 # Revisión del hito 1 — Hito 1 — Lo que me toca y cómo va cada proyecto
 
-> **Formato:** 2. **Validaciones:** 1. **En curso:** sí. **Actualizado:** 2026-12-30.
+> **Formato:** 2. **Validaciones:** 1. **En curso:** no. **Actualizado:** 2026-12-30.
 
 ## Resumen
 
-- **Tiempo de Pedro:** 22 min (medido: cota superior)
-- **Vueltas:** 0
+- V1: vuelta 1, vuelta 2, vuelta 3; paró porque los bloqueantes que cuentan no bajaron.
+- **Tiempo de Pedro:** 22 min (medido: cota superior; 1 bloque sin respuesta no suma)
+- **Vueltas:** 3
 - **Pasadas:** 0
-- **Hallazgos:** 25 (refuerza 5, contradiccion-interna 4, mejora 4, alcance-coste-autonomia 2, opciones 3, duda 2, no-converge 5)
+- **Hallazgos:** 27 (refuerza 5, contradiccion-interna 4, mejora 5, alcance-coste-autonomia 2, opciones 3, duda 2, no-converge 6)
 - **Hallazgos que le llegaron a Pedro:** 12
 - **Revocado por Pedro:** 0 de 9 (0 %)
 - **Preguntas que escaló la CLI:** 4 (0 con la propuesta del solucionador)
@@ -209,6 +210,15 @@
   **Depende de:** ninguno
   **Decidido por:** sin-decidir
   **Estado:** de-pedro
+- **V1-R-27** · `docs/specs/hito-1.tareas.yaml` § T-05
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo criterio excluye las celdas «Se ignora». En «Estados de un documento», si el proyecto desaparece durante la carga, una respuesta tardía llega en Vacía y se ignora. La prueba de esa transición podría terminar al pasar a Vacía sin comprobar el descarte que acaba de añadirse.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, añadiría al final del criterio 7 («La carga de un documento sigue la tabla «Estados de un documento»…») esta frase: «; en las celdas que descartan una respuesta, el test hace llegar después la respuesta descartada y comprueba que no cambia lo que se ve (con el proyecto quitado, el documento sigue ausente)». Lo añado al criterio que ya existe, sin crear uno nuevo, para que T-05 siga con 8 criterios. Es la única mejora aceptada en esta vuelta (1 de 5).
+  **Apoyo:** Regla de contenido 3 (cuesta una frase y evita un fallo probable: que una respuesta tardía pinte un documento de un proyecto que ya no está); docs/specs/hito-1.md, «Estados de un documento», celdas Cargando × «Llega un resumen nuevo» («Descarta la respuesta pendiente») y Cargando × «Se elige el documento» («descarta el anterior»); regla 5 (no pasar de 8 criterios).
+  **Depende de:** V1-R-10
+  **Decidido por:** sin-decidir
+  **Estado:** aparcado
 
 ## Resuelto
 
@@ -322,4 +332,12 @@
 
 ## Sin resolver
 
-Ninguno.
+- **V1-R-26** · `docs/diseno.md` § Contrato de la API
+  **Clase:** no-converge
+  **Bloqueante:** B1
+  **Qué pasa:** (B1) La nueva regla exige que cada documento y ADR sea un objeto con los datos de la tabla, pero la respuesta de `/api/proyectos/REPO` no incluye la ruta de ninguno. T-05 exige abrir el documento elegido y la ruta de lectura requiere `RUTA`. Ni el número ni el título de un ADR determinan su ruta según el contrato.
+  **Cambio:** El «Contrato de la API» vuelve a tener hallazgos, así que en vez de añadirle otra regla general propongo completar la tabla, que es la que manda («La tabla fija qué datos lleva cada respuesta»). En docs/diseno.md, «Contrato de la API», fila `/api/proyectos/REPO`, cambiaría «los documentos del director que existan» por «los documentos del director que existan (la ruta de cada uno)» y «los ADR (número, título, tipo, quién decidió, fecha)» por «los ADR (ruta, número, título, tipo, quién decidió, fecha)». Debajo de la tabla, al final del párrafo, añadiría esta frase: «La ruta de un documento o de un ADR es la que admite `/api/proyectos/REPO/documento?ruta=RUTA` tal cual». No toco la regla de los objetos por elemento ni las Decisiones de Pedro. Así T-05 puede abrir el documento elegido sin tener que deducir la ruta.
+  **Apoyo:** Regla de contenido 2 (B1: sin la ruta, T-05 no puede abrir el documento elegido); docs/diseno.md, «Contrato de la API» («La tabla fija qué datos lleva cada respuesta»); docs/specs/hito-1.md, «Documentos, especificación y decisiones». No cambia lo que ve el usuario, ni el alcance, ni el coste, ni ninguna decisión de Pedro.
+  **Depende de:** ninguno
+  **Decidido por:** sin-decidir
+  **Estado:** sin-resolver

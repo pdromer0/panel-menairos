@@ -6,6 +6,12 @@
       "bloque": "producto",
       "presentado": "2026-12-30T17:53:55Z",
       "respondido": "2026-12-30T18:16:02Z"
+    },
+    {
+      "origen": "validar-spec",
+      "bloque": "informe-V1",
+      "presentado": "2026-12-30T19:10:57Z",
+      "respondido": null
     }
   ],
   "revocados": [],
