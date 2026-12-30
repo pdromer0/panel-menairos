@@ -1,5 +1,17 @@
 # Decisiones
 
+## 2026-12-30 · Especificación: cinco preguntas previas del nivel alto
+- **Qué:** P1 «lo que me toca» incluye lo que marca Menairos en GitHub (escalados, PRs retenidos,
+  cierres listos, paradas, «Prueba del director» abierta) y el «Esperando a Pedro» del director.
+  P2 los documentos se leen dentro del panel, formateados, con su enlace. P3 hito en curso en
+  detalle y lista corta de hitos cerrados (fecha, versión, release). P4 cada elemento de «lo que
+  me toca» lleva qué hacer, proyecto, tiempo esperando, enlace y la orden lista para copiar.
+  P5 tema claro y oscuro según el sistema.
+- **Por qué:** respuestas de Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** cerrar la fase 3 de la especificación.
+
 ## 2026-12-30 · Especificación del hito 1 en nivel alto
 - **Qué:** la especificación pasa de medio a alto: de 3 a 5 preguntas a Pedro antes del primer
   bloque; el resto lo decide el director, con cada supuesto marcado y avisado. El stack sigue en
