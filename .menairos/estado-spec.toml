@@ -1,6 +1,6 @@
 # Lo escribe «menairos spec»: no se edita a mano.
 version = 1
-fase_actual = 4
+fase_actual = 5
 
 [fase.1]
 estado = "cerrada"
@@ -15,7 +15,8 @@ estado = "cerrada"
 resumen = "Hito 1: lo de cada día; fuera actuar, consumos (hito 2), avisos, móvil y descubrimiento; solo lectura, solo 127.0.0.1, sin coste, lista fuera del repo"
 
 [fase.4]
-estado = "pendiente"
+estado = "cerrada"
+resumen = "TypeScript: React 19 y React Router 8 SPA, servidor Hono 4, markdown-it; plantillas base y typescript-node; coste 0; dependencias con el entorno"
 
 [fase.5]
 estado = "pendiente"

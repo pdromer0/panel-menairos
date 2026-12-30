@@ -5,47 +5,153 @@
 
 ## Arquitectura
 
-<!-- Las piezas del sistema y cómo se relacionan; un diagrama si ayuda. -->
+Un solo programa en el PC de Pedro, con dos piezas en el mismo puerto, solo en `127.0.0.1`:
+
+```text
+navegador de Pedro ──HTTP──▶ servidor local (Node) ──gh api, solo lecturas──▶ GitHub
+   (la página)                 │  sirve la página ya construida
+                               │  y una API JSON de solo lectura
+                               └─ lee la lista de repos (fichero fuera del repositorio)
+```
+
+- **La página** (React, en el navegador): pinta lo que le toca a Pedro y los proyectos. No habla
+  con GitHub: solo con la API del servidor.
+- **El servidor local**: lee GitHub con la sesión de `gh` de Pedro, interpreta lo que deja
+  Menairos 3.2.1 y lo sirve ya interpretado. Guarda las lecturas en memoria unos minutos.
+- **El intérprete de Menairos**: la única parte que conoce etiquetas, marcas de la App, issue de
+  seguimiento, ramas y la rama `director`. Si Menairos cambia, solo cambia esta parte.
 
 ## Componentes
 
-<!--
-Un apartado por componente: qué hace, qué expone y de qué depende.
+### Servidor local
 
-Aquí van los contratos entre piezas y las invariantes: lo que tiene que cumplirse siempre. El
-qué, no el cómo: cómo se programa lo decide quien implementa, y los nombres internos no van en
-ningún documento. Lo que ve el usuario va en producto.md; lo que comparten las tareas de un
-hito, en su hito-N.md; lo comprobable, en los criterios de cada tarea.
+- Escucha solo en `127.0.0.1`, en el puerto 4317 o en el de la variable `PANEL_PUERTO`. Si el
+  puerto está ocupado, termina con un mensaje que lo dice; no elige otro.
+- Sirve la página ya construida y la API de abajo. Solo acepta `GET`: cualquier otro método
+  recibe 405.
+- Rechaza con 403 las peticiones cuyo `Host` no sea `127.0.0.1:PUERTO` o `localhost:PUERTO`
+  (evita que una web externa lo lea a través del navegador).
+- Lee GitHub ejecutando `gh api` con métodos de lectura y nada más; nunca pide ni guarda tokens.
+- **Caché:** cada lectura de un repo vale 5 minutos. «Recargar» la descarta y lee de nuevo.
+- Lee la lista de repos en cada lectura (ver «Datos»).
+- Lee los repos de la lista en paralelo; el fallo de uno no impide mostrar los demás.
 
-Tabla de estados: para todo lo que tenga dos estados o más. Filas: los estados; columnas: los
-eventos; cada celda, qué pasa y a qué estado va. La primera cabecera empieza por «Estado» y
-ninguna celda queda vacía:
+### Intérprete de Menairos 3.2.1
 
-```text
-| Estado | Se envía | Se cancela |
+Convierte lo que hay en GitHub en «lo que le toca a Pedro» y en el estado de cada proyecto. Solo
+cree lo que publica la App de Menairos (autor `menairos-agente[bot]`, de tipo `Bot`) y, en la rama
+`director`, lo que hay en `docs/director/`.
+
+**El hito en curso** es el milestone abierto de Menairos (con la marca `menairos:publicado` en su
+descripción) de número más bajo, incluido un «Hito N.1 — Corrección». Si no hay ninguno, el
+proyecto no tiene hito en curso.
+
+**Lo que le toca a Pedro.** Cada elemento tiene tipo, proyecto, referencia, qué hacer, desde
+cuándo espera, enlace, orden y nota. La orden es la de `ordenes-pedro.md` del director, con valores
+reales (número, `-R DUEÑO/REPO`, SHA); si no puede tener valores reales, no hay orden y la nota dice
+por qué.
+
+| Tipo | Cuándo aparece | Desde | Orden |
+| --- | --- | --- | --- |
+| Escalado | Issue o PR abierto con `necesita-pedro` | Cuando se puso la etiqueta | `gh issue edit N -R REPO --remove-label necesita-pedro`, con la nota «Antes, contesta en el issue» |
+| PR retenido | PR abierto de la App, que no es el de cierre, con el último check `politica` en `failure` y título que empieza por «Retenido», y `ci`, `revision` y CodeQL (si lo hay) terminados en verde | Cuando terminó ese check | `gh pr edit N -R REPO --add-label aprobado-pedro`; si la etiqueta ya está, antes la orden que la quita, en la línea de arriba. La nota da el SHA de la cabeza |
+| Cierre listo | PR abierto de la rama `chore/hN-cierre` con todos sus checks terminados | Cuando terminó el último | `gh pr view N -R REPO --web`, con la nota «Marca el informe; después, `/menairos:cerrar-hito N --aprobar`» |
+| Prueba del director | Issue abierta de la tarea «Prueba del director» con todas las demás tareas del hito hechas | Cuando se hizo la última | `gh issue close N -R REPO`, con la nota «Cuando la hayas probado» |
+| Parada | Issue abierta con `en-curso` sin PR abierto y sin ejecución viva desde hace 10 minutos o más; o tareas `pendiente` con sus dependencias hechas, sin pausa, sin nada en curso ni en revisión y sin ejecuciones vivas desde hace 10 minutos o más | La última actividad | `gh workflow run orquestador.yml -R REPO` |
+| El director pregunta | `docs/director/siguiente.md` de la rama `director` tiene «Esperando a Pedro» | El último commit que cambió ese fichero | `cd RUTA && claude --continue` si la lista da la carpeta del proyecto; si no, `claude --continue` con la nota «En la carpeta del proyecto» |
+| Otro | Fila «esperando a Pedro» del issue de seguimiento que no es ninguna de las de arriba | Su última actividad | Sin orden; la nota es el «Paso» de la fila y el enlace va al issue de seguimiento |
+
+**Formato que no reconoce.** Si algo de Menairos no tiene la forma de la versión 3.2.1 (una marca
+o una tabla de seguimiento que no se puede leer), el proyecto lleva el aviso «Formato de Menairos
+no reconocido» con lo que falló, y no se inventa nada a partir de ello.
+
+### Contrato de la API
+
+Todas las rutas son `GET`, devuelven JSON y solo las puede llamar la página servida desde
+`127.0.0.1` (ver «Servidor local»). `REPO` es `dueño/repo` y tiene que estar en la lista; si no,
+404 `repo-fuera-de-la-lista`.
+
+| Ruta | Devuelve | Errores |
 | --- | --- | --- |
-| Borrador | Se guarda; pasa a Enviado | No pasa nada; sigue en Borrador |
-| Enviado | Se ignora; sigue en Enviado | Se anula; pasa a Cancelado |
-| Cancelado | Se ignora; sigue en Cancelado | Se ignora; sigue en Cancelado |
-```
--->
+| `/api/resumen` (con `?recargar=1`, descarta la caché) | Cuándo se leyó; por repo, si se pudo leer y, si no, el código del error; lo que le toca a Pedro (tabla de arriba), de lo que más espera a lo que menos; por proyecto, nombre, hito en curso (número y título), tareas hechas y totales, sesiones gastadas y límite (si lo hay) y cuántas cosas le tocan | 500 `lista-no-legible` si el fichero de la lista existe pero no se entiende; `gh-no-instalado` y `gh-sin-sesion` como error de todos los repos |
+| `/api/proyectos/REPO` | El hito en curso con sus tareas (id, título, estado, paso, sesiones, tiempo, issue y PR); los documentos del director que existan; el extracto de la especificación (objetivo, criterios de salida, validación funcional); los ADR (número, título, tipo, quién decidió, fecha); los hitos cerrados (número, título, versión, fecha, release); los enlaces a issues y PRs del repo | 404 `repo-fuera-de-la-lista`; 502 `github-no-responde`, `repo-no-encontrado` |
+| `/api/proyectos/REPO/documento?ruta=RUTA` | Título, Markdown y enlace a GitHub del documento | 400 `ruta-no-permitida` si `RUTA` no es de `docs/director/` en la rama `director`, de `docs/decisiones/` o de `docs/specs/`; 404 `documento-no-encontrado` |
+
+Los errores llevan `{ "error": "código", "detalle": "texto para Pedro" }`.
+
+### Aspecto
+
+El de la maqueta A, «Instrumento» (`docs/maquetas/propuesta-a.html`), que eligió Pedro; la
+maqueta B queda solo como registro.
+
+- **Colores:** fondo aluminio `#e9eaec` y tinta casi negra en claro; fondo `#141517` y tinta clara
+  en oscuro; un solo acento naranja `#ff4f00` para lo que espera a Pedro.
+- **Tipografía:** Geist y Geist Mono (con fuentes del sistema de reserva, si no cargan).
+- **Tema:** claro u oscuro según el sistema; sin selector en el producto.
+- **Pantalla:** arriba, el titular con cuántas cosas le tocan, el filtro por proyecto, la escala
+  de tiempo y la lista con la orden y «Copiar»; abajo, la lista de proyectos a la izquierda y el
+  detalle con pestañas a la derecha (en pantallas estrechas, uno debajo del otro).
+- **Accesibilidad mínima:** contraste legible en los dos temas, foco visible, todo se puede usar
+  con el teclado, objetivos de 44 px y sin movimiento si el sistema pide reducirlo.
+- **Markdown:** los documentos se muestran formateados, sin HTML incrustado y con enlaces que solo
+  pueden ser `http` o `https`.
 
 ## Datos
 
-<!-- Qué datos se guardan, dónde y con qué formato. -->
+El panel no guarda nada propio: todo sale de GitHub en cada lectura y vive en memoria mientras
+dura la caché.
+
+- **La lista de repos:** el fichero `~/.config/panel-menairos/repos`, fuera del repositorio. Una
+  línea por repo: `dueño/repo` y, opcional, separada por espacios, la carpeta local del proyecto
+  (para la orden de «El director pregunta»). Las líneas vacías y las que empiezan por `#` se
+  ignoran. Un repo repetido cuenta una vez.
+- **Sin el fichero, o vacío:** el panel lo dice y explica cómo crearlo, con un ejemplo.
+- **Nada de Pedro va al repositorio:** ni la lista, ni respuestas de GitHub. Los datos de prueba
+  son inventados o sacados de repos públicos de ejemplo.
 
 ## Stack
 
-<!-- Lenguaje, herramientas y plantillas de stack; la decisión va también en un ADR de tipo stack. -->
+Decisión y alternativas en [ADR 0001](decisiones/0001-typescript-react-y-hono.md).
+
+- **Plantillas de stack:** `base` y `typescript-node` (Node 26, npm, TypeScript 7, Vite 8, Vitest,
+  Playwright y Biome).
+- **Página:** React 19 con React Router 8 en modo SPA (`ssr: false`), el framework recomendado de
+  la plantilla.
+- **Servidor:** Hono 4 con su adaptador de Node.
+- **Markdown:** markdown-it, con el HTML incrustado desactivado.
+- **GitHub:** la orden `gh` de Pedro (no es una dependencia de npm).
+- **Versiones:** ninguna con menos de 7 días publicada (la regla de la plantilla); se fijan en
+  `package-lock.json`.
+- **Las dependencias de la página y del servidor entran con el entorno** (`/preparar-entorno`),
+  antes del primer commit: así ninguna tarea las añade y ninguna tiene que ir en modo manual.
 
 ## Entornos
 
-<!-- Dónde se desarrolla, se prueba y se ejecuta. -->
+- **Desarrollo y uso:** el PC de Pedro, WSL2 con Node 26 y npm 11 (Node 26.15.1 y npm 11.21.3,
+  comprobado el 2026-12-30) y su sesión de `gh`. El navegador es el de Windows, que llega al
+  `127.0.0.1` de WSL.
+- **Arrancar el panel:** una orden de npm construye la página y arranca el servidor; la dirección
+  sale en el terminal.
+- **Pruebas y CI (GitHub Actions):** sin red hacia GitHub y sin sesión de `gh`. El servidor puede
+  leer respuestas grabadas de una carpeta en lugar de llamar a `gh` (variable
+  `PANEL_RESPUESTAS`); los tests y las pruebas de Playwright usan siempre esas respuestas.
+- **Repositorio:** `pdromer0/panel-menairos`, público como los demás proyectos de Pedro.
+- **Modo de trabajo:** automático en GitHub Actions (construcción en nivel alto: solo para en el
+  cierre).
 
 ## Coste
 
-<!-- Lo que cuesta construirlo y mantenerlo. -->
+- **Construirlo:** 0 €. Repositorio público y Actions gratis para repos públicos; las sesiones de
+  Menairos van con la cuota de Pedro, con un límite de 20 sesiones para el hito 1.
+- **Mantenerlo:** 0 €. Corre en el PC de Pedro; sin servicios, dominios ni cuentas nuevas.
 
 ## Riesgos
 
-<!-- Cada riesgo, su probabilidad, su impacto y qué se hace si ocurre. -->
+| Riesgo | Probabilidad | Impacto | Qué se hace |
+| --- | --- | --- | --- |
+| Menairos cambia sus etiquetas o marcas | Media | Alto: el panel enseñaría algo falso | Todo en el intérprete, con tests sobre respuestas reales de 3.2.1; lo que no reconoce se avisa, no se inventa |
+| Límite de la API de GitHub con varios repos | Baja | Medio: lecturas fallidas | Caché de 5 minutos y lecturas solo de lo necesario; el fallo de un repo no tumba los demás |
+| Una web externa lee el panel desde el navegador de Pedro | Baja | Alto: vería datos de sus repos | Solo `127.0.0.1`, comprobación del `Host` y solo `GET` |
+| Una orden copiada con un valor equivocado | Media | Medio: Pedro actuaría sobre otro PR | Valores leídos en la misma lectura que el elemento, con el SHA de la cabeza; sin valores reales, no hay orden |
+| HTML malicioso en un documento | Baja | Medio | Markdown sin HTML incrustado y enlaces solo `http(s)` |
+| La lista de repos acaba en el repositorio | Baja | Medio: datos de Pedro públicos | Vive en `~/.config/panel-menairos/` y no hay nada en el repo que la lea de dentro |
