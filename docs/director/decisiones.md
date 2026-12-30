@@ -1,5 +1,15 @@
 # Decisiones
 
+## 2026-12-30 · Supuestos del bloque de producto (fases 1 a 3)
+- **Qué:** rapidez con 5 repos: primera lectura en menos de 10 s y recarga con caché en menos de
+  1 s; si el formato de Menairos cambia, el panel lo dice en vez de mostrar algo falso; en un
+  escalado, la orden va con la nota de que antes hay que contestar en el issue; la lista de repos
+  se relee en cada lectura.
+- **Por qué:** se deducen del acuerdo y de las respuestas P1 a P5; especificación en nivel alto.
+- **Quién:** director
+- **Peso:** supuesto
+- **Se puede cambiar hasta:** publicar el hito 1.
+
 ## 2026-12-30 · Aspecto: propuesta A, «Instrumento», con filtro por proyecto
 - **Qué:** el panel sigue la maqueta A (`docs/maquetas/propuesta-a.html`): fondo aluminio o casi
   negro, Geist, acento naranja, escala de tiempo con lo que espera y lista con la orden; proyectos
