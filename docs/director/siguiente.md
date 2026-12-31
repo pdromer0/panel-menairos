@@ -1,5 +1,5 @@
 # Siguiente paso
-- **Qué:** T-01 a T-04 fusionadas (#10, #12, #13, #14); T-05 en marcha. Pruebas de T-01 a T-04 hechas: sin altos ni medios (H-01 y H-02, bajos)
-- **Quién:** director (vigilante armado)
-- **Cómo:** si a las 19:45 UTC no hay PR de T-05, mirar `gh run list` y relanzar el orquestador
-- **Esperando a Pedro:** no
+- **Qué:** corregir H-03 (alto) antes de cerrar la «Prueba del director»: nueva tarea T-07 en la especificación (PR del director), fusión y publicación con el OK de Pedro
+- **Quién:** Pedro
+- **Cómo:** decidir si se añade T-07 (unas 2 a 4 sesiones: 17 a 19 de 20); después, fusionar el PR y aprobar `menairos spec publicar`
+- **Esperando a Pedro:** ¿se añade la tarea de corrección T-07 al hito 1?
