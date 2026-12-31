@@ -1,0 +1,192 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { loadProject, projectApiPath } from "./load-project.ts";
+import { BAD_ANSWER, NO_SERVER } from "./load-summary.ts";
+import { detailOf, taskOf } from "./testing/projects.ts";
+
+function answer(body: unknown, status = 200) {
+  const fetchMock = vi.fn(
+    async (_url: string, _init?: RequestInit) => new Response(JSON.stringify(body), { status }),
+  );
+  vi.stubGlobal("fetch", fetchMock);
+  return fetchMock;
+}
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
+describe("la petición", () => {
+  it("pide /api/proyectos/DUEÑO/REPO con GET y JSON", async () => {
+    const fetchMock = answer(detailOf("ejemplo/tienda"));
+    const controller = new AbortController();
+    await loadProject("ejemplo/tienda", 4, controller.signal);
+    const [url, init] = fetchMock.mock.calls[0] ?? [];
+    expect(url).toBe("/api/proyectos/ejemplo/tienda");
+    expect(init?.method ?? "GET").toBe("GET");
+    expect(init?.signal).toBe(controller.signal);
+    expect(new Headers(init?.headers).get("accept")).toBe("application/json");
+  });
+
+  it("lo que lleva la dirección va codificado", () => {
+    expect(projectApiPath("dueño/re po")).toBe("/api/proyectos/due%C3%B1o/re%20po");
+    expect(projectApiPath("a/b?c")).toBe("/api/proyectos/a/b%3Fc");
+  });
+});
+
+describe("qué evento da", () => {
+  it("con hito en curso, los datos, con el número de la petición", async () => {
+    const detail = detailOf("ejemplo/tienda", { tasks: [taskOf("T-01", "hecha")] });
+    answer(detail);
+    expect(await loadProject("ejemplo/tienda", 7)).toEqual({ type: "data", id: 7, detail });
+  });
+
+  it("sin hito en curso, el evento de sin hito", async () => {
+    const detail = detailOf("ejemplo/blog", { milestone: null });
+    answer(detail);
+    expect(await loadProject("ejemplo/blog", 2)).toEqual({ type: "no-milestone", id: 2, detail });
+  });
+
+  it("el repo puede venir con otras mayúsculas", async () => {
+    answer(detailOf("ejemplo/tienda"));
+    expect((await loadProject("Ejemplo/Tienda", 1)).type).toBe("data");
+  });
+
+  it("una respuesta de error del panel da su texto para Pedro", async () => {
+    answer({ error: "github-no-responde", detalle: "GitHub no respondió." }, 502);
+    expect(await loadProject("ejemplo/tienda", 3)).toEqual({
+      type: "failed",
+      id: 3,
+      reason: "GitHub no respondió.",
+    });
+  });
+
+  it("un error sin texto dice el estado", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("<html>", { status: 404 })),
+    );
+    expect(await loadProject("ejemplo/tienda", 3)).toEqual({
+      type: "failed",
+      id: 3,
+      reason: "El servidor del panel respondió 404.",
+    });
+  });
+
+  it("si fetch rechaza, dice que el servidor no responde", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => {
+        throw new TypeError("Failed to fetch");
+      }),
+    );
+    expect(await loadProject("ejemplo/tienda", 3)).toEqual({
+      type: "failed",
+      id: 3,
+      reason: NO_SERVER,
+    });
+  });
+
+  it("un 200 que no es JSON, o con otra forma, no se usa", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("hola", { status: 200 })),
+    );
+    expect(await loadProject("ejemplo/tienda", 3)).toEqual({
+      type: "failed",
+      id: 3,
+      reason: BAD_ANSWER,
+    });
+    answer({ repo: "ejemplo/tienda" });
+    expect(await loadProject("ejemplo/tienda", 3)).toEqual({
+      type: "failed",
+      id: 3,
+      reason: BAD_ANSWER,
+    });
+  });
+
+  it("el detalle de otro proyecto no vale", async () => {
+    answer(detailOf("ejemplo/recetas"));
+    expect(await loadProject("ejemplo/tienda", 3)).toEqual({
+      type: "failed",
+      id: 3,
+      reason: BAD_ANSWER,
+    });
+  });
+});
+
+describe("la forma de la respuesta", () => {
+  const good = detailOf("ejemplo/tienda", {
+    tasks: [
+      taskOf("T-01", "hecha", {
+        pull: { number: 5, url: "https://github.com/a/b/pull/5", state: "merged" },
+      }),
+    ],
+    closed: [
+      {
+        version: "v0.1.0",
+        number: 1,
+        title: "Uno",
+        date: "2026-12-10T18:00:00Z",
+        url: "https://github.com/ejemplo/tienda/releases/tag/v0.1.0",
+      },
+    ],
+  });
+
+  it.each([
+    [
+      "un enlace de tarea que no es de GitHub",
+      { tasks: [{ ...good.tasks[0], issue: { number: 1, url: "javascript:alert(1)" } }] },
+    ],
+    [
+      "un enlace a un PR que no es de GitHub",
+      {
+        tasks: [
+          { ...good.tasks[0], pull: { number: 1, url: "http://github.com/a", state: "open" } },
+        ],
+      },
+    ],
+    [
+      "un PR con un estado que no existe",
+      {
+        tasks: [
+          {
+            ...good.tasks[0],
+            pull: { number: 1, url: "https://github.com/a/b/pull/1", state: "otro" },
+          },
+        ],
+      },
+    ],
+    [
+      "una tarea con un estado que no es de 3.2.1",
+      { tasks: [{ ...good.tasks[0], state: "atascada" }] },
+    ],
+    ["una tarea sin id", { tasks: [{ ...good.tasks[0], id: "" }] }],
+    ["unas sesiones que no son un número", { tasks: [{ ...good.tasks[0], sessions: "1" }] }],
+    ["un hito cerrado sin fecha", { closed: [{ ...good.closed[0], date: "ayer" }] }],
+    [
+      "un hito cerrado con el enlace fuera de GitHub",
+      { closed: [{ ...good.closed[0], url: "https://ejemplo.org/x" }] },
+    ],
+    ["un hito cerrado sin versión", { closed: [{ ...good.closed[0], version: "" }] }],
+    [
+      "el enlace a los issues fuera de GitHub",
+      { links: { issues: "/issues", pulls: good.links.pulls } },
+    ],
+    ["sin enlaces", { links: null }],
+    ["un aviso de otro código", { notices: [{ code: "otro", title: "x", details: [] }] }],
+    ["sin hora de lectura", { readAt: "ayer" }],
+    ["unas sesiones sin gastadas", { sessions: { limit: 20 } }],
+  ])("rechaza %s", async (_name, change) => {
+    answer({ ...good, ...change });
+    expect(await loadProject("ejemplo/tienda", 1)).toEqual({
+      type: "failed",
+      id: 1,
+      reason: BAD_ANSWER,
+    });
+  });
+
+  it("admite la respuesta buena", async () => {
+    answer(good);
+    expect((await loadProject("ejemplo/tienda", 1)).type).toBe("data");
+  });
+});

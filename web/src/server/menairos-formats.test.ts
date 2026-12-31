@@ -140,12 +140,21 @@ describe("el milestone", () => {
   });
 
   it("el título es «Hito N — título» o «Hito N.1 — Corrección»", () => {
-    expect(readMilestoneTitle("Hito 2 — Pagos")).toEqual({ hito: 2, correction: false });
-    expect(readMilestoneTitle("Hito 12 — Un título largo")).toEqual({
-      hito: 12,
+    expect(readMilestoneTitle("Hito 2 — Pagos")).toEqual({
+      hito: 2,
+      title: "Pagos",
       correction: false,
     });
-    expect(readMilestoneTitle("Hito 1.1 — Corrección")).toEqual({ hito: 1, correction: true });
+    expect(readMilestoneTitle("Hito 12 — Un título largo")).toEqual({
+      hito: 12,
+      title: "Un título largo",
+      correction: false,
+    });
+    expect(readMilestoneTitle("Hito 1.1 — Corrección")).toEqual({
+      hito: 1,
+      title: "Corrección",
+      correction: true,
+    });
     for (const title of [
       "Hito 1.2 — Corrección",
       "Hito 1.1 — Otra cosa",
@@ -189,14 +198,30 @@ describe("la tabla de seguimiento", () => {
     expect(result).toEqual({
       kind: "ok",
       rows: [
-        { task: "T-01", issue: 21, state: "hecha", step: "PR #27 fusionado" },
+        {
+          task: "T-01",
+          issue: 21,
+          state: "hecha",
+          step: "PR #27 fusionado",
+          sessions: 2,
+          time: "0:12:40",
+        },
         {
           task: "T-05",
           issue: 25,
           state: "esperando a Pedro",
           step: "pruébala en tu PC y comenta",
+          sessions: 1,
+          time: "0:06:30",
         },
-        { task: "T-06", issue: 26, state: "pendiente", step: "espera a T-04" },
+        {
+          task: "T-06",
+          issue: 26,
+          state: "pendiente",
+          step: "espera a T-04",
+          sessions: 0,
+          time: "0:00:00",
+        },
       ],
     });
   });

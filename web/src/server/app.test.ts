@@ -36,7 +36,7 @@ function stubGitHub(
 
 /** A repo that reads fine and has nothing in it: empty lists and no `director` branch. */
 const okRepo = (route: string): GitHubResult<unknown> => {
-  if (/^repos\/[^/]+\/[^/]+\/(milestones|issues|pulls|issues\/comments)\?/.test(route)) {
+  if (/^repos\/[^/]+\/[^/]+\/(milestones|issues|pulls|issues\/comments|releases)\?/.test(route)) {
     return { ok: true, data: [] };
   }
   if (route.includes("/contents/")) {
@@ -195,6 +195,7 @@ describe("GET /api/resumen", () => {
       list: "missing",
       repos: [],
       toca: [],
+      projects: [],
     });
   });
 
@@ -205,7 +206,13 @@ describe("GET /api/resumen", () => {
       github: stubGitHub(okRepo).github,
       repoListPath: listPath,
     });
-    expect(await summary(app)).toEqual({ readAt: null, list: "empty", repos: [], toca: [] });
+    expect(await summary(app)).toEqual({
+      readAt: null,
+      list: "empty",
+      repos: [],
+      toca: [],
+      projects: [],
+    });
   });
 
   it("500 lista-no-legible si la lista no se entiende", async () => {
@@ -259,6 +266,18 @@ describe("GET /api/resumen", () => {
         },
       ],
       toca: [],
+      // Only the repo that was read is a project: the others are in «Repos que no se pudieron leer».
+      projects: [
+        {
+          repo: "ejemplo/tienda",
+          milestone: null,
+          tasksDone: 0,
+          tasksTotal: 0,
+          taskStates: [],
+          sessions: null,
+          tocaCount: 0,
+        },
+      ],
     });
   });
 

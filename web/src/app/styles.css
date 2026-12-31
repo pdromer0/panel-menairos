@@ -359,27 +359,78 @@ button[aria-disabled="true"] {
   padding: 0;
 }
 
+/* A project of the column: the link is its name and stretches over the whole card */
+.pitem {
+  position: relative;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 0 16px 14px;
+}
+
+.pitem:hover {
+  border-color: var(--ink);
+}
+
+.pitem[data-chosen] {
+  border-color: var(--ink);
+  box-shadow: inset 3px 0 0 var(--acc);
+}
+
 .pbtn {
   display: flex;
   align-items: center;
   min-height: 44px;
-  padding: 10px 16px;
+  padding: 10px 0 2px;
   color: inherit;
   text-decoration: none;
   font-weight: 600;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 8px;
   overflow-wrap: anywhere;
 }
 
-.pbtn:hover {
-  border-color: var(--ink);
+.pbtn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-.pbtn[aria-current="page"] {
-  border-color: var(--ink);
-  box-shadow: inset 3px 0 0 var(--acc);
+.pitem .hito {
+  font-size: 14px;
+  color: var(--mute);
+  margin: 0 0 10px;
+}
+
+/* One segment per task; «esperando a Pedro» is the accent, done is the ink */
+.seg {
+  display: flex;
+  gap: 3px;
+  min-height: 6px;
+}
+
+.seg span {
+  flex: 1;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--line);
+}
+
+.seg .hecha {
+  background: var(--ink);
+}
+
+.seg .esp {
+  background: var(--acc);
+}
+
+.seg .cur {
+  background: var(--mute);
+}
+
+.count {
+  display: inline-block;
+  margin-top: 10px;
+  font: 500 12px var(--mono);
+  color: var(--acc2);
 }
 
 .det {
@@ -427,6 +478,97 @@ button[aria-disabled="true"] {
   margin: 0;
 }
 
+/* The line under the name of a project, and its warnings */
+.det .sub {
+  color: var(--mute);
+  margin: -8px 0 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  font-size: 14px;
+}
+
+.det-notices {
+  margin: 0 0 16px;
+  color: var(--acc2);
+}
+
+.det-notices ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+  color: var(--mute);
+}
+
+.det h3.list-title {
+  margin-top: 20px;
+}
+
+/* The tasks of the hito in progress */
+table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14px;
+}
+
+th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--mute);
+  border-bottom: 1px solid var(--line);
+  padding: 8px 10px 8px 0;
+}
+
+td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 10px 6px 0;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
+}
+
+.est {
+  font-weight: 500;
+}
+
+.est.esp {
+  color: var(--acc2);
+}
+
+.none {
+  color: var(--mute);
+}
+
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The hitos closed */
+.cerr {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.cerr li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cerr .version {
+  font: 500 14px var(--mono);
+}
+
+.cerr .date {
+  color: var(--mute);
+}
+
 /* States of the screen */
 .status {
   color: var(--mute);
@@ -446,6 +588,12 @@ button[aria-disabled="true"] {
 .error p {
   color: var(--mute);
   margin: 0 0 16px;
+}
+
+/* Inside the detail of a project the same states take less room */
+.det .status,
+.det .error {
+  padding-block: 8px;
 }
 
 .notice {
@@ -578,6 +726,32 @@ button[aria-disabled="true"] {
   .read-at {
     margin-left: 0;
     width: 100%;
+  }
+
+  /* The tasks, one block per row: each cell says what it is */
+  .stack thead {
+    display: none;
+  }
+
+  .stack tr {
+    display: grid;
+    padding-block: 10px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stack td {
+    display: flow-root;
+    border: 0;
+    padding: 3px 0;
+    padding-inline-start: 7em;
+  }
+
+  .stack td::before {
+    content: attr(data-l);
+    float: inline-start;
+    width: 6.5em;
+    margin-inline-start: -7em;
+    color: var(--mute);
   }
 }
 

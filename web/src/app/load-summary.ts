@@ -1,18 +1,16 @@
 // Asks the server for `/api/resumen` and turns what comes back into an event of the screen. What
 // arrives is checked before it is used: the page does not trust a response because of its address.
 import {
-  type NoticeCode,
   type RepoError,
   type RepoErrorCode,
-  type RepoNotice,
   type RepoStatus,
   type Summary,
   TOCA_TYPES,
   type TocaItem,
 } from "../shared/api.ts";
+import { isDate, isGitHubUrl, isNotice, isRecord } from "./guards.ts";
 import type { PanelEvent } from "./panel-state.ts";
-
-const NOTICE_CODES: readonly NoticeCode[] = ["formato-no-reconocido", "pausa-ilegible"];
+import { isProjectSummary } from "./parse-project.ts";
 
 const REPO_ERROR_CODES: readonly RepoErrorCode[] = [
   "gh-no-instalado",
@@ -21,29 +19,12 @@ const REPO_ERROR_CODES: readonly RepoErrorCode[] = [
   "github-no-responde",
 ];
 
-const isRecord = (value: unknown): value is Record<string, unknown> =>
-  typeof value === "object" && value !== null && !Array.isArray(value);
-
-const isDate = (value: unknown): value is string =>
-  typeof value === "string" && Number.isFinite(Date.parse(value));
-
 function isRepoError(value: unknown): value is RepoError {
   return (
     isRecord(value) &&
     typeof value.error === "string" &&
     (REPO_ERROR_CODES as readonly string[]).includes(value.error) &&
     typeof value.detalle === "string"
-  );
-}
-
-function isNotice(value: unknown): value is RepoNotice {
-  return (
-    isRecord(value) &&
-    (NOTICE_CODES as readonly unknown[]).includes(value.code) &&
-    typeof value.title === "string" &&
-    value.title !== "" &&
-    Array.isArray(value.details) &&
-    value.details.every((detail) => typeof detail === "string")
   );
 }
 
@@ -58,10 +39,6 @@ function isRepoStatus(value: unknown): value is RepoStatus {
     value.notices.every(isNotice)
   );
 }
-
-/** A link that goes to GitHub: the page never makes an `href` out of anything else. */
-const isGitHubUrl = (value: unknown): value is string =>
-  typeof value === "string" && value.startsWith("https://github.com/");
 
 function isTocaItem(value: unknown): value is TocaItem {
   return (
@@ -87,18 +64,33 @@ export function parseSummary(value: unknown): Summary | null {
     !Array.isArray(value.repos) ||
     !value.repos.every(isRepoStatus) ||
     !Array.isArray(value.toca) ||
-    !value.toca.every(isTocaItem)
+    !value.toca.every(isTocaItem) ||
+    !Array.isArray(value.projects) ||
+    !value.projects.every(isProjectSummary)
   ) {
     return null;
   }
-  return { readAt: value.readAt, list: value.list, repos: value.repos, toca: value.toca };
+  // A project is a repo of the list that was read: nothing else can be one.
+  const readable = new Set(
+    value.repos.filter((status) => status.error === null).map((status) => status.repo),
+  );
+  if (!value.projects.every((project) => readable.has(project.repo))) {
+    return null;
+  }
+  return {
+    readAt: value.readAt,
+    list: value.list,
+    repos: value.repos,
+    toca: value.toca,
+    projects: value.projects,
+  };
 }
 
 export const NO_SERVER = "No se pudo hablar con el servidor del panel. ¿Sigue en marcha?";
 export const BAD_ANSWER = "El servidor del panel contestó algo que la página no entiende.";
 
 /** The text for Pedro of a response that is not a 2xx. */
-async function failureOf(response: Response): Promise<string> {
+export async function failureOf(response: Response): Promise<string> {
   try {
     const body: unknown = await response.json();
     if (isRecord(body) && typeof body.detalle === "string" && body.detalle !== "") {

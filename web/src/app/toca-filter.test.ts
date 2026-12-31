@@ -142,6 +142,7 @@ describe("lo que ofrece el filtro", () => {
       list: "ok",
       repos: [repo("ejemplo/a"), repo("ejemplo/b"), repo("ejemplo/c")],
       toca: [item("ejemplo/c"), item("ejemplo/a"), item("ejemplo/c")],
+      projects: [],
     };
     expect(filterOptions(summary)).toEqual([
       { repo: "ejemplo/a", count: 1 },
@@ -156,6 +157,7 @@ describe("lo que ofrece el filtro", () => {
         list: "ok",
         repos: [repo("ejemplo/a")],
         toca: [],
+        projects: [],
       }),
     ).toEqual([]);
   });

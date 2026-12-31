@@ -21,6 +21,12 @@ export function formatAgo(readAt: string, now: number): string {
 
 const two = (value: number) => String(value).padStart(2, "0");
 
+/** The day in the local zone: `DD/MM/AAAA`. */
+export function formatDay(moment: string): string {
+  const date = new Date(moment);
+  return `${two(date.getDate())}/${two(date.getMonth() + 1)}/${date.getFullYear()}`;
+}
+
 /** The exact time in the local zone: `DD/MM/AAAA HH:MM:SS`. */
 export function formatExact(readAt: string): string {
   const date = new Date(readAt);

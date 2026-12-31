@@ -4,16 +4,18 @@ import { Hono } from "hono";
 import type {
   ApiError,
   ErrorCode,
+  ProjectDetail,
+  ProjectSummary,
   RepoError,
   RepoStatus,
   Summary,
   TocaItem,
 } from "../shared/api.ts";
 import type { GitHub } from "./github.ts";
-import { interpretRepo, sortItems } from "./interpret.ts";
+import { type Interpretation, interpretRepo, sortItems } from "./interpret.ts";
 import { createReadCache, type ReadCache } from "./read-cache.ts";
 import { type RepoData, readRepo, repoError } from "./read-repo.ts";
-import { readRepoList } from "./repo-list.ts";
+import { type RepoEntry, readRepoList } from "./repo-list.ts";
 import type { Site } from "./site.ts";
 
 export interface AppOptions {
@@ -32,6 +34,11 @@ function apiError(error: ErrorCode, detalle: string): ApiError {
   return { error, detalle };
 }
 
+/** What reading and interpreting a repo gave. */
+type Read =
+  | { readAt: string; error: RepoError }
+  | { readAt: string; error: null; interpretation: Interpretation };
+
 export function createApp(options: AppOptions): Hono {
   const now = options.now ?? Date.now;
   const cache: ReadCache<RepoData, RepoError> = createReadCache({ now });
@@ -42,6 +49,35 @@ export function createApp(options: AppOptions): Hono {
     allowedHosts.add("localhost");
   }
   const app = new Hono();
+
+  /** Reads one repo (from the cache if it is there) and works out what it means, with the clock of now. */
+  async function readEntry({ repo, folder }: RepoEntry, reload: boolean): Promise<Read> {
+    try {
+      const settled = await cache.get(
+        repo.toLowerCase(),
+        () => readRepo(options.github, repo),
+        reload,
+      );
+      const readAt = new Date(settled.at).toISOString();
+      if (!settled.outcome.ok) {
+        return { readAt, error: settled.outcome.error };
+      }
+      // The read is kept; what it means is worked out on every request, with the clock of now.
+      const interpretation = interpretRepo({
+        repo,
+        folder,
+        data: settled.outcome.value,
+        now: now(),
+      });
+      return { readAt, error: null, interpretation };
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error);
+      return {
+        readAt: new Date(now()).toISOString(),
+        error: repoError({ kind: "no-response", detail }, repo, true),
+      };
+    }
+  }
 
   // `Host` as the browser sent it: the URL the adapter builds from it may drop the port.
   app.use("*", async (c, next) => {
@@ -65,47 +101,46 @@ export function createApp(options: AppOptions): Hono {
       return c.json(apiError("lista-no-legible", list.detail), 500);
     }
     if (list.state !== "ok") {
-      const summary: Summary = { readAt: null, list: list.state, repos: [], toca: [] };
+      const summary: Summary = {
+        readAt: null,
+        list: list.state,
+        repos: [],
+        toca: [],
+        projects: [],
+      };
       return c.json(summary);
     }
     const reload = c.req.query("recargar") === "1";
     // In parallel: the failure of one repo does not stop the others.
     const read = await Promise.all(
       list.repos.map(
-        async ({ repo, folder }): Promise<{ status: RepoStatus; items: TocaItem[] }> => {
-          const failed = (detail: string) => ({
-            status: {
-              repo,
-              readAt: new Date(now()).toISOString(),
-              error: repoError({ kind: "no-response", detail }, repo, true),
-              notices: [],
-            },
-            items: [],
-          });
-          try {
-            const settled = await cache.get(
-              repo.toLowerCase(),
-              () => readRepo(options.github, repo),
-              reload,
-            );
-            const readAt = new Date(settled.at).toISOString();
-            if (!settled.outcome.ok) {
-              return {
-                status: { repo, readAt, error: settled.outcome.error, notices: [] },
-                items: [],
-              };
-            }
-            // The read is kept; what it means is worked out on every request, with the clock of now.
-            const { items, notices } = interpretRepo({
-              repo,
-              folder,
-              data: settled.outcome.value,
-              now: now(),
-            });
-            return { status: { repo, readAt, error: null, notices }, items };
-          } catch (error) {
-            return failed(error instanceof Error ? error.message : String(error));
+        async (
+          entry,
+        ): Promise<{ status: RepoStatus; items: TocaItem[]; project: ProjectSummary | null }> => {
+          const result = await readEntry(entry, reload);
+          if (result.error !== null) {
+            return {
+              status: { repo: entry.repo, readAt: result.readAt, error: result.error, notices: [] },
+              items: [],
+              project: null,
+            };
           }
+          const { items, notices, project } = result.interpretation;
+          const states = project.tasks.map((task) => task.state);
+          return {
+            status: { repo: entry.repo, readAt: result.readAt, error: null, notices },
+            items,
+            project: {
+              repo: entry.repo,
+              milestone: project.milestone,
+              tasksDone: states.filter((state) => state === "hecha").length,
+              tasksTotal: states.length,
+              taskStates: states,
+              sessions: project.sessions,
+              // The count comes from the list of what waits for Pedro: nothing is interpreted twice.
+              tocaCount: items.length,
+            },
+          };
         },
       ),
     );
@@ -120,8 +155,44 @@ export function createApp(options: AppOptions): Hono {
         read.flatMap((entry) => entry.items),
         order,
       ),
+      projects: read.flatMap((entry) => (entry.project === null ? [] : [entry.project])),
     };
     return c.json(summary);
+  });
+
+  app.get("/api/proyectos/:owner/:repo", async (c) => {
+    const list = await readRepoList(options.repoListPath);
+    if (list.state === "unreadable") {
+      return c.json(apiError("lista-no-legible", list.detail), 500);
+    }
+    const asked = `${c.req.param("owner")}/${c.req.param("repo")}`.toLowerCase();
+    const entry =
+      list.state === "ok"
+        ? list.repos.find((candidate) => candidate.repo.toLowerCase() === asked)
+        : undefined;
+    if (entry === undefined) {
+      return c.json(
+        apiError("repo-fuera-de-la-lista", "Ese repo no está en la lista de repos del panel."),
+        404,
+      );
+    }
+    const result = await readEntry(entry, false);
+    if (result.error !== null) {
+      return c.json(result.error, 502);
+    }
+    const { project, notices } = result.interpretation;
+    const base = `https://github.com/${entry.repo}`;
+    const detail: ProjectDetail = {
+      repo: entry.repo,
+      readAt: result.readAt,
+      milestone: project.milestone,
+      tasks: project.tasks,
+      sessions: project.sessions,
+      closed: project.closed,
+      links: { issues: `${base}/issues`, pulls: `${base}/pulls` },
+      notices,
+    };
+    return c.json(detail);
   });
 
   const site = options.site;

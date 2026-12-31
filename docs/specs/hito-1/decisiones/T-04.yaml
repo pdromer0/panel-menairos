@@ -1,0 +1,58 @@
+tarea: T-04
+decisiones:
+  - id: T-04-D1
+    decision: "El nombre de un proyecto es su «dueño/repo», tal como está en la lista de repos; no se añade otro campo de nombre."
+    motivo: "La lista de repos es lo único que identifica un proyecto y el enlace a su dirección es /proyecto/DUEÑO/REPO/tareas; un nombre aparte habría que mantenerlo en dos sitios."
+    decidido_por: agente
+    alternativas: ["Enseñar solo el nombre del repo sin el dueño", "Leer un nombre de un fichero del repo"]
+    por_que_no_escalo: "No cambia el contrato ni ningún dato: es lo que se enseña como etiqueta y se cambia en un componente."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-04-D2
+    decision: "Las sesiones gastadas son la suma de la columna Sesiones de las filas del hito en curso. El límite solo sale de docs/director/seguimiento.json (limite_sesiones, entero mayor que 0) y solo vale si su campo hito falta o es el del hito en curso; sin límite el detalle dice «Sesiones N». Un seguimiento.json mal formado da un aviso de formato y deja el límite sin dato."
+    motivo: "La tabla de seguimiento no trae límite y el del director es de un hito concreto: mostrar el de otro hito daría un «6 / 20» falso. Un aviso es mejor que adivinar."
+    decidido_por: agente
+    alternativas: ["Usar el límite aunque sea de otro hito", "Poner un límite por defecto", "No enseñar sesiones"]
+    por_que_no_escalo: "Es una lectura de solo datos, comprobada con una versión incorrecta; si el límite falta, la pantalla lo dice y no inventa nada."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-04-D3
+    decision: "Los hitos cerrados salen solo de releases de la App, que no sean borrador, con etiqueta vX.Y.Z y cuerpo que empiece por «Cierre del hito N: título». Un cuerpo que no sigue el formato, o una release sin fecha de publicación, da un aviso de formato y no sale en la lista. El enlace se construye con el repo y la etiqueta, no con el html_url de la respuesta."
+    motivo: "El hito 1 fija ese formato de cierre; cualquier otra release es ajena al ciclo. El enlace construido es siempre un enlace a github.com del repo de la lista."
+    decidido_por: agente
+    alternativas: ["Aceptar cualquier release como hito cerrado", "Enseñar las releases mal formadas con la versión y sin hito", "Usar html_url de GitHub"]
+    por_que_no_escalo: "Es lo que pide el criterio y el formato de 3.2.1; las versiones incorrectas están probadas."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-04-D4
+    decision: "El PR de una tarea es un PR de la App que cierra su issue (Closes #N) o el que nombra su fila en «Paso» (PR #N). Si hay varios, el abierto antes que el fusionado y este antes que el cerrado, y a igualdad el de número mayor."
+    motivo: "Una tarea puede haber tenido varios intentos; el que importa es el que sigue vivo o el último. Un PR ajeno con «Closes #N» no es de la tarea."
+    decidido_por: agente
+    alternativas: ["El primer PR que cierre el issue", "Todos los PR enlazados"]
+    por_que_no_escalo: "La tabla de estados no fija esta regla de elección y el criterio solo pide el PR de la tarea; es un cálculo del servidor."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-04-D5
+    decision: "/api/proyectos/DUEÑO/REPO busca el repo en la lista sin distinguir mayúsculas; fuera de la lista da 404 repo-fuera-de-la-lista con un texto genérico. Un repo de la lista que no se puede leer da 502 con el código de su propio error (también gh-no-instalado y gh-sin-sesion). No admite recargar: el botón «Recargar» vuelve a pedirlo cuando llega un resumen nuevo."
+    motivo: "Reutiliza los códigos de error que ya tiene /api/resumen y no revela nada de un repo que no está en la lista."
+    decidido_por: agente
+    alternativas: ["Un 404 también para el repo ilegible", "Aceptar ?recargar=1 en el detalle"]
+    por_que_no_escalo: "Es lo que pide el criterio 2 y la página ya sabe tratar esos códigos."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-04-D6
+    decision: "El proyecto elegido es el de la dirección si su repo está en la lista (aunque no se haya podido leer: el detalle dice por qué y deja reintentar); si no, el primero de la columna. La dirección no se reescribe. Llegar un resumen nuevo vuelve a pedir el detalle; pulsar el proyecto ya elegido no."
+    motivo: "Abrir una dirección de un repo ilegible tiene que explicar el fallo y no cambiar de proyecto sin avisar; reescribir la dirección rompería «atrás»."
+    decidido_por: agente
+    alternativas: ["Reescribir la dirección al primero de la columna", "Elegir solo entre los proyectos que se pudieron leer"]
+    por_que_no_escalo: "Es comportamiento de la página, sin datos nuevos, cubierto por tests."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-04-D7
+    decision: "El detalle siempre enseña el nombre y las pestañas; los avisos del proyecto salen también dentro del detalle además de en la línea de arriba. El contador de la columna dice «N para ti» y no se enseña si es 0."
+    motivo: "Los avisos de formato solo se entienden junto al proyecto al que se refieren; «N para ti» no choca con el titular «Te tocan N cosas», que lo busca el test del titular."
+    decidido_por: agente
+    alternativas: ["Avisos solo arriba", "Contador sin texto, solo el número"]
+    por_que_no_escalo: "Es texto y colocación; no cambia ningún dato ni el contrato."
+    impacto: bajo
+    reversibilidad: reversible

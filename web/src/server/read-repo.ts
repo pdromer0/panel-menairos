@@ -138,48 +138,62 @@ async function readChecks(github: GitHub, base: string, sha: string): Promise<Ch
   return list(items, normalize.check);
 }
 
-/** `siguiente.md` of the `director` branch and the date of its last commit. */
+/** `siguiente.md` of the `director` branch with the date of its last commit, and `seguimiento.json`. */
 async function readDirector(github: GitHub, base: string): Promise<DirectorRecord> {
   const files = await github.getJson("GET", `${base}/contents/docs/director?ref=director`);
   if (isNotFound(files)) {
-    return { present: false, next: null };
+    return { present: false, next: null, tracking: null };
   }
   const entries = unwrap(files);
-  const hasNext =
+  const has = (name: string) =>
     Array.isArray(entries) &&
     entries.some((entry) => {
       const file = normalize.record(entry);
-      return file?.name === "siguiente.md" && file.type === "file";
+      return file?.name === name && file.type === "file";
     });
-  if (!hasNext) {
-    return { present: true, next: null };
-  }
-  const [textResult, commitsResult] = await Promise.all([
-    github.getText("GET", `${base}/contents/docs/director/siguiente.md?ref=director`),
-    github.getJson(
-      "GET",
-      `${base}/commits?sha=director&path=docs%2Fdirector%2Fsiguiente.md&per_page=1`,
-    ),
-  ]);
-  const text = unwrap(textResult);
-  const commits = unwrap(commitsResult);
-  const commit = normalize.record(
-    normalize.record(Array.isArray(commits) ? commits[0] : null)?.commit,
-  );
-  const changedAt =
-    normalize.date(normalize.record(commit?.committer)?.date) ??
-    normalize.date(normalize.record(commit?.author)?.date);
-  return { present: true, next: { text, changedAt } };
+  const readNext = async (): Promise<DirectorRecord["next"]> => {
+    if (!has("siguiente.md")) {
+      return null;
+    }
+    const [textResult, commitsResult] = await Promise.all([
+      github.getText("GET", `${base}/contents/docs/director/siguiente.md?ref=director`),
+      github.getJson(
+        "GET",
+        `${base}/commits?sha=director&path=docs%2Fdirector%2Fsiguiente.md&per_page=1`,
+      ),
+    ]);
+    const text = unwrap(textResult);
+    const commits = unwrap(commitsResult);
+    const commit = normalize.record(
+      normalize.record(Array.isArray(commits) ? commits[0] : null)?.commit,
+    );
+    const changedAt =
+      normalize.date(normalize.record(commit?.committer)?.date) ??
+      normalize.date(normalize.record(commit?.author)?.date);
+    return { text, changedAt };
+  };
+  const readTracking = async (): Promise<string | null> =>
+    has("seguimiento.json")
+      ? unwrap(
+          await github.getText(
+            "GET",
+            `${base}/contents/docs/director/seguimiento.json?ref=director`,
+          ),
+        )
+      : null;
+  const [next, tracking] = await Promise.all([readNext(), readTracking()]);
+  return { present: true, next, tracking };
 }
 
 async function readAll(github: GitHub, repo: string): Promise<RepoData> {
   const base = `repos/${repo}`;
   const repoData = unwrap(await github.getJson("GET", base), true);
-  const [milestones, issues, pulls, comments, director] = await Promise.all([
+  const [milestones, issues, pulls, comments, releases, director] = await Promise.all([
     readPages(github, `${base}/milestones?state=all&per_page=100`),
     readPages(github, `${base}/issues?state=all&per_page=100`),
     readPages(github, `${base}/pulls?state=all&per_page=100`),
     readPages(github, `${base}/issues/comments?per_page=100`),
+    readPages(github, `${base}/releases?per_page=100`),
     readDirector(github, base).then(
       (value) => ({ ok: true as const, value }),
       (error: unknown) => ({ ok: false as const, error }),
@@ -191,11 +205,12 @@ async function readAll(github: GitHub, repo: string): Promise<RepoData> {
     issues: list(unwrap(issues), normalize.issue),
     pulls: list(unwrap(pulls), normalize.pull),
     comments: list(unwrap(comments), normalize.comment),
+    releases: list(unwrap(releases), normalize.release),
     runs: null,
     pause: null,
     events: [],
     checks: {},
-    director: { present: false, next: null },
+    director: { present: false, next: null, tracking: null },
   };
   if (!director.ok) {
     throw director.error;

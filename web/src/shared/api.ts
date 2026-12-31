@@ -58,6 +58,107 @@ export interface Summary {
   repos: RepoStatus[];
   /** What waits for Pedro, from what waits longest to what waits least. */
   toca: TocaItem[];
+  /** One per repo that could be read, in the order of the list. */
+  projects: ProjectSummary[];
+}
+
+/** The states of a task in the tracking table of Menairos 3.2.1. */
+export const TASK_STATES = [
+  "pendiente",
+  "en curso",
+  "en revisión",
+  "esperando a Pedro",
+  "local pendiente",
+  "hecha",
+] as const;
+export type TaskState = (typeof TASK_STATES)[number];
+
+/** The hito in progress: `number` is N for «Hito N — título» and for «Hito N.1 — Corrección». */
+export interface ProjectMilestone {
+  number: number;
+  /** The title after the dash: «Pagos», «Corrección». */
+  title: string;
+  /** `true` for «Hito N.1 — Corrección». */
+  correction: boolean;
+}
+
+/** Sessions spent in the hito in progress, against the limit of the director's `seguimiento.json`. */
+export interface ProjectSessions {
+  spent: number;
+  /** `null` without `seguimiento.json` (or with one that is not of this hito). */
+  limit: number | null;
+}
+
+/** One project of the list, in `/api/resumen`. A project is a repo: its name is `owner/repo`. */
+export interface ProjectSummary {
+  /** `owner/repo`, as written in the list. */
+  repo: string;
+  /** `null` without a hito in progress. */
+  milestone: ProjectMilestone | null;
+  tasksDone: number;
+  tasksTotal: number;
+  /** The state of each task, in the order of the tracking table. */
+  taskStates: TaskState[];
+  /** `null` if the hito has no tracking table that can be read. */
+  sessions: ProjectSessions | null;
+  /** How many things wait for Pedro in this project (those of `Summary.toca`). */
+  tocaCount: number;
+}
+
+/** A link to an issue or a pull request of the project (always `https://github.com/…`). */
+export interface ProjectLink {
+  number: number;
+  url: string;
+}
+
+export interface ProjectPull extends ProjectLink {
+  state: "open" | "merged" | "closed";
+}
+
+/** A row of the tracking table of the hito in progress. */
+export interface ProjectTask {
+  /** `T-NN`. */
+  id: string;
+  /** The title of its issue, without the `T-NN · `. */
+  title: string;
+  state: TaskState;
+  /** The «Paso» cell. */
+  step: string;
+  sessions: number;
+  /** The «Tiempo» cell, `H:MM:SS`. */
+  time: string;
+  issue: ProjectLink;
+  /** `null` if the task has no pull request. */
+  pull: ProjectPull | null;
+}
+
+/** A hito closed with its release `vX.Y.Z`. */
+export interface ClosedMilestone {
+  /** `vX.Y.Z`. */
+  version: string;
+  number: number;
+  title: string;
+  /** When the release was published. */
+  date: string;
+  /** The page of the release on GitHub. */
+  url: string;
+}
+
+/** `GET /api/proyectos/REPO`. */
+export interface ProjectDetail {
+  /** `owner/repo`, as written in the list. */
+  repo: string;
+  readAt: string;
+  /** `null` without a hito in progress. */
+  milestone: ProjectMilestone | null;
+  /** In the order of the tracking table. */
+  tasks: ProjectTask[];
+  sessions: ProjectSessions | null;
+  /** From the most recent to the oldest. */
+  closed: ClosedMilestone[];
+  links: { issues: string; pulls: string };
+  /** The warnings of the project (unknown format, unreadable pause). */
+  notices: RepoNotice[];
 }
 
 /** Where the repo list lives, as it is shown to Pedro. */
