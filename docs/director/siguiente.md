@@ -1,5 +1,5 @@
 # Siguiente paso
-- **Qué:** V1 cerrada. Falta escribir D-03, D-04 y el criterio de V1-R-36, y después aprobar el hito 1.
-- **Quién:** Pedro decide; luego el director escribe
-- **Cómo:** Pedro elige qué proyecto se abre sin dirección (primero de la columna o del fichero) y si hay V2; después `menairos spec aprobar` con su OK
+- **Qué:** aprobar la especificación del hito 1 (y aclarar el repo ilegible en T-06)
+- **Quién:** Pedro
+- **Cómo:** su OK; el director lanza `menairos spec aprobar` y `menairos spec publicar --seco`
 - **Esperando a Pedro:** sí

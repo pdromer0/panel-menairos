@@ -1,5 +1,14 @@
 # Decisiones
 
+## 2026-12-31 · Proyecto elegido sin dirección y sin V2
+- **Qué:** sin proyecto en la dirección se abre el primero de la columna (el primero con algo que
+  le toca a Pedro, si lo hay); aclara «el primero de la lista» de V1-R-24. Sin otra validación:
+  D-03, D-04 y el criterio de V1-R-36 se escriben tras cerrar V1, sin revisión.
+- **Por qué:** decisión de Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar el hito 1.
+
 ## 2026-12-31 · Informe V1: cuatro respuestas del director por delegación de Pedro
 - **Qué:** V1-R-26, la ruta de cada documento y ADR en `/api/proyectos/REPO`. V1-R-29, sin
   fecha de referencia para una parada cuenta la creación del issue, con «desde aproximado».
@@ -19,8 +28,7 @@
 - **Quién:** Pedro
 - **Peso:** importante
 - **Se puede cambiar hasta:** publicar el hito 1.
-- **Pendiente:** los dos primeros cambian lo escrito en `docs/specs/hito-1.md`; se escriben al
-  cerrar el bucle de V1, antes de aprobar.
+- **Escrito:** en `hito-1.md` y `hito-1.tareas.yaml` tras cerrar V1, sin otra revisión.
 
 ## 2026-12-31 · Delegación: el director contesta el informe de V1
 - **Qué:** en lo que queda de la validación V1, el director contesta en nombre de Pedro las
