@@ -1,0 +1,24 @@
+# Hito 2 — Pagos
+
+> **Estado:** aprobada.
+
+## Objetivo
+
+Cobrar los pedidos con tarjeta y **guardar el recibo**.
+
+Se **cobra una sola vez**: ver [la pasarela](https://pasarela.example.com/docs).
+
+## Pasarela de pago
+
+### Objetivo
+
+Este `### Objetivo` no es el del hito.
+
+## Validación funcional
+
+- ✅ Lint sin avisos — `npm run lint`
+- 👁 Pedro cobra un pedido de prueba.
+
+## Anexo
+
+Nada que enseñar.

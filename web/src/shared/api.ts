@@ -144,6 +144,69 @@ export interface ClosedMilestone {
   url: string;
 }
 
+/**
+ * The documents of the `director` branch that Pedro reads, in the order the panel lists them
+ * (hito-1.md, «Documentos, especificación y decisiones»).
+ */
+export const DIRECTOR_DOCUMENTS = [
+  { kind: "acuerdo", file: "acuerdo.md", title: "Acuerdo" },
+  { kind: "niveles", file: "niveles.md", title: "Niveles" },
+  { kind: "decisiones", file: "decisiones.md", title: "Decisiones" },
+  { kind: "siguiente", file: "siguiente.md", title: "Siguiente paso" },
+  { kind: "hallazgos", file: "hallazgos.md", title: "Hallazgos" },
+] as const;
+export type DirectorDocumentKind = (typeof DIRECTOR_DOCUMENTS)[number]["kind"];
+
+/** A document of the `director` branch that exists. */
+export interface ProjectDocument {
+  kind: DirectorDocumentKind;
+  /** The name as Pedro reads it: «Acuerdo», «Siguiente paso». */
+  title: string;
+  /** `docs/director/FILE.md`, as `/api/proyectos/REPO/documento` admits it. */
+  path: string;
+}
+
+/** The excerpt of the specification of the hito in progress; a section that is missing is `null`. */
+export interface SpecificationExcerpt {
+  /** The number of the hito in progress. */
+  hito: number;
+  /** `docs/specs/hito-N.md`, as `/api/proyectos/REPO/documento` admits it. */
+  path: string;
+  /** The whole specification on GitHub (always `https://github.com/…`). */
+  url: string;
+  /** The `## Objetivo` of `docs/specs/hito-N.md`, as it is written. */
+  objective: string | null;
+  /** The `### Criterios de salida` of the hito in `docs/hitos.md`, as they are written. */
+  exitCriteria: string | null;
+  /** The `## Validación funcional` of `docs/specs/hito-N.md`, as it is written. */
+  validation: string | null;
+}
+
+/** An ADR of `docs/decisiones/`. What its metadata lines do not say is `null`. */
+export interface ProjectDecision {
+  number: number;
+  title: string;
+  /** The `- **Tipo:**` line. */
+  type: string | null;
+  /** The `- **Decidido por:**` line. */
+  decidedBy: string | null;
+  /** The `- **Fecha:**` line (a day: it goes as midnight UTC). */
+  date: string | null;
+  /** `docs/decisiones/NNNN-….md`, as `/api/proyectos/REPO/documento` admits it. */
+  path: string;
+}
+
+/** `GET /api/proyectos/REPO/documento?ruta=RUTA`. */
+export interface DocumentView {
+  /** The route that was asked. */
+  path: string;
+  /** The first `# ` heading, or the name of the file. */
+  title: string;
+  markdown: string;
+  /** The document on GitHub (always `https://github.com/…`). */
+  url: string;
+}
+
 /** `GET /api/proyectos/REPO`. */
 export interface ProjectDetail {
   /** `owner/repo`, as written in the list. */
@@ -159,6 +222,14 @@ export interface ProjectDetail {
   links: { issues: string; pulls: string };
   /** The warnings of the project (unknown format, unreadable pause). */
   notices: RepoNotice[];
+  /** The repo has a `director` branch with `docs/director/`. */
+  director: boolean;
+  /** The documents of the director that exist, in the order of `DIRECTOR_DOCUMENTS`. */
+  documents: ProjectDocument[];
+  /** `null` without a hito in progress. */
+  specification: SpecificationExcerpt | null;
+  /** From the most recent to the oldest. */
+  decisions: ProjectDecision[];
 }
 
 /** Where the repo list lives, as it is shown to Pedro. */

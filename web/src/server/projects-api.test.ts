@@ -547,6 +547,10 @@ describe("más de 100 elementos en dos páginas", () => {
     await record(`${base}/actions/runs?per_page=100`, { total_count: 0, workflow_runs: [] });
     await record(`${base}/actions/variables/MENAIROS_PAUSA`, {}, "404.json");
     await record(`${base}/contents/docs/director?ref=director`, {}, "404.json");
+    // Los documentos del detalle (T-05): ni ADR, ni especificación, ni `hitos.md`.
+    await record(`${base}/contents/docs/decisiones`, {}, "404.json");
+    await record(`${base}/contents/docs/hitos.md`, {}, "404.json");
+    await record(`${base}/contents/docs/specs/hito-1.md`, {}, "404.json");
     await record(`${base}/commits/${"c".repeat(40)}/check-runs?per_page=100`, {
       total_count: 0,
       check_runs: [],

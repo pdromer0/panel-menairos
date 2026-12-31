@@ -72,6 +72,10 @@ export function detailOf(repo: string, partial: Partial<ProjectDetail> = {}): Pr
       pulls: `https://github.com/${repo}/pulls`,
     },
     notices: [],
+    director: false,
+    documents: [],
+    specification: null,
+    decisions: [],
     ...partial,
   };
 }

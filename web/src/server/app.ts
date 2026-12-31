@@ -1,8 +1,9 @@
 // The HTTP app of the local server (diseno.md, «Servidor local» and «Contrato de la API»): only
 // requests whose `Host` is the panel itself, only GET, and the JSON API.
-import { Hono } from "hono";
+import { type Context, Hono } from "hono";
 import type {
   ApiError,
+  DocumentView,
   ErrorCode,
   ProjectDetail,
   ProjectSummary,
@@ -11,9 +12,11 @@ import type {
   Summary,
   TocaItem,
 } from "../shared/api.ts";
+import { checkDocumentPath } from "./document-path.ts";
 import type { GitHub } from "./github.ts";
 import { type Interpretation, interpretRepo, sortItems } from "./interpret.ts";
 import { createReadCache, type ReadCache } from "./read-cache.ts";
+import { type DocsRead, type DocumentFailure, readDocs, readDocument } from "./read-docs.ts";
 import { type RepoData, readRepo, repoError } from "./read-repo.ts";
 import { type RepoEntry, readRepoList } from "./repo-list.ts";
 import type { Site } from "./site.ts";
@@ -42,6 +45,9 @@ type Read =
 export function createApp(options: AppOptions): Hono {
   const now = options.now ?? Date.now;
   const cache: ReadCache<RepoData, RepoError> = createReadCache({ now });
+  // The documents are read apart from the repo and last the same 5 minutes; «Recargar» drops them too.
+  const docsCache: ReadCache<DocsRead, RepoError> = createReadCache({ now });
+  const documentCache: ReadCache<DocumentView, DocumentFailure> = createReadCache({ now });
   const allowedHosts = new Set([`127.0.0.1:${options.port}`, `localhost:${options.port}`]);
   // On port 80, browsers leave the port out of `Host`.
   if (options.port === 80) {
@@ -111,6 +117,10 @@ export function createApp(options: AppOptions): Hono {
       return c.json(summary);
     }
     const reload = c.req.query("recargar") === "1";
+    if (reload) {
+      docsCache.clear();
+      documentCache.clear();
+    }
     // In parallel: the failure of one repo does not stop the others.
     const read = await Promise.all(
       list.repos.map(
@@ -160,10 +170,13 @@ export function createApp(options: AppOptions): Hono {
     return c.json(summary);
   });
 
-  app.get("/api/proyectos/:owner/:repo", async (c) => {
+  /** The repo of a `/api/proyectos/:owner/:repo…` route, or the answer that says it is not in the list. */
+  async function projectOf(
+    c: Context,
+  ): Promise<{ entry: RepoEntry; response: null } | { entry: null; response: Response }> {
     const list = await readRepoList(options.repoListPath);
     if (list.state === "unreadable") {
-      return c.json(apiError("lista-no-legible", list.detail), 500);
+      return { entry: null, response: c.json(apiError("lista-no-legible", list.detail), 500) };
     }
     const asked = `${c.req.param("owner")}/${c.req.param("repo")}`.toLowerCase();
     const entry =
@@ -171,16 +184,34 @@ export function createApp(options: AppOptions): Hono {
         ? list.repos.find((candidate) => candidate.repo.toLowerCase() === asked)
         : undefined;
     if (entry === undefined) {
-      return c.json(
-        apiError("repo-fuera-de-la-lista", "Ese repo no está en la lista de repos del panel."),
-        404,
-      );
+      return {
+        entry: null,
+        response: c.json(
+          apiError("repo-fuera-de-la-lista", "Ese repo no está en la lista de repos del panel."),
+          404,
+        ),
+      };
+    }
+    return { entry, response: null };
+  }
+
+  app.get("/api/proyectos/:owner/:repo", async (c) => {
+    const { entry, response } = await projectOf(c);
+    if (entry === null) {
+      return response;
     }
     const result = await readEntry(entry, false);
     if (result.error !== null) {
       return c.json(result.error, 502);
     }
     const { project, notices } = result.interpretation;
+    const hito = project.milestone?.number ?? null;
+    const docs = await docsCache.get(`${entry.repo.toLowerCase()}|${hito ?? "-"}`, () =>
+      readDocs(options.github, entry.repo, hito),
+    );
+    if (!docs.outcome.ok) {
+      return c.json(docs.outcome.error, 502);
+    }
     const base = `https://github.com/${entry.repo}`;
     const detail: ProjectDetail = {
       repo: entry.repo,
@@ -191,8 +222,33 @@ export function createApp(options: AppOptions): Hono {
       closed: project.closed,
       links: { issues: `${base}/issues`, pulls: `${base}/pulls` },
       notices,
+      ...docs.outcome.value,
     };
     return c.json(detail);
+  });
+
+  app.get("/api/proyectos/:owner/:repo/documento", async (c) => {
+    const { entry, response } = await projectOf(c);
+    if (entry === null) {
+      return response;
+    }
+    const ref = checkDocumentPath(c.req.query("ruta"));
+    if (ref === null) {
+      return c.json(
+        apiError(
+          "ruta-no-permitida",
+          "Solo se pueden leer los documentos de docs/director/ (rama director), docs/decisiones/ y docs/specs/.",
+        ),
+        400,
+      );
+    }
+    const document = await documentCache.get(`${entry.repo.toLowerCase()}|${ref.path}`, () =>
+      readDocument(options.github, entry.repo, ref),
+    );
+    if (!document.outcome.ok) {
+      return c.json(document.outcome.error.error, document.outcome.error.status);
+    }
+    return c.json(document.outcome.value);
   });
 
   const site = options.site;
