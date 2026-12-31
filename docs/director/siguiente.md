@@ -1,5 +1,5 @@
 # Siguiente paso
-- **Qué:** reanudar /validar-spec: el paso «aplicar» de la pasada V1 se repite (la capa 1 lo paró: T-01 crítica sin `motivo_critica`).
-- **Quién:** director, cuando Pedro diga que siga
-- **Cómo:** `menairos spec bucle siguiente --json` y relanzar el solucionador
-- **Esperando a Pedro:** ¿reanudamos el bucle?
+- **Qué:** responder las 4 preguntas del informe V1 tras la pasada (V1-R-28, 31, 35 y 36)
+- **Quién:** Pedro
+- **Cómo:** sus respuestas, una por línea; el director las pasa a `menairos spec bucle responder`
+- **Esperando a Pedro:** sí
