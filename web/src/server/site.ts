@@ -79,11 +79,13 @@ export function createSite(folder: string): Site {
 
   return {
     async answer(pathname) {
-      if (pathname === "/api" || pathname.startsWith("/api/")) {
-        return { kind: "not-found" };
-      }
       const file = insideRoot(root, pathname);
       if (file === null) {
+        return { kind: "not-found" };
+      }
+      // The first folder of the decoded, normalised path: `/%61pi/x` and `/a/../api/x` are `api` too.
+      const first = path.relative(root, file).split(path.sep)[0];
+      if (first === "api") {
         return { kind: "not-found" };
       }
       if (pathname !== "/" && file !== root && !isHidden(root, file)) {
@@ -94,7 +96,7 @@ export function createSite(folder: string): Site {
           return { kind: "file", body, contentType };
         }
       }
-      if (pathname.startsWith("/assets/")) {
+      if (first === "assets") {
         return { kind: "not-found" };
       }
       return page();

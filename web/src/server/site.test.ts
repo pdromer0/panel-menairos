@@ -68,12 +68,22 @@ describe("lo que nunca es la página", () => {
     },
   );
 
-  it.each(["/assets/falta.js", "/assets/", "/assets/falta/otro.css"])(
-    "%s es 404, no index.html",
+  it.each(["/%61pi", "/%61pi/otra", "/ruta/../api/otra", "/%2e/api/otra", "//api/otra"])(
+    "%s, escrita de otra forma, también es la API: 404, no index.html",
     async (pathname) => {
       expect(await createSite(folder).answer(pathname)).toEqual({ kind: "not-found" });
     },
   );
+
+  it.each([
+    "/%61ssets/falta.js",
+    "/ruta/../assets/falta.js",
+    "/assets/falta.js",
+    "/assets/",
+    "/assets/falta/otro.css",
+  ])("%s es 404, no index.html", async (pathname) => {
+    expect(await createSite(folder).answer(pathname)).toEqual({ kind: "not-found" });
+  });
 
   it.each([
     "/../secreto.txt",

@@ -83,7 +83,7 @@ describe("el servidor sirve la página construida", () => {
     expect(getJson).not.toHaveBeenCalled();
   });
 
-  it.each(["/api/otra", "/api", "/api/proyectos/ejemplo/tienda"])(
+  it.each(["/api/otra", "/api", "/api/proyectos/ejemplo/tienda", "/%61pi/otra", "/%61pi"])(
     "%s desconocida es 404 JSON, no la página",
     async (route) => {
       const response = await get(build().app, route);
