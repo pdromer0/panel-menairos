@@ -5,9 +5,10 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import type { ApiError, DocumentView, ProjectDetail } from "../shared/api.ts";
+import type { ApiError, DocumentView, ProjectDetail, RepoNotice } from "../shared/api.ts";
 import { createApp } from "./app.ts";
 import { createGitHub, type GitHub, type GitHubResult } from "./github.ts";
+import { withFormatProblems } from "./read-docs.ts";
 import { RECORDINGS } from "./testing/recorded.ts";
 
 const PORT = 4317;
@@ -287,6 +288,51 @@ describe("/api/proyectos/DUEÑO/REPO: las decisiones", () => {
         path: "docs/decisiones/0003-sin-metadatos.md",
       },
     ]);
+    // Y cada uno da el aviso de formato no reconocido, con lo que falló: no se inventa nada.
+    expect(result.notices).toEqual([
+      {
+        code: "formato-no-reconocido",
+        title: "Formato de Menairos no reconocido",
+        details: [
+          "docs/decisiones/0003-sin-metadatos.md: le falta «- **Fecha:**», «- **Tipo:**», «- **Decidido por:**».",
+          "docs/decisiones/0006-sin-titulo.md: no tiene título (un «# ADR NNNN — título»).",
+          "docs/decisiones/0006-sin-titulo.md: le falta «- **Tipo:**», «- **Decidido por:**».",
+          "docs/decisiones/0008-fecha-mala.md: le falta «- **Decidido por:**».",
+          "docs/decisiones/0008-fecha-mala.md: su fecha «2026-02-31» no es un día (AAAA-MM-DD).",
+        ],
+      },
+    ]);
+  });
+
+  it("los ADR con el formato de la plantilla no dan ningún aviso", async () => {
+    const result = await detail(appWith(github().client), "ejemplo/tienda");
+    expect(result.decisions).toHaveLength(2);
+    expect(result.notices.filter((one) => one.code === "formato-no-reconocido")).toEqual([]);
+  });
+
+  it("con muchos ADR mal escritos el aviso enseña los primeros y cuenta los demás", async () => {
+    const names = Array.from(
+      { length: 11 },
+      (_, index) => `${String(index + 1).padStart(4, "0")}-uno.md`,
+    );
+    const { client } = github({
+      "repos/ejemplo/agenda/contents/docs/decisiones": {
+        ok: true,
+        data: names.map((name) => ({ name, type: "file" })),
+      },
+      ...Object.fromEntries(
+        names.map((name) => [
+          `repos/ejemplo/agenda/contents/docs/decisiones/${name}`,
+          { ok: true, data: "# ADR — Uno\n" } as GitHubResult<unknown>,
+        ]),
+      ),
+    });
+    const result = await detail(appWith(client), "ejemplo/agenda");
+    expect(result.decisions).toHaveLength(11);
+    // Cada ADR da una línea (tiene título, le faltan sus tres líneas): 11 líneas, 8 a la vista y «Y 3 más.».
+    const notice = result.notices.find((one) => one.code === "formato-no-reconocido");
+    expect(notice?.details).toHaveLength(9);
+    expect(notice?.details.at(-1)).toBe("Y 3 más.");
   });
 
   it.each([
@@ -312,6 +358,11 @@ describe("/api/proyectos/DUEÑO/REPO: las decisiones", () => {
       const result = await detail(appWith(client), "ejemplo/agenda");
       expect(result.decisions).toHaveLength(1);
       expect(result.decisions[0]?.date).toBeNull();
+      // Una fecha que no es un día es un formato que no se reconoce: lo dice, no sale en silencio.
+      const details = result.notices.find((one) => one.code === "formato-no-reconocido")?.details;
+      expect(details).toContain(
+        `docs/decisiones/0009-fecha.md: su fecha «${date}» no es un día (AAAA-MM-DD).`,
+      );
     },
   );
 
@@ -443,7 +494,21 @@ describe("/api/proyectos/DUEÑO/REPO/documento", () => {
       ...result.documents.map((one) => one.path),
       ...result.decisions.map((one) => one.path),
     ];
-    expect(paths).toHaveLength(7);
+    // Cuántos hay lo dicen los ficheros grabados, no el servidor: los cinco documentos del director que
+    // conoce la tabla de hito-1.md y los NNNN-*.md de docs/decisiones.
+    const listed = async (file: string) =>
+      (JSON.parse(await fromDisk(file)) as { name: string }[]).map((one) => one.name);
+    const director = (
+      await listed("repos/ejemplo/tienda/contents/docs/director@ref=director.json")
+    ).filter((name) =>
+      ["acuerdo.md", "niveles.md", "decisiones.md", "siguiente.md", "hallazgos.md"].includes(name),
+    );
+    const adr = (await listed("repos/ejemplo/tienda/contents/docs/decisiones.json")).filter(
+      (name) => /^\d{4}-.+\.md$/.test(name),
+    );
+    expect(director.length).toBeGreaterThan(0);
+    expect(adr.length).toBeGreaterThan(0);
+    expect(paths).toHaveLength(director.length + adr.length);
     for (const route of paths) {
       const response = await get(app, documentRoute("ejemplo/tienda", route));
       expect(response.status, route).toBe(200);
@@ -487,8 +552,6 @@ describe("/api/proyectos/DUEÑO/REPO/documento: las rutas que no admite", () => 
     "/etc/passwd",
     "docs/director/",
     "docs/director",
-    "docs/director/acuerdo.txt",
-    "docs/specs/hito-1.tareas.yaml",
     "docs/director/%2e%2e/acuerdo.md",
     "docs\\director\\acuerdo.md",
     "docs/director/acuerdo.md\u0000",
@@ -579,6 +642,55 @@ describe("/api/proyectos/DUEÑO/REPO/documento: lo que falla", () => {
     expect(((await response.json()) as ApiError).error).toBe(code);
   });
 
+  it("un fichero de docs/specs que no es Markdown (el contrato no lo excluye) se lee como cualquier otro", async () => {
+    const { client } = github({
+      "repos/ejemplo/tienda/contents/docs/specs/hito-1.tareas.yaml": {
+        ok: true,
+        data: "tareas:\n  - id: T-01\n",
+      },
+    });
+    const response = await get(
+      appWith(client),
+      documentRoute("ejemplo/tienda", "docs/specs/hito-1.tareas.yaml"),
+    );
+    expect(response.status).toBe(200);
+    expect((await response.json()) as DocumentView).toEqual({
+      path: "docs/specs/hito-1.tareas.yaml",
+      title: "hito-1.tareas.yaml",
+      markdown: "tareas:\n  - id: T-01\n",
+      url: "https://github.com/ejemplo/tienda/blob/HEAD/docs/specs/hito-1.tareas.yaml",
+    });
+  });
+
+  it("una carpeta (GitHub da su listado) no es un documento: 404 documento-no-encontrado", async () => {
+    const listing = JSON.stringify([
+      { name: "T-01.md", path: "docs/specs/hito-1/anexo/T-01.md", type: "file" },
+    ]);
+    const { client } = github({
+      "repos/ejemplo/tienda/contents/docs/specs/hito-1": { ok: true, data: listing },
+    });
+    const response = await get(
+      appWith(client),
+      documentRoute("ejemplo/tienda", "docs/specs/hito-1"),
+    );
+    expect(response.status).toBe(404);
+    expect(((await response.json()) as ApiError).error).toBe("documento-no-encontrado");
+  });
+
+  it("un fichero JSON que no es un listado de carpeta sí se lee", async () => {
+    const { client } = github({
+      "repos/ejemplo/tienda/contents/docs/director/seguimiento.json?ref=director": {
+        ok: true,
+        data: '[{"limite": 3}]',
+      },
+    });
+    const response = await get(
+      appWith(client),
+      documentRoute("ejemplo/tienda", "docs/director/seguimiento.json"),
+    );
+    expect(response.status).toBe(200);
+  });
+
   it("nunca pide a GitHub nada que no sea un GET de contents del repo pedido", async () => {
     const { client, asked } = github();
     const app = appWith(client);
@@ -626,7 +738,7 @@ describe("la caché de los documentos", () => {
     expect(asked.filter((one) => one.endsWith("docs/decisiones"))).toHaveLength(2);
   });
 
-  it("un fallo de GitHub no se guarda: «Reintentar» (otra petición, sin recargar) vuelve a leer", async () => {
+  it("un fallo de GitHub se guarda como cualquier lectura («Con error»): se responde con él hasta recargar", async () => {
     const decisions = "repos/ejemplo/agenda/contents/docs/decisiones";
     const acuerdo = "repos/ejemplo/agenda/contents/docs/director/acuerdo.md?ref=director";
     const overrides: Record<string, GitHubResult<unknown>> = {
@@ -638,14 +750,34 @@ describe("la caché de los documentos", () => {
     const route = documentRoute("ejemplo/agenda", "docs/director/acuerdo.md");
     expect((await get(app, "/api/proyectos/ejemplo/agenda")).status).toBe(502);
     expect((await get(app, route)).status).toBe(502);
+    // GitHub ya responde bien, pero la caché guarda el error: «Reintentar» sin recargar sigue dando 502.
     delete overrides[decisions];
     delete overrides[acuerdo];
+    expect((await get(app, "/api/proyectos/ejemplo/agenda")).status).toBe(502);
+    expect((await get(app, route)).status).toBe(502);
+    expect(asked.filter((one) => one === decisions)).toHaveLength(1);
+    expect(asked.filter((one) => one === acuerdo)).toHaveLength(1);
+    // «Recargar» descarta el error y se lee de nuevo.
+    expect((await get(app, "/api/resumen?recargar=1")).status).toBe(200);
     expect((await get(app, "/api/proyectos/ejemplo/agenda")).status).toBe(200);
     expect((await get(app, route)).status).toBe(200);
     expect(asked.filter((one) => one === decisions)).toHaveLength(2);
     expect(asked.filter((one) => one === acuerdo)).toHaveLength(2);
-    // Y lo que ya se leyó bien sí se guarda.
-    await get(app, route);
+  });
+
+  it("un fallo guardado se descarta a los 5 minutos y se lee de nuevo", async () => {
+    const acuerdo = "repos/ejemplo/agenda/contents/docs/director/acuerdo.md?ref=director";
+    const overrides: Record<string, GitHubResult<unknown>> = { [acuerdo]: SERVER_ERROR };
+    const { client, asked } = github(overrides);
+    let now = NOW;
+    const app = createApp({ port: PORT, github: client, repoListPath: listPath, now: () => now });
+    const route = documentRoute("ejemplo/agenda", "docs/director/acuerdo.md");
+    expect((await get(app, route)).status).toBe(502);
+    delete overrides[acuerdo];
+    now += 5 * 60 * 1000 - 1;
+    expect((await get(app, route)).status).toBe(502);
+    now += 1;
+    expect((await get(app, route)).status).toBe(200);
     expect(asked.filter((one) => one === acuerdo)).toHaveLength(2);
   });
 
@@ -664,5 +796,36 @@ describe("la caché de los documentos", () => {
     expect((await get(app, route)).status).toBe(404);
     await get(app, "/api/resumen?recargar=1");
     expect((await get(app, route)).status).toBe(200);
+  });
+});
+
+describe("withFormatProblems: dónde van los avisos de los ADR", () => {
+  const FORMAT = {
+    code: "formato-no-reconocido",
+    title: "Formato de Menairos no reconocido",
+  } as const;
+  const PAUSE: RepoNotice = {
+    code: "pausa-ilegible",
+    title: "No se pudo leer la pausa",
+    details: [],
+  };
+
+  it("sin problemas, los avisos del proyecto quedan como estaban", () => {
+    const notices = [{ ...FORMAT, details: ["la tabla"] }];
+    expect(withFormatProblems(notices, [])).toBe(notices);
+  });
+
+  it("si el proyecto ya tiene el aviso, sus líneas van debajo de las que ya tiene", () => {
+    expect(withFormatProblems([PAUSE, { ...FORMAT, details: ["la tabla"] }], ["el ADR"])).toEqual([
+      PAUSE,
+      { ...FORMAT, details: ["la tabla", "el ADR"] },
+    ]);
+  });
+
+  it("si no lo tiene, se crea, el primero", () => {
+    expect(withFormatProblems([PAUSE], ["el ADR"])).toEqual([
+      { ...FORMAT, details: ["el ADR"] },
+      PAUSE,
+    ]);
   });
 });

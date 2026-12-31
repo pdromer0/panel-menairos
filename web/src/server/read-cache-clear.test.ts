@@ -1,5 +1,5 @@
-// T-05: `clear()` and `dropFailure()` of the cache of reads. «Recargar» uses `clear` to drop the documents of
-// every project, and the documents do not keep a failure of GitHub (`dropFailure`), so «Reintentar» reads again.
+// T-05: `clear()` of the cache of reads. «Recargar» uses it to drop the documents of every project; what a
+// read gave, a failure too, is kept until 5 minutes pass or a reload, like any read (hito-1.md «Estados de una lectura»).
 import { describe, expect, it, vi } from "vitest";
 import { createReadCache, type Outcome } from "./read-cache.ts";
 
@@ -60,37 +60,5 @@ describe("clear", () => {
     s.finish[0]?.({ ok: true, value: "tarde" });
     await first;
     expect(s.cache.state(KEY)).toBe("unread");
-  });
-});
-
-describe("dropFailure", () => {
-  it("olvida un fallo: la siguiente petición vuelve a leer", async () => {
-    const s = await readWith({ ok: false, error: "github-no-responde" });
-    expect(s.cache.state(KEY)).toBe("failed");
-    s.cache.dropFailure(KEY);
-    expect(s.cache.state(KEY)).toBe("unread");
-    const again = s.cache.get(KEY, s.read);
-    await flush();
-    s.finish[1]?.({ ok: true, value: "bien" });
-    expect((await again).outcome).toEqual({ ok: true, value: "bien" });
-    expect(s.read).toHaveBeenCalledTimes(2);
-  });
-
-  it("no toca lo que se leyó bien", async () => {
-    const s = await readWith({ ok: true, value: "bien" });
-    s.cache.dropFailure(KEY);
-    expect(s.cache.state(KEY)).toBe("cached");
-  });
-
-  it("no toca una lectura en curso, ni otra clave", async () => {
-    const s = setup();
-    const first = s.cache.get(KEY, s.read);
-    await flush();
-    s.cache.dropFailure(KEY);
-    expect(s.cache.state(KEY)).toBe("reading");
-    s.cache.dropFailure("otra");
-    s.finish[0]?.({ ok: true, value: "bien" });
-    await first;
-    expect(s.cache.state(KEY)).toBe("cached");
   });
 });

@@ -11,6 +11,12 @@ describe("checkDocumentPath: lo que se admite", () => {
     ["docs/specs/hito-2.md", null],
     ["docs/specs/hito-1/anexo/T-01.md", null],
     ["docs/decisiones/README.md", null],
+    // Cualquier fichero de las tres carpetas, no solo Markdown (diseno.md no distingue).
+    ["docs/specs/hito-1.tareas.yaml", null],
+    ["docs/director/seguimiento.json", "director"],
+    ["docs/director/notas.txt", "director"],
+    // Una carpeta no se distingue de un fichero por su nombre: lo dice GitHub (`readDocument`).
+    ["docs/specs/hito-1", null],
   ])("%s", (path, branch) => {
     expect(checkDocumentPath(path)).toEqual({ path, branch });
   });
@@ -32,8 +38,6 @@ describe("checkDocumentPath: lo que no", () => {
     ["un segmento vacío", "docs//director/acuerdo.md"],
     ["una barra final", "docs/director/"],
     ["la carpeta sola", "docs/director"],
-    ["una carpeta sin fichero", "docs/specs/hito-1"],
-    ["un fichero que no es Markdown", "docs/specs/hito-1.tareas.yaml"],
     ["un fichero oculto", "docs/director/.acuerdo.md"],
     ["una barra invertida", "docs\\director\\acuerdo.md"],
     ["un `%` (codificada)", "docs/director/%2e%2e/acuerdo.md"],

@@ -31,8 +31,6 @@ export interface ReadCache<T, E> {
   state(key: string): ReadState;
   /** Forgets everything, also what is being read: whatever it gives is ignored (a reload of all). */
   clear(): void;
-  /** Forgets what is kept of `key` if it is a failure, so the next request reads again. */
-  dropFailure(key: string): void;
 }
 
 /** 5 minutes. */
@@ -118,11 +116,6 @@ export function createReadCache<T, E>(options: ReadCacheOptions = {}): ReadCache
     },
     clear() {
       entries.clear();
-    },
-    dropFailure(key) {
-      if (entries.get(key)?.state === "failed") {
-        entries.delete(key);
-      }
     },
   };
 }

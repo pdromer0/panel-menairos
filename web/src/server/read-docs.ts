@@ -11,6 +11,7 @@ import {
   type ProjectDecision,
   type ProjectDocument,
   type RepoError,
+  type RepoNotice,
   type SpecificationExcerpt,
 } from "../shared/api.ts";
 import { checkDocumentPath, type DocumentRef, documentUrl } from "./document-path.ts";
@@ -26,6 +27,8 @@ export interface DocsRead {
   documents: ProjectDocument[];
   specification: SpecificationExcerpt | null;
   decisions: ProjectDecision[];
+  /** What the ADR do not have of the format of the template, one line each, for Pedro. */
+  problems: string[];
 }
 
 /** A GitHub failure, carried up to the one place that turns it into an error. */
@@ -53,6 +56,29 @@ async function readFile(github: GitHub, route: string): Promise<string | null> {
     return null;
   }
   throw new DocsFailure(result.failure);
+}
+
+/**
+ * What GitHub answers for a folder asked as if it were a file: the listing of its entries, as JSON. A route
+ * to a folder is no document, so it is «no está».
+ */
+function isFolderListing(text: string): boolean {
+  if (!text.trimStart().startsWith("[")) {
+    return false;
+  }
+  try {
+    const entries: unknown = JSON.parse(text);
+    return (
+      Array.isArray(entries) &&
+      entries.length > 0 &&
+      entries.every((entry) => {
+        const record = normalize.record(entry);
+        return typeof record?.type === "string" && typeof record.path === "string";
+      })
+    );
+  } catch {
+    return false;
+  }
 }
 
 /** The names of the files of a folder: `null` if the folder does not exist. */
@@ -118,15 +144,45 @@ function decisionPath(name: string): string | null {
   return /^\d{4}-.+\.md$/.test(name) && checkDocumentPath(path) !== null ? path : null;
 }
 
-function decisionOf(name: string, path: string, markdown: string): ProjectDecision {
+/** An ADR as the list shows it, and what it does not have of the format of the template. */
+interface DecisionRead {
+  decision: ProjectDecision;
+  /** One line for Pedro per thing wrong; nothing is made up to fill it. */
+  problems: string[];
+}
+
+function decisionOf(name: string, path: string, markdown: string): DecisionRead {
   const heading = firstTitle(markdown)?.replace(/^ADR\s+\d+\s*[—–-]\s*/i, "") ?? "";
+  const type = metadataOf(markdown, "Tipo");
+  const decidedBy = metadataOf(markdown, "Decidido por");
+  const day = metadataOf(markdown, "Fecha");
+  const date = dayToIso(day);
+  const problems: string[] = [];
+  if (heading === "") {
+    problems.push("no tiene título (un «# ADR NNNN — título»)");
+  }
+  const missing = [
+    ...(day === null ? ["Fecha"] : []),
+    ...(type === null ? ["Tipo"] : []),
+    ...(decidedBy === null ? ["Decidido por"] : []),
+  ];
+  if (missing.length > 0) {
+    problems.push(`le falta ${missing.map((line) => `«- **${line}:**»`).join(", ")}`);
+  }
+  if (day !== null && date === null) {
+    problems.push(`su fecha «${day}» no es un día (AAAA-MM-DD)`);
+  }
   return {
-    number: Number(name.slice(0, 4)),
-    title: heading === "" ? name.replace(/\.md$/, "") : heading,
-    type: metadataOf(markdown, "Tipo"),
-    decidedBy: metadataOf(markdown, "Decidido por"),
-    date: dayToIso(metadataOf(markdown, "Fecha")),
-    path,
+    decision: {
+      number: Number(name.slice(0, 4)),
+      // A list needs something to show: the name of the file stands in, and the notice says there was no title.
+      title: heading === "" ? name.replace(/\.md$/, "") : heading,
+      type,
+      decidedBy,
+      date,
+      path,
+    },
+    problems: problems.map((problem) => `${path}: ${problem}.`),
   };
 }
 
@@ -159,10 +215,13 @@ async function mapAtMost<T, R>(
   return results;
 }
 
-async function readDecisions(github: GitHub, repo: string): Promise<ProjectDecision[]> {
+async function readDecisions(
+  github: GitHub,
+  repo: string,
+): Promise<{ decisions: ProjectDecision[]; problems: string[] }> {
   const names = await listFiles(github, `repos/${repo}/contents/docs/decisiones`);
   if (names === null) {
-    return [];
+    return { decisions: [], problems: [] };
   }
   const read = await mapAtMost(names, ADR_READS_AT_ONCE, async (name) => {
     const path = decisionPath(name);
@@ -173,11 +232,16 @@ async function readDecisions(github: GitHub, repo: string): Promise<ProjectDecis
     const text = await readFile(github, `repos/${repo}/contents/${path}`);
     return text === null ? null : decisionOf(name, path, text);
   });
-  return read.flatMap((decision) => (decision === null ? [] : [decision])).sort(byRecency);
+  const found = read.flatMap((one) => (one === null ? [] : [one]));
+  // The problems keep the order of the list of GitHub, which does not depend on the dates.
+  return {
+    decisions: found.map((one) => one.decision).sort(byRecency),
+    problems: found.flatMap((one) => one.problems),
+  };
 }
 
 async function readAll(github: GitHub, repo: string, hito: number | null): Promise<DocsRead> {
-  const [files, specification, decisions] = await Promise.all([
+  const [files, specification, adr] = await Promise.all([
     listFiles(github, `repos/${repo}/contents/docs/director?ref=director`),
     hito === null ? Promise.resolve(null) : readSpecification(github, repo, hito),
     readDecisions(github, repo),
@@ -189,8 +253,37 @@ async function readAll(github: GitHub, repo: string, hito: number | null): Promi
       ({ kind, file, title }) => ({ kind, title, path: `docs/director/${file}` }),
     ),
     specification,
-    decisions,
+    decisions: adr.decisions,
+    problems: adr.problems,
   };
+}
+
+const MAX_PROBLEMS = 8;
+
+/**
+ * The notices of the project with the ADR that do not have the format of the template: they go under the
+ * «Formato de Menairos no reconocido» that the project already has, or give it (hito-1.md, «Formatos de
+ * Menairos 3.2.1»; diseno.md, «Formato que no reconoce»).
+ */
+export function withFormatProblems(notices: RepoNotice[], problems: string[]): RepoNotice[] {
+  if (problems.length === 0) {
+    return notices;
+  }
+  const shown = problems.slice(0, MAX_PROBLEMS);
+  if (problems.length > MAX_PROBLEMS) {
+    shown.push(`Y ${problems.length - MAX_PROBLEMS} más.`);
+  }
+  if (!notices.some((notice) => notice.code === "formato-no-reconocido")) {
+    return [
+      { code: "formato-no-reconocido", title: "Formato de Menairos no reconocido", details: shown },
+      ...notices,
+    ];
+  }
+  return notices.map((notice) =>
+    notice.code === "formato-no-reconocido"
+      ? { ...notice, details: [...notice.details, ...shown] }
+      : notice,
+  );
 }
 
 /** Reads the documents of a project. Never rejects: anything unexpected is `github-no-responde`. */
@@ -225,7 +318,7 @@ export async function readDocument(
   try {
     const query = ref.branch === null ? "" : `?ref=${ref.branch}`;
     const markdown = await readFile(github, `repos/${repo}/contents/${ref.path}${query}`);
-    if (markdown === null) {
+    if (markdown === null || isFolderListing(markdown)) {
       return {
         ok: false,
         error: {

@@ -16,7 +16,13 @@ import { checkDocumentPath } from "./document-path.ts";
 import type { GitHub } from "./github.ts";
 import { type Interpretation, interpretRepo, sortItems } from "./interpret.ts";
 import { createReadCache, type ReadCache } from "./read-cache.ts";
-import { type DocsRead, type DocumentFailure, readDocs, readDocument } from "./read-docs.ts";
+import {
+  type DocsRead,
+  type DocumentFailure,
+  readDocs,
+  readDocument,
+  withFormatProblems,
+} from "./read-docs.ts";
 import { type RepoData, readRepo, repoError } from "./read-repo.ts";
 import { type RepoEntry, readRepoList } from "./repo-list.ts";
 import type { Site } from "./site.ts";
@@ -209,10 +215,10 @@ export function createApp(options: AppOptions): Hono {
     const docsKey = `${entry.repo.toLowerCase()}|${hito ?? "-"}`;
     const docs = await docsCache.get(docsKey, () => readDocs(options.github, entry.repo, hito));
     if (!docs.outcome.ok) {
-      // A failure of GitHub is not kept: «Reintentar» asks again (only a reload is needed for what was read).
-      docsCache.dropFailure(docsKey);
+      // Like the read of the repo: the error is kept until 5 minutes pass or a reload (hito-1.md «Estados de una lectura»).
       return c.json(docs.outcome.error, 502);
     }
+    const { problems, ...documents } = docs.outcome.value;
     const base = `https://github.com/${entry.repo}`;
     const detail: ProjectDetail = {
       repo: entry.repo,
@@ -222,8 +228,8 @@ export function createApp(options: AppOptions): Hono {
       sessions: project.sessions,
       closed: project.closed,
       links: { issues: `${base}/issues`, pulls: `${base}/pulls` },
-      notices,
-      ...docs.outcome.value,
+      notices: withFormatProblems(notices, problems),
+      ...documents,
     };
     return c.json(detail);
   });
@@ -248,11 +254,7 @@ export function createApp(options: AppOptions): Hono {
       readDocument(options.github, entry.repo, ref),
     );
     if (!document.outcome.ok) {
-      // «No está» is an answer and is kept until a reload; a failure of GitHub is not kept, so «Reintentar»
-      // asks again.
-      if (document.outcome.error.status === 502) {
-        documentCache.dropFailure(documentKey);
-      }
+      // The failure and «no está» are kept like any read, until 5 minutes pass or a reload.
       return c.json(document.outcome.error.error, document.outcome.error.status);
     }
     return c.json(document.outcome.value);

@@ -1,11 +1,12 @@
-// The routes `/api/proyectos/REPO/documento` admits (diseno.md, «Contrato de la API»): a Markdown file of
+// The routes `/api/proyectos/REPO/documento` admits (diseno.md, «Contrato de la API»): a file of
 // `docs/director/` (read on the `director` branch), of `docs/decisiones/` or of `docs/specs/` (read on
 // the default branch). Anything else, also with `..`, absolute or percent-encoded, is not admitted: the
-// route is checked here, before it is part of any request to GitHub.
+// route is checked here, before it is part of any request to GitHub. Whether the route is a file or a
+// folder GitHub says: `readDocument` does not take a folder for a document.
 
 /** A route that passed the check, and the branch it is read from (`null`: the default branch). */
 export interface DocumentRef {
-  /** `docs/FOLDER/…/FILE.md`, as it was asked. */
+  /** `docs/FOLDER/…/FILE`, as it was asked. */
   path: string;
   branch: "director" | null;
 }
@@ -27,8 +28,7 @@ export function checkDocumentPath(value: unknown): DocumentRef | null {
     root === "docs" &&
     folder !== undefined &&
     FOLDERS.has(folder) &&
-    segments.every((segment) => SEGMENT.test(segment) && !segment.includes("..")) &&
-    value.endsWith(".md");
+    segments.every((segment) => SEGMENT.test(segment) && !segment.includes(".."));
   if (!valid) {
     return null;
   }
