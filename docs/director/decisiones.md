@@ -1,5 +1,16 @@
 # Decisiones
 
+## 2026-12-31 · Tres detalles del panel, decididos por Pedro
+- **Qué:** la columna de proyectos pone primero los que tienen algo pendiente para Pedro; la
+  pestaña Documentos abre primero el siguiente paso; la pestaña Especificación muestra el
+  objetivo, los criterios de salida y la validación funcional del hito en curso.
+- **Por qué:** decisiones de Pedro (hoja de comparación, D-03 a D-05).
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar el hito 1.
+- **Pendiente:** los dos primeros cambian lo escrito en `docs/specs/hito-1.md`; se escriben al
+  cerrar el bucle de V1, antes de aprobar.
+
 ## 2026-12-31 · Delegación: el director contesta el informe de V1
 - **Qué:** en lo que queda de la validación V1, el director contesta en nombre de Pedro las
   preguntas del informe, tras comprobar el dato en el código de Menairos 3.2.1 si depende de él y
