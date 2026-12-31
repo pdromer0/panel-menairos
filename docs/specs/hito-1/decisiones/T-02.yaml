@@ -1,0 +1,90 @@
+tarea: T-02
+decisiones:
+  - id: T-02-D1
+    decision: "La página usa React Router 8 en modo framework con ssr: false (web/react-router.config.ts, appDirectory web/src/app). vite build deja web/build/client con un index.html prerrenderizado de «Cargando…». El plugin de React Router se desactiva bajo Vitest (process.env.VITEST). No cambia ninguna dependencia ni ningún script de package.json."
+    motivo: "El ADR 0001 y diseno.md piden «modo SPA (ssr: false)». Sin tocar scripts ni dependencias, politica no retiene el PR y la plantilla (npm run build) sigue valiendo."
+    decidido_por: agente
+    alternativas: ["React Router declarativo (BrowserRouter) con el index.html de Vite", "Modo framework con salida en web/dist para reutilizar vite preview"]
+    por_que_no_escalo: "Es lo que dice el ADR; la alternativa declarativa sería apartarse de él, no seguirlo. Cambiar la salida es mover una carpeta."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D2
+    decision: "El servidor sirve web/build/client: un fichero que existe sale tal cual; /api/ y /assets/ desconocidos son 404 JSON ruta-no-encontrada; cualquier otro GET recibe index.html con 200 y Cache-Control: no-cache. La ruta se decodifica y debe quedar dentro de la carpeta (..%2f, %2e%2e, \\ y %00 dan 404). Sin construir, 500 error-interno que dice «ejecuta npm start». El Host y el método se comprueban antes, igual que en la API."
+    motivo: "La SPA resuelve sus rutas en el navegador (direcciones guardables), y una API o un asset que falta no puede devolver HTML. Las barreras de T-01 cubren también la página."
+    decidido_por: agente
+    alternativas: ["Servir index.html solo en / y en /proyecto/…", "Usar serveStatic del adaptador de Hono"]
+    por_que_no_escalo: "T-01 dejó el servido de la página a esta tarea (anexo «Para T-02»). Servir con una función propia de 60 líneas evita depender del manejo de rutas del adaptador."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D3
+    decision: "«Recargar» y «Reintentar» piden siempre /api/resumen?recargar=1; abrir la página pide /api/resumen. La tabla «Estados de la pantalla» dice «pide los datos» en Vacía y Con error y «sin caché» solo en Con datos; se toma como sin caché para quien pulsa."
+    motivo: "La cabecera dice que «Recargar» pide /api/resumen?recargar=1 y «Reintentar» hace lo mismo que «Recargar». Quien pulsa quiere datos nuevos; el servidor ya no guarda errores como lecturas buenas."
+    decidido_por: agente
+    alternativas: ["Vacía y Con error piden sin recargar=1"]
+    por_que_no_escalo: "Es la lectura que cumple la cabecera sin contradecir la tabla; el coste es una lectura sin caché tras un fallo."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D4
+    decision: "Las celdas de la tabla de estados son una función pura (panel-state.ts, transition) que devuelve el mismo objeto cuando la celda dice «Se ignora» y, si pide datos, un request con id nuevo. Quien la ejecuta (PanelProvider) hace el fetch, lo cancela al desmontar y envía el evento de vuelta. Vacía recuerda por qué (missing o empty) para explicar cómo crear la lista."
+    motivo: "Un test por celda sin navegador, y ninguna petición doble con los efectos duplicados de React en desarrollo."
+    decidido_por: agente
+    alternativas: ["useState con banderas sueltas", "Una librería de máquinas de estados"]
+    por_que_no_escalo: "Nada de la especificación depende de cómo se escriba por dentro; no añade dependencias."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D5
+    decision: "Con datos, T-02 enseña un titular con cuántos proyectos se han leído, la lista de proyectos como enlaces a /proyecto/DUEÑO/REPO/tareas y, aparte, una línea por repo con error (repo, código y detalle). El detalle de /proyecto/… tiene el nombre, las cinco pestañas como enlaces y una línea que dice que su contenido llega con otra tarea. «Lo que le toca», la escala, el filtro ?proyecto= y el contenido de las pestañas quedan para T-03 a T-05."
+    motivo: "Summary solo trae readAt, list y los repos con su error: no hay más datos que pintar, y los criterios de T-02 no piden el filtro ni las pestañas con contenido."
+    decidido_por: agente
+    alternativas: ["Pintar ya el filtro y la escala vacíos", "Dejar la lista de proyectos para T-04"]
+    por_que_no_escalo: "Se queda dentro de los criterios de T-02; T-03 y T-04 amplían estas mismas pantallas."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D6
+    decision: "«Leído de GitHub hace …» usa la lectura más antigua (Summary.readAt): «hace unos segundos» por debajo de un minuto (también un instante futuro), «hace N min» hasta 59, «hace N h» hasta 23 y «hace N d». Se recalcula cada 30 s y al llegar datos. La hora exacta, DD/MM/AAAA HH:MM:SS en hora local, va en el title del texto. Sin readAt (sin repos) no se enseña."
+    motivo: "La especificación fija el texto y la hora exacta al pasar por encima, no los tramos. Un title funciona con el ratón, que es lo que pide la especificación."
+    decidido_por: agente
+    alternativas: ["Intl.RelativeTimeFormat", "Mostrar la hora exacta también para el teclado"]
+    por_que_no_escalo: "Es formato de presentación; el teclado y los lectores de pantalla leen el «hace …» y el atributo datetime de <time>."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D7
+    decision: "La página no se fía de /api/resumen por venir de su servidor: comprueba la forma de Summary (fechas legibles, estados de la lista, códigos de error de un repo) antes de usarla; si no la tiene, es «Falla la carga» con un texto para Pedro. Un error HTTP usa el detalle del cuerpo {error, detalle} si lo tiene, y si no, «El servidor del panel respondió NNN»."
+    motivo: "diseno.md y la lista de revisión piden validar lo que llega de fuera; un servidor viejo en el puerto o un proxy puede contestar otra cosa."
+    decidido_por: agente
+    alternativas: ["Confiar en el tipo Summary sin comprobar"]
+    por_que_no_escalo: "Más estricto que la especificación, no menos; si el contrato cambia, el aviso lo dice."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D8
+    decision: "Playwright arranca «npm run build && node web/src/server/main.ts» con PANEL_PUERTO=4173, PANEL_RESPUESTAS=web/respuestas y HOME=un directorio temporal del sistema con ~/.config/panel-menairos/repos (ejemplo/tienda, ejemplo/recetas y ejemplo/borrado). Ya no se usa vite preview. El bypass del proxy del navegador no cambia. Un test de Vitest (e2e-config.test.ts) comprueba esto sin navegador."
+    motivo: "«Las pruebas de Playwright arrancan el servidor con PANEL_RESPUESTAS y nunca llaman a GitHub»; la lista nunca se lee de dentro del repo (anexo de T-01)."
+    decidido_por: agente
+    alternativas: ["Un HOME dentro de .cache/ del repo", "Sembrar la lista desde cada test"]
+    por_que_no_escalo: "No toca scripts de package.json ni la barrera del proxy; es configuración de la propia prueba."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D9
+    decision: "Una ruta desconocida y una pestaña que no existe redirigen a / con un clientLoader de su ruta, no desde dentro de la pantalla. Así la redirección ocurre en Cargando, Vacía y Con error, y no solo cuando hay datos. El servidor devuelve index.html con 200 para ellas, sin 404."
+    motivo: "«Una ruta que no existe lleva a /» no distingue estados de la pantalla; con la redirección dentro del Outlet, una dirección mala en Con error no llevaría a ningún sitio."
+    decidido_por: agente
+    alternativas: ["<Navigate> dentro del componente de la ruta", "404 del servidor para direcciones desconocidas"]
+    por_que_no_escalo: "Es la lectura literal de la especificación."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D10
+    decision: "El CSS parte de la maqueta A sin su selector de tema (data-theme) ni overflow-x: clip, con color-scheme: light dark y light-dark(). El naranja de texto en claro pasa de #c23c00 a #b73700 (4,43:1 → 4,90:1 sobre #e9eaec; el mínimo es 4,5:1) y el anillo de foco usa ese mismo naranja de texto (el #ff4f00 da 2,7:1 en claro). Las tabulaciones de cada pestaña envuelven en vez de desplazarse, para no desbordar a 400 px."
+    motivo: "diseno.md pide contraste legible, foco visible y sin selector de tema; un test calcula el contraste de las variables del CSS."
+    decidido_por: agente
+    alternativas: ["Dejar #c23c00 de la maqueta", "Anillo de foco en #ff4f00"]
+    por_que_no_escalo: "El acento #ff4f00 y los fondos son los de diseno.md; solo cambia el tono del texto naranja en claro por debajo del mínimo de contraste."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D11
+    decision: "Se borran la página de ejemplo (web/index.html, web/src/main.ts, web/src/saludo.*) y su prueba de humo (web/e2e/humo.spec.ts). Se ignoran en git web/build/ y web/.react-router/. Los cinco flujos de Playwright son: cabecera y direcciones, los dos temas con Geist, teclado y 44 px, movimiento reducido y 400 px."
+    motivo: "AGENTS.md limita los tests de navegador a cinco flujos de humo; lo demás se prueba sin navegador. Lo construido no se versiona."
+    decidido_por: agente
+    alternativas: ["Dejar la prueba de ejemplo como sexto flujo"]
+    por_que_no_escalo: "Código de ejemplo que T-02 sustituye por el real."
+    impacto: bajo
+    reversibilidad: reversible
