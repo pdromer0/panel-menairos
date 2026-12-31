@@ -1,5 +1,13 @@
 # Decisiones
 
+## 2026-12-31 · Avisos al móvil, solo lo de Pedro
+- **Qué:** al móvil solo lo que Pedro tiene que aprobar o decidir, y las paradas; lo demás, en el
+  resumen del día. El director sigue solo con el hito 1.
+- **Por qué:** lo pide Pedro.
+- **Quién:** Pedro
+- **Peso:** menor
+- **Se puede cambiar hasta:** cuando quiera Pedro.
+
 ## 2026-12-31 · El panel lee todas las páginas de cada lista de GitHub
 - **Qué:** en `hito-1.md`, «Formatos de Menairos 3.2.1» (la leen T-03 y T-04), todas las páginas
   de cada lista con `per_page=100`, solo con `GET`, y un test de más de 100 elementos en T-03 y
