@@ -9,7 +9,7 @@
 - **Tiempo de Pedro:** 930 min (medido: cota superior)
 - **Vueltas:** 3
 - **Pasadas:** 1
-- **Hallazgos:** 36 (detalle 1, refuerza 8, contradiccion-interna 5, jurisprudencia 1, mejora 5, alcance-coste-autonomia 4, opciones 4, duda 3, no-converge 5)
+- **Hallazgos:** 38 (detalle 1, refuerza 8, contradiccion-interna 5, jurisprudencia 1, mejora 7, alcance-coste-autonomia 4, opciones 4, duda 3, no-converge 5)
 - **Hallazgos que le llegaron a Pedro:** 16
 - **Revocado por Pedro:** 0 de 16 (0 %)
 - **Preguntas que escaló la CLI:** 4 (4 con la propuesta del solucionador)
@@ -473,3 +473,21 @@ Ninguno.
   **Depende de:** ninguno
   **Decidido por:** sin-decidir
   **Estado:** sin-resolver
+- **V1-R-37** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo caso de pausa ilegible exige que no aparezca la parada de una tarea pendiente, pero solo exige que la tarea en curso cumpla las demás condiciones. La prueba podría pasar aunque la pendiente se descarte por otro motivo.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-03, criterio 1, cambiaría «que no sale la parada de una tarea pendiente» por «que no sale la parada de una tarea pendiente que cumple las demás condiciones». El resto del criterio queda igual, y T-03 sigue con 8 criterios. Las condiciones ya están en la fila «Parada» de docs/diseno.md: paso `lista`, nada en curso ni en revisión y sin ejecuciones vivas desde hace 10 minutos o más. Es una de las 2 mejoras de esta vuelta.
+  **Apoyo:** Regla de contenido 3: cuesta media frase y evita que la prueba pase porque la parada se descarta por otro motivo. La decisión de Pedro V1-R-17 (hito-1.md, Decisiones de Pedro) fija qué se comprueba, y la fila «Parada» de docs/diseno.md, «Intérprete de Menairos 3.2.1», da las condiciones.
+  **Depende de:** ninguno
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
+- **V1-R-38** · `docs/specs/hito-1.tareas.yaml` § T-01
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo ejemplo de seguimiento cerrado no exige que convivan en la tabla filas del hito N y de su corrección. Con solo filas de la corrección, leer la tabla entera daría el mismo resultado que seleccionar las filas por milestone.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-01, criterio 7, cambiaría «el hito N ya cerrado y su issue de seguimiento cerrado» por «el hito N ya cerrado y su issue de seguimiento cerrado, con filas del hito N y de la corrección, cada una con su issue en su milestone». En docs/specs/hito-1.md, «Servidor y lectura de GitHub», párrafo «Respuestas grabadas», añadiría lo mismo detrás de «y su issue de seguimiento cerrado»: «, con filas del hito N y de la corrección, cada una con su issue en su milestone». Así el criterio y la sección dicen lo mismo, y T-01 sigue con 8 criterios. Es una de las 2 mejoras de esta vuelta.
+  **Apoyo:** Regla de contenido 3: cuesta una frase y evita que pase una lectura que no separa las filas por milestone. Desarrolla la decisión de Pedro V1-R-28 («las respuestas grabadas incluyen ese caso») y la regla de hito-1.md, «Formatos de Menairos 3.2.1»: lo que separa una tarea de la corrección es el milestone de su issue.
+  **Depende de:** ninguno
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
