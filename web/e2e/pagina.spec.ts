@@ -60,6 +60,36 @@ test("la cabecera, «Recargar», un repo con error y las direcciones", async ({ 
   await page.goBack();
   await expect(page).toHaveURL(`${ORIGIN}/proyecto/ejemplo/tienda/tareas`);
 
+  // Elegir un proyecto enseña el suyo: sus tareas, las que dice el servidor, una fila por cada una.
+  const answer = async (repo: string) =>
+    page.evaluate(
+      async (name) =>
+        (await (await fetch(`/api/proyectos/${name}`)).json()) as {
+          tasks: { id: string }[];
+          closed: { version: string }[];
+        },
+      repo,
+    );
+  const tienda = await answer("ejemplo/tienda");
+  expect(tienda.tasks.length).toBeGreaterThan(0);
+  await expect(page.getByRole("heading", { level: 2, name: "ejemplo/tienda" })).toBeVisible();
+  await expect(page.getByRole("table").getByRole("row")).toHaveCount(tienda.tasks.length + 1);
+  await page.getByRole("link", { name: "ejemplo/recetas" }).click();
+  await expect(page).toHaveURL(`${ORIGIN}/proyecto/ejemplo/recetas/tareas`);
+  await expect(page.getByRole("heading", { level: 2, name: "ejemplo/recetas" })).toBeVisible();
+
+  // Abrir esa dirección de golpe enseña lo mismo; y los hitos cerrados, uno por release que cierra.
+  await openPanel(page, "/proyecto/ejemplo/tienda/tareas");
+  await expect(page.getByRole("heading", { level: 2, name: "ejemplo/tienda" })).toBeVisible();
+  await expect(page.getByRole("table").getByRole("row")).toHaveCount(tienda.tasks.length + 1);
+  await expect(page.getByRole("link", { name: "ejemplo/tienda", current: "page" })).toBeVisible();
+  await openPanel(page, "/proyecto/ejemplo/tienda/cerrados");
+  if (tienda.closed.length === 0) {
+    await expect(page.getByText("Aún no hay hitos cerrados")).toBeVisible();
+  } else {
+    await expect(page.locator(".cerr .version")).toHaveText(tienda.closed.map((c) => c.version));
+  }
+
   // Abrir una dirección directamente la sirve el servidor (la página), y lo desconocido lleva a /.
   await openPanel(page, "/proyecto/ejemplo/recetas/decisiones");
   await expect(page.getByRole("heading", { level: 2, name: "ejemplo/recetas" })).toBeVisible();
@@ -219,7 +249,12 @@ test("se usa con el teclado, con foco visible y objetivos de 44 px", async ({ pa
 
 test("a 400 px de ancho no hay desbordamiento horizontal", async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 800 });
-  for (const path of ["/", "/proyecto/ejemplo/tienda/especificacion"]) {
+  for (const path of [
+    "/",
+    "/proyecto/ejemplo/tienda/tareas",
+    "/proyecto/ejemplo/tienda/cerrados",
+    "/proyecto/ejemplo/tienda/especificacion",
+  ]) {
     for (const colorScheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme });
       await openPanel(page, path);
