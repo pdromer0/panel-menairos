@@ -1,0 +1,92 @@
+// The HTTP app of the local server (diseno.md, «Servidor local» and «Contrato de la API»): only
+// requests whose `Host` is the panel itself, only GET, and the JSON API.
+import { Hono } from "hono";
+import type { ApiError, ErrorCode, RepoError, RepoStatus, Summary } from "../shared/api.ts";
+import type { GitHub } from "./github.ts";
+import { createReadCache, type ReadCache } from "./read-cache.ts";
+import { type RepoData, readRepo, repoError } from "./read-repo.ts";
+import { readRepoList } from "./repo-list.ts";
+
+export interface AppOptions {
+  /** The port the server listens on: the only one admitted in `Host`. */
+  port: number;
+  github: GitHub;
+  /** The repo list file, read on every read. */
+  repoListPath: string;
+  /** The clock, in milliseconds; only tests replace it. */
+  now?: () => number;
+}
+
+function apiError(error: ErrorCode, detalle: string): ApiError {
+  return { error, detalle };
+}
+
+export function createApp(options: AppOptions): Hono {
+  const now = options.now ?? Date.now;
+  const cache: ReadCache<RepoData, RepoError> = createReadCache({ now });
+  const allowedHosts = new Set([`127.0.0.1:${options.port}`, `localhost:${options.port}`]);
+  const app = new Hono();
+
+  // `Host` as the browser sent it: the URL the adapter builds from it may drop the port.
+  app.use("*", async (c, next) => {
+    const host = c.req.header("host")?.toLowerCase();
+    if (host === undefined || !allowedHosts.has(host)) {
+      return c.json(
+        apiError("host-no-permitido", "El panel solo responde en 127.0.0.1 y localhost."),
+        403,
+      );
+    }
+    if (c.req.method !== "GET") {
+      c.header("Allow", "GET");
+      return c.json(apiError("metodo-no-permitido", "El panel solo admite GET."), 405);
+    }
+    await next();
+  });
+
+  app.get("/api/resumen", async (c) => {
+    const list = await readRepoList(options.repoListPath);
+    if (list.state === "unreadable") {
+      return c.json(apiError("lista-no-legible", list.detail), 500);
+    }
+    if (list.state !== "ok") {
+      const summary: Summary = { readAt: null, list: list.state, repos: [] };
+      return c.json(summary);
+    }
+    const reload = c.req.query("recargar") === "1";
+    // In parallel: the failure of one repo does not stop the others.
+    const repos = await Promise.all(
+      list.repos.map(async ({ repo }): Promise<RepoStatus> => {
+        try {
+          const settled = await cache.get(
+            repo.toLowerCase(),
+            () => readRepo(options.github, repo),
+            reload,
+          );
+          return {
+            repo,
+            readAt: new Date(settled.at).toISOString(),
+            error: settled.outcome.ok ? null : settled.outcome.error,
+          };
+        } catch (error) {
+          const detail = error instanceof Error ? error.message : String(error);
+          return {
+            repo,
+            readAt: new Date(now()).toISOString(),
+            error: repoError({ kind: "no-response", detail }, repo, true),
+          };
+        }
+      }),
+    );
+    const oldest = repos.map((status) => status.readAt).sort()[0] ?? null;
+    const summary: Summary = { readAt: oldest, list: "ok", repos };
+    return c.json(summary);
+  });
+
+  app.notFound((c) => c.json(apiError("ruta-no-encontrada", "Esa ruta no existe."), 404));
+
+  app.onError((_error, c) =>
+    c.json(apiError("error-interno", "El panel ha fallado al responder."), 500),
+  );
+
+  return app;
+}

@@ -14,7 +14,8 @@ export type ErrorCode =
   | "documento-no-encontrado"
   | "host-no-permitido"
   | "metodo-no-permitido"
-  | "ruta-no-encontrada";
+  | "ruta-no-encontrada"
+  | "error-interno";
 
 /** Every error response, and the error of a repo that could not be read. */
 export interface ApiError {

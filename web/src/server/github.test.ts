@@ -1,6 +1,7 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   createGitHub,
@@ -21,6 +22,28 @@ const ok = {
   stdout: '{"full_name":"ejemplo/tienda"}',
   stderr: "",
 } as const;
+
+describe("una sola pieza llama a GitHub", () => {
+  it("ningún otro módulo de web/src ejecuta procesos ni nombra la API de GitHub", async () => {
+    const source = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+    const files = (await readdir(source, { recursive: true }))
+      .filter((file) => /\.(ts|tsx|js|jsx|mjs|cjs)$/.test(file) && !/\.(test|spec)\./.test(file))
+      .map((file) => path.join(source, file));
+    // Computed from the folder, not from a fixed list: other tasks add modules.
+    expect(files).toContain(path.join(source, "server", "github.ts"));
+    const offenders: string[] = [];
+    for (const file of files) {
+      if (file === path.join(source, "server", "github.ts")) {
+        continue;
+      }
+      const text = await readFile(file, "utf8");
+      if (/child_process|api\.github\.com|\bspawn\(|\bexecFile\(/.test(text)) {
+        offenders.push(path.relative(source, file));
+      }
+    }
+    expect(offenders).toEqual([]);
+  });
+});
 
 describe("la pieza de GitHub solo lee", () => {
   const otherMethods = ["POST", "PUT", "PATCH", "DELETE", "HEAD", "OPTIONS", "get", "", " GET"];
