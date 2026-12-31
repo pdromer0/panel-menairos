@@ -9,9 +9,9 @@
 - **Tiempo de Pedro:** 930 min (medido: cota superior)
 - **Vueltas:** 3
 - **Pasadas:** 1
-- **Hallazgos:** 36 (detalle 1, refuerza 9, contradiccion-interna 5, jurisprudencia 1, mejora 4, alcance-coste-autonomia 4, opciones 4, duda 3, no-converge 5)
+- **Hallazgos:** 36 (detalle 1, refuerza 8, contradiccion-interna 5, jurisprudencia 1, mejora 5, alcance-coste-autonomia 4, opciones 4, duda 3, no-converge 5)
 - **Hallazgos que le llegaron a Pedro:** 16
-- **Revocado por Pedro:** 0 de 15 (0 %)
+- **Revocado por Pedro:** 0 de 16 (0 %)
 - **Preguntas que escaló la CLI:** 4 (4 con la propuesta del solucionador)
 
 ## De Pedro
@@ -212,6 +212,17 @@ Ninguno.
   **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, criterio 7, se añade al final: "; en las celdas que descartan una respuesta, el test hace llegar después la respuesta descartada y comprueba que no cambia lo que se ve (con el proyecto quitado, el documento sigue ausente)". T-05 sigue con 8 criterios. Es la única mejora de esta vuelta (1 de 5).
   **Apoyo:** Regla 3 (una frase que evita un fallo probable) y hito-1.md «Estados de un documento».
   **Depende de:** V1-R-10
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
+- **V1-R-34** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo caso de pausa ilegible distingue las paradas de tareas pendientes de las de tareas en curso. El criterio de un caso negativo por tipo permite comprobar «Parada» sin verificar esa distinción.
+  **Cambio:** Añadido en docs/specs/hito-1.tareas.yaml, T-03, criterio 1, detrás de «con un caso en que no debe aparecer»: "y, para «Parada», un caso con la pausa ilegible que comprueba el aviso «No se pudo leer la pausa», que no sale la parada de una tarea pendiente y que sí sale la de una tarea en curso que cumple las demás condiciones". T-03 sigue con 8 criterios.
+  **Apoyo:** Decisión de Pedro V1-R-17 (docs/specs/hito-1.md, Decisiones de Pedro) y fila «Parada» de docs/diseno.md, «Intérprete de Menairos 3.2.1»; regla de contenido 3 (una frase, sin criterio nuevo).
+  **Depende de:** V1-R-31
   **Decidido por:** solucionador
   **Revisión completa:** no
   **Mirar:** sin revisión completa
@@ -426,15 +437,6 @@ Ninguno.
 
 ## Sin resolver
 
-- **V1-R-34** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** refuerza
-  **Bloqueante:** no
-  **Qué pasa:** El nuevo caso de pausa ilegible distingue las paradas de tareas pendientes de las de tareas en curso. El criterio de un caso negativo por tipo permite comprobar «Parada» sin verificar esa distinción.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-03, criterio 1, detrás de «con un caso en que no debe aparecer» añadiría: "y, para «Parada», un caso con la pausa ilegible que comprueba el aviso «No se pudo leer la pausa», que no sale la parada de una tarea pendiente y que sí sale la de una tarea en curso que cumple las demás condiciones". No se añaden criterios: T-03 sigue con 8.
-  **Apoyo:** Decisión de Pedro V1-R-17 (sin paradas de tareas pendientes y lo demás del proyecto igual). docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», viñeta «Pausa».
-  **Depende de:** V1-R-31
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
 - **V1-R-26** · `docs/diseno.md` § Contrato de la API
   **Clase:** no-converge
   **Bloqueante:** B1

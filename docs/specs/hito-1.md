@@ -43,7 +43,7 @@ pedido. Si falta el fichero de una ruta, es como `github-no-responde`. El reposi
 juego de respuestas grabadas, inventadas, con la forma de Menairos 3.2.1 (sección siguiente), que
 cubre cada tipo de «lo que le toca a Pedro», un proyecto sin hito en curso, uno sin rama
 `director`, uno con un formato que no se reconoce, uno con una corrección `Hito N.1 — Corrección`
-con tareas pendientes y el hito N ya cerrado, y un ADR.
+con tareas pendientes, el hito N ya cerrado y su issue de seguimiento cerrado, y un ADR.
 
 ### Estados de una lectura
 
@@ -72,14 +72,18 @@ ignora.
   que lo que separa una tarea de la corrección de una del hito es el milestone de su issue. Sus
   tareas están en `docs/specs/hito-N/correccion.tareas.yaml`. No tiene PR de cierre propio: se
   publica después de fusionar el del hito N, así que puede haber tareas de corrección pendientes con
-  el hito N ya cerrado, y el panel las enseña. Por ejemplo, con el hito 3 cerrado (tareas T-01 a
-  T-06):
+  el hito N ya cerrado, y el panel las enseña. No tiene issue de seguimiento propio: sus filas
+  están en el issue de seguimiento del hito N, que se cierra al fusionar el PR de cierre del hito N
+  y Menairos sigue usando cerrado para las tareas de la corrección; el panel lo lee también
+  cerrado. De sus filas, son de la corrección las de las tareas cuyo issue está en el milestone de
+  la corrección. Por ejemplo, con el hito 3 cerrado (tareas T-01 a T-06):
 
   ```text
-  Milestone: Hito 3.1 — Corrección   (abierto, publicado)
-  Issue:     T-07 · Ordenar la lista por fecha
-             <!-- menairos:tarea=T-07 hito=3 huella=… -->
-  Tareas:    docs/specs/hito-3/correccion.tareas.yaml
+  Milestone:   Hito 3.1 — Corrección   (abierto, publicado)
+  Issue:       T-07 · Ordenar la lista por fecha
+               <!-- menairos:tarea=T-07 hito=3 huella=… -->
+  Tareas:      docs/specs/hito-3/correccion.tareas.yaml
+  Seguimiento: el issue de seguimiento del hito 3 (cerrado), con la fila de T-07
   ```
 
 - **Marca de un comentario o cuerpo de la App** (primera línea, entera):
@@ -88,7 +92,8 @@ ignora.
   `seguimiento`, `aviso`, `lanzamiento`, `recordatorio`.
 - **Issue de seguimiento:** se reconoce por la marca con `tipo=seguimiento`, `tarea=cierre` y
   `papel=seguimiento` en la primera línea del cuerpo, nunca por el título
-  (`Seguimiento del hito N`). Debajo, `### Seguimiento del hito N` y la tabla:
+  (`Seguimiento del hito N`), y se lee tanto abierto como cerrado. Debajo,
+  `### Seguimiento del hito N` y la tabla:
 
   ```text
   | Tarea | Estado | Paso | Sesiones | Tiempo |
@@ -155,8 +160,8 @@ Los siete tipos, cuándo aparecen, desde cuándo esperan y su orden están en `.
   el sitio de lo que lleva esperando, con su referencia; lo de menos de 10 minutos va al principio
   y lo de más de 3 días, al final. Pulsar una marca lleva a su elemento de la lista.
 - **Lista:** de lo que más espera a lo que menos; cada elemento con su tipo, qué hacer, proyecto,
-  referencia con enlace, tiempo esperando, orden, botón «Copiar» (que pasa a «Copiada» un momento)
-  y nota. Sin orden, la nota dice por qué.
+  referencia con enlace, tiempo esperando, orden y botón «Copiar» (si hay orden; pasa a «Copiada»
+  un momento) y nota. Sin orden no hay botón, y la nota dice por qué.
 - **Tiempo esperando:** en minutos por debajo de una hora, en horas por debajo de un día y en días
   desde ahí («40 min», «5 h», «2 d»).
 
@@ -172,7 +177,7 @@ ellos (fuera de la lista o sin nada pendiente) no se puede filtrar.
 
 ### Estados del botón «Copiar»
 
-Cada elemento de la lista tiene su botón, con su propio estado.
+Cada elemento con orden tiene su botón, con su propio estado; sin orden no hay botón y la nota dice por qué.
 
 | Estado | Se pulsa y se copia | Pasa el momento | Se pulsa y falla el portapapeles |
 | --- | --- | --- | --- |
@@ -187,9 +192,10 @@ tocan a Pedro; a la derecha, el detalle del elegido (el primero, si no se ha ele
 nombre, hito, tareas hechas de las totales, sesiones gastadas frente al límite (si el director
 tiene `seguimiento.json`) y enlaces a sus issues y PRs.
 
-- **Tareas:** las filas del issue de seguimiento del hito en curso, con su título, estado, paso,
-  sesiones, tiempo y enlaces a su issue y a su PR (si lo hay). «esperando a Pedro» va en el color
-  de acento.
+- **Tareas:** las filas del issue de seguimiento del hito en curso (en una corrección, las suyas
+  del issue de seguimiento del hito N; ver «Formatos de Menairos 3.2.1»), con su título, estado,
+  paso, sesiones, tiempo y enlaces a su issue y a su PR (si lo hay). «esperando a Pedro» va en el
+  color de acento.
 - **Hitos cerrados:** de las releases `vX.Y.Z` de cierre, de la más reciente a la más antigua:
   versión, número y título del hito, fecha y enlace. Sin ninguna, «Aún no hay hitos cerrados».
 - **Sin hito en curso:** el detalle lo dice y muestra los hitos cerrados.
