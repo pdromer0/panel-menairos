@@ -57,6 +57,15 @@ describe("la marca de un comentario o del cuerpo de la App", () => {
     expect(readCommentMark(`hola\n${mark}`)).toEqual({ kind: "none" });
   });
 
+  it("otra marca de Menairos en la primera línea (la de tarea, la de hito) no es una marca de comentario mala", () => {
+    expect(readCommentMark("<!-- menairos:tarea=T-03 hito=1 huella=0123456789abcdef -->")).toEqual({
+      kind: "none",
+    });
+    expect(readCommentMark("<!-- menairos:publicado hito=1 huella=0123456789abcdef -->")).toEqual({
+      kind: "none",
+    });
+  });
+
   it.each([
     ["un tipo que no existe", mark.replace("tipo=sesion", "tipo=otra")],
     ["sin huella", mark.replace(" huella=0202020202020202", "")],

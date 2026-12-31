@@ -14,6 +14,11 @@ export interface PagesOptions {
   extract?: (data: unknown) => unknown[] | null;
   /** Called with everything read so far; `true` ends the read (events: the label was found). */
   enough?: (items: unknown[]) => boolean;
+  /**
+   * What to do when the guard is reached: fail (the default, so a list is never shown half read) or
+   * give what was read. Only for a read that looks for something and can live without it (events).
+   */
+  atLimit?: "fail" | "stop";
 }
 
 function wholeList(data: unknown): unknown[] | null {
@@ -44,6 +49,9 @@ export async function readPages(
     if (elements.length < PAGE_SIZE || options.enough?.(items) === true) {
       return { ok: true, data: items };
     }
+  }
+  if (options.atLimit === "stop") {
+    return { ok: true, data: items };
   }
   return {
     ok: false,

@@ -790,6 +790,15 @@ describe("formato de Menairos que no se reconoce", () => {
     expect(ofType(items, "otro")).toEqual([]);
   });
 
+  it("un issue de la App cuyo cuerpo es solo la marca de tarea se lee: no es una marca de comentario mala", async () => {
+    const { items, notices } = await read("ejemplo/tienda", (data) => {
+      const issue = must(data.issues.find((item) => item.number === 23));
+      issue.body = must(issue.body.trimEnd().split("\n").at(-1));
+    });
+    expect(notices).toEqual([]);
+    expect(ofType(items, "escalado").map((item) => item.reference)).toEqual(["T-03 · #23"]);
+  });
+
   it("un issue de la App con la marca mal puesta no genera elementos, aunque lleve necesita-pedro", async () => {
     const { items, notices } = await read("ejemplo/tienda", (data) => {
       const issue = must(data.issues.find((item) => item.number === 23));

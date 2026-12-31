@@ -102,6 +102,16 @@ describe("readPages", () => {
     });
   });
 
+  it("con `atLimit: stop`, una lista que no acaba nunca da lo leído en vez de fallar", async () => {
+    const github: GitHub = {
+      getJson: vi.fn(async () => ({ ok: true, data: full(1) }) as const),
+      getText: vi.fn(),
+    };
+    const result = await readPages(github, "repos/a/b/x?per_page=100", { atLimit: "stop" });
+    expect(result.ok).toBe(true);
+    expect(result.ok ? result.data : []).toHaveLength(100 * 100);
+  });
+
   it("`enough` termina antes de la última página", async () => {
     const { github, asked } = stub({
       "repos/a/b/x?per_page=100": full(1),
@@ -344,6 +354,28 @@ describe("una lista de más de 100 elementos en dos páginas", () => {
     await record(`${base}/pulls?state=all&per_page=100&page=2`, {}, "503.json");
     const { repos } = await summary();
     expect(repos[0]?.error?.detalle).toMatch(/HTTP 503/);
+  });
+
+  it("si la etiqueta no sale en 100 páginas de eventos, el repo se lee igual y el evento queda sin hora", async () => {
+    await recordRepo();
+    const inner = createGitHub({ recordings: path.join(folder, "respuestas") });
+    const unrelated = Array.from({ length: 100 }, (_, index) => ({
+      event: "labeled",
+      label: { name: "otra" },
+      issue: { number: 9000 + index },
+      created_at: "2026-12-01T00:00:00Z",
+    }));
+    const github: GitHub = {
+      getJson: async (method, route) =>
+        route.includes("/issues/events?")
+          ? ({ ok: true, data: unrelated } as const)
+          : inner.getJson(method, route),
+      getText: inner.getText,
+    };
+    const outcome = await readRepo(github, "ejemplo/paginas");
+    expect(outcome.ok).toBe(true);
+    const events = outcome.ok ? outcome.value.events : [];
+    expect(events.some((event) => event.label === "necesita-pedro")).toBe(false);
   });
 
   it("las ejecuciones solo se leen en su primera página", async () => {

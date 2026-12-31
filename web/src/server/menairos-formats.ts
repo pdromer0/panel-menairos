@@ -66,7 +66,9 @@ export interface CommentMark {
 /** The mark of a comment or of the body of an issue of the App: its first line, whole. */
 export function readCommentMark(body: string): MarkResult<CommentMark> {
   const first = (lines(body)[0] ?? "").trimEnd();
-  if (!first.startsWith("<!-- menairos:")) {
+  // Only a first line that claims to be a comment mark can be a bad one: another mark of Menairos (the
+  // task's) is not read here, and `readTaskMark` looks at it.
+  if (!first.startsWith("<!-- menairos:comentario")) {
     return { kind: "none" };
   }
   const match = COMMENT_MARK.exec(first);

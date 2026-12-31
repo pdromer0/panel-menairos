@@ -102,7 +102,11 @@ async function readPause(github: GitHub, base: string): Promise<Pause> {
   throw new ReadFailure(result.failure);
 }
 
-/** When each wanted issue got its `necesita-pedro`: pages are read until every one is found. */
+/**
+ * When each wanted issue got its `necesita-pedro`: pages are read until every one is found. If the
+ * history is so long that the guard is reached first, what was found is enough: the issue that is still
+ * missing shows «desde aproximado» instead of the whole repo failing.
+ */
 async function readEvents(
   github: GitHub,
   base: string,
@@ -117,7 +121,10 @@ async function readEvents(
     return [...wanted].every((number) => seen.has(number));
   };
   const items = unwrap(
-    await readPages(github, `${base}/issues/events?per_page=100`, { enough: found }),
+    await readPages(github, `${base}/issues/events?per_page=100`, {
+      enough: found,
+      atLimit: "stop",
+    }),
   );
   return list(items, normalize.labelEvent);
 }
