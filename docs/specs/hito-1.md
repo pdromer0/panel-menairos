@@ -11,14 +11,21 @@ tareas, documentos del director, extracto de la especificación, decisiones e hi
 
 Lo que ve el usuario está en `../producto.md` (CU-01 a CU-10); el servidor, el intérprete, el
 contrato de la API y el aspecto, en `../diseno.md`. La referencia visual de todas las tareas es
-`../maquetas/propuesta-a.html` (la B no se usa).
+`../maquetas/propuesta-a.html` (la B no se usa). Sus fuentes, Geist y Geist Mono, salen de
+Fontsource, no de Google Fonts como en la maqueta.
 
 Comunes a todas las tareas:
 
 - **Nunca se llama a GitHub en los tests ni en CI.** Todo se prueba con respuestas grabadas
   (`PANEL_RESPUESTAS`, ver «Servidor y lectura de GitHub»).
 - **Ninguna tarea añade dependencias:** las de la página y el servidor entran con el entorno
-  (`../diseno.md`, «Stack»).
+  (`../diseno.md`, «Stack»). Ya están instaladas: `react`, `react-dom`, `react-router` y
+  `@react-router/node` (página); `hono` y `@hono/node-server` (servidor); `markdown-it`
+  (Markdown); `@fontsource/geist` y `@fontsource/geist-mono` (fuentes); y, para construir y
+  probar, `@react-router/dev`, `@types/react`, `@types/react-dom`, `@testing-library/react`,
+  `@testing-library/dom`, `@testing-library/user-event` y `jsdom`, además de las de la plantilla
+  (TypeScript, Vite, Vitest, Playwright y Biome). Si una tarea necesita otra librería, escala;
+  no la añade.
 - **Datos de ejemplo inventados** (repos `ejemplo/…`), como en la maqueta: nada de Pedro.
 
 ## Servidor y lectura de GitHub
