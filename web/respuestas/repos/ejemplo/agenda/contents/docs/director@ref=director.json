@@ -1,0 +1,16 @@
+[
+  {
+    "name": "acuerdo.md",
+    "path": "docs/director/acuerdo.md",
+    "type": "file",
+    "size": 120,
+    "html_url": "https://github.com/ejemplo/agenda/blob/director/docs/director/acuerdo.md"
+  },
+  {
+    "name": "siguiente.md",
+    "path": "docs/director/siguiente.md",
+    "type": "file",
+    "size": 110,
+    "html_url": "https://github.com/ejemplo/agenda/blob/director/docs/director/siguiente.md"
+  }
+]

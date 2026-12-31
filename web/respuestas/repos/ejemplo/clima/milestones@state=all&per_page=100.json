@@ -1,0 +1,24 @@
+[
+  {
+    "number": 1,
+    "title": "Hito 1 — Pronóstico",
+    "state": "closed",
+    "description": "Pronóstico de cinco días.\n\n<!-- menairos:publicado hito=1 huella=5e6f708192a3b4c5 -->",
+    "html_url": "https://github.com/ejemplo/clima/milestone/1",
+    "open_issues": 0,
+    "closed_issues": 4,
+    "created_at": "2026-12-10T09:00:00Z",
+    "closed_at": "2026-12-20T18:00:00Z"
+  },
+  {
+    "number": 2,
+    "title": "Hito 1.1 — Corrección",
+    "state": "open",
+    "description": "Corrección del hito 1.\n\n<!-- menairos:publicado hito=1 huella=6f708192a3b4c5d6 -->",
+    "html_url": "https://github.com/ejemplo/clima/milestone/2",
+    "open_issues": 2,
+    "closed_issues": 0,
+    "created_at": "2026-12-21T09:00:00Z",
+    "closed_at": null
+  }
+]

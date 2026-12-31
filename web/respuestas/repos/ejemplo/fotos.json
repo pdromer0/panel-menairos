@@ -1,0 +1,9 @@
+{
+  "id": 9100007,
+  "name": "fotos",
+  "full_name": "ejemplo/fotos",
+  "private": false,
+  "owner": { "login": "ejemplo", "type": "Organization" },
+  "html_url": "https://github.com/ejemplo/fotos",
+  "default_branch": "main"
+}

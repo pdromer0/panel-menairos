@@ -1,0 +1,23 @@
+[
+  {
+    "name": "0001-node-y-postgres.md",
+    "path": "docs/decisiones/0001-node-y-postgres.md",
+    "type": "file",
+    "size": 420,
+    "html_url": "https://github.com/ejemplo/tienda/blob/main/docs/decisiones/0001-node-y-postgres.md"
+  },
+  {
+    "name": "0002-pasarela-de-pago.md",
+    "path": "docs/decisiones/0002-pasarela-de-pago.md",
+    "type": "file",
+    "size": 380,
+    "html_url": "https://github.com/ejemplo/tienda/blob/main/docs/decisiones/0002-pasarela-de-pago.md"
+  },
+  {
+    "name": "README.md",
+    "path": "docs/decisiones/README.md",
+    "type": "file",
+    "size": 90,
+    "html_url": "https://github.com/ejemplo/tienda/blob/main/docs/decisiones/README.md"
+  }
+]

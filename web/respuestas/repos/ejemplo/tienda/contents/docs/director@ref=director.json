@@ -1,0 +1,44 @@
+[
+  {
+    "name": "acuerdo.md",
+    "path": "docs/director/acuerdo.md",
+    "type": "file",
+    "size": 180,
+    "html_url": "https://github.com/ejemplo/tienda/blob/director/docs/director/acuerdo.md"
+  },
+  {
+    "name": "decisiones.md",
+    "path": "docs/director/decisiones.md",
+    "type": "file",
+    "size": 160,
+    "html_url": "https://github.com/ejemplo/tienda/blob/director/docs/director/decisiones.md"
+  },
+  {
+    "name": "hallazgos.md",
+    "path": "docs/director/hallazgos.md",
+    "type": "file",
+    "size": 120,
+    "html_url": "https://github.com/ejemplo/tienda/blob/director/docs/director/hallazgos.md"
+  },
+  {
+    "name": "niveles.md",
+    "path": "docs/director/niveles.md",
+    "type": "file",
+    "size": 140,
+    "html_url": "https://github.com/ejemplo/tienda/blob/director/docs/director/niveles.md"
+  },
+  {
+    "name": "seguimiento.json",
+    "path": "docs/director/seguimiento.json",
+    "type": "file",
+    "size": 60,
+    "html_url": "https://github.com/ejemplo/tienda/blob/director/docs/director/seguimiento.json"
+  },
+  {
+    "name": "siguiente.md",
+    "path": "docs/director/siguiente.md",
+    "type": "file",
+    "size": 200,
+    "html_url": "https://github.com/ejemplo/tienda/blob/director/docs/director/siguiente.md"
+  }
+]

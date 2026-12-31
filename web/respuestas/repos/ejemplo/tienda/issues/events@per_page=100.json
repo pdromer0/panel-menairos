@@ -1,0 +1,26 @@
+[
+  {
+    "id": 80001,
+    "event": "labeled",
+    "label": { "name": "necesita-pedro" },
+    "actor": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "issue": { "number": 23, "html_url": "https://github.com/ejemplo/tienda/issues/23" },
+    "created_at": "2026-12-30T07:30:05Z"
+  },
+  {
+    "id": 80002,
+    "event": "labeled",
+    "label": { "name": "en-curso" },
+    "actor": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "issue": { "number": 24, "html_url": "https://github.com/ejemplo/tienda/issues/24" },
+    "created_at": "2026-12-30T08:55:00Z"
+  },
+  {
+    "id": 80003,
+    "event": "labeled",
+    "label": { "name": "necesita-pedro" },
+    "actor": { "login": "ejemplo-persona", "id": 9200001, "type": "User" },
+    "issue": { "number": 29, "html_url": "https://github.com/ejemplo/tienda/issues/29" },
+    "created_at": "2026-12-30T10:00:00Z"
+  }
+]

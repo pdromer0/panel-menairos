@@ -1,0 +1,9 @@
+{
+  "id": 9100001,
+  "name": "tienda",
+  "full_name": "ejemplo/tienda",
+  "private": false,
+  "owner": { "login": "ejemplo", "type": "Organization" },
+  "html_url": "https://github.com/ejemplo/tienda",
+  "default_branch": "main"
+}

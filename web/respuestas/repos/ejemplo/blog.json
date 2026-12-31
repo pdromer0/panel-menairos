@@ -1,0 +1,9 @@
+{
+  "id": 9100006,
+  "name": "blog",
+  "full_name": "ejemplo/blog",
+  "private": false,
+  "owner": { "login": "ejemplo", "type": "Organization" },
+  "html_url": "https://github.com/ejemplo/blog",
+  "default_branch": "main"
+}

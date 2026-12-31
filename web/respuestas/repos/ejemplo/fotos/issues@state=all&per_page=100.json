@@ -1,0 +1,54 @@
+[
+  {
+    "number": 4,
+    "title": "T-03 · Álbumes",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }],
+    "milestone": { "number": 1, "title": "Hito 1 — Galería", "state": "open" },
+    "body": "Tarea **T-03** del hito 1.\n\n<!-- menairos:tarea=T-03 hito=1 huella=c3c3c3c3c3c3c3c7 -->",
+    "html_url": "https://github.com/ejemplo/fotos/issues/4",
+    "created_at": "2026-12-26T09:05:00Z",
+    "updated_at": "2026-12-26T09:05:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 3,
+    "title": "T-02 · Subir fotos",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }],
+    "milestone": { "number": 1, "title": "Hito 1 — Galería", "state": "open" },
+    "body": "Tarea **T-02** del hito 1.\n\n<!-- menairos:tarea=T-02 hito=1 huella=b2b2b2b2b2b2b2b6 -->",
+    "html_url": "https://github.com/ejemplo/fotos/issues/3",
+    "created_at": "2026-12-26T09:05:00Z",
+    "updated_at": "2026-12-26T09:05:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 2,
+    "title": "T-01 · Ver la galería",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }],
+    "milestone": { "number": 1, "title": "Hito 1 — Galería", "state": "open" },
+    "body": "Tarea **T-01** del hito 1, con una marca sin huella.\n\n<!-- menairos:tarea=T-01 hito=1 -->",
+    "html_url": "https://github.com/ejemplo/fotos/issues/2",
+    "created_at": "2026-12-26T09:05:00Z",
+    "updated_at": "2026-12-26T09:05:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 1,
+    "title": "Seguimiento del hito 1",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [],
+    "milestone": { "number": 1, "title": "Hito 1 — Galería", "state": "open" },
+    "body": "<!-- menairos:comentario tipo=seguimiento hito=1 tarea=cierre papel=seguimiento intento=1 ejecucion=960001 huella=1616161616161616 -->\n### Seguimiento del hito 1\n\n| Tarea | Estado | Paso | Sesiones | Tiempo |\n| --- | --- | --- | ---: | ---: |\n| T-01 · #2 | pendiente | lista | 0 | 0:00:00 |\n| T-02 · #3 | atascada | sin paso | 1 | 0:02:00 |\n| T-03 · #4 | pendiente | espera a T-02 |\n\n### Avisos\n\n- Ninguno.\n",
+    "html_url": "https://github.com/ejemplo/fotos/issues/1",
+    "created_at": "2026-12-26T09:00:00Z",
+    "updated_at": "2026-12-30T07:00:00Z",
+    "closed_at": null
+  }
+]

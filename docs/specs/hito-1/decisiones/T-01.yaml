@@ -1,0 +1,82 @@
+tarea: T-01
+decisiones:
+  - id: T-01-D1
+    decision: "El servidor va en web/src/server/, la forma de las respuestas en web/src/shared/api.ts y las respuestas grabadas en web/respuestas/. Node 26 ejecuta el TypeScript del servidor sin compilar: tsconfig.json admite importar .ts (allowImportingTsExtensions) y solo sintaxis que se borra (erasableSyntaxOnly), y npm start es «vite build && node web/src/server/main.ts»."
+    motivo: "AGENTS.md pone el código en web/src/; ninguna tarea puede añadir dependencias (tsx), y Node 26 ya ejecuta TypeScript que solo lleva tipos."
+    decidido_por: agente
+    alternativas: ["Compilar el servidor con tsc a otra carpeta", "Añadir tsx como dependencia"]
+    por_que_no_escalo: "La especificación no fija dónde ni cómo; no añade dependencias. Cambiar scripts hace que politica retenga el PR hasta que Pedro lo apruebe, que es la puerta que ya existe."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-01-D2
+    decision: "La pieza de GitHub solo admite el método GET escrito así, exacto (ni get, ni HEAD), y rutas de repos/DUEÑO/REPO con un juego cerrado de caracteres, sin segmentos vacíos, «.» ni «..», sin % en el camino ni / en la consulta. El método nunca pasa a la orden: va fijo «gh api --method GET [-H Accept raw] -- RUTA», sin shell, con 30 s y 64 MiB como máximo."
+    motivo: "Es la barrera que impide escribir en GitHub: lo más estricto que sirve para leer. Así graphql, otras API, las opciones de gh y salir de la carpeta de respuestas quedan fuera."
+    decidido_por: agente
+    alternativas: ["Admitir también HEAD", "Admitir cualquier ruta de la API con GET"]
+    por_que_no_escalo: "Es más estricto que la especificación, nunca menos; abrirlo después es fácil."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-01-D3
+    decision: "Respuestas grabadas: CARPETA/RUTA.json, con ? escrito @; el texto de un fichero en RUTA.raw; un error HTTP en RUTA.NNN.json; dueño y repo en minúsculas. Si están RUTA.json y RUTA.NNN.json, gana RUTA.json. Sin fichero, github-no-responde (como dice la especificación). El juego fija también las rutas que leerán T-03 a T-05, que pueden ampliarlo."
+    motivo: "? no vale en nombres de fichero de Windows; los documentos se leen como texto (Accept raw) para que el juego no lleve base64; GitHub no distingue mayúsculas."
+    decidido_por: agente
+    alternativas: ["Un fichero por ruta con un sobre {estado, cuerpo}", "Contenidos en base64, como los da la API por defecto"]
+    por_que_no_escalo: "La especificación solo dice «el fichero de su ruta»; cambiar el formato es renombrar ficheros de prueba."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-01-D4
+    decision: "Fallos de gh: no se puede lanzar (ENOENT) es gh-no-instalado; salida 4 o HTTP 401, gh-sin-sesion; HTTP 404 en repos/DUEÑO/REPO, repo-no-encontrado; cualquier otro, también 403 y 451, tiempo agotado o salida que no es JSON, github-no-responde."
+    motivo: "GitHub da 404 también al repo privado que la sesión no puede ver. El 403 es también el del límite de la API: no se dice «no existe» si no es un 404."
+    decidido_por: agente
+    alternativas: ["403 y 451 como repo-no-encontrado"]
+    por_que_no_escalo: "Es la traducción más conservadora de la tabla de hito-1.md; cambiarla es una línea."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-01-D5
+    decision: "GET /api/resumen devuelve { readAt, list, repos: [{ repo, readAt, error }] }. list es missing, empty u ok; error es null o { error, detalle }. Cada repo lleva la hora de su lectura (también la de un error) y readAt de arriba es la más antigua; null sin repos. Los nombres de los campos van en inglés (AGENTS.md); los códigos y error/detalle son los del contrato."
+    motivo: "El contrato pide «cuándo se leyó»; con una caché por repo, la hora más antigua es la que no promete datos más frescos de lo que son."
+    decidido_por: agente
+    alternativas: ["readAt de arriba como la hora de la respuesta", "La lectura más reciente"]
+    por_que_no_escalo: "La especificación deja los nombres y la estructura a la tarea que crea la ruta."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-01-D6
+    decision: "Lista de repos: cada línea se recorta; vacía o que empieza por # se ignora; si no, dueño/repo y, tras espacios o tabuladores, la carpeta: el resto de la línea (con espacios, comillas o #). Un repetido cuenta en su primera aparición, sin distinguir mayúsculas. Solo comentarios es una lista vacía. Una línea que no empieza por dueño/repo, una carpeta en su sitio, sin permiso o UTF-8 inválido: lista-no-legible."
+    motivo: "La carpeta puede llevar espacios y caracteres especiales (la orden de «El director pregunta» los cita); GitHub no distingue mayúsculas."
+    decidido_por: agente
+    alternativas: ["Tratar # a media línea como comentario", "Contar la última aparición de un repetido"]
+    por_que_no_escalo: "diseno.md «Datos» no dice nada de esos casos; lo elegido no tira ninguna parte de una ruta."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-01-D7
+    decision: "Caché: la hora es la de cuando la lectura acaba y caduca a los 5 minutos o más (ahora − hora ≥ 300 000 ms), mirado en cada petición. Solo ?recargar=1 recarga. La clave es el repo en minúsculas."
+    motivo: "Es la tabla «Estados de una lectura»: «Guarda el resultado y la hora» al acabar."
+    decidido_por: agente
+    alternativas: ["Contar los 5 minutos desde que empieza la lectura", "Aceptar recargar=true"]
+    por_que_no_escalo: "Detalle de implementación dentro de lo que dice la tabla."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-01-D8
+    decision: "Peticiones rechazadas: primero el Host (de la cabecera, en minúsculas, exacto; sin Host, 403; en el puerto 80, también 127.0.0.1 y localhost sin puerto, que es lo que manda el navegador), después el método (405 con Allow: GET, también HEAD y OPTIONS). Cuerpos { error, detalle } con host-no-permitido, metodo-no-permitido y, para una ruta que no existe, 404 ruta-no-encontrada; un fallo propio, 500 error-interno. Sin CORS."
+    motivo: "El Host de la URL que arma el adaptador puede perder el puerto; todo error lleva error y detalle (diseno.md)."
+    decidido_por: agente
+    alternativas: ["Mirar el método antes que el Host"]
+    por_que_no_escalo: "Los códigos nuevos no cambian el contrato de las rutas; añadirlos o cambiarlos es local."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-01-D9
+    decision: "PANEL_PUERTO: solo cifras, sin cero delante, de 1 a 65535; si no, mensaje y salida con 1. Vacía cuenta como no puesta (4317). PANEL_RESPUESTAS vacía también cuenta como no puesta; relativa, desde la carpeta actual."
+    motivo: "Un puerto mal escrito no debe arrancar en otro; la variable vacía es la forma habitual de quitarla."
+    decidido_por: agente
+    alternativas: ["Arrancar en 4317 con un aviso si PANEL_PUERTO no vale"]
+    por_que_no_escalo: "diseno.md solo dice «el de la variable»; elegir no arrancar es lo conservador."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-01-D10
+    decision: "T-01 no sirve aún la página construida: npm start la construye y arranca el servidor, que solo responde la API. Servirla, con la vuelta a / de la SPA, es el criterio 1 de T-02. La lectura de un repo de T-01 pide solo repos/DUEÑO/REPO."
+    motivo: "Cada parte queda en la tarea cuyo criterio la pide; T-03 y T-04 amplían la lectura y el resumen."
+    decidido_por: agente
+    alternativas: ["Servir web/dist ya en T-01"]
+    por_que_no_escalo: "Es el reparto de hito-1.tareas.yaml."
+    impacto: bajo
+    reversibilidad: reversible

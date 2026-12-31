@@ -1,0 +1,11 @@
+[
+  {
+    "sha": "e1e2e3e4e5e6e7e8e9e0f1f2f3f4f5f6f7f8f9f0",
+    "commit": {
+      "message": "docs: siguiente paso, la prueba del director",
+      "author": { "name": "director", "date": "2026-12-29T16:10:00Z" },
+      "committer": { "name": "director", "date": "2026-12-29T16:10:00Z" }
+    },
+    "html_url": "https://github.com/ejemplo/agenda/commit/e1e2e3e4e5e6e7e8e9e0f1f2f3f4f5f6f7f8f9f0"
+  }
+]

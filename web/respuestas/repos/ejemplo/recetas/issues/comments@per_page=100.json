@@ -1,0 +1,11 @@
+[
+  {
+    "id": 71001,
+    "issue_url": "https://api.github.com/repos/ejemplo/recetas/issues/9",
+    "html_url": "https://github.com/ejemplo/recetas/pull/9#issuecomment-71001",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "body": "<!-- menairos:comentario tipo=revision hito=1 tarea=cierre papel=cierre intento=1 ejecucion=910009 huella=0909090909090909 -->\n### Cierre del hito 1\n\nInforme listo para Pedro.\n",
+    "created_at": "2026-12-30T11:20:00Z",
+    "updated_at": "2026-12-30T11:20:00Z"
+  }
+]

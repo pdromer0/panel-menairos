@@ -1,0 +1,25 @@
+{
+  "total_count": 2,
+  "workflow_runs": [
+    {
+      "id": 900004,
+      "name": "implementar",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-30T09:00:00Z",
+      "run_started_at": "2026-12-30T09:00:10Z",
+      "updated_at": "2026-12-30T09:05:00Z",
+      "html_url": "https://github.com/ejemplo/tienda/actions/runs/900004"
+    },
+    {
+      "id": 900002,
+      "name": "implementar",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-30T08:00:00Z",
+      "run_started_at": "2026-12-30T08:00:10Z",
+      "updated_at": "2026-12-30T08:31:00Z",
+      "html_url": "https://github.com/ejemplo/tienda/actions/runs/900002"
+    }
+  ]
+}
