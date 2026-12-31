@@ -1,5 +1,16 @@
 # Decisiones
 
+## 2026-12-31 · Informe V1: cuatro respuestas del director por delegación de Pedro
+- **Qué:** V1-R-26, la ruta de cada documento y ADR en `/api/proyectos/REPO`. V1-R-29, sin
+  fecha de referencia para una parada cuenta la creación del issue, con «desde aproximado».
+  V1-R-32, volver atrás trata el filtro igual que abrir la dirección. V1-R-33, T-04 comprueba la
+  corrección pendiente con el hito N cerrado. Todas como propuso el solucionador.
+- **Por qué:** ninguna toca seguridad, escritura, alcance, tamaño ni límite, ni cambia de forma
+  clara lo que ve Pedro; son coherentes con V1-R-03, 04, 11, 19 y 28.
+- **Quién:** director, por delegación de Pedro
+- **Peso:** menor
+- **Se puede cambiar hasta:** publicar el hito 1.
+
 ## 2026-12-31 · Tres detalles del panel, decididos por Pedro
 - **Qué:** la columna de proyectos pone primero los que tienen algo pendiente para Pedro; la
   pestaña Documentos abre primero el siguiente paso; la pestaña Especificación muestra el
