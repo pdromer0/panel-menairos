@@ -22,7 +22,7 @@ las usan siempre; nada de aquí sale de un repo real ni de Pedro.
 ## Las rutas que se leen
 
 T-01 solo pide `repos/DUEÑO/REPO`; T-03 lee las que dicen «Siempre» o una condición abajo, salvo las
-marcadas «Aún sin leer» (las leerán T-04 y T-05, que pueden ampliar este juego). Cada lista se lee entera, página a
+marcadas «Aún sin leer» (las leerá T-05, que puede ampliar este juego). Cada lista se lee entera, página a
 página: la primera es la ruta tal cual y la `N` (desde la 2) añade `&page=N`; el fichero de esa
 página sigue la misma regla de nombres (`issues@state=all&per_page=100&page=2.json`).
 
@@ -33,15 +33,15 @@ página sigue la misma regla de nombres (`issues@state=all&per_page=100&page=2.j
 | `issues?state=all&per_page=100` (issues y PR)                         | Siempre                                                                                                                                                                    |
 | `pulls?state=all&per_page=100`                                        | Siempre                                                                                                                                                                    |
 | `issues/comments?per_page=100`                                        | Siempre                                                                                                                                                                    |
-| `releases?per_page=100`                                               | Aún sin leer (T-04 y T-05)                                                                                                                                                 |
+| `releases?per_page=100`                                               | Siempre (T-04: los hitos cerrados salen de las releases `vX.Y.Z` de la App con el cuerpo «Cierre del hito N: título»)                                                      |
 | `contents/docs/director?ref=director`                                 | Siempre; 404 si no hay rama `director`                                                                                                                                     |
-| `contents/docs/decisiones`                                            | Aún sin leer (T-04 y T-05); 404 si no hay ADR                                                                                                                              |
+| `contents/docs/decisiones`                                            | Aún sin leer (T-05); 404 si no hay ADR                                                                                                                                     |
 | `actions/runs?per_page=100` y `actions/variables/MENAIROS_PAUSA`      | Con hito en curso o una tarea `en-curso` de la App; la variable da 404 si no está (sin pausa) y un error HTTP (403…) si no se puede leer: aviso «No se pudo leer la pausa» |
 | `issues/events?per_page=100`                                          | Si un issue o PR abierto de la App lleva `necesita-pedro`; se pide hasta dar con la etiqueta                                                                               |
 | `commits/SHA/check-runs?per_page=100`                                 | Por cada PR abierto de la App, con el SHA de su cabeza                                                                                                                     |
-| `contents/docs/director/FICHERO?ref=director` (`.raw`)                | `siguiente.md` siempre que exista; los demás ficheros, aún sin leer (T-04 y T-05)                                                                                          |
+| `contents/docs/director/FICHERO?ref=director` (`.raw`)                | `siguiente.md` y `seguimiento.json` (el límite de sesiones, T-04) siempre que existan; los demás ficheros, aún sin leer (T-05)                                              |
 | `commits?sha=director&path=docs%2Fdirector%2Fsiguiente.md&per_page=1` | Si hay `siguiente.md`                                                                                                                                                      |
-| `contents/docs/decisiones/FICHERO` (`.raw`)                           | Aún sin leer (T-04 y T-05)                                                                                                                                                 |
+| `contents/docs/decisiones/FICHERO` (`.raw`)                           | Aún sin leer (T-05)                                                                                                                                                        |
 
 ## Los repos
 
