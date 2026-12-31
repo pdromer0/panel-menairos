@@ -68,6 +68,27 @@ Lo que el intérprete reconoce, tal como lo deja Menairos 3.2.1. Solo vale lo de
 (`menairos-agente[bot]`, tipo `Bot`), salvo `docs/director/` en la rama `director`; lo demás se
 ignora.
 
+**Listas de más de 100.** Un repo puede tener más de 100 issues, PR, comentarios, milestones,
+releases o checks, y el panel los lee todos: nada que le toque a Pedro ni ninguna tarea se queda
+fuera por estar en otra página. Cada lista de la API se pide con `per_page=100` y se leen todas
+sus páginas, siempre con `GET` y a través de la única pieza que lee GitHub, sin escribir nada en
+él:
+
+- cada página es una lectura propia, con `&page=N` en la ruta (y su fichero en las respuestas
+  grabadas, `…@…&per_page=100&page=2.json`), y se deja de pedir al llegar una página con menos de
+  100 elementos;
+- `actions/runs` lee solo la primera página: llegan de la más reciente a la más antigua, y ahí
+  están las vivas y la última terminada;
+- `issues/events` lee páginas hasta tener, para cada issue o PR abierto con `necesita-pedro`,
+  cuándo se puso la etiqueta, o hasta la última;
+- si falla una página, falla la lectura de ese repo con su código, como si fallara la primera:
+  nunca se enseña una lista a medias.
+
+Cada tarea que lee una de estas listas lo comprueba con un test de respuestas grabadas de más de
+100 elementos en dos páginas o más: T-03, con algo que le toca a Pedro solo en la segunda página
+de issues y PR, que sale en la lista; T-04, con una tarea del hito en curso cuyo issue y cuyo PR
+solo están en la segunda página, que sale con sus enlaces.
+
 - **Etiquetas:** `necesita-pedro` (escalado, en issue o PR), `aprobado-pedro` (en un PR),
   `en-curso` (issue de una tarea en marcha), `critica`, `modo:manual`, `modo:automatico`,
   `modo:didactico`, `tipo:*`, `area:*`.
