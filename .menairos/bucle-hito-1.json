@@ -3,7 +3,7 @@
   "hito": 1,
   "validacion": 1,
   "estado": "pasada",
-  "paso": "revisar",
+  "paso": "clasificar",
   "vueltas": [
     {
       "estado": "pasada",
@@ -46,8 +46,31 @@
     },
     {
       "estado": "pasada",
-      "inicio": null,
-      "revision": null,
+      "inicio": "6df3a548df3600943be0b41a21d5b0a1752c0a60",
+      "revision": [
+        {
+          "id": "V1-R-37",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-03",
+          "problem": "El nuevo caso de pausa ilegible exige que no aparezca la parada de una tarea pendiente, pero solo exige que la tarea en curso cumpla las demás condiciones. La prueba podría pasar aunque la pendiente se descarte por otro motivo.",
+          "change": "Exigir que la tarea pendiente también cumpla todas las demás condiciones para generar una parada.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-38",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-01",
+          "problem": "El nuevo ejemplo de seguimiento cerrado no exige que convivan en la tabla filas del hito N y de su corrección. Con solo filas de la corrección, leer la tabla entera daría el mismo resultado que seleccionar las filas por milestone.",
+          "change": "Incluir en el seguimiento cerrado al menos una fila del hito N y otra de la corrección, con sus issues en los respectivos milestones.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        }
+      ],
       "cuentan": null,
       "evento": null,
       "aplicar": [],
