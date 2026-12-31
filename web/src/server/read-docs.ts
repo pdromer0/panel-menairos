@@ -107,8 +107,9 @@ function dayToIso(value: string | null): string | null {
     return null;
   }
   const iso = `${value}T00:00:00Z`;
-  // `2026-02-31` is not a day: the date it would become is not the one written.
-  return new Date(iso).toISOString().startsWith(value) ? iso : null;
+  const date = new Date(iso);
+  // `2026-13-45` is no date at all, and `2026-02-31` is another day than the one written.
+  return Number.isNaN(date.getTime()) || !date.toISOString().startsWith(value) ? null : iso;
 }
 
 /** The ADR of `docs/decisiones/NNNN-….md`: only what `/documento` admits, as the page asks for it by path. */
@@ -136,22 +137,42 @@ function byRecency(a: ProjectDecision, b: ProjectDecision): number {
   return dates === 0 ? b.number - a.number : -dates;
 }
 
+/** How many ADR files are asked of GitHub at once: a project with many does not fire them all together. */
+export const ADR_READS_AT_ONCE = 8;
+
+/** `work` on every item, with at most `limit` in progress; the results are in the order of the items. */
+async function mapAtMost<T, R>(
+  items: T[],
+  limit: number,
+  work: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results = new Array<R>(items.length);
+  let next = 0;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    while (next < items.length) {
+      const index = next;
+      next += 1;
+      results[index] = await work(items[index] as T);
+    }
+  });
+  await Promise.all(workers);
+  return results;
+}
+
 async function readDecisions(github: GitHub, repo: string): Promise<ProjectDecision[]> {
   const names = await listFiles(github, `repos/${repo}/contents/docs/decisiones`);
   if (names === null) {
     return [];
   }
-  const read = await Promise.all(
-    names.map(async (name) => {
-      const path = decisionPath(name);
-      if (path === null) {
-        return null;
-      }
-      // A file that is gone by now (it was in the list) is left out, not a failure.
-      const text = await readFile(github, `repos/${repo}/contents/${path}`);
-      return text === null ? null : decisionOf(name, path, text);
-    }),
-  );
+  const read = await mapAtMost(names, ADR_READS_AT_ONCE, async (name) => {
+    const path = decisionPath(name);
+    if (path === null) {
+      return null;
+    }
+    // A file that is gone by now (it was in the list) is left out, not a failure.
+    const text = await readFile(github, `repos/${repo}/contents/${path}`);
+    return text === null ? null : decisionOf(name, path, text);
+  });
   return read.flatMap((decision) => (decision === null ? [] : [decision])).sort(byRecency);
 }
 

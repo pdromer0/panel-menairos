@@ -289,6 +289,63 @@ describe("/api/proyectos/DUEÑO/REPO: las decisiones", () => {
     ]);
   });
 
+  it.each([
+    "2026-13-45",
+    "2026-00-10",
+    "2026-12-32",
+    "2026-02-30",
+    "30/12/2026",
+    "2026-12-30T10:00:00Z",
+  ])(
+    "una fecha imposible o que no es un día (%s) sale null, sin tumbar el detalle",
+    async (date) => {
+      const { client } = github({
+        "repos/ejemplo/agenda/contents/docs/decisiones": {
+          ok: true,
+          data: [{ name: "0009-fecha.md", type: "file" }],
+        },
+        "repos/ejemplo/agenda/contents/docs/decisiones/0009-fecha.md": {
+          ok: true,
+          data: `# ADR 0009 — Fecha\n\n- **Fecha:** ${date}\n`,
+        },
+      });
+      const result = await detail(appWith(client), "ejemplo/agenda");
+      expect(result.decisions).toHaveLength(1);
+      expect(result.decisions[0]?.date).toBeNull();
+    },
+  );
+
+  it("un proyecto con muchos ADR no los pide todos a la vez, y los lee todos", async () => {
+    const { client } = github({
+      "repos/ejemplo/agenda/contents/docs/decisiones": {
+        ok: true,
+        data: Array.from({ length: 30 }, (_, index) => ({
+          name: `${String(index + 1).padStart(4, "0")}-uno.md`,
+          type: "file",
+        })),
+      },
+    });
+    let inFlight = 0;
+    let most = 0;
+    const slow: GitHub = {
+      getJson: client.getJson,
+      getText: async (method, route) => {
+        if (!route.includes("/contents/docs/decisiones/")) {
+          return client.getText(method, route);
+        }
+        inFlight += 1;
+        most = Math.max(most, inFlight);
+        await new Promise((resolve) => setTimeout(resolve, 1));
+        inFlight -= 1;
+        return { ok: true, data: "# ADR — Uno\n" };
+      },
+    };
+    const result = await detail(appWith(slow), "ejemplo/agenda");
+    expect(result.decisions).toHaveLength(30);
+    expect(most).toBeGreaterThan(1);
+    expect(most).toBeLessThanOrEqual(8);
+  });
+
   it("con la misma fecha, el número mayor primero", async () => {
     const entry = (name: string) => ({ name, type: "file" });
     const adr = (number: string) => `# ADR ${number} — A\n\n- **Fecha:** 2026-12-01\n`;
@@ -567,6 +624,29 @@ describe("la caché de los documentos", () => {
     await detail(app, "ejemplo/tienda");
     expect(asked.filter((one) => one.endsWith("acuerdo.md?ref=director"))).toHaveLength(2);
     expect(asked.filter((one) => one.endsWith("docs/decisiones"))).toHaveLength(2);
+  });
+
+  it("un fallo de GitHub no se guarda: «Reintentar» (otra petición, sin recargar) vuelve a leer", async () => {
+    const decisions = "repos/ejemplo/agenda/contents/docs/decisiones";
+    const acuerdo = "repos/ejemplo/agenda/contents/docs/director/acuerdo.md?ref=director";
+    const overrides: Record<string, GitHubResult<unknown>> = {
+      [decisions]: SERVER_ERROR,
+      [acuerdo]: SERVER_ERROR,
+    };
+    const { client, asked } = github(overrides);
+    const app = appWith(client);
+    const route = documentRoute("ejemplo/agenda", "docs/director/acuerdo.md");
+    expect((await get(app, "/api/proyectos/ejemplo/agenda")).status).toBe(502);
+    expect((await get(app, route)).status).toBe(502);
+    delete overrides[decisions];
+    delete overrides[acuerdo];
+    expect((await get(app, "/api/proyectos/ejemplo/agenda")).status).toBe(200);
+    expect((await get(app, route)).status).toBe(200);
+    expect(asked.filter((one) => one === decisions)).toHaveLength(2);
+    expect(asked.filter((one) => one === acuerdo)).toHaveLength(2);
+    // Y lo que ya se leyó bien sí se guarda.
+    await get(app, route);
+    expect(asked.filter((one) => one === acuerdo)).toHaveLength(2);
   });
 
   it("un documento que no existía, y se crea, se ve tras recargar", async () => {

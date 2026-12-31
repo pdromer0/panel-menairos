@@ -206,10 +206,11 @@ export function createApp(options: AppOptions): Hono {
     }
     const { project, notices } = result.interpretation;
     const hito = project.milestone?.number ?? null;
-    const docs = await docsCache.get(`${entry.repo.toLowerCase()}|${hito ?? "-"}`, () =>
-      readDocs(options.github, entry.repo, hito),
-    );
+    const docsKey = `${entry.repo.toLowerCase()}|${hito ?? "-"}`;
+    const docs = await docsCache.get(docsKey, () => readDocs(options.github, entry.repo, hito));
     if (!docs.outcome.ok) {
+      // A failure of GitHub is not kept: «Reintentar» asks again (only a reload is needed for what was read).
+      docsCache.dropFailure(docsKey);
       return c.json(docs.outcome.error, 502);
     }
     const base = `https://github.com/${entry.repo}`;
@@ -242,10 +243,16 @@ export function createApp(options: AppOptions): Hono {
         400,
       );
     }
-    const document = await documentCache.get(`${entry.repo.toLowerCase()}|${ref.path}`, () =>
+    const documentKey = `${entry.repo.toLowerCase()}|${ref.path}`;
+    const document = await documentCache.get(documentKey, () =>
       readDocument(options.github, entry.repo, ref),
     );
     if (!document.outcome.ok) {
+      // «No está» is an answer and is kept until a reload; a failure of GitHub is not kept, so «Reintentar»
+      // asks again.
+      if (document.outcome.error.status === 502) {
+        documentCache.dropFailure(documentKey);
+      }
       return c.json(document.outcome.error.error, document.outcome.error.status);
     }
     return c.json(document.outcome.value);
