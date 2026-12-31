@@ -22,20 +22,24 @@ export function Header() {
   const { state, reload } = usePanel();
   const readAt = state.summary?.readAt ?? null;
   const now = useNow(readAt);
+  const exact = readAt === null ? undefined : formatExact(readAt);
   const busy = state.phase === "loading" || state.phase === "reloading";
   return (
-    <header className="cabecera">
+    <header className="site-header">
       <div className="wrap">
         <h1>
-          <span className="punto" aria-hidden="true" />
+          <span className="dot" aria-hidden="true" />
           Panel Menairos
         </h1>
         {readAt !== null && (
-          <span className="leido" title={formatExact(readAt)}>
+          // The exact time shows on hover through `title` and, for the keyboard (which never shows
+          // a `title`), after the text while the element has the focus (`data-exact`, in the CSS).
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: reachable so the keyboard can read the exact time
+          <span className="read-at" title={exact} data-exact={exact} tabIndex={0}>
             Leído de GitHub <time dateTime={readAt}>{formatAgo(readAt, now)}</time>
           </span>
         )}
-        <span className="recargando" role="status">
+        <span className="reloading" role="status">
           {state.phase === "reloading" ? "Recargando…" : ""}
         </span>
         <button type="button" onClick={reload} aria-disabled={busy || undefined}>

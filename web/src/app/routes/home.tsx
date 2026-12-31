@@ -17,8 +17,8 @@ export default function Home() {
   const read = summary.repos.filter((status) => status.error === null).length;
   return (
     <>
-      <section className="wrap lectura" aria-labelledby="titular">
-        <h2 id="titular">{headline(read)}</h2>
+      <section className="wrap reading" aria-labelledby="headline-title">
+        <h2 id="headline-title">{headline(read)}</h2>
       </section>
       <section className="wrap proy">
         <ProjectList summary={summary} current={null} />

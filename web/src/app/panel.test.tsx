@@ -102,6 +102,14 @@ describe("la cabecera", () => {
     expect(text.querySelector("time")?.getAttribute("datetime")).toBe(READ);
   });
 
+  it("la hora exacta también llega al teclado: se enfoca y el CSS la enseña con el foco", async () => {
+    stubFetch(json(SUMMARY));
+    open();
+    const text = await screen.findByText(/Leído de GitHub/);
+    expect(text.getAttribute("tabindex")).toBe("0");
+    expect(text.getAttribute("data-exact")).toBe(text.getAttribute("title"));
+  });
+
   it("sin repos no hay hora de lectura que enseñar", async () => {
     stubFetch(json({ readAt: null, list: "missing", repos: [] }));
     open();
@@ -217,7 +225,7 @@ describe("los estados de la pantalla", () => {
     stubFetch(json(SUMMARY));
     open();
     expect((await screen.findByRole("heading", { level: 2, name: "2 proyectos leídos" })).id).toBe(
-      "titular",
+      "headline-title",
     );
     const nav = screen.getByRole("navigation", { name: "Proyectos" });
     expect(
@@ -465,7 +473,8 @@ describe("las direcciones", () => {
     stubFetch(new Promise<Response>(() => {}));
     const router = open("/nada");
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
-    expect(screen.getByText("Cargando…")).toBeTruthy();
+    // La ruta cambia antes de que React pinte la pantalla: se espera a verla, no se mira ya.
+    expect(await screen.findByText("Cargando…")).toBeTruthy();
   });
 
   it("una pestaña que no existe lleva a / aunque la pantalla esté en error", async () => {

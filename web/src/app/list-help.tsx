@@ -9,8 +9,8 @@ ejemplo/recetas /home/usuario/proyectos/recetas`;
 /** What to show when there are no repos in the list: where the file goes and what it holds. */
 export function ListHelp({ list }: { list: MissingList }) {
   return (
-    <section className="wrap ayuda" aria-labelledby="ayuda-titulo">
-      <h2 id="ayuda-titulo">Falta la lista de repos</h2>
+    <section className="wrap list-help" aria-labelledby="list-help-title">
+      <h2 id="list-help-title">Falta la lista de repos</h2>
       <p>
         {list === "missing"
           ? "El panel no encuentra el fichero con tus repos."
@@ -22,7 +22,7 @@ export function ListHelp({ list }: { list: MissingList }) {
         empiezan por <code>#</code> se ignoran, y un repo repetido cuenta una vez.
       </p>
       <p>Por ejemplo:</p>
-      <pre className="ejemplo">
+      <pre className="example">
         <code>{EXAMPLE}</code>
       </pre>
       <p>Después pulsa «Recargar».</p>

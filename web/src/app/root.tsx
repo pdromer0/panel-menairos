@@ -39,7 +39,7 @@ function Screen() {
       return state.list === null ? null : <ListHelp list={state.list} />;
     case "loading":
       return (
-        <p className="wrap estado" role="status">
+        <p className="wrap status" role="status">
           Cargando…
         </p>
       );
@@ -58,7 +58,7 @@ function Screen() {
       return (
         <>
           {state.failure !== null && (
-            <p className="wrap aviso" role="alert">
+            <p className="wrap notice" role="alert">
               No se pudo recargar. {state.failure} Se ve lo último que se leyó.
             </p>
           )}
@@ -82,7 +82,7 @@ export default function Root() {
 
 export function HydrateFallback() {
   return (
-    <p className="wrap estado" role="status">
+    <p className="wrap status" role="status">
       Cargando…
     </p>
   );

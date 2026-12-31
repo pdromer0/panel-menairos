@@ -9,14 +9,14 @@ export function RepoNotices({ summary }: { summary: Summary }) {
     return null;
   }
   return (
-    <section className="wrap avisos" aria-labelledby="avisos-titulo">
-      <h2 id="avisos-titulo">Repos que no se pudieron leer</h2>
+    <section className="wrap repo-notices" aria-labelledby="repo-notices-title">
+      <h2 id="repo-notices-title">Repos que no se pudieron leer</h2>
       <ul>
         {failed.map(({ repo, error }) => (
           <li key={repo.toLowerCase()}>
             <span className="repo">{repo}</span>
-            <code className="codigo">{error.error}</code>
-            <span className="detalle">{error.detalle}</span>
+            <code className="code">{error.error}</code>
+            <span className="detail">{error.detalle}</span>
           </li>
         ))}
       </ul>

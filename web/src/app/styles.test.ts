@@ -125,8 +125,15 @@ describe("tipografía", () => {
 });
 
 describe("accesibilidad mínima", () => {
-  it.each(["button", ".pbtn", ".tabs a"])("%s mide 44 px de alto como mínimo", (selector) => {
-    expect(rule(selector)).toMatch(/min-height:\s*44px/);
+  it.each(["button", ".pbtn", ".tabs a", ".read-at"])(
+    "%s mide 44 px de alto como mínimo",
+    (selector) => {
+      expect(rule(selector)).toMatch(/min-height:\s*44px/);
+    },
+  );
+
+  it("con el foco, la hora de lectura enseña la hora exacta (el teclado no ve un title)", () => {
+    expect(css).toMatch(/\.read-at:focus-visible::after\s*\{[^}]*attr\(data-exact\)/);
   });
 
   it("el foco se ve en todo lo que lo recibe", () => {

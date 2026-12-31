@@ -23,7 +23,7 @@ export default function Project() {
       <div className="det">
         <h2>{name}</h2>
         {status === undefined ? (
-          <p className="vacio">Este repo no está en la lista de repos.</p>
+          <p className="empty">Este repo no está en la lista de repos.</p>
         ) : (
           <>
             <nav aria-label="Pestañas del proyecto">
@@ -40,7 +40,7 @@ export default function Project() {
                 ))}
               </ul>
             </nav>
-            <p className="vacio">
+            <p className="empty">
               {status.error === null
                 ? "El contenido de esta pestaña llega con otra tarea."
                 : "Este proyecto no se pudo leer: el motivo está arriba."}

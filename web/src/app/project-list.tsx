@@ -6,12 +6,12 @@ import { projectPath } from "./tabs.ts";
 export function ProjectList({ summary, current }: { summary: Summary; current: string | null }) {
   const readable = summary.repos.filter((status) => status.error === null);
   return (
-    <nav aria-labelledby="proyectos-titulo">
-      <h2 id="proyectos-titulo" className="titulo-lista">
+    <nav aria-labelledby="projects-title">
+      <h2 id="projects-title" className="list-title">
         Proyectos
       </h2>
       {readable.length === 0 ? (
-        <p className="vacio">Ningún proyecto se pudo leer.</p>
+        <p className="empty">Ningún proyecto se pudo leer.</p>
       ) : (
         <ul className="plist">
           {readable.map(({ repo }) => (
