@@ -1,1 +1,10 @@
 .cache/
+.env
+
+node_modules/
+web/dist/
+*.tsbuildinfo
+*.local
+.env.*
+!.env.example
+.envrc
