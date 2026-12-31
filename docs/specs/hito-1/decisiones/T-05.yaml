@@ -5,15 +5,15 @@ decisiones:
     motivo: "Así /api/resumen no hace lecturas que solo necesita el detalle y los tests de T-03 y T-04 no cambian. Que un fallo tumbe el detalle entero sigue la regla de la lectura del repo: nada se enseña a medias."
     decidido_por: agente
     alternativas: ["Leerlos dentro de readRepo, con el resto del repo", "Degradar: dar las tareas y un campo de error de documentos que las tres pestañas enseñan"]
-    por_que_no_escalo: "No cambia el contrato de diseno.md: el detalle ya podía dar 502 con esos códigos, y la alternativa de degradar se puede añadir después sin tocar lo que hay."
+    por_que_no_escalo: "No cambia el contrato de diseno.md: el detalle ya podía dar 502 con esos códigos, y la alternativa de degradar se puede añadir después sin tocar lo que hay. La revisión (ronda 1) señala que un fallo de documentos oculta las tareas que T-04 ya enseñaba; se deja como está y se dice en el PR para que Pedro pida la alternativa si la prefiere."
     impacto: bajo
     reversibilidad: reversible
   - id: T-05-D2
-    decision: "/api/proyectos/REPO/documento solo admite rutas docs/director/…, docs/decisiones/… y docs/specs/… que acaben en .md, con segmentos de letras, cifras, «.», «_» y «-» que no empiecen por «.» ni lleven «..»; cualquier otra, también con «%», «\\», absoluta o con una carpeta sin fichero, da 400 ruta-no-permitida antes de pedir nada a GitHub. docs/director/ se lee en la rama director y las otras en la rama por defecto."
-    motivo: "diseno.md fija las tres carpetas y la ruta acaba en una llamada a gh: una lista cerrada de caracteres y el requisito de .md evitan salir de ellas y que GitHub devuelva el listado de una carpeta como si fuera un documento."
+    decision: "/api/proyectos/REPO/documento admite cualquier fichero de docs/director/…, docs/decisiones/… y docs/specs/… (no solo .md, como dice diseno.md), con segmentos de letras, cifras, «.», «_» y «-» que no empiecen por «.» ni lleven «..»; cualquier otra ruta, también con «%», «\\» o absoluta, da 400 ruta-no-permitida antes de pedir nada a GitHub. docs/director/ se lee en la rama director y las otras en la rama por defecto. Si GitHub contesta con el listado de una carpeta (JSON de entradas con name, path, type y html_url), no es un documento: 404 documento-no-encontrado."
+    motivo: "diseno.md fija las tres carpetas y no pide que sean Markdown (ronda 1 de la revisión: acotarlo era cambiar el contrato). La ruta acaba en una llamada a gh: una lista cerrada de caracteres evita salir de las carpetas, y el listado de una carpeta no se enseña como si fuera un documento."
     decidido_por: agente
-    alternativas: ["Admitir cualquier fichero de esas carpetas (también .yaml y .json)", "Normalizar la ruta y admitir lo que quede dentro"]
-    por_que_no_escalo: "Los documentos que enseña el panel son todos Markdown; admitir menos es lo conservador y la regla se relaja en una línea."
+    alternativas: ["Admitir solo .md (la primera versión: estrechaba el contrato)", "Normalizar la ruta y admitir lo que quede dentro"]
+    por_que_no_escalo: "Es lo que dice diseno.md: no hay nada que elegir; la comprobación de la carpeta solo cierra el único hueco que abría."
     impacto: bajo
     reversibilidad: reversible
   - id: T-05-D3
@@ -25,11 +25,11 @@ decisiones:
     impacto: bajo
     reversibilidad: reversible
   - id: T-05-D4
-    decision: "Los ADR son los NNNN-*.md de docs/decisiones/ (el README y otros ficheros no cuentan). El título es el del primer # sin el «ADR NNNN — »; tipo, decidido por y fecha salen de las líneas «- **…:**» antes del primer ##. La fecha AAAA-MM-DD va como medianoche UTC (el contrato pide ISO con zona) y una que no es un día real (2026-13-45, 2026-02-31) va null. Orden: fecha descendente (sin fecha, al final) y, a igualdad, número descendente. Se leen de ocho en ocho."
-    motivo: "Los metadatos son líneas de lista según docs/decisiones/README.md. Una fecha imposible no puede tumbar el detalle, y un proyecto con muchos ADR no debe lanzar decenas de llamadas a la vez."
+    decision: "Los ADR son los NNNN-*.md de docs/decisiones/ (el README y otros ficheros no cuentan). El título es el del primer # sin el «ADR NNNN — »; tipo, decidido por y fecha salen de las líneas «- **…:**» antes del primer ##. La fecha AAAA-MM-DD va como medianoche UTC (el contrato pide ISO con zona). Un ADR sin título, sin alguna de las líneas Fecha, Tipo o Decidido por, o con una fecha que no es un día real (2026-13-45, 2026-02-31), da el aviso «Formato de Menairos no reconocido» del proyecto, con una línea por fallo (se suma al aviso que ya tenga; 8 líneas de ADR como mucho y «Y N más de los ADR.»); sigue en la lista con lo que falte a null (sin título, el nombre del fichero) y no se inventa nada. Orden: fecha descendente (sin fecha, al final) y, a igualdad, número descendente. Se leen de ocho en ocho."
+    motivo: "hito-1.md («Formatos de Menairos 3.2.1») dice que un ADR sin las líneas de la plantilla da el aviso de formato no reconocido, y diseno.md que ese aviso dice lo que falló y no inventa nada (ronda 1 de la revisión: la primera versión lo dejaba salir en silencio). Una fecha imposible tampoco puede tumbar el detalle, y un proyecto con muchos ADR no debe lanzar decenas de llamadas a la vez."
     decidido_por: agente
-    alternativas: ["Mostrar la fecha como texto, sin pasarla a ISO", "Ordenar solo por número", "Leer todos los ADR a la vez"]
-    por_que_no_escalo: "diseno.md pide fechas ISO con zona y «el más reciente primero»; el resto es un detalle de la lectura."
+    alternativas: ["Dejar los campos que faltan a null sin avisar (la primera versión: contradecía hito-1.md)", "Quitar el ADR de la lista", "Ordenar solo por número", "Leer todos los ADR a la vez"]
+    por_que_no_escalo: "Es lo que dicen hito-1.md y diseno.md; el aviso reutiliza el de formato no reconocido, sin código nuevo. Qué líneas cuentan (Fecha, Tipo y Decidido por, las que enseña la lista) es un detalle de la lectura."
     impacto: bajo
     reversibilidad: reversible
   - id: T-05-D5
@@ -49,11 +49,11 @@ decisiones:
     impacto: bajo
     reversibilidad: reversible
   - id: T-05-D7
-    decision: "La caché de documentos no guarda un fallo de GitHub (502): la siguiente petición vuelve a leer, para que «Reintentar» pueda tener éxito. Un «no está» (404 documento-no-encontrado) sí se guarda hasta «Recargar». Para ello ReadCache suma clear() y dropFailure()."
-    motivo: "La tabla «Estados de una lectura» dice que la lectura del repo responde con el error guardado hasta recargar; copiarlo en los documentos haría que el «Reintentar» del documento no pudiera servir durante 5 minutos."
+    decision: "Las cachés de documentos siguen la tabla «Estados de una lectura»: un fallo de GitHub (502) y un «no está» (404 documento-no-encontrado) se guardan, y se responde con ellos hasta que pasan 5 minutos o se recarga. ReadCache suma solo clear(), que «Recargar» usa para vaciarlas."
+    motivo: "La tabla «Estados de una lectura» (hito-1.md) dice que en Con error se responde con el error hasta pasar 5 minutos o recargar. La primera versión no guardaba el fallo para que «Reintentar» pudiera tener éxito, y era una excepción a la especificación (ronda 1 de la revisión); la rectifica. Consecuencia: «Reintentar» de un documento da el mismo error hasta «Recargar» o 5 minutos."
     decidido_por: agente
-    alternativas: ["Guardar también los fallos, como la lectura del repo", "No cachear los documentos"]
-    por_que_no_escalo: "No toca la lectura del repo ni su tabla; solo las lecturas nuevas de documentos."
+    alternativas: ["No guardar los fallos (la primera versión: excepción a la tabla)", "No cachear los documentos"]
+    por_que_no_escalo: "Es lo que dice la tabla de hito-1.md: aplicarla no es una decisión nueva."
     impacto: bajo
     reversibilidad: reversible
   - id: T-05-D8
