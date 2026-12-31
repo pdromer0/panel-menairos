@@ -1,7 +1,7 @@
 # Hallazgos
 
 ## Hito 1
-Rondas: 1 (romper de T-01 y rápida de T-02 y T-03 hechas; sin altos ni medios)
+Rondas: 1 (romper de T-01 y rápidas de T-02, T-03 y T-04 hechas; sin altos ni medios)
 
 ### H-02 · bajo · De romper
 - **Caso:** la lista de repos es una tubería con nombre (FIFO) en vez de un fichero.
