@@ -73,7 +73,13 @@ function isFolderListing(text: string): boolean {
       entries.length > 0 &&
       entries.every((entry) => {
         const record = normalize.record(entry);
-        return typeof record?.type === "string" && typeof record.path === "string";
+        // What GitHub gives for every entry of a folder; a JSON file that merely looks like one is a file.
+        return (
+          typeof record?.name === "string" &&
+          typeof record.path === "string" &&
+          typeof record.type === "string" &&
+          typeof record.html_url === "string"
+        );
       })
     );
   } catch {
@@ -271,7 +277,8 @@ export function withFormatProblems(notices: RepoNotice[], problems: string[]): R
   }
   const shown = problems.slice(0, MAX_PROBLEMS);
   if (problems.length > MAX_PROBLEMS) {
-    shown.push(`Y ${problems.length - MAX_PROBLEMS} más.`);
+    // It counts the lines of the ADR that were cut, not those the notice already had.
+    shown.push(`Y ${problems.length - MAX_PROBLEMS} más de los ADR.`);
   }
   if (!notices.some((notice) => notice.code === "formato-no-reconocido")) {
     return [

@@ -329,10 +329,10 @@ describe("/api/proyectos/DUEÑO/REPO: las decisiones", () => {
     });
     const result = await detail(appWith(client), "ejemplo/agenda");
     expect(result.decisions).toHaveLength(11);
-    // Cada ADR da una línea (tiene título, le faltan sus tres líneas): 11 líneas, 8 a la vista y «Y 3 más.».
+    // Cada ADR da una línea (tiene título, le faltan sus tres líneas): 11 líneas, 8 a la vista y «Y 3 más de los ADR.».
     const notice = result.notices.find((one) => one.code === "formato-no-reconocido");
     expect(notice?.details).toHaveLength(9);
-    expect(notice?.details.at(-1)).toBe("Y 3 más.");
+    expect(notice?.details.at(-1)).toBe("Y 3 más de los ADR.");
   });
 
   it.each([
@@ -664,7 +664,12 @@ describe("/api/proyectos/DUEÑO/REPO/documento: lo que falla", () => {
 
   it("una carpeta (GitHub da su listado) no es un documento: 404 documento-no-encontrado", async () => {
     const listing = JSON.stringify([
-      { name: "T-01.md", path: "docs/specs/hito-1/anexo/T-01.md", type: "file" },
+      {
+        name: "T-01.md",
+        path: "docs/specs/hito-1/anexo/T-01.md",
+        type: "file",
+        html_url: "https://github.com/ejemplo/tienda/blob/main/docs/specs/hito-1/anexo/T-01.md",
+      },
     ]);
     const { client } = github({
       "repos/ejemplo/tienda/contents/docs/specs/hito-1": { ok: true, data: listing },
@@ -677,11 +682,17 @@ describe("/api/proyectos/DUEÑO/REPO/documento: lo que falla", () => {
     expect(((await response.json()) as ApiError).error).toBe("documento-no-encontrado");
   });
 
-  it("un fichero JSON que no es un listado de carpeta sí se lee", async () => {
+  it.each([
+    ["una lista que no tiene la forma de un listado", '[{"limite": 3}]'],
+    [
+      "una lista con name, path y type pero sin html_url",
+      '[{"name":"a","path":"b","type":"file"}]',
+    ],
+  ])("un fichero JSON que no es un listado de carpeta sí se lee: %s", async (_name, data) => {
     const { client } = github({
       "repos/ejemplo/tienda/contents/docs/director/seguimiento.json?ref=director": {
         ok: true,
-        data: '[{"limite": 3}]',
+        data,
       },
     });
     const response = await get(
