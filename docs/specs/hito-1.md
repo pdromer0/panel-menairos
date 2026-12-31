@@ -65,8 +65,10 @@ y de la corrección, cada una con su issue en su milestone, y un ADR.
 ## Formatos de Menairos 3.2.1
 
 Lo que el intérprete reconoce, tal como lo deja Menairos 3.2.1. Solo vale lo de la App
-(`menairos-agente[bot]`, tipo `Bot`), salvo `docs/director/` en la rama `director`; lo demás se
-ignora.
+(`menairos-agente[bot]`, tipo `Bot`) y lo del dueño del repo (su login, tipo `User`), como en
+Menairos (`is_trusted`), salvo `docs/director/` en la rama `director`; lo demás se ignora. Los
+issues de tarea y los milestones los publica el dueño con `menairos spec publicar`; el issue de
+seguimiento, los comentarios con marca y los PR de las tareas, la App.
 
 **Listas de más de 100.** Un repo puede tener más de 100 issues, PR, comentarios, milestones,
 releases o checks, y el panel los lee todos: nada que le toque a Pedro ni ninguna tarea se queda
@@ -94,8 +96,11 @@ solo están en la segunda página, que sale con sus enlaces.
   `modo:didactico`, `tipo:*`, `area:*`.
 - **Issue de tarea:** título `T-NN · título`; su cuerpo acaba en la línea
   `<!-- menairos:tarea=T-NN hito=N [modo=…] huella=… -->`.
-- **Milestone del hito:** título `Hito N — título` (o `Hito N.1 — Corrección`); publicado si su
-  descripción lleva `<!-- menairos:publicado hito=N huella=HEX16 -->`.
+- **Milestone del hito:** título `Hito N — título`, sin marca en la descripción. Un hito está
+  activo si su issue de seguimiento está abierto (o cerrado con alguna fila que no está `hecha`)
+  o si tiene algún issue de tarea abierto (`../diseno.md`, «Intérprete de Menairos 3.2.1»). Solo
+  el milestone de una corrección, `Hito N.1 — Corrección`, lleva en su descripción
+  `<!-- menairos:publicado hito=N huella=HEX16 -->`, y solo con ella está publicada.
 - **Corrección del hito N:** su milestone se llama `Hito N.1 — Corrección`; sus issues llevan la
   marca `tarea=T-NN hito=N`, con el mismo `N` del hito y con ids que no repiten los del hito, así
   que lo que separa una tarea de la corrección de una del hito es el milestone de su issue. Sus
