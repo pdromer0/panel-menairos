@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -6,6 +6,7 @@ import type { Summary } from "../shared/api.ts";
 import { createApp } from "./app.ts";
 import { createGitHub, type GitHub, type GitHubResult } from "./github.ts";
 import { READ_TTL_MS } from "./read-cache.ts";
+import { RECORDINGS } from "./testing/recorded.ts";
 
 const PORT = 4317;
 const HOST = `127.0.0.1:${PORT}`;
@@ -33,7 +34,20 @@ function stubGitHub(
   return { github, getJson };
 }
 
-const okRepo = (route: string): GitHubResult<unknown> => ({ ok: true, data: { route } });
+/** A repo that reads fine and has nothing in it: empty lists and no `director` branch. */
+const okRepo = (route: string): GitHubResult<unknown> => {
+  if (/^repos\/[^/]+\/[^/]+\/(milestones|issues|pulls|issues\/comments)\?/.test(route)) {
+    return { ok: true, data: [] };
+  }
+  if (route.includes("/contents/")) {
+    return { ok: false, failure: { kind: "http", status: 404 } };
+  }
+  return { ok: true, data: { route } };
+};
+
+/** How many times the repo itself (`repos/OWNER/REPO`) was read: once per read of the repo. */
+const readsOf = (getJson: ReturnType<typeof stubGitHub>["getJson"], repo: string) =>
+  getJson.mock.calls.filter(([, route]) => route === `repos/${repo}`).length;
 
 function request(
   app: ReturnType<typeof createApp>,
@@ -176,7 +190,12 @@ describe("GET /api/resumen", () => {
       github: stubGitHub(okRepo).github,
       repoListPath: listPath,
     });
-    expect(await summary(app)).toEqual({ readAt: null, list: "missing", repos: [] });
+    expect(await summary(app)).toEqual({
+      readAt: null,
+      list: "missing",
+      repos: [],
+      toca: [],
+    });
   });
 
   it("con la lista vacía", async () => {
@@ -186,7 +205,7 @@ describe("GET /api/resumen", () => {
       github: stubGitHub(okRepo).github,
       repoListPath: listPath,
     });
-    expect(await summary(app)).toEqual({ readAt: null, list: "empty", repos: [] });
+    expect(await summary(app)).toEqual({ readAt: null, list: "empty", repos: [], toca: [] });
   });
 
   it("500 lista-no-legible si la lista no se entiende", async () => {
@@ -219,7 +238,7 @@ describe("GET /api/resumen", () => {
       readAt: "2026-12-30T10:00:00.000Z",
       list: "ok",
       repos: [
-        { repo: "ejemplo/tienda", readAt: "2026-12-30T10:00:00.000Z", error: null },
+        { repo: "ejemplo/tienda", readAt: "2026-12-30T10:00:00.000Z", error: null, notices: [] },
         {
           repo: "ejemplo/borrado",
           readAt: "2026-12-30T10:00:00.000Z",
@@ -227,6 +246,7 @@ describe("GET /api/resumen", () => {
             error: "repo-no-encontrado",
             detalle: "GitHub no encuentra ejemplo/borrado, o tu sesión de gh no puede verlo.",
           },
+          notices: [],
         },
         {
           repo: "ejemplo/sin-red",
@@ -235,8 +255,10 @@ describe("GET /api/resumen", () => {
             error: "github-no-responde",
             detalle: "GitHub no respondió al leer ejemplo/sin-red (tiempo agotado).",
           },
+          notices: [],
         },
       ],
+      toca: [],
     });
   });
 
@@ -296,11 +318,13 @@ describe("GET /api/resumen", () => {
   it("lee los repos en paralelo", async () => {
     await writeFile(listPath, "ejemplo/a\nejemplo/b\n");
     const waiting: (() => void)[] = [];
-    const { github, getJson } = stubGitHub(
-      (route) =>
-        new Promise((resolve) => {
-          waiting.push(() => resolve(okRepo(route)));
-        }),
+    // Each repo waits on its own route: both are asked before either one is answered.
+    const { github, getJson } = stubGitHub((route) =>
+      /^repos\/[^/]+\/[^/]+$/.test(route)
+        ? new Promise((resolve) => {
+            waiting.push(() => resolve(okRepo(route)));
+          })
+        : okRepo(route),
     );
     const app = createApp({ port: PORT, github, repoListPath: listPath });
     const pending = summary(app);
@@ -319,13 +343,13 @@ describe("GET /api/resumen", () => {
     await summary(app);
     await summary(app);
     await summary(app, "/api/resumen?recargar=0");
-    expect(getJson).toHaveBeenCalledTimes(1);
+    expect(readsOf(getJson, "ejemplo/a")).toBe(1);
     now += 1000;
     expect((await summary(app, "/api/resumen?recargar=1")).readAt).toBe("2026-12-30T10:00:01.000Z");
-    expect(getJson).toHaveBeenCalledTimes(2);
+    expect(readsOf(getJson, "ejemplo/a")).toBe(2);
     now += READ_TTL_MS;
     await summary(app);
-    expect(getJson).toHaveBeenCalledTimes(3);
+    expect(readsOf(getJson, "ejemplo/a")).toBe(3);
   });
 
   it("un repo escrito con otras mayúsculas comparte su lectura", async () => {
@@ -336,14 +360,11 @@ describe("GET /api/resumen", () => {
     await writeFile(listPath, "Ejemplo/A\n");
     const result = await summary(app);
     expect(result.repos[0]?.repo).toBe("Ejemplo/A");
-    expect(getJson).toHaveBeenCalledTimes(1);
+    expect(readsOf(getJson, "ejemplo/a")).toBe(1);
   });
 
   it("con respuestas grabadas, sin ejecutar gh", async () => {
-    const recordings = path.join(folder, "respuestas");
-    await mkdir(path.join(recordings, "repos", "ejemplo"), { recursive: true });
-    await writeFile(path.join(recordings, "repos", "ejemplo", "tienda.json"), "{}");
-    await writeFile(path.join(recordings, "repos", "ejemplo", "borrado.404.json"), "{}");
+    const recordings = RECORDINGS;
     await writeFile(listPath, "ejemplo/tienda\nejemplo/borrado\nejemplo/sin-fichero\n");
     const run = vi.fn();
     const app = createApp({

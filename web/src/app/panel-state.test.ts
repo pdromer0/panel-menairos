@@ -13,15 +13,17 @@ import {
 const FIRST: Summary = {
   readAt: "2026-12-30T12:00:00Z",
   list: "ok",
-  repos: [{ repo: "ejemplo/tienda", readAt: "2026-12-30T12:00:00Z", error: null }],
+  repos: [{ repo: "ejemplo/tienda", readAt: "2026-12-30T12:00:00Z", error: null, notices: [] }],
+  toca: [],
 };
 const SECOND: Summary = {
   readAt: "2026-12-30T12:05:00Z",
   list: "ok",
   repos: [
-    { repo: "ejemplo/tienda", readAt: "2026-12-30T12:05:00Z", error: null },
-    { repo: "ejemplo/recetas", readAt: "2026-12-30T12:05:00Z", error: null },
+    { repo: "ejemplo/tienda", readAt: "2026-12-30T12:05:00Z", error: null, notices: [] },
+    { repo: "ejemplo/recetas", readAt: "2026-12-30T12:05:00Z", error: null, notices: [] },
   ],
+  toca: [],
 };
 
 const request = (id: number, reload: boolean) => ({ id, reload });

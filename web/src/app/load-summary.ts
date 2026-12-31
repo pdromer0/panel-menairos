@@ -1,7 +1,18 @@
 // Asks the server for `/api/resumen` and turns what comes back into an event of the screen. What
 // arrives is checked before it is used: the page does not trust a response because of its address.
-import type { RepoError, RepoErrorCode, RepoStatus, Summary } from "../shared/api.ts";
+import {
+  type NoticeCode,
+  type RepoError,
+  type RepoErrorCode,
+  type RepoNotice,
+  type RepoStatus,
+  type Summary,
+  TOCA_TYPES,
+  type TocaItem,
+} from "../shared/api.ts";
 import type { PanelEvent } from "./panel-state.ts";
+
+const NOTICE_CODES: readonly NoticeCode[] = ["formato-no-reconocido", "pausa-ilegible"];
 
 const REPO_ERROR_CODES: readonly RepoErrorCode[] = [
   "gh-no-instalado",
@@ -25,13 +36,45 @@ function isRepoError(value: unknown): value is RepoError {
   );
 }
 
+function isNotice(value: unknown): value is RepoNotice {
+  return (
+    isRecord(value) &&
+    (NOTICE_CODES as readonly unknown[]).includes(value.code) &&
+    typeof value.title === "string" &&
+    value.title !== "" &&
+    Array.isArray(value.details) &&
+    value.details.every((detail) => typeof detail === "string")
+  );
+}
+
 function isRepoStatus(value: unknown): value is RepoStatus {
   return (
     isRecord(value) &&
     typeof value.repo === "string" &&
     value.repo !== "" &&
     isDate(value.readAt) &&
-    (value.error === null || isRepoError(value.error))
+    (value.error === null || isRepoError(value.error)) &&
+    Array.isArray(value.notices) &&
+    value.notices.every(isNotice)
+  );
+}
+
+/** A link that goes to GitHub: the page never makes an `href` out of anything else. */
+const isGitHubUrl = (value: unknown): value is string =>
+  typeof value === "string" && value.startsWith("https://github.com/");
+
+function isTocaItem(value: unknown): value is TocaItem {
+  return (
+    isRecord(value) &&
+    (TOCA_TYPES as readonly unknown[]).includes(value.type) &&
+    ["label", "repo", "what", "reference", "shortReference", "note"].every(
+      (field) => typeof value[field] === "string",
+    ) &&
+    typeof value.repo === "string" &&
+    value.repo !== "" &&
+    isGitHubUrl(value.url) &&
+    isDate(value.since) &&
+    (value.command === null || (typeof value.command === "string" && value.command !== ""))
   );
 }
 
@@ -42,11 +85,13 @@ export function parseSummary(value: unknown): Summary | null {
     (value.readAt !== null && !isDate(value.readAt)) ||
     (value.list !== "missing" && value.list !== "empty" && value.list !== "ok") ||
     !Array.isArray(value.repos) ||
-    !value.repos.every(isRepoStatus)
+    !value.repos.every(isRepoStatus) ||
+    !Array.isArray(value.toca) ||
+    !value.toca.every(isTocaItem)
   ) {
     return null;
   }
-  return { readAt: value.readAt, list: value.list, repos: value.repos };
+  return { readAt: value.readAt, list: value.list, repos: value.repos, toca: value.toca };
 }
 
 export const NO_SERVER = "No se pudo hablar con el servidor del panel. ¿Sigue en marcha?";
