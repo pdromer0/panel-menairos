@@ -15,13 +15,16 @@ function Notices({ notices }: { notices: RepoNotice[] }) {
   }
   return (
     <section className="det-notices" aria-label="Avisos del proyecto">
-      {notices.map((notice) => (
-        <div key={notice.code}>
+      {notices.map((notice, position) => (
+        // The notices have no id of their own and may repeat a code or a line: the position is their key.
+        // biome-ignore lint/suspicious/noArrayIndexKey: a static list that is only ever replaced whole
+        <div key={`${position}-${notice.code}`}>
           <strong>{notice.title}</strong>
           {notice.details.length > 0 && (
             <ul>
-              {notice.details.map((detail) => (
-                <li key={detail}>{detail}</li>
+              {notice.details.map((detail, line) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: same: lines can repeat
+                <li key={`${line}-${detail}`}>{detail}</li>
               ))}
             </ul>
           )}

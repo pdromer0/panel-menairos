@@ -82,7 +82,10 @@ test("la cabecera, «Recargar», un repo con error y las direcciones", async ({ 
   await openPanel(page, "/proyecto/ejemplo/tienda/tareas");
   await expect(page.getByRole("heading", { level: 2, name: "ejemplo/tienda" })).toBeVisible();
   await expect(page.getByRole("table").getByRole("row")).toHaveCount(tienda.tasks.length + 1);
-  await expect(page.getByRole("link", { name: "ejemplo/tienda", current: "page" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "ejemplo/tienda" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
   await openPanel(page, "/proyecto/ejemplo/tienda/cerrados");
   if (tienda.closed.length === 0) {
     await expect(page.getByText("Aún no hay hitos cerrados")).toBeVisible();
