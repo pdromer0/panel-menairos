@@ -1,5 +1,15 @@
 # Decisiones
 
+## 2026-12-31 · Se añade T-07 para corregir H-03
+- **Qué:** tarea de corrección T-07 en el hito 1 (PR #16): el panel cree lo del dueño del repo y
+  de la App, como `is_trusted` de Menairos 3.2.1, y los hitos activos siguen
+  `milestone_status.active`. Cambia la respuesta de V1-R-16 («solo vale lo de la App»).
+- **Por qué:** con los repos reales el panel no veía hitos ni tareas (hallazgo alto de la prueba
+  del director); unas 2 a 4 sesiones, dentro del límite de 20.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar T-07.
+
 ## 2026-12-31 · Avisos al móvil, solo lo de Pedro
 - **Qué:** al móvil solo lo que Pedro tiene que aprobar o decidir, y las paradas; lo demás, en el
   resumen del día. El director sigue solo con el hito 1.
