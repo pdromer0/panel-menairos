@@ -18,7 +18,7 @@
       "que": "PR de T-02 (el orquestador la lanzó al fusionarse T-01)",
       "para": "2026-12-31T17:15:00Z",
       "si_no": "mirar gh run list del orquestador y relanzarlo",
-      "estado": "activa",
+      "estado": "cumplida",
       "tarea": "T-02"
     },
     {
@@ -27,6 +27,14 @@
       "para": "2026-12-31T17:15:00Z",
       "si_no": "poner la pausa antes de que se fusione T-02 y avisar a Pedro",
       "estado": "cumplida"
+    },
+    {
+      "id": "pr-14",
+      "que": "Fusión del PR #14 de T-04 (en revisión)",
+      "para": "2026-12-31T19:30:00Z",
+      "si_no": "mirar sus checks y gh run list; relanzar el orquestador si se paró",
+      "estado": "activa",
+      "tarea": "T-04"
     }
   ]
 }
