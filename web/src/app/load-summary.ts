@@ -90,7 +90,7 @@ export const NO_SERVER = "No se pudo hablar con el servidor del panel. ¿Sigue e
 export const BAD_ANSWER = "El servidor del panel contestó algo que la página no entiende.";
 
 /** The text for Pedro of a response that is not a 2xx. */
-async function failureOf(response: Response): Promise<string> {
+export async function failureOf(response: Response): Promise<string> {
   try {
     const body: unknown = await response.json();
     if (isRecord(body) && typeof body.detalle === "string" && body.detalle !== "") {
