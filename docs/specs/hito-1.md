@@ -114,7 +114,9 @@ ignora.
   pausa» y no muestra paradas de tareas pendientes; lo demás del proyecto se ve igual.
 - **Ejecución viva:** cualquier ejecución de Actions del repo en cola o en curso. Los 10 minutos de
   una parada cuentan desde lo más reciente entre el fin de la última ejecución del repo y el último
-  comentario de la App en el issue (el de la tarea en curso o el de seguimiento).
+  comentario de la App en el issue (el de la tarea en curso o el de seguimiento); si solo hay una
+  de las dos fechas, desde esa, y si no hay ninguna, desde la creación de ese issue, con «desde
+  aproximado» en la nota.
 - **Rama `director`:** `docs/director/` con `acuerdo.md`, `niveles.md`, `decisiones.md`,
   `siguiente.md`, `hallazgos.md` (si los hay) y `seguimiento.json` (`limite_sesiones`). En
   `siguiente.md`, la línea `- **Esperando a Pedro:** pregunta` solo existe si hay pregunta.
@@ -173,8 +175,8 @@ ellos (fuera de la lista o sin nada pendiente) no se puede filtrar.
 
 | Estado | Se elige «Todos» | Se elige un proyecto | Se vuelve atrás en el navegador | Se abre una dirección con `?proyecto=DUEÑO/REPO` | Llega un resumen en el que el filtro ya no tiene ese proyecto |
 | --- | --- | --- | --- | --- | --- |
-| Todos | No cambia nada; sigue en Todos | Pone `?proyecto=DUEÑO/REPO` en la dirección y muestra solo lo de ese proyecto; pasa a Un proyecto | Aplica el filtro de la dirección anterior: si nombra un proyecto que se puede filtrar, pasa a Un proyecto; si no, sigue en Todos | Si el proyecto se puede filtrar, muestra solo lo suyo y pasa a Un proyecto; si no, quita el filtro de la dirección y sigue en Todos | No hay proyecto filtrado: muestra el resumen nuevo; sigue en Todos |
-| Un proyecto | Quita el filtro de la dirección y muestra todo; pasa a Todos | Cambia la dirección y muestra solo lo del proyecto elegido; sigue en Un proyecto | Aplica el filtro de la dirección anterior: si nombra un proyecto que se puede filtrar, sigue en Un proyecto con ese; si no, pasa a Todos | Si el proyecto se puede filtrar, muestra solo lo suyo y sigue en Un proyecto; si no, quita el filtro de la dirección y pasa a Todos | Quita el filtro de la dirección y muestra todo; pasa a Todos |
+| Todos | No cambia nada; sigue en Todos | Pone `?proyecto=DUEÑO/REPO` en la dirección y muestra solo lo de ese proyecto; pasa a Un proyecto | Trata la dirección anterior igual que al abrirla: si nombra un proyecto que se puede filtrar, muestra solo lo suyo y pasa a Un proyecto; si no, quita el filtro de la dirección y sigue en Todos | Si el proyecto se puede filtrar, muestra solo lo suyo y pasa a Un proyecto; si no, quita el filtro de la dirección y sigue en Todos | No hay proyecto filtrado: muestra el resumen nuevo; sigue en Todos |
+| Un proyecto | Quita el filtro de la dirección y muestra todo; pasa a Todos | Cambia la dirección y muestra solo lo del proyecto elegido; sigue en Un proyecto | Trata la dirección anterior igual que al abrirla: si nombra un proyecto que se puede filtrar, muestra solo lo suyo y sigue en Un proyecto con ese; si no, quita el filtro de la dirección y pasa a Todos | Si el proyecto se puede filtrar, muestra solo lo suyo y sigue en Un proyecto; si no, quita el filtro de la dirección y pasa a Todos | Quita el filtro de la dirección y muestra todo; pasa a Todos |
 
 ### Estados del botón «Copiar»
 

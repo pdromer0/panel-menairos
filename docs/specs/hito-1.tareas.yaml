@@ -38,7 +38,7 @@ tareas:
     rama: feat/h1-lo-que-me-toca
     depende_de: [T-01, T-02]
     area: toca
-    especificacion: ["hito-1.md#lo-que-le-toca-a-pedro", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-03-respuesta-de-pedro", "hito-1.md#v1-r-11-respuesta-de-pedro", "hito-1.md#v1-r-15-respuesta-de-pedro", "hito-1.md#v1-r-17-respuesta-de-pedro", "hito-1.md#v1-r-19-respuesta-de-pedro", "hito-1.md#v1-r-28-respuesta-de-pedro", "hito-1.md#v1-r-31-respuesta-de-pedro"]
+    especificacion: ["hito-1.md#lo-que-le-toca-a-pedro", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-03-respuesta-de-pedro", "hito-1.md#v1-r-11-respuesta-de-pedro", "hito-1.md#v1-r-15-respuesta-de-pedro", "hito-1.md#v1-r-17-respuesta-de-pedro", "hito-1.md#v1-r-19-respuesta-de-pedro", "hito-1.md#v1-r-28-respuesta-de-pedro", "hito-1.md#v1-r-29-respuesta-de-pedro", "hito-1.md#v1-r-31-respuesta-de-pedro", "hito-1.md#v1-r-32-respuesta-de-pedro"]
     criterios_aceptacion:
       - "/api/resumen devuelve lo que le toca a Pedro con los siete tipos de diseno.md «Intérprete de Menairos 3.2.1», cada uno con su condición y su «desde»; un test por tipo sobre las respuestas grabadas, con un caso en que no debe aparecer y, para «Parada», un caso con la pausa ilegible que comprueba el aviso «No se pudo leer la pausa», que no sale la parada de una tarea pendiente que cumple las demás condiciones y que sí sale la de una tarea en curso que cumple las demás condiciones"
       - "Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot y, en la rama director, lo de docs/director/, sea cual sea su autor, con los formatos de hito-1.md; lo que no se reconoce da el aviso «Formato de Menairos no reconocido» en su proyecto y no genera elementos; con tests"
@@ -55,10 +55,10 @@ tareas:
     area: proyectos
     especificacion: ["hito-1.md#proyectos", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-19-respuesta-de-pedro", "hito-1.md#v1-r-24-respuesta-de-pedro", "hito-1.md#v1-r-28-respuesta-de-pedro", "hito-1.md#v1-r-33-respuesta-de-pedro"]
     criterios_aceptacion:
-      - "/api/resumen devuelve por proyecto nombre, hito en curso (el de diseno.md), tareas hechas y totales y el estado de cada tarea en el orden del seguimiento, sesiones gastadas y límite (de seguimiento.json del director, si lo hay) y cuántas cosas le tocan a Pedro; con tests"
+      - "/api/resumen devuelve por proyecto nombre, hito en curso (el de diseno.md), tareas hechas y totales y el estado de cada tarea en el orden del seguimiento, sesiones gastadas y límite (de seguimiento.json del director, si lo hay) y cuántas cosas le tocan a Pedro; con tests, también de una corrección pendiente con el hito N y su issue de seguimiento ya cerrados, en la que el hito en curso es la corrección y las tareas y sus cuentas son solo las de la corrección"
       - "/api/proyectos/REPO devuelve el hito, sus tareas del issue de seguimiento con issue y PR, los hitos cerrados de las releases de cierre y los enlaces a issues y PRs, según el contrato de diseno.md, y 404 repo-fuera-de-la-lista; con tests"
       - "La lista de proyectos va en el orden de la lista de repos, cada uno con nombre, hito, una barra con un tramo por tarea según su estado y la cuenta de lo que le toca a Pedro; con tests"
-      - "El detalle y la pestaña Tareas muestran lo que dice hito-1.md «Proyectos», con «esperando a Pedro» en el color de acento; con tests"
+      - "El detalle y la pestaña Tareas muestran lo que dice hito-1.md «Proyectos», con «esperando a Pedro» en el color de acento; con tests, también de esa corrección pendiente con el hito N cerrado, en la que solo se ven las tareas de la corrección"
       - "La pestaña Hitos cerrados lista versión, hito, fecha y enlace, de la más reciente a la más antigua, o «Aún no hay hitos cerrados»; con tests"
       - "Sin hito en curso el detalle lo dice y muestra los hitos cerrados, y con un formato no reconocido muestra el aviso; con tests"
       - "El detalle sigue la tabla «Estados del detalle de un proyecto» de hito-1.md, con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas"
@@ -68,9 +68,9 @@ tareas:
     rama: feat/h1-documentos
     depende_de: [T-04]
     area: documentos
-    especificacion: ["hito-1.md#documentos-especificación-y-decisiones", "hito-1.md#v1-r-10-respuesta-de-pedro"]
+    especificacion: ["hito-1.md#documentos-especificación-y-decisiones", "hito-1.md#v1-r-10-respuesta-de-pedro", "hito-1.md#v1-r-26-respuesta-de-pedro"]
     criterios_aceptacion:
-      - "/api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió y fecha; /api/proyectos/REPO/documento devuelve título, Markdown y enlace de una ruta de docs/director/ (rama director), docs/decisiones/ o docs/specs/; cualquier otra, también con .. o absoluta, da 400 ruta-no-permitida, y una que no existe, 404 documento-no-encontrado; con tests"
+      - "/api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, cada uno con su ruta, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió, fecha y ruta, cada ruta tal como la admite /api/proyectos/REPO/documento; /api/proyectos/REPO/documento devuelve título, Markdown y enlace de una ruta de docs/director/ (rama director), docs/decisiones/ o docs/specs/; cualquier otra, también con .. o absoluta, da 400 ruta-no-permitida, y una que no existe, 404 documento-no-encontrado; con tests"
       - "La pestaña Documentos lista los documentos del director que existan, en el orden de hito-1.md, abre el acuerdo y, sin rama director, dice «Este proyecto no tiene director»; con tests"
       - "La pestaña Especificación muestra tal cual el objetivo, los criterios de salida y la validación funcional del hito en curso, con el enlace a la especificación completa, y dice en su sitio la sección que falte; con tests"
       - "La pestaña Decisiones lista los ADR con número, título, tipo, decidido por y fecha, del más reciente al más antiguo, y al elegir uno se lee entero; con tests"
