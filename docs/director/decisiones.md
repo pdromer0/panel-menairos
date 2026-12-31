@@ -1,5 +1,17 @@
 # Decisiones
 
+## 2026-12-31 · El panel lee todas las páginas de cada lista de GitHub
+- **Qué:** en `hito-1.md`, «Formatos de Menairos 3.2.1» (la leen T-03 y T-04), todas las páginas
+  de cada lista con `per_page=100`, solo con `GET`, y un test de más de 100 elementos en T-03 y
+  T-04. Sin cambiar los issues publicados (`publicar --seco`: sin cambios). PR #11. Detalles del
+  director: `page=N` por lectura, `actions/runs` solo la primera página, `issues/events` hasta
+  tener cada `necesita-pedro`, y si falla una página falla la lectura del repo.
+- **Por qué:** `menairos` y `menairos-prueba` pasan de 100 issues y PR; con una página el panel
+  omitiría cosas que le tocan a Pedro.
+- **Quién:** Pedro (los detalles, el director)
+- **Peso:** importante
+- **Se puede cambiar hasta:** que empiece T-03.
+
 ## 2026-12-31 · Especificación del hito 1 aprobada
 - **Qué:** un repo de la lista que no se puede leer impide cerrar la «Prueba del director» hasta
   que se pueda leer o Pedro lo quite de la lista. Especificación aprobada; `publicar --seco` da

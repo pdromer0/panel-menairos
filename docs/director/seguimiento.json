@@ -12,6 +12,21 @@
       "si_no": "mirar gh run list del orquestador y de implementar y relanzar el orquestador",
       "estado": "cumplida",
       "tarea": "T-01"
+    },
+    {
+      "id": "orq-T-02",
+      "que": "PR de T-02 (el orquestador la lanzó al fusionarse T-01)",
+      "para": "2026-12-31T17:15:00Z",
+      "si_no": "mirar gh run list del orquestador y relanzarlo",
+      "estado": "activa",
+      "tarea": "T-02"
+    },
+    {
+      "id": "pr-11",
+      "que": "Pedro fusiona el PR #11 (paginación en hito-1.md) antes de que empiece T-03",
+      "para": "2026-12-31T17:15:00Z",
+      "si_no": "poner la pausa antes de que se fusione T-02 y avisar a Pedro",
+      "estado": "activa"
     }
   ]
 }
