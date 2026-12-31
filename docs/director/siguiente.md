@@ -1,5 +1,5 @@
 # Siguiente paso
-- **Qué:** aprobar la especificación del hito 1 (y aclarar el repo ilegible en T-06)
+- **Qué:** preparar el entorno del hito 1: crea el repo, instala dependencias y publica la especificación
 - **Quién:** Pedro
-- **Cómo:** su OK; el director lanza `menairos spec aprobar` y `menairos spec publicar --seco`
+- **Cómo:** en una sesión normal, `cd ~/proyectos/panel-menairos && claude` y `/menairos:preparar-entorno`
 - **Esperando a Pedro:** sí

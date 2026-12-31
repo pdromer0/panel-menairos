@@ -1,5 +1,14 @@
 # Decisiones
 
+## 2026-12-31 · Especificación del hito 1 aprobada
+- **Qué:** un repo de la lista que no se puede leer impide cerrar la «Prueba del director» hasta
+  que se pueda leer o Pedro lo quite de la lista. Especificación aprobada; `publicar --seco` da
+  `sin-repo`: la publica `/menairos:preparar-entorno` al crear el repo.
+- **Por qué:** decisión y OK de Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar el hito 1.
+
 ## 2026-12-31 · Proyecto elegido sin dirección y sin V2
 - **Qué:** sin proyecto en la dirección se abre el primero de la columna (el primero con algo que
   le toca a Pedro, si lo hay); aclara «el primero de la lista» de V1-R-24. Sin otra validación:
