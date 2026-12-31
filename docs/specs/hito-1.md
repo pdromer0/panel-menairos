@@ -162,9 +162,12 @@ solo están en la segunda página, que sale con sus enlaces.
 La página de `../diseno.md` («Aspecto»), con React Router en modo SPA:
 
 - **Rutas:** `/` (todo) y `/proyecto/DUEÑO/REPO/PESTAÑA`, con `PESTAÑA` una de `tareas`,
-  `documentos`, `especificacion`, `decisiones` y `cerrados`. El filtro de lo que le toca va en la
-  dirección (`?proyecto=DUEÑO/REPO`), así que se puede guardar y volver atrás. Una ruta que no
-  existe lleva a `/`.
+  `documentos`, `especificacion`, `decisiones` y `cerrados`. Las dos enseñan la pantalla entera:
+  lo que le toca arriba y los proyectos debajo; la segunda solo elige el proyecto y la pestaña. El
+  filtro de lo que le toca va en la dirección (`?proyecto=DUEÑO/REPO`), así que se puede guardar y
+  volver atrás. Una ruta que no existe lleva a `/`.
+- **Elegir sin saltar:** elegir un proyecto o una pestaña no mueve la página: el detalle sigue a
+  la vista, también en el móvil, donde va debajo de la lista de proyectos.
 - **Cabecera:** «Panel Menairos», «Leído de GitHub hace …» (con la hora exacta al pasar por
   encima) y el botón «Recargar», que pide `/api/resumen?recargar=1`.
 - **Avisos por repo:** el repo que no se pudo leer sale en una línea con su código y un texto
@@ -194,7 +197,9 @@ Los siete tipos, cuándo aparecen, desde cuándo esperan y su orden están en `.
   cambia el titular, la escala y la lista.
 - **Escala de tiempo:** de 10 minutos a 3 días (escala logarítmica); cada elemento es una marca en
   el sitio de lo que lleva esperando, con su referencia; lo de menos de 10 minutos va al principio
-  y lo de más de 3 días, al final. Pulsar una marca lleva a su elemento de la lista.
+  y lo de más de 3 días, al final. Pulsar una marca lleva a su elemento de la lista. Aunque varias
+  lleven esperando casi lo mismo, ninguna etiqueta tapa a otra: se leen todas y cada una se puede
+  pulsar con el ratón o el dedo, en ordenador y a 400 px de ancho.
 - **Lista:** de lo que más espera a lo que menos; cada elemento con su tipo, qué hacer, proyecto,
   referencia con enlace, tiempo esperando, orden y botón «Copiar» (si hay orden; pasa a «Copiada»
   un momento) y nota. Sin orden no hay botón, y la nota dice por qué.
