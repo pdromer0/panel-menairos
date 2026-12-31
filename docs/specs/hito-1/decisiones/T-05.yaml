@@ -1,0 +1,66 @@
+tarea: T-05
+decisiones:
+  - id: T-05-D1
+    decision: "Los documentos del director, el extracto de la especificación y los ADR se leen aparte de la lectura del repo (read-docs.ts), con su propia caché de 5 minutos que «Recargar» (/api/resumen?recargar=1) vacía. Si esa lectura falla, el detalle del proyecto da el 502 con el código del error, igual que cuando falla la del repo."
+    motivo: "Así /api/resumen no hace lecturas que solo necesita el detalle y los tests de T-03 y T-04 no cambian. Que un fallo tumbe el detalle entero sigue la regla de la lectura del repo: nada se enseña a medias."
+    decidido_por: agente
+    alternativas: ["Leerlos dentro de readRepo, con el resto del repo", "Degradar: dar las tareas y un campo de error de documentos que las tres pestañas enseñan"]
+    por_que_no_escalo: "No cambia el contrato de diseno.md: el detalle ya podía dar 502 con esos códigos, y la alternativa de degradar se puede añadir después sin tocar lo que hay. La revisión (ronda 1) señala que un fallo de documentos oculta las tareas que T-04 ya enseñaba; se deja como está y se dice en el PR para que Pedro pida la alternativa si la prefiere."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-05-D2
+    decision: "/api/proyectos/REPO/documento admite cualquier fichero de docs/director/…, docs/decisiones/… y docs/specs/… (no solo .md, como dice diseno.md), con segmentos de letras, cifras, «.», «_» y «-» que no empiecen por «.» ni lleven «..»; cualquier otra ruta, también con «%», «\\» o absoluta, da 400 ruta-no-permitida antes de pedir nada a GitHub. docs/director/ se lee en la rama director y las otras en la rama por defecto. Si GitHub contesta con el listado de una carpeta (JSON de entradas con name, path, type y html_url), no es un documento: 404 documento-no-encontrado."
+    motivo: "diseno.md fija las tres carpetas y no pide que sean Markdown (ronda 1 de la revisión: acotarlo era cambiar el contrato). La ruta acaba en una llamada a gh: una lista cerrada de caracteres evita salir de las carpetas, y el listado de una carpeta no se enseña como si fuera un documento."
+    decidido_por: agente
+    alternativas: ["Admitir solo .md (la primera versión: estrechaba el contrato)", "Normalizar la ruta y admitir lo que quede dentro"]
+    por_que_no_escalo: "Es lo que dice diseno.md: no hay nada que elegir; la comprobación de la carpeta solo cierra el único hueco que abría."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-05-D3
+    decision: "El extracto de la especificación es el ## Objetivo y la ## Validación funcional de docs/specs/hito-N.md y el ### Criterios de salida del ## Hito N de docs/hitos.md, con N el número del hito en curso (también en una corrección «Hito N.1»); cada uno tal cual está escrito, sin las líneas en blanco de los extremos, y null si el fichero o la sección faltan o están vacíos. Un título dentro de un bloque de código no cuenta, y «Hito 1» no toma «Hito 10» ni «Hito 1.1». Sin hito en curso, el extracto es null."
+    motivo: "diseno.md y hito-1.md dicen qué secciones son y que se muestran tal cual; cada sección se resuelve por su cuenta para que la página diga en su sitio la que falta."
+    decidido_por: agente
+    alternativas: ["Devolver el fichero entero y recortar en la página", "Fallar el detalle si falta hitos.md o hito-N.md"]
+    por_que_no_escalo: "Es lo que pide el criterio 3: «dice en su sitio la sección que falte»; un fallo del detalle por un fichero que falta sería peor."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-05-D4
+    decision: "Los ADR son los NNNN-*.md de docs/decisiones/ (el README y otros ficheros no cuentan). El título es el del primer # sin el «ADR NNNN — »; tipo, decidido por y fecha salen de las líneas «- **…:**» antes del primer ##. La fecha AAAA-MM-DD va como medianoche UTC (el contrato pide ISO con zona). Un ADR sin título, sin alguna de las líneas Fecha, Tipo o Decidido por, o con una fecha que no es un día real (2026-13-45, 2026-02-31), da el aviso «Formato de Menairos no reconocido» del proyecto, con una línea por fallo (se suma al aviso que ya tenga; 8 líneas de ADR como mucho y «Y N más de los ADR.»); sigue en la lista con lo que falte a null (sin título, el nombre del fichero) y no se inventa nada. Orden: fecha descendente (sin fecha, al final) y, a igualdad, número descendente. Se leen de ocho en ocho."
+    motivo: "hito-1.md («Formatos de Menairos 3.2.1») dice que un ADR sin las líneas de la plantilla da el aviso de formato no reconocido, y diseno.md que ese aviso dice lo que falló y no inventa nada (ronda 1 de la revisión: la primera versión lo dejaba salir en silencio). Una fecha imposible tampoco puede tumbar el detalle, y un proyecto con muchos ADR no debe lanzar decenas de llamadas a la vez."
+    decidido_por: agente
+    alternativas: ["Dejar los campos que faltan a null sin avisar (la primera versión: contradecía hito-1.md)", "Quitar el ADR de la lista", "Ordenar solo por número", "Leer todos los ADR a la vez"]
+    por_que_no_escalo: "Es lo que dicen hito-1.md y diseno.md; el aviso reutiliza el de formato no reconocido, sin código nuevo. Qué líneas cuentan (Fecha, Tipo y Decidido por, las que enseña la lista) es un detalle de la lectura."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-05-D5
+    decision: "Los documentos se muestran con markdown-it con html desactivado y sin imágenes, y sus tokens se convierten en elementos de React de una lista cerrada de etiquetas, sin innerHTML. Solo es enlace un http o https (en nueva pestaña, con rel=noopener noreferrer); cualquier otro (javascript:, data:, mailto:, relativo, #ancla) sale como texto. Los títulos bajan dos niveles (# es un h3). Como @types/markdown-it no es dependencia, la página lleva su declaración mínima en markdown-it.d.ts."
+    motivo: "diseno.md exige Markdown sin HTML incrustado y con enlaces solo http(s), y la regla de la web de este proyecto prohíbe pintar contenido ajeno como HTML. Sin imágenes, un documento no hace que el navegador cargue nada de fuera. No se puede añadir una dependencia en una sesión automática."
+    decidido_por: agente
+    alternativas: ["Renderizar a HTML y usar dangerouslySetInnerHTML", "Sanear con otra librería", "Admitir enlaces relativos a docs/ del mismo repo"]
+    por_que_no_escalo: "Es lo más restrictivo que permite el criterio 5; admitir más enlaces o imágenes se puede hacer después."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-05-D6
+    decision: "Cada una de las pestañas Documentos y Decisiones tiene su máquina de estados del documento (tabla «Estados de un documento»), que vive en ProjectPanel para recibir el resumen nuevo aunque el detalle esté cargando. Documentos abre sola el siguiente paso (sin él, el primero) cuando aún no hay documento elegido de ese proyecto; si «no está», se queda en Vacía diciéndolo y no se vuelve a pedir. Un resumen nuevo se ignora en Vacía, como dice la tabla."
+    motivo: "La tabla es un reductor puro, como la del detalle, con una prueba por celda; subirla por encima del detalle es lo que hace posible que «Llega un resumen nuevo» actúe sobre un documento que se está viendo."
+    decidido_por: agente
+    alternativas: ["Una sola máquina para las dos pestañas", "Una máquina dentro de cada pestaña, que se pierde al recargar el detalle"]
+    por_que_no_escalo: "Es comportamiento de la página fijado por la tabla de hito-1.md y cubierto por tests."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-05-D7
+    decision: "Las cachés de documentos siguen la tabla «Estados de una lectura»: un fallo de GitHub (502) y un «no está» (404 documento-no-encontrado) se guardan, y se responde con ellos hasta que pasan 5 minutos o se recarga. ReadCache suma solo clear(), que «Recargar» usa para vaciarlas."
+    motivo: "La tabla «Estados de una lectura» (hito-1.md) dice que en Con error se responde con el error hasta pasar 5 minutos o recargar. La primera versión no guardaba el fallo para que «Reintentar» pudiera tener éxito, y era una excepción a la especificación (ronda 1 de la revisión); la rectifica. Consecuencia: «Reintentar» de un documento da el mismo error hasta «Recargar» o 5 minutos."
+    decidido_por: agente
+    alternativas: ["No guardar los fallos (la primera versión: excepción a la tabla)", "No cachear los documentos"]
+    por_que_no_escalo: "Es lo que dice la tabla de hito-1.md: aplicarla no es una decisión nueva."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-05-D8
+    decision: "El enlace «Ver en GitHub» de un documento de la rama por defecto usa blob/HEAD/RUTA, que GitHub lleva a la rama real; el de docs/director/ usa blob/director/RUTA. Se construye con el repo de la lista y la ruta admitida, nunca con una dirección que venga de GitHub."
+    motivo: "Así /documento no necesita leer el repo para saber su rama por defecto y el enlace es siempre a github.com del repo de la lista."
+    decidido_por: agente
+    alternativas: ["Leer default_branch del repo y poner su nombre", "Usar el html_url de la respuesta de contents"]
+    por_que_no_escalo: "Es solo la forma de un enlace; GitHub documenta HEAD como alias de la rama por defecto."
+    impacto: bajo
+    reversibilidad: reversible

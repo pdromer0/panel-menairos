@@ -29,6 +29,8 @@ export interface ReadCache<T, E> {
   get(key: string, read: () => Promise<Outcome<T, E>>, reload?: boolean): Promise<Settled<T, E>>;
   /** The state of `key` now. */
   state(key: string): ReadState;
+  /** Forgets everything, also what is being read: whatever it gives is ignored (a reload of all). */
+  clear(): void;
 }
 
 /** 5 minutes. */
@@ -111,6 +113,9 @@ export function createReadCache<T, E>(options: ReadCacheOptions = {}): ReadCache
     },
     state(key) {
       return current(key)?.state ?? "unread";
+    },
+    clear() {
+      entries.clear();
     },
   };
 }

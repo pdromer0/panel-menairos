@@ -21,8 +21,9 @@ las usan siempre; nada de aquí sale de un repo real ni de Pedro.
 
 ## Las rutas que se leen
 
-T-01 solo pide `repos/DUEÑO/REPO`; T-03 lee las que dicen «Siempre» o una condición abajo, salvo las
-marcadas «Aún sin leer» (las leerá T-05, que puede ampliar este juego). Cada lista se lee entera, página a
+T-01 solo pide `repos/DUEÑO/REPO`; T-03 lee las que dicen «Siempre» o una condición abajo; las marcadas
+«T-05» las lee el detalle de un proyecto (`/api/proyectos/DUEÑO/REPO`) o un documento
+(`/api/proyectos/DUEÑO/REPO/documento`), aparte de la lectura del repo. Cada lista se lee entera, página a
 página: la primera es la ruta tal cual y la `N` (desde la 2) añade `&page=N`; el fichero de esa
 página sigue la misma regla de nombres (`issues@state=all&per_page=100&page=2.json`).
 
@@ -35,13 +36,14 @@ página sigue la misma regla de nombres (`issues@state=all&per_page=100&page=2.j
 | `issues/comments?per_page=100`                                        | Siempre                                                                                                                                                                    |
 | `releases?per_page=100`                                               | Siempre (T-04: los hitos cerrados salen de las releases `vX.Y.Z` de la App con el cuerpo «Cierre del hito N: título»)                                                      |
 | `contents/docs/director?ref=director`                                 | Siempre; 404 si no hay rama `director`                                                                                                                                     |
-| `contents/docs/decisiones`                                            | Aún sin leer (T-05); 404 si no hay ADR                                                                                                                                     |
+| `contents/docs/decisiones`                                            | T-05, con cualquier proyecto; 404 si no hay ADR                                                                                                                            |
+| `contents/docs/specs/hito-N.md` y `contents/docs/hitos.md` (`.raw`)   | T-05, con hito en curso (N es su número, también en una corrección); 404 si no están                                                                                       |
 | `actions/runs?per_page=100` y `actions/variables/MENAIROS_PAUSA`      | Con hito en curso o una tarea `en-curso` de la App; la variable da 404 si no está (sin pausa) y un error HTTP (403…) si no se puede leer: aviso «No se pudo leer la pausa» |
 | `issues/events?per_page=100`                                          | Si un issue o PR abierto de la App lleva `necesita-pedro`; se pide hasta dar con la etiqueta                                                                               |
 | `commits/SHA/check-runs?per_page=100`                                 | Por cada PR abierto de la App, con el SHA de su cabeza                                                                                                                     |
-| `contents/docs/director/FICHERO?ref=director` (`.raw`)                | `siguiente.md` y `seguimiento.json` (el límite de sesiones, T-04) siempre que existan; los demás ficheros, aún sin leer (T-05)                                             |
+| `contents/docs/director/FICHERO?ref=director` (`.raw`)                | `siguiente.md` y `seguimiento.json` (el límite de sesiones, T-04) siempre que existan; los demás ficheros, solo como documento (T-05), y 404 si no están                   |
 | `commits?sha=director&path=docs%2Fdirector%2Fsiguiente.md&per_page=1` | Si hay `siguiente.md`                                                                                                                                                      |
-| `contents/docs/decisiones/FICHERO` (`.raw`)                           | Aún sin leer (T-05)                                                                                                                                                        |
+| `contents/docs/decisiones/FICHERO` (`.raw`)                           | T-05: cada ADR `NNNN-*.md` de la lista, para su título y sus metadatos, y como documento                                                                                   |
 
 ## Los repos
 

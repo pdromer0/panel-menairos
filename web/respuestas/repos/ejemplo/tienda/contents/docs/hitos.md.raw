@@ -1,0 +1,48 @@
+# tienda — hitos
+
+## Vista general
+
+| Hito | Objetivo |
+| --- | --- |
+| 1 · Catálogo | Productos y su ficha |
+| 2 · Pagos | Cobrar con tarjeta |
+
+## Hito 1 — Catálogo
+
+### Objetivo
+
+Enseñar los productos.
+
+### Criterios de salida
+
+- El catálogo carga en menos de 2 s.
+
+## Hito 2 — Pagos
+
+### Objetivo
+
+Cobrar los pedidos con tarjeta.
+
+### Contenido
+
+1. La pasarela de pago.
+2. El recibo por correo.
+
+### Criterios de salida
+
+- Un pedido de prueba se cobra de principio a fin.
+- Un pago rechazado deja el pedido sin cobrar.
+
+```text
+## Hito 3 — Esto es un ejemplo dentro de un bloque de código
+```
+
+### Demo funcional
+
+1. 👁 Se cobra un pedido de prueba.
+
+## Hito 3 — Envíos
+
+### Criterios de salida
+
+- Los envíos se calculan por zona.
