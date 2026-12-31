@@ -1,4 +1,4 @@
-import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, symlink, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
@@ -94,6 +94,48 @@ describe("lo que nunca es la página", () => {
   it("..%2f fuera de /assets/ tampoco se lee", async () => {
     const answer = await createSite(folder).answer("/..%2fsecreto.txt");
     expect(answer).toEqual({ kind: "not-found" });
+  });
+});
+
+describe("lo que no se sirve aunque esté en la carpeta", () => {
+  it.each(["/.env", "/.git/config", "/assets/.env", "/%2eenv"])(
+    "%s no se lee: cae en la página",
+    async (pathname) => {
+      await writeFile(path.join(folder, ".env"), "no se sirve");
+      await mkdir(path.join(folder, ".git"), { recursive: true });
+      await writeFile(path.join(folder, ".git", "config"), "no se sirve");
+      await writeFile(path.join(folder, "assets", ".env"), "no se sirve");
+      const answer = await createSite(folder).answer(pathname);
+      if (pathname.startsWith("/assets/")) {
+        expect(answer).toEqual({ kind: "not-found" });
+      } else {
+        expect(answer).toMatchObject({ kind: "file", contentType: "text/html; charset=utf-8" });
+        expect(answer.kind === "file" && text(answer.body)).not.toContain("no se sirve");
+      }
+    },
+  );
+
+  it("un repo que empieza por punto (.github) sigue siendo una dirección de la página", async () => {
+    const answer = await createSite(folder).answer("/proyecto/ejemplo/.github/tareas");
+    expect(answer.kind === "file" && text(answer.body)).toBe(
+      "<!doctype html><title>pagina</title>",
+    );
+  });
+
+  it("un enlace simbólico que sale de la carpeta no se sigue", async () => {
+    await symlink(outside, path.join(folder, "assets", "fuera.txt"));
+    await symlink(path.dirname(outside), path.join(folder, "carpeta-fuera"));
+    const site = createSite(folder);
+    expect(await site.answer("/assets/fuera.txt")).toEqual({ kind: "not-found" });
+    // Fuera de /assets/ cae en la página, pero nunca en el fichero de fuera.
+    const through = await site.answer("/carpeta-fuera/secreto.txt");
+    expect(through.kind === "file" && text(through.body)).not.toContain("no se sirve");
+  });
+
+  it("un enlace simbólico que queda dentro sí se sirve", async () => {
+    await symlink(path.join(folder, "assets", "app-1.js"), path.join(folder, "assets", "otro.js"));
+    const answer = await createSite(folder).answer("/assets/otro.js");
+    expect(answer.kind === "file" && text(answer.body)).toBe("console.log(1)");
   });
 });
 

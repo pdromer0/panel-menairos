@@ -1,7 +1,7 @@
 // Serves the page the build left in a folder (diseno.md, «Servidor local»): its files, and
 // `index.html` for any other path, so React Router can resolve the route in the browser. The API
 // and `/assets/` never fall back to `index.html`: a missing one is a 404.
-import { readFile, stat } from "node:fs/promises";
+import { readFile, realpath, stat } from "node:fs/promises";
 import path from "node:path";
 
 const CONTENT_TYPES: Record<string, string> = {
@@ -44,15 +44,26 @@ function insideRoot(root: string, pathname: string): string | null {
   return resolved === root || resolved.startsWith(root + path.sep) ? resolved : null;
 }
 
-async function readIfFile(file: string): Promise<Uint8Array | null> {
+/** The file, if it is a regular one whose real path (symbolic links followed) is inside `root`. */
+async function readIfFile(root: string, file: string): Promise<Uint8Array | null> {
   try {
-    if (!(await stat(file)).isFile()) {
+    const real = await realpath(file);
+    const realRoot = await realpath(root);
+    if (!real.startsWith(realRoot + path.sep) || !(await stat(real)).isFile()) {
       return null;
     }
-    return await readFile(file);
+    return await readFile(real);
   } catch {
     return null;
   }
+}
+
+/** A dotfile (`.env`, `.git/…`) is never served, though its address still falls to the page. */
+function isHidden(root: string, file: string): boolean {
+  return path
+    .relative(root, file)
+    .split(path.sep)
+    .some((segment) => segment.startsWith("."));
 }
 
 export function createSite(folder: string): Site {
@@ -60,7 +71,7 @@ export function createSite(folder: string): Site {
   const indexFile = path.join(root, "index.html");
 
   async function page(): Promise<SiteAnswer> {
-    const body = await readIfFile(indexFile);
+    const body = await readIfFile(root, indexFile);
     return body === null
       ? { kind: "not-built" }
       : { kind: "file", body, contentType: CONTENT_TYPES[".html"] as string };
@@ -75,8 +86,8 @@ export function createSite(folder: string): Site {
       if (file === null) {
         return { kind: "not-found" };
       }
-      if (pathname !== "/" && file !== root) {
-        const body = await readIfFile(file);
+      if (pathname !== "/" && file !== root && !isHidden(root, file)) {
+        const body = await readIfFile(root, file);
         if (body !== null) {
           const contentType =
             CONTENT_TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream";

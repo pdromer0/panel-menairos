@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, renameSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { defineConfig } from "@playwright/test";
@@ -11,11 +11,16 @@ const url = `http://127.0.0.1:${port}`;
 // lee de `~/.config/panel-menairos/repos`, así que los tests llevan su propio HOME, fuera del repo.
 export const testHome = path.join(os.tmpdir(), "panel-menairos-e2e-home");
 export const testRepos = ["ejemplo/tienda", "ejemplo/recetas", "ejemplo/borrado"];
-mkdirSync(path.join(testHome, ".config", "panel-menairos"), { recursive: true });
+// Esta configuración se carga varias veces (el proceso principal y cada worker) mientras el servidor
+// ya corre: la lista se escribe entera en un fichero aparte y se renombra, para que nadie la lea a medias.
+const listFolder = path.join(testHome, ".config", "panel-menairos");
+mkdirSync(listFolder, { recursive: true });
+const draft = path.join(listFolder, `repos.${process.pid}`);
 writeFileSync(
-  path.join(testHome, ".config", "panel-menairos", "repos"),
+  draft,
   `# Lista de los tests: repos de ejemplo, inventados\n${testRepos.join("\n")}\n`,
 );
+renameSync(draft, path.join(listFolder, "repos"));
 
 const env = Object.fromEntries(
   Object.entries(process.env).filter((entry): entry is [string, string] => entry[1] !== undefined),
