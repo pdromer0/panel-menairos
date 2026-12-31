@@ -3,7 +3,7 @@
   "hito": 1,
   "validacion": 1,
   "estado": "pasada",
-  "paso": "clasificar",
+  "paso": "aplicar",
   "vueltas": [
     {
       "estado": "pasada",
@@ -48,9 +48,12 @@
           "big": null
         }
       ],
-      "cuentan": null,
-      "evento": null,
-      "aplicar": [],
+      "cuentan": 0,
+      "evento": "revisión sin bloqueantes que cuenten",
+      "aplicar": [
+        "V1-R-39",
+        "V1-R-40"
+      ],
       "paro": false,
       "parte": "cambios",
       "pedro": []
