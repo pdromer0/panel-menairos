@@ -3,6 +3,8 @@
 
 node_modules/
 web/dist/
+web/build/
+web/.react-router/
 *.tsbuildinfo
 *.local
 .env.*

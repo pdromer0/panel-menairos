@@ -6,6 +6,7 @@ import type { GitHub } from "./github.ts";
 import { createReadCache, type ReadCache } from "./read-cache.ts";
 import { type RepoData, readRepo, repoError } from "./read-repo.ts";
 import { readRepoList } from "./repo-list.ts";
+import type { Site } from "./site.ts";
 
 export interface AppOptions {
   /** The port the server listens on: the only one admitted in `Host`. */
@@ -13,6 +14,8 @@ export interface AppOptions {
   github: GitHub;
   /** The repo list file, read on every read. */
   repoListPath: string;
+  /** The built page. Without it the app only answers the API. */
+  site?: Site;
   /** The clock, in milliseconds; only tests replace it. */
   now?: () => number;
 }
@@ -86,6 +89,29 @@ export function createApp(options: AppOptions): Hono {
     const summary: Summary = { readAt: oldest, list: "ok", repos };
     return c.json(summary);
   });
+
+  const site = options.site;
+  if (site !== undefined) {
+    // Everything that is not the API: the built page and its files. `pathname` stays percent-encoded.
+    app.get("*", async (c) => {
+      const answer = await site.answer(new URL(c.req.url).pathname);
+      if (answer.kind === "not-built") {
+        return c.json(
+          apiError("error-interno", "La página no está construida: ejecuta «npm start»."),
+          500,
+        );
+      }
+      if (answer.kind === "not-found") {
+        return c.json(apiError("ruta-no-encontrada", "Esa ruta no existe."), 404);
+      }
+      return c.body(answer.body as Uint8Array<ArrayBuffer>, 200, {
+        "Content-Type": answer.contentType,
+        "X-Content-Type-Options": "nosniff",
+        // The page changes with every build: the browser asks again.
+        "Cache-Control": "no-cache",
+      });
+    });
+  }
 
   app.notFound((c) => c.json(apiError("ruta-no-encontrada", "Esa ruta no existe."), 404));
 

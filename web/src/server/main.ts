@@ -6,6 +6,7 @@ import { createApp } from "./app.ts";
 import { createGitHub } from "./github.ts";
 import { defaultRepoListPath } from "./repo-list.ts";
 import { PortInUseError, parsePort, startServer } from "./server.ts";
+import { createSite } from "./site.ts";
 
 const port = parsePort(process.env.PANEL_PUERTO);
 if (port === null) {
@@ -25,6 +26,8 @@ const app = createApp({
   port,
   github: createGitHub({ recordings }),
   repoListPath: defaultRepoListPath(),
+  // What `vite build` leaves: `web/build/client`.
+  site: createSite(path.resolve(import.meta.dirname, "../../build/client")),
 });
 
 try {

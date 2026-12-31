@@ -1,0 +1,112 @@
+import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
+import os from "node:os";
+import path from "node:path";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { createSite } from "./site.ts";
+
+let folder: string;
+let outside: string;
+
+beforeEach(async () => {
+  const base = await mkdtemp(path.join(os.tmpdir(), "site-"));
+  folder = path.join(base, "client");
+  outside = path.join(base, "secreto.txt");
+  await mkdir(path.join(folder, "assets"), { recursive: true });
+  await writeFile(path.join(folder, "index.html"), "<!doctype html><title>pagina</title>");
+  await writeFile(path.join(folder, "assets", "app-1.js"), "console.log(1)");
+  await writeFile(path.join(folder, "assets", "geist.woff2"), "fuente");
+  await writeFile(path.join(folder, "favicon.ico"), "icono");
+  await writeFile(outside, "no se sirve");
+});
+
+afterEach(async () => {
+  await rm(path.dirname(folder), { recursive: true, force: true });
+});
+
+const text = (body: Uint8Array) => new TextDecoder().decode(body);
+
+describe("la página construida", () => {
+  it.each([
+    "/",
+    "/proyecto/ejemplo/tienda/tareas",
+    "/proyecto/ejemplo/mi.repo/cerrados",
+    "/cualquier-cosa",
+    "/proyecto",
+  ])("%s da index.html", async (pathname) => {
+    const answer = await createSite(folder).answer(pathname);
+    expect(answer.kind).toBe("file");
+    if (answer.kind === "file") {
+      expect(text(answer.body)).toBe("<!doctype html><title>pagina</title>");
+      expect(answer.contentType).toBe("text/html; charset=utf-8");
+    }
+  });
+
+  it("sirve los ficheros que existen con su tipo", async () => {
+    const site = createSite(folder);
+    const script = await site.answer("/assets/app-1.js");
+    const font = await site.answer("/assets/geist.woff2");
+    const icon = await site.answer("/favicon.ico");
+    expect(script).toMatchObject({ kind: "file", contentType: "text/javascript; charset=utf-8" });
+    expect(font).toMatchObject({ kind: "file", contentType: "font/woff2" });
+    expect(icon).toMatchObject({ kind: "file", contentType: "image/x-icon" });
+    if (script.kind === "file") {
+      expect(text(script.body)).toBe("console.log(1)");
+    }
+  });
+
+  it("un fichero que se llama index.html es la página", async () => {
+    const answer = await createSite(folder).answer("/index.html");
+    expect(answer).toMatchObject({ kind: "file", contentType: "text/html; charset=utf-8" });
+  });
+});
+
+describe("lo que nunca es la página", () => {
+  it.each(["/api", "/api/", "/api/otra", "/api/proyectos/ejemplo/tienda"])(
+    "%s es 404, no index.html",
+    async (pathname) => {
+      expect(await createSite(folder).answer(pathname)).toEqual({ kind: "not-found" });
+    },
+  );
+
+  it.each(["/assets/falta.js", "/assets/", "/assets/falta/otro.css"])(
+    "%s es 404, no index.html",
+    async (pathname) => {
+      expect(await createSite(folder).answer(pathname)).toEqual({ kind: "not-found" });
+    },
+  );
+
+  it.each([
+    "/../secreto.txt",
+    "/%2e%2e/secreto.txt",
+    "/assets/..%2f..%2fsecreto.txt",
+    "/assets/%2e%2e%2f%2e%2e%2fsecreto.txt",
+    "/assets/..%5c..%5csecreto.txt",
+    "/%00",
+    "/%E0%A4%A",
+  ])("%s no sale de la carpeta", async (pathname) => {
+    const answer = await createSite(folder).answer(pathname);
+    if (answer.kind === "file") {
+      expect(text(answer.body)).not.toContain("no se sirve");
+    }
+    expect(answer.kind).not.toBe("not-built");
+  });
+
+  it("..%2f fuera de /assets/ tampoco se lee", async () => {
+    const answer = await createSite(folder).answer("/..%2fsecreto.txt");
+    expect(answer).toEqual({ kind: "not-found" });
+  });
+});
+
+describe("sin construir", () => {
+  it("dice que la página no está construida", async () => {
+    const empty = path.join(path.dirname(folder), "vacia");
+    expect(await createSite(empty).answer("/")).toEqual({ kind: "not-built" });
+    expect(await createSite(empty).answer("/proyecto/a/b/tareas")).toEqual({ kind: "not-built" });
+  });
+
+  it("una carpeta con el nombre del fichero no vale", async () => {
+    await rm(path.join(folder, "index.html"));
+    await mkdir(path.join(folder, "index.html"));
+    expect(await createSite(folder).answer("/")).toEqual({ kind: "not-built" });
+  });
+});
