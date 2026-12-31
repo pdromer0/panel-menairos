@@ -491,11 +491,13 @@ describe("la pestaña Hitos cerrados", () => {
   });
 
   it.each(["documentos", "especificacion", "decisiones"])(
-    "la pestaña %s sigue diciendo que su contenido llega con otra tarea",
+    "la pestaña %s ya no dice que su contenido llega con otra tarea (T-05)",
     async (tab) => {
       stubFetch(json(SUMMARY));
       open(`/proyecto/ejemplo/tienda/${tab}`);
-      await screen.findByText("El contenido de esta pestaña llega con otra tarea.");
+      await screen.findByRole("navigation", { name: "Pestañas del proyecto" });
+      await waitFor(() => expect(within(detail()).queryByText("Cargando…")).toBeNull());
+      expect(screen.queryByText("El contenido de esta pestaña llega con otra tarea.")).toBeNull();
     },
   );
 });

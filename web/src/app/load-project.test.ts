@@ -114,8 +114,30 @@ describe("qué evento da", () => {
   });
 });
 
+const DOC = { kind: "acuerdo", title: "Acuerdo", path: "docs/director/acuerdo.md" } as const;
+const SPEC = {
+  hito: 2,
+  path: "docs/specs/hito-2.md",
+  url: "https://github.com/ejemplo/tienda/blob/HEAD/docs/specs/hito-2.md",
+  objective: "Cobrar.",
+  exitCriteria: null,
+  validation: "- ✅ Algo",
+};
+const ADR = {
+  number: 1,
+  title: "Node con PostgreSQL",
+  type: "stack",
+  decidedBy: "pedro",
+  date: "2026-12-01T00:00:00Z",
+  path: "docs/decisiones/0001-node-y-postgres.md",
+};
+
 describe("la forma de la respuesta", () => {
   const good = detailOf("ejemplo/tienda", {
+    director: true,
+    documents: [DOC],
+    specification: SPEC,
+    decisions: [ADR],
     tasks: [
       taskOf("T-01", "hecha", {
         pull: { number: 5, url: "https://github.com/a/b/pull/5", state: "merged" },
@@ -176,6 +198,24 @@ describe("la forma de la respuesta", () => {
     ["un aviso de otro código", { notices: [{ code: "otro", title: "x", details: [] }] }],
     ["sin hora de lectura", { readAt: "ayer" }],
     ["unas sesiones sin gastadas", { sessions: { limit: 20 } }],
+    // T-05: documentos, especificación y decisiones.
+    ["sin saber si hay director", { director: "sí" }],
+    ["un documento con un tipo que no es del director", { documents: [{ ...DOC, kind: "otro" }] }],
+    ["un documento con una ruta fuera de docs", { documents: [{ ...DOC, path: "README.md" }] }],
+    ["un documento que no es Markdown", { documents: [{ ...DOC, path: "docs/director/a.txt" }] }],
+    ["documentos que no son una lista", { documents: null }],
+    [
+      "un extracto sin enlace a GitHub",
+      { specification: { ...SPEC, url: "https://example.com/x" } },
+    ],
+    ["un extracto con una sección que no es texto", { specification: { ...SPEC, objective: 3 } }],
+    ["un extracto sin número de hito", { specification: { ...SPEC, hito: 0 } }],
+    ["un extracto con una sección vacía", { specification: { ...SPEC, validation: "" } }],
+    ["un ADR sin número", { decisions: [{ ...ADR, number: 0 }] }],
+    ["un ADR con una fecha que no es fecha", { decisions: [{ ...ADR, date: "ayer" }] }],
+    ["un ADR con una ruta fuera de docs", { decisions: [{ ...ADR, path: "../x.md" }] }],
+    ["un ADR sin título", { decisions: [{ ...ADR, title: "" }] }],
+    ["decisiones que no son una lista", { decisions: {} }],
   ])("rechaza %s", async (_name, change) => {
     answer({ ...good, ...change });
     expect(await loadProject("ejemplo/tienda", 1)).toEqual({

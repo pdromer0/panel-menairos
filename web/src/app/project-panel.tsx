@@ -2,11 +2,15 @@ import { useEffect, useReducer, useRef } from "react";
 import { Link } from "react-router";
 import type { ProjectDetail, RepoNotice, Summary } from "../shared/api.ts";
 import { ClosedList } from "./closed-list.tsx";
+import { DecisionsTab } from "./decisions-tab.tsx";
+import { DocumentsTab } from "./documents-tab.tsx";
 import { loadProject } from "./load-project.ts";
 import { doneLabel, milestoneLabel, sessionsLabel } from "./project-labels.ts";
 import { detailTransition, initialDetailState } from "./project-state.ts";
+import { SpecificationTab } from "./specification-tab.tsx";
 import { projectPath, TABS, type TabSlug } from "./tabs.ts";
 import { TaskTable } from "./task-table.tsx";
+import { type DocumentControl, useDocument } from "./use-document.ts";
 
 /** What the project says is wrong with what it has: the same notices as the line at the top. */
 function Notices({ notices }: { notices: RepoNotice[] }) {
@@ -54,12 +58,28 @@ function Sub({ detail }: { detail: ProjectDetail }) {
 }
 
 /** The body of the tab when there is a detail. */
-function Body({ detail, tab }: { detail: ProjectDetail; tab: TabSlug }) {
+function Body({
+  detail,
+  tab,
+  documents,
+  decisions,
+}: {
+  detail: ProjectDetail;
+  tab: TabSlug;
+  documents: DocumentControl;
+  decisions: DocumentControl;
+}) {
   if (tab === "cerrados") {
     return <ClosedList closed={detail.closed} />;
   }
-  if (tab !== "tareas") {
-    return <p className="empty">El contenido de esta pestaña llega con otra tarea.</p>;
+  if (tab === "documentos") {
+    return <DocumentsTab detail={detail} control={documents} />;
+  }
+  if (tab === "especificacion") {
+    return <SpecificationTab detail={detail} />;
+  }
+  if (tab === "decisiones") {
+    return <DecisionsTab detail={detail} control={decisions} />;
   }
   if (detail.milestone === null) {
     return (
@@ -96,6 +116,10 @@ export function ProjectPanel({
 }) {
   const [state, dispatch] = useReducer(detailTransition, initialDetailState);
   const seen = useRef<{ summary: Summary; chosen: string | null } | null>(null);
+  // The machines of the documents live here, above the detail, so a new summary reaches them while the
+  // detail is loading again.
+  const documents = useDocument(summary);
+  const decisions = useDocument(summary);
 
   // A project is chosen, or a new summary arrives (it asks for the detail again, whatever it shows).
   useEffect(() => {
@@ -169,7 +193,7 @@ export function ProjectPanel({
         <>
           <Sub detail={state.detail} />
           <Notices notices={state.detail.notices} />
-          <Body detail={state.detail} tab={tab} />
+          <Body detail={state.detail} tab={tab} documents={documents} decisions={decisions} />
         </>
       )}
     </div>
