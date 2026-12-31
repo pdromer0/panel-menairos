@@ -42,7 +42,8 @@ lee cada respuesta de un fichero de esa carpeta, según la ruta de la API de Git
 pedido. Si falta el fichero de una ruta, es como `github-no-responde`. El repositorio incluye un
 juego de respuestas grabadas, inventadas, con la forma de Menairos 3.2.1 (sección siguiente), que
 cubre cada tipo de «lo que le toca a Pedro», un proyecto sin hito en curso, uno sin rama
-`director`, uno con un formato que no se reconoce y un ADR.
+`director`, uno con un formato que no se reconoce, uno con una corrección `Hito N.1 — Corrección`
+con tareas pendientes y el hito N ya cerrado, y un ADR.
 
 ### Estados de una lectura
 
@@ -56,7 +57,8 @@ cubre cada tipo de «lo que le toca a Pedro», un proyecto sin hito en curso, un
 ## Formatos de Menairos 3.2.1
 
 Lo que el intérprete reconoce, tal como lo deja Menairos 3.2.1. Solo vale lo de la App
-(`menairos-agente[bot]`, tipo `Bot`); lo demás se ignora.
+(`menairos-agente[bot]`, tipo `Bot`), salvo `docs/director/` en la rama `director`; lo demás se
+ignora.
 
 - **Etiquetas:** `necesita-pedro` (escalado, en issue o PR), `aprobado-pedro` (en un PR),
   `en-curso` (issue de una tarea en marcha), `critica`, `modo:manual`, `modo:automatico`,
@@ -65,6 +67,21 @@ Lo que el intérprete reconoce, tal como lo deja Menairos 3.2.1. Solo vale lo de
   `<!-- menairos:tarea=T-NN hito=N [modo=…] huella=… -->`.
 - **Milestone del hito:** título `Hito N — título` (o `Hito N.1 — Corrección`); publicado si su
   descripción lleva `<!-- menairos:publicado hito=N huella=HEX16 -->`.
+- **Corrección del hito N:** su milestone se llama `Hito N.1 — Corrección`; sus issues llevan la
+  marca `tarea=T-NN hito=N`, con el mismo `N` del hito y con ids que no repiten los del hito, así
+  que lo que separa una tarea de la corrección de una del hito es el milestone de su issue. Sus
+  tareas están en `docs/specs/hito-N/correccion.tareas.yaml`. No tiene PR de cierre propio: se
+  publica después de fusionar el del hito N, así que puede haber tareas de corrección pendientes con
+  el hito N ya cerrado, y el panel las enseña. Por ejemplo, con el hito 3 cerrado (tareas T-01 a
+  T-06):
+
+  ```text
+  Milestone: Hito 3.1 — Corrección   (abierto, publicado)
+  Issue:     T-07 · Ordenar la lista por fecha
+             <!-- menairos:tarea=T-07 hito=3 huella=… -->
+  Tareas:    docs/specs/hito-3/correccion.tareas.yaml
+  ```
+
 - **Marca de un comentario o cuerpo de la App** (primera línea, entera):
   `<!-- menairos:comentario tipo=K hito=N tarea=T-NN|cierre papel=R intento=I ejecucion=E huella=HEX16 -->`.
   `K` es uno de `sesion`, `escalado`, `metricas`, `fallo`, `revision`, `reserva`, `fusion`,
@@ -80,12 +97,18 @@ Lo que el intérprete reconoce, tal como lo deja Menairos 3.2.1. Solo vale lo de
   ```
 
   Estados: `pendiente`, `en curso`, `en revisión`, `esperando a Pedro`, `local pendiente`, `hecha`.
-  El paso `lista` es el de una tarea que podría empezar. Después, `### Avisos` con una lista.
+  El paso `lista` es el de una tarea que podría empezar: una tarea `pendiente` tiene sus
+  dependencias hechas si su paso es `lista`. Después, `### Avisos` con una lista.
 - **Checks de un PR de la App:** `politica` y `revision` (de la App), `ci` y, si lo hay, CodeQL.
   Un `politica` retenido acaba en `failure` con un título que empieza por «Retenido».
 - **Cierre:** rama `chore/hN-cierre`, PR `chore: cierre del hito N`; al cerrar, etiqueta y release
   `vX.Y.Z` cuyo cuerpo empieza por `Cierre del hito N: título`.
-- **Pausa:** la variable de Actions `MENAIROS_PAUSA` con valor `1`.
+- **Pausa:** la variable de Actions `MENAIROS_PAUSA` con valor `1`. Si no se puede leer (la sesión
+  de Pedro lee el repo pero no sus variables), el proyecto lleva el aviso «No se pudo leer la
+  pausa» y no muestra paradas de tareas pendientes; lo demás del proyecto se ve igual.
+- **Ejecución viva:** cualquier ejecución de Actions del repo en cola o en curso. Los 10 minutos de
+  una parada cuentan desde lo más reciente entre el fin de la última ejecución del repo y el último
+  comentario de la App en el issue (el de la tarea en curso o el de seguimiento).
 - **Rama `director`:** `docs/director/` con `acuerdo.md`, `niveles.md`, `decisiones.md`,
   `siguiente.md`, `hallazgos.md` (si los hay) y `seguimiento.json` (`limite_sesiones`). En
   `siguiente.md`, la línea `- **Esperando a Pedro:** pregunta` solo existe si hay pregunta.
@@ -137,6 +160,25 @@ Los siete tipos, cuándo aparecen, desde cuándo esperan y su orden están en `.
 - **Tiempo esperando:** en minutos por debajo de una hora, en horas por debajo de un día y en días
   desde ahí («40 min», «5 h», «2 d»).
 
+### Estados del filtro
+
+El filtro solo ofrece «Todos» y los proyectos con algo pendiente; un proyecto que no está entre
+ellos (fuera de la lista o sin nada pendiente) no se puede filtrar.
+
+| Estado | Se elige «Todos» | Se elige un proyecto | Se vuelve atrás en el navegador | Se abre una dirección con `?proyecto=DUEÑO/REPO` | Llega un resumen en el que el filtro ya no tiene ese proyecto |
+| --- | --- | --- | --- | --- | --- |
+| Todos | No cambia nada; sigue en Todos | Pone `?proyecto=DUEÑO/REPO` en la dirección y muestra solo lo de ese proyecto; pasa a Un proyecto | Aplica el filtro de la dirección anterior: si nombra un proyecto que se puede filtrar, pasa a Un proyecto; si no, sigue en Todos | Si el proyecto se puede filtrar, muestra solo lo suyo y pasa a Un proyecto; si no, quita el filtro de la dirección y sigue en Todos | No hay proyecto filtrado: muestra el resumen nuevo; sigue en Todos |
+| Un proyecto | Quita el filtro de la dirección y muestra todo; pasa a Todos | Cambia la dirección y muestra solo lo del proyecto elegido; sigue en Un proyecto | Aplica el filtro de la dirección anterior: si nombra un proyecto que se puede filtrar, sigue en Un proyecto con ese; si no, pasa a Todos | Si el proyecto se puede filtrar, muestra solo lo suyo y sigue en Un proyecto; si no, quita el filtro de la dirección y pasa a Todos | Quita el filtro de la dirección y muestra todo; pasa a Todos |
+
+### Estados del botón «Copiar»
+
+Cada elemento de la lista tiene su botón, con su propio estado.
+
+| Estado | Se pulsa y se copia | Pasa el momento | Se pulsa y falla el portapapeles |
+| --- | --- | --- | --- |
+| Copiar | Copia la orden exacta y muestra «Copiada»; pasa a Copiada | No pasa nada; sigue en Copiar | Avisa de que no se pudo copiar; sigue en Copiar |
+| Copiada | Copia la orden otra vez y el momento empieza de nuevo; sigue en Copiada | Vuelve a mostrar «Copiar»; pasa a Copiar | Avisa de que no se pudo copiar y muestra «Copiar»; pasa a Copiar |
+
 ## Proyectos
 
 Cada repo de la lista es un proyecto, en el orden de la lista. A la izquierda, cada uno con su
@@ -153,14 +195,17 @@ tiene `seguimiento.json`) y enlaces a sus issues y PRs.
 - **Sin hito en curso:** el detalle lo dice y muestra los hitos cerrados.
 - **Con un formato no reconocido:** el aviso «Formato de Menairos no reconocido» con lo que falló.
 
+El proyecto elegido es el de la dirección (`/proyecto/DUEÑO/REPO/…`) si está en la lista; si no
+hay ninguno o ya no está, el primero de la lista.
+
 ### Estados del detalle de un proyecto
 
 | Estado | Se elige el proyecto | Llegan los datos | Llega sin hito en curso | Falla la carga | Se pulsa «Reintentar» | Llega un resumen nuevo |
 | --- | --- | --- | --- | --- | --- | --- |
-| Vacía | Pide el detalle; pasa a Cargando | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Si hay proyectos, pide el del primero y pasa a Cargando; si no, sigue en Vacía |
-| Cargando | Pide el del nuevo y descarta el anterior; sigue en Cargando | Muestra el detalle; pasa a Con datos | Lo dice y muestra los hitos cerrados; pasa a Con datos | Muestra el motivo y «Reintentar»; pasa a Con error | Se ignora; sigue en Cargando | Descarta la respuesta anterior; si el proyecto sigue en la lista, lo pide de nuevo y, si no, pide el del primero; sigue en Cargando (sin proyectos, pasa a Vacía) |
-| Con datos | Pide el detalle; pasa a Cargando | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Si el proyecto sigue en la lista, lo pide de nuevo y, si no, pide el del primero; pasa a Cargando (sin proyectos, pasa a Vacía) |
-| Con error | Pide el detalle; pasa a Cargando | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Pide el detalle; pasa a Cargando | Si el proyecto sigue en la lista, lo pide de nuevo y, si no, pide el del primero; pasa a Cargando (sin proyectos, pasa a Vacía) |
+| Vacía | Pide el detalle; pasa a Cargando | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Se ignora; sigue en Vacía | Si hay proyectos, pide el del elegido y pasa a Cargando; si no, sigue en Vacía |
+| Cargando | Pide el del nuevo y descarta el anterior; sigue en Cargando | Muestra el detalle; pasa a Con datos | Lo dice y muestra los hitos cerrados; pasa a Con datos | Muestra el motivo y «Reintentar»; pasa a Con error | Se ignora; sigue en Cargando | Descarta la respuesta anterior y pide el del elegido; sigue en Cargando (sin proyectos, pasa a Vacía) |
+| Con datos | Pide el detalle; pasa a Cargando | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Se ignora; sigue en Con datos | Pide el del elegido; pasa a Cargando (sin proyectos, pasa a Vacía) |
+| Con error | Pide el detalle; pasa a Cargando | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Se ignora; sigue en Con error | Pide el detalle; pasa a Cargando | Pide el del elegido; pasa a Cargando (sin proyectos, pasa a Vacía) |
 
 ## Documentos, especificación y decisiones
 

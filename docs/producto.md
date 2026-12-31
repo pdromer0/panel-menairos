@@ -104,8 +104,9 @@ la especificación, los documentos del director y las decisiones de cada proyect
   esperando a Pedro aparece en el panel, y nada de lo que aparece está resuelto ya (0 omisiones y
   0 falsos en la «Prueba del director»).
 - **Órdenes que se pegan tal cual:** cada orden copiada funciona sin editarla, con valores reales.
-- **Rápido:** Supuesto del director: con 5 repos en la lista, la primera lectura tarda menos de
-  10 s y una recarga dentro de los minutos de caché, menos de 1 s.
+- **Rápido:** Supuesto del director: con 5 repos en la lista, la primera lectura y cada «Recargar»
+  (que vuelve a leer GitHub) tardan menos de 10 s, y volver a abrir el panel dentro de los minutos
+  de caché, menos de 1 s.
 - **Solo lee:** ninguna petición del panel a GitHub cambia nada (comprobado con tests).
 - **Útil de verdad:** Pedro sabe qué le toca y cómo va cada proyecto sin abrir GitHub (juicio de
   Pedro en la «Prueba del director»).

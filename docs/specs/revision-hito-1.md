@@ -8,9 +8,9 @@
 - **Tiempo de Pedro:** 904 min (medido: cota superior)
 - **Vueltas:** 3
 - **Pasadas:** 0
-- **Hallazgos:** 27 (refuerza 5, contradiccion-interna 4, mejora 5, alcance-coste-autonomia 2, opciones 3, duda 2, no-converge 6)
+- **Hallazgos:** 27 (detalle 1, refuerza 6, contradiccion-interna 4, mejora 4, alcance-coste-autonomia 2, opciones 3, duda 2, no-converge 5)
 - **Hallazgos que le llegaron a Pedro:** 12
-- **Revocado por Pedro:** 0 de 9 (0 %)
+- **Revocado por Pedro:** 0 de 14 (0 %)
 - **Preguntas que escaló la CLI:** 4 (4 con la propuesta del solucionador)
 
 ## De Pedro
@@ -18,6 +18,20 @@
 Ninguno.
 
 ## Resuelto
+
+### detalle
+
+- **V1-R-12** · `docs/specs/hito-1.tareas.yaml` § T-05
+  **Clase:** detalle
+  **Bloqueante:** no
+  **Qué pasa:** Ningún criterio comprueba que `/api/proyectos/REPO` entregue la lista de documentos, el extracto y los metadatos de los ADR. T-04 solo comprueba la parte de proyectos y T-05 solo cita expresamente la ruta de documento individual.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, criterio 1, se añade al principio: "/api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió y fecha;". Se amplía el criterio sin crear uno nuevo, así que T-05 sigue con 8.
+  **Apoyo:** diseno.md «Contrato de la API», fila /api/proyectos/REPO; regla 1 (lo que se puede comprobar va en los criterios).
+  **Depende de:** V1-R-10
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 
 ### refuerza
 
@@ -65,6 +79,28 @@ Ninguno.
   **Revisión completa:** no
   **Mirar:** sin revisión completa
   **Estado:** resuelto
+- **V1-R-05** · `docs/diseno.md` § Intérprete de Menairos 3.2.1
+  **Clase:** refuerza
+  **Bloqueante:** B3
+  **Qué pasa:** (B3) La orden `cd RUTA && claude --continue` incorpora una carpeta de la lista sin exigir que se trate como un valor literal. Una ruta con espacios puede fallar y una con metacaracteres del terminal puede ejecutar otra orden al pegarla.
+  **Cambio:** En docs/diseno.md, «Intérprete de Menairos 3.2.1», fila «El director pregunta», la orden dice ahora: "`cd RUTA && claude --continue` si la lista da la carpeta del proyecto, con la ruta citada como un único argumento literal, aunque lleve espacios, comillas o caracteres especiales del terminal; si no, …". En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, se añade "la ruta de «El director pregunta» va como un único argumento literal; con tests, también de rutas con espacios, comillas y metacaracteres" (sin añadir criterios, T-03 sigue con 8).
+  **Apoyo:** producto.md «Criterios de éxito» («Órdenes que se pegan tal cual») y diseno.md «Riesgos» (orden copiada con un valor equivocado); regla 2, B3, que refuerza una regla ya escrita.
+  **Depende de:** V1-R-04
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** B3, sin revisión completa
+  **Estado:** resuelto
+- **V1-R-23** · `docs/specs/hito-1.tareas.yaml` § T-06
+  **Clase:** refuerza
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo contraste exige contar omisiones y falsos, pero no determina cómo afectan al resultado de la prueba. Se podría dar por superada con omisiones registradas como hallazgos bajos.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-06, el criterio queda así, junto con la decisión V1-R-25: "Prueba de usuario y de romper sin hallazgos altos ni medios abiertos; con todos los repos de la lista de Pedro al empezar la prueba, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; si un repo no se puede verificar, su contraste queda pendiente; el anexo anota el contraste de cada repo".
+  **Apoyo:** hitos.md, Hito 1, «Criterios de salida», y producto.md, «Criterios de éxito» («Nada se escapa»: 0 omisiones y 0 falsos en la «Prueba del director»).
+  **Depende de:** V1-R-25
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 
 ### contradiccion-interna
 
@@ -107,6 +143,17 @@ Ninguno.
   **Depende de:** ninguno
   **Decidido por:** pedro
   **Estado:** resuelto
+- **V1-R-06** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** contradiccion-interna
+  **Bloqueante:** B4
+  **Qué pasa:** (B4) El tercer criterio exige número, `-R DUEÑO/REPO` y SHA reales en cada orden. La tabla de diseño deja el SHA del PR retenido en la nota, la orden de parada no lleva número y la del director no lleva ninguno de esos valores.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, «Cada orden es la de la tabla de diseno.md, con número, -R DUEÑO/REPO y SHA reales de la misma lectura» pasa a "Cada orden y su nota son las de la tabla de diseno.md, con los valores reales que esa tabla pide para su tipo (número, -R DUEÑO/REPO y, en la nota del PR retenido, el SHA de la cabeza), de la misma lectura". El resto del criterio no cambia.
+  **Apoyo:** diseno.md «Intérprete de Menairos 3.2.1» (tabla de tipos y órdenes): el criterio se ajusta a la tabla, que es la que fija las órdenes. Regla 2, B4.
+  **Depende de:** V1-R-11, V1-R-15
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 
 ### mejora
 
@@ -139,6 +186,17 @@ Ninguno.
   **Cambio:** En docs/specs/hito-1.md, «Estados de un documento», la celda Cargando × «Llega un resumen nuevo» dice ahora: "Descarta la respuesta pendiente; si su proyecto ya no está en la lista, lo quita y pasa a Vacía; si está, lo pide de nuevo y sigue en Cargando". La respuesta antigua se descarta en los dos casos, así que no puede aparecer en un documento que se abra después.
   **Apoyo:** Regla de contenido 3. Cuesta una frase y evita un fallo probable (que se muestre una respuesta antigua). Es la única mejora de esta vuelta.
   **Depende de:** ninguno
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
+- **V1-R-27** · `docs/specs/hito-1.tareas.yaml` § T-05
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo criterio excluye las celdas «Se ignora». En «Estados de un documento», si el proyecto desaparece durante la carga, una respuesta tardía llega en Vacía y se ignora. La prueba de esa transición podría terminar al pasar a Vacía sin comprobar el descarte que acaba de añadirse.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, criterio 7, se añade al final: "; en las celdas que descartan una respuesta, el test hace llegar después la respuesta descartada y comprueba que no cambia lo que se ve (con el proyecto quitado, el documento sigue ausente)". T-05 sigue con 8 criterios. Es la única mejora de esta vuelta (1 de 5).
+  **Apoyo:** Regla 3 (una frase que evita un fallo probable) y hito-1.md «Estados de un documento».
+  **Depende de:** V1-R-10
   **Decidido por:** solucionador
   **Revisión completa:** no
   **Mirar:** sin revisión completa
@@ -300,51 +358,6 @@ Ninguno.
 
 ## Sin resolver
 
-- **V1-R-05** · `docs/diseno.md` § Intérprete de Menairos 3.2.1
-  **Clase:** refuerza
-  **Bloqueante:** B3
-  **Qué pasa:** (B3) La orden `cd RUTA && claude --continue` incorpora una carpeta de la lista sin exigir que se trate como un valor literal. Una ruta con espacios puede fallar y una con metacaracteres del terminal puede ejecutar otra orden al pegarla.
-  **Cambio:** En docs/diseno.md, «Intérprete de Menairos 3.2.1», fila «El director pregunta», añadiría a la orden: "la ruta va citada como un único argumento literal, aunque lleve espacios, comillas o caracteres especiales del terminal". En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, añadiría «; la ruta de «El director pregunta» va como un único argumento literal, con tests de rutas con espacios, comillas y metacaracteres». Lo amplío en vez de añadir un criterio, para no pasar de 8.
-  **Apoyo:** producto.md «Criterios de éxito», «Órdenes que se pegan tal cual», y diseno.md «Riesgos» (una orden copiada con un valor equivocado). Es un B3 abierto que refuerza la regla.
-  **Depende de:** V1-R-04
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
-- **V1-R-06** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** contradiccion-interna
-  **Bloqueante:** B4
-  **Qué pasa:** (B4) El tercer criterio exige número, `-R DUEÑO/REPO` y SHA reales en cada orden. La tabla de diseño deja el SHA del PR retenido en la nota, la orden de parada no lleva número y la del director no lleva ninguno de esos valores.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, cambiaría «Cada orden es la de la tabla de diseno.md, con número, -R DUEÑO/REPO y SHA reales de la misma lectura» por «Cada orden y su nota son las de la tabla de diseno.md, con los valores reales que esa tabla pide para su tipo (número, -R DUEÑO/REPO y, en la nota del PR retenido, el SHA de la cabeza), de la misma lectura». El resto del criterio no cambia.
-  **Apoyo:** Tabla de tipos de diseno.md «Intérprete de Menairos 3.2.1»: el criterio exige valores que la tabla no pone. No cambia nada visible.
-  **Depende de:** V1-R-11, V1-R-15
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
-- **V1-R-12** · `docs/specs/hito-1.tareas.yaml` § T-05
-  **Clase:** mejora
-  **Bloqueante:** no
-  **Qué pasa:** Ningún criterio comprueba que `/api/proyectos/REPO` entregue la lista de documentos, el extracto y los metadatos de los ADR. T-04 solo comprueba la parte de proyectos y T-05 solo cita expresamente la ruta de documento individual.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, criterio 1, añadiría al principio: «/api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió y fecha;». Lo amplío en vez de añadir un criterio, para no pasar de 8.
-  **Apoyo:** Regla de contenido 3 (cuesta una frase y evita que esa parte del contrato quede sin probar). Contrato de la API de docs/diseno.md (fila /api/proyectos/REPO). Mejora 1 de 5.
-  **Depende de:** V1-R-10
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
-- **V1-R-23** · `docs/specs/hito-1.tareas.yaml` § T-06
-  **Clase:** no-converge
-  **Bloqueante:** no
-  **Qué pasa:** El nuevo contraste exige contar omisiones y falsos, pero no determina cómo afectan al resultado de la prueba. Se podría dar por superada con omisiones registradas como hallazgos bajos.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-06, cambiaría la segunda mitad del criterio por esta: "con los repos reales, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; el anexo anota el contraste de cada repo". Así T-06 repite la condición que ya fija el hito en lugar de dejar el contraste sin consecuencia, y una omisión ya no se puede anotar como hallazgo bajo.
-  **Apoyo:** docs/hitos.md, Hito 1, «Criterios de salida» ("0 omisiones y 0 falsos en la «Prueba del director»"), y docs/producto.md, «Criterios de éxito», «Nada se escapa».
-  **Depende de:** V1-R-25
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
-- **V1-R-27** · `docs/specs/hito-1.tareas.yaml` § T-05
-  **Clase:** mejora
-  **Bloqueante:** no
-  **Qué pasa:** El nuevo criterio excluye las celdas «Se ignora». En «Estados de un documento», si el proyecto desaparece durante la carga, una respuesta tardía llega en Vacía y se ignora. La prueba de esa transición podría terminar al pasar a Vacía sin comprobar el descarte que acaba de añadirse.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, añadiría al final del criterio 7 («La carga de un documento sigue la tabla «Estados de un documento»…») esta frase: «; en las celdas que descartan una respuesta, el test hace llegar después la respuesta descartada y comprueba que no cambia lo que se ve (con el proyecto quitado, el documento sigue ausente)». Lo añado al criterio que ya existe, sin crear uno nuevo, para que T-05 siga con 8 criterios. Es la única mejora aceptada en esta vuelta (1 de 5).
-  **Apoyo:** Regla de contenido 3 (cuesta una frase y evita un fallo probable: que una respuesta tardía pinte un documento de un proyecto que ya no está); docs/specs/hito-1.md, «Estados de un documento», celdas Cargando × «Llega un resumen nuevo» («Descarta la respuesta pendiente») y Cargando × «Se elige el documento» («descarta el anterior»); regla 5 (no pasar de 8 criterios).
-  **Depende de:** V1-R-10
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
 - **V1-R-26** · `docs/diseno.md` § Contrato de la API
   **Clase:** no-converge
   **Bloqueante:** B1
