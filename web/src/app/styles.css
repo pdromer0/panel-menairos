@@ -681,8 +681,10 @@ td {
   font-size: 0.92em;
 }
 
+/* A long line of code wraps: the page never scrolls sideways (nor does the block). */
 .md pre {
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   margin: 0 0 12px;
   padding: 10px 12px;
   background: var(--bg);
@@ -692,8 +694,6 @@ td {
 }
 
 .md table {
-  display: block;
-  overflow-x: auto;
   margin: 0 0 12px;
 }
 

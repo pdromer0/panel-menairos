@@ -93,6 +93,71 @@ test("la cabecera, «Recargar», un repo con error y las direcciones", async ({ 
     await expect(page.locator(".cerr .version")).toHaveText(tienda.closed.map((c) => c.version));
   }
 
+  // Las cinco pestañas de un proyecto, cada una con su dirección y su contenido (T-05).
+  const tabs = page.getByRole("navigation", { name: "Pestañas del proyecto" });
+  const tab = async (name: string, slug: string) => {
+    await tabs.getByRole("link", { name }).click();
+    await expect(page).toHaveURL(`${ORIGIN}/proyecto/ejemplo/tienda/${slug}`);
+    await expect(tabs.getByRole("link", { name })).toHaveAttribute("aria-current", "page");
+  };
+  await tab("Tareas", "tareas");
+  await expect(page.getByRole("table").getByRole("row")).toHaveCount(tienda.tasks.length + 1);
+
+  // Documentos: los del director que existen, en su orden; abre el siguiente paso, formateado.
+  await tab("Documentos", "documentos");
+  const documents = page.getByRole("list", { name: "Documentos del director" }).getByRole("button");
+  await expect(documents).toHaveText([
+    "Acuerdo",
+    "Niveles",
+    "Decisiones",
+    "Siguiente paso",
+    "Hallazgos",
+  ]);
+  const next = page.getByRole("article", { name: "Siguiente paso" });
+  await expect(next).toBeVisible();
+  await expect(next.getByRole("heading", { level: 3, name: "Siguiente paso" })).toBeVisible();
+  await expect(next).not.toContainText("# Siguiente paso");
+  await expect(next.getByRole("link", { name: "Ver en GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/ejemplo/tienda/blob/director/docs/director/siguiente.md",
+  );
+  await captura(page, "documentos");
+  await documents.filter({ hasText: "Acuerdo" }).click();
+  await expect(page.getByRole("article", { name: "Acuerdo" })).toBeVisible();
+
+  // Especificación: lo que dice el detalle del hito en curso, tal cual, con el enlace a la completa.
+  await tab("Especificación", "especificacion");
+  await expect(page.getByRole("heading", { level: 3, name: "Objetivo" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Criterios de salida" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 3, name: "Validación funcional" })).toBeVisible();
+  await expect(page.locator(".spec")).toContainText(
+    "Cobrar los pedidos con tarjeta y guardar el recibo.",
+  );
+  await expect(page.getByRole("link", { name: "Ver en GitHub" })).toHaveAttribute(
+    "href",
+    "https://github.com/ejemplo/tienda/blob/HEAD/docs/specs/hito-2.md",
+  );
+
+  // Decisiones: los ADR del más reciente al más antiguo; al elegir uno se lee entero.
+  await tab("Decisiones", "decisiones");
+  const adrs = page.getByRole("list", { name: "Decisiones del proyecto" }).getByRole("button");
+  await expect(adrs).toHaveCount(2);
+  await expect(adrs.nth(0)).toContainText("ADR 0002");
+  await expect(adrs.nth(1)).toContainText("ADR 0001");
+  await adrs.nth(1).click();
+  await expect(page.getByRole("article", { name: "ADR 0001 — Node con PostgreSQL" })).toContainText(
+    "La tienda necesita guardar pedidos y productos.",
+  );
+
+  // Hitos cerrados, y las direcciones de las cinco se abren de golpe.
+  await tab("Hitos cerrados", "cerrados");
+  await expect(page.locator(".cerr .version").first()).toBeVisible();
+  for (const slug of ["tareas", "documentos", "especificacion", "decisiones", "cerrados"]) {
+    await openPanel(page, `/proyecto/ejemplo/tienda/${slug}`);
+    await expect(tabs.locator('a[aria-current="page"]')).toHaveCount(1);
+    await expect(page.getByRole("heading", { level: 2, name: "ejemplo/tienda" })).toBeVisible();
+  }
+
   // Abrir una dirección directamente la sirve el servidor (la página), y lo desconocido lleva a /.
   await openPanel(page, "/proyecto/ejemplo/recetas/decisiones");
   await expect(page.getByRole("heading", { level: 2, name: "ejemplo/recetas" })).toBeVisible();
@@ -257,6 +322,8 @@ test("a 400 px de ancho no hay desbordamiento horizontal", async ({ page }) => {
     "/proyecto/ejemplo/tienda/tareas",
     "/proyecto/ejemplo/tienda/cerrados",
     "/proyecto/ejemplo/tienda/especificacion",
+    "/proyecto/ejemplo/tienda/documentos",
+    "/proyecto/ejemplo/tienda/decisiones",
   ]) {
     for (const colorScheme of ["light", "dark"] as const) {
       await page.emulateMedia({ colorScheme });
