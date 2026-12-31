@@ -1,5 +1,29 @@
 # Decisiones
 
+## 2026-12-31 · Delegación: el director contesta el informe de V1
+- **Qué:** en lo que queda de la validación V1, el director contesta en nombre de Pedro las
+  preguntas del informe, tras comprobar el dato en el código de Menairos 3.2.1 si depende de él y
+  que no contradiga una respuesta anterior de Pedro. Van a Pedro solo las que afecten a la
+  seguridad o a qué puede escribir el panel; cambien el alcance, el tamaño o el límite de
+  sesiones; cambien de forma clara lo que ve o puede hacer; o contradigan algo ya decidido.
+  Aprobar y publicar siguen siendo de Pedro. Al final, lista de una línea por cada respuesta.
+- **Por qué:** lo pide Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** cuando Pedro quiera.
+
+## 2026-12-31 · Respuestas de Pedro al informe V1 (pasada)
+- **Qué:** V1-R-28 b: un solo seguimiento por hito, que añade las tareas de la corrección; se
+  cierra al fusionar el PR de cierre y Menairos lo sigue usando cerrado, así que el panel lo lee
+  cerrado y las respuestas grabadas lo incluyen. V1-R-31 a: T-03 sin `critica`. V1-R-35 a: sin
+  orden no hay botón «Copiar», solo la nota. V1-R-36 a, solo con el repo legible y algún dato sin
+  verificar; si no se puede leer, manda V1-R-25. Motivo de crítica de T-01: «Es lo único que
+  impide que el panel escriba en GitHub con la sesión de gh de Pedro».
+- **Por qué:** respuestas de Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar el hito 1.
+
 ## 2026-12-31 · Respuestas al informe de /validar-spec (V1)
 - **Qué:** T-01 pasa a `critica` (su PR espera `aprobado-pedro`); T-05 no. Paradas: dependencias
   hechas = paso `lista`, cualquier ejecución viva cuenta, 10 minutos desde la última actividad.
