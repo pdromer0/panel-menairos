@@ -202,6 +202,58 @@ Un documento que ya no existe tras el resumen nuevo lo cubre «Llega sin documen
 - 👁 «Recargar» refleja un cambio hecho en GitHub.
 - 👁 El aspecto es el de la maqueta A en claro y en oscuro, también en una ventana estrecha.
 
+## Decisiones de Pedro
+
+Respuestas de Pedro a los informes de revisión de la especificación.
+
+### V1-R-03, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1. Elige la opción a) En hito-1.md «Formatos de Menairos 3.2.1» y en la fila Parada de diseno.md: dependencias hechas = paso `lista` en el seguimiento. Ejecución viva = cualquier ejecución de Actions del repo en cola o en curso. Los 10 minutos cuentan desde lo más reciente entre el fin de la última ejecución y el último comentario de la App en el issue (el de la tarea en curso o el de seguimiento).
+
+### V1-R-04, respuesta de Pedro
+
+2026-12-31. Sobre `docs/diseno.md` § Intérprete de Menairos 3.2.1. Elige la opción a) En la columna Desde de diseno.md: «Prueba del director», desde la fusión más reciente de los PR de las demás tareas del hito; «Otro», desde el último comentario de la App con la marca de esa tarea. Si no hay ninguna de las dos fechas, se usa la última actualización del issue de seguimiento y la nota lo dice («desde aproximado»).
+
+### V1-R-09, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-01. Elige la opción a) Marcar T-01 como `critica` en hito-1.tareas.yaml
+
+### V1-R-10, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-05. Elige la opción b) Dejarla sin marcar
+
+### V1-R-11, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-03. Elige la opción a) Añadir ahora, en hito-1.md «Lo que le toca a Pedro», dos tablas sin celdas vacías. Filtro: Todos y Un proyecto, con los eventos elegir, volver atrás en el navegador, abrir una dirección con un proyecto sin pendientes o fuera de la lista (vuelve a Todos) y llegar un resumen sin ese proyecto. Botón: Copiar y Copiada, con los eventos pulsar, pasa el momento y falla el portapapeles (avisa y sigue en Copiar). Los criterios 5 y 7 de T-03 las citarían sin añadir criterios.
+
+### V1-R-14, respuesta de Pedro
+
+2026-12-31. Sobre `docs/producto.md` § Criterios de éxito. Elige la opción a) En docs/producto.md, «Criterios de éxito», «Rápido», cambiaría el final por: "con 5 repos en la lista, la primera lectura y cada «Recargar» (que vuelve a leer GitHub) tardan menos de 10 s, y volver a abrir el panel dentro de los minutos de caché, menos de 1 s".
+
+### V1-R-15, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-03. Elige la opción a) En docs/specs/hito-1.tareas.yaml, T-03, criterio 2, cambiaría «Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot» por «Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot y, en la rama director, lo de docs/director/, sea cual sea su autor». En docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», primer párrafo, añadiría «, salvo `docs/director/` en la rama `director`» detrás de «Solo vale lo de la App».
+
+### V1-R-16, respuesta de Pedro
+
+2026-12-31. Sobre `docs/diseno.md` § Riesgos. Elige la opción a) En docs/diseno.md, «Riesgos», fila «Menairos cambia sus etiquetas o marcas», cambiaría «con tests sobre respuestas reales de 3.2.1» por «con tests sobre respuestas grabadas e inventadas con la forma de 3.2.1 (ver «Datos»), contrastadas con los repos reales en la «Prueba del director»».
+
+### V1-R-17, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1. Elige la opción a) El proyecto lleva el aviso «No se pudo leer la pausa» y no muestra paradas de tareas pendientes; lo demás del proyecto se ve igual.
+
+### V1-R-19, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1. Su respuesta: el formato real de 3.2.1. El milestone se llama «Hito N.1 — Corrección»; sus issues llevan la marca tarea=T-xx hito=N (el mismo N del hito, con ids que no repiten los del hito); sus tareas están en docs/specs/hito-N/correccion.tareas.yaml. No tiene PR de cierre propio: se publica después de fusionar el del hito N, así que puede haber tareas de corrección pendientes con el hito N ya cerrado, y el panel tiene que enseñarlas. Escríbelo en «Formatos de Menairos 3.2.1» con un ejemplo y que entre en las respuestas grabadas.
+
+### V1-R-24, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.md` § Estados del detalle de un proyecto. Elige la opción a) En vez de parchear otra celda, propongo definir una sola vez cuál es el proyecto elegido y que la tabla lo use. En docs/specs/hito-1.md, «Proyectos», justo antes de «Estados del detalle de un proyecto», añadiría: "El proyecto elegido es el de la dirección (`/proyecto/DUEÑO/REPO/…`) si está en la lista; si no hay ninguno o ya no está, el primero de la lista." En la columna «Llega un resumen nuevo», las celdas quedarían así. Vacía: "Si hay proyectos, pide el del elegido y pasa a Cargando; si no, sigue en Vacía". Cargando: "Descarta la respuesta anterior y pide el del elegido; sigue en Cargando (sin proyectos, pasa a Vacía)". Con datos y Con error: "Pide el del elegido; pasa a Cargando (sin proyectos, pasa a Vacía)". No cambia lo que ve el usuario respecto de lo que ya está escrito: solo quita la contradicción con el texto y con T-04.
+
+### V1-R-25, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-06. Elige la opción a) Todos los repos de su lista al empezar; si alguno no se puede verificar, el contraste queda pendiente
+
 ## Anexo
 
 <!--

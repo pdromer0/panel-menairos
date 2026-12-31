@@ -7,7 +7,7 @@ tareas:
     rama: feat/h1-servidor
     depende_de: []
     area: servidor
-    especificacion: ["hito-1.md#servidor-y-lectura-de-github", "hito-1.md#formatos-de-menairos-321"]
+    especificacion: ["hito-1.md#servidor-y-lectura-de-github", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-03-respuesta-de-pedro", "hito-1.md#v1-r-09-respuesta-de-pedro", "hito-1.md#v1-r-17-respuesta-de-pedro", "hito-1.md#v1-r-19-respuesta-de-pedro"]
     criterios_aceptacion:
       - "«npm start» construye la página y arranca el servidor solo en 127.0.0.1, en el puerto 4317 o en el de PANEL_PUERTO, y escribe la dirección en el terminal; con el puerto ocupado termina con un mensaje que lo dice; con tests"
       - "Responde 403 si el Host no es 127.0.0.1:PUERTO ni localhost:PUERTO, y 405 a cualquier método que no sea GET; con tests"
@@ -36,7 +36,7 @@ tareas:
     rama: feat/h1-lo-que-me-toca
     depende_de: [T-01, T-02]
     area: toca
-    especificacion: ["hito-1.md#lo-que-le-toca-a-pedro", "hito-1.md#formatos-de-menairos-321"]
+    especificacion: ["hito-1.md#lo-que-le-toca-a-pedro", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-03-respuesta-de-pedro", "hito-1.md#v1-r-11-respuesta-de-pedro", "hito-1.md#v1-r-15-respuesta-de-pedro", "hito-1.md#v1-r-17-respuesta-de-pedro", "hito-1.md#v1-r-19-respuesta-de-pedro"]
     criterios_aceptacion:
       - "/api/resumen devuelve lo que le toca a Pedro con los siete tipos de diseno.md «Intérprete de Menairos 3.2.1», cada uno con su condición y su «desde»; un test por tipo sobre las respuestas grabadas, con un caso en que no debe aparecer"
       - "Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot con los formatos de hito-1.md; lo que no se reconoce da el aviso «Formato de Menairos no reconocido» en su proyecto y no genera elementos; con tests"
@@ -66,7 +66,7 @@ tareas:
     rama: feat/h1-documentos
     depende_de: [T-04]
     area: documentos
-    especificacion: ["hito-1.md#documentos-especificación-y-decisiones"]
+    especificacion: ["hito-1.md#documentos-especificación-y-decisiones", "hito-1.md#v1-r-10-respuesta-de-pedro"]
     criterios_aceptacion:
       - "/api/proyectos/REPO/documento devuelve título, Markdown y enlace de una ruta de docs/director/ (rama director), docs/decisiones/ o docs/specs/; cualquier otra, también con .. o absoluta, da 400 ruta-no-permitida, y una que no existe, 404 documento-no-encontrado; con tests"
       - "La pestaña Documentos lista los documentos del director que existan, en el orden de hito-1.md, abre el acuerdo y, sin rama director, dice «Este proyecto no tiene director»; con tests"
@@ -82,6 +82,6 @@ tareas:
     modo: manual
     depende_de: [T-01, T-02, T-03, T-04, T-05]
     area: general
-    especificacion: ["hito-1.md#validación-funcional"]
+    especificacion: ["hito-1.md#validación-funcional", "hito-1.md#v1-r-25-respuesta-de-pedro"]
     criterios_aceptacion:
       - "Prueba de usuario y de romper sin hallazgos altos ni medios abiertos; con los repos reales, se contrasta repo a repo lo que le toca a Pedro con GitHub y con el director, y el anexo anota cuántas omisiones y cuántos falsos hubo"

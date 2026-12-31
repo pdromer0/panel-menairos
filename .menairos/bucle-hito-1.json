@@ -2,335 +2,88 @@
   "version": 1,
   "hito": 1,
   "validacion": 1,
-  "estado": "informe",
-  "paso": null,
+  "estado": "pasada",
+  "paso": "clasificar",
   "vueltas": [
     {
-      "estado": "vuelta-1",
-      "inicio": "c532b6507b1ae9a44a54ff246cc1666ed78831af",
+      "estado": "pasada",
+      "inicio": null,
       "revision": [
         {
-          "id": "V1-R-01",
-          "section": "Bloqueantes",
-          "document": "docs/diseno.md",
-          "heading": "Contrato de la API",
-          "problem": "(B1) Las respuestas correctas se describen en prosa, sin nombres de campos JSON, tipos, formatos de fecha ni representación de valores ausentes. T-01 a T-05 pueden cumplir sus criterios por separado y producir respuestas incompatibles con la página.",
-          "change": "Fijar una sola vez la estructura JSON de las tres respuestas, incluidos los casos sin datos y los errores parciales, y hacer que las tareas de ambos lados la citen.",
-          "case": "B1",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-02",
-          "section": "Bloqueantes",
-          "document": "docs/diseno.md",
-          "heading": "Contrato de la API",
-          "problem": "(B1) El resumen devuelve tareas hechas y totales, pero T-04 exige una barra con un tramo por tarea según su estado para cada proyecto. Los totales no permiten distinguir, por ejemplo, una tarea pendiente de otra en revisión.",
-          "change": "Incluir en el resumen los estados de las tareas en el orden del seguimiento.",
-          "case": "B1",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-03",
-          "section": "Bloqueantes",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Formatos de Menairos 3.2.1",
-          "problem": "(B1) No se identifica dónde se leen las dependencias de una tarea ni qué ejecuciones cuentan como vivas. La tabla de seguimiento solo da tarea, estado, paso, sesiones y tiempo. T-03 necesita ambos datos para reconocer una parada y decidir si recomienda relanzar el orquestador.",
-          "change": "Fijar la fuente de las dependencias, si el paso `lista` basta para considerarlas hechas, qué ejecuciones cuentan y qué actividad inicia los diez minutos en cada supuesto.",
-          "case": "B1",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-04",
-          "section": "Bloqueantes",
-          "document": "docs/diseno.md",
-          "heading": "Intérprete de Menairos 3.2.1",
-          "problem": "(B1) «Otro» exige la última actividad de una fila y «Prueba del director» exige cuándo se hizo la última tarea. El formato de seguimiento de `hito-1.md` solo contiene una duración por fila. La fecha de actualización del issue puede corresponder a otra tarea.",
-          "change": "Determinar qué evento fechado da el «desde» de cada uno de esos tipos y qué se muestra cuando falta.",
-          "case": "B1",
-          "no_converge": false,
-          "big": null
-        },
-        {
           "id": "V1-R-05",
-          "section": "Bloqueantes",
+          "section": "",
           "document": "docs/diseno.md",
           "heading": "Intérprete de Menairos 3.2.1",
           "problem": "(B3) La orden `cd RUTA && claude --continue` incorpora una carpeta de la lista sin exigir que se trate como un valor literal. Una ruta con espacios puede fallar y una con metacaracteres del terminal puede ejecutar otra orden al pegarla.",
-          "change": "Exigir que la orden copiada trate la ruta completa como un único argumento literal y comprobarlo con espacios, comillas y metacaracteres.",
+          "change": "En docs/diseno.md, «Intérprete de Menairos 3.2.1», fila «El director pregunta», añadiría a la orden: \"la ruta va citada como un único argumento literal, aunque lleve espacios, comillas o caracteres especiales del terminal\". En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, añadiría «; la ruta de «El director pregunta» va como un único argumento literal, con tests de rutas con espacios, comillas y metacaracteres». Lo amplío en vez de añadir un criterio, para no pasar de 8.",
           "case": "B3",
           "no_converge": false,
           "big": null
         },
         {
           "id": "V1-R-06",
-          "section": "Bloqueantes",
+          "section": "",
           "document": "docs/specs/hito-1.tareas.yaml",
           "heading": "T-03",
           "problem": "(B4) El tercer criterio exige número, `-R DUEÑO/REPO` y SHA reales en cada orden. La tabla de diseño deja el SHA del PR retenido en la nota, la orden de parada no lleva número y la del director no lleva ninguno de esos valores.",
-          "change": "Exigir únicamente los valores que la tabla prescribe para la orden y la nota de cada tipo.",
+          "change": "En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, cambiaría «Cada orden es la de la tabla de diseno.md, con número, -R DUEÑO/REPO y SHA reales de la misma lectura» por «Cada orden y su nota son las de la tabla de diseno.md, con los valores reales que esa tabla pide para su tipo (número, -R DUEÑO/REPO y, en la nota del PR retenido, el SHA de la cabeza), de la misma lectura». El resto del criterio no cambia.",
           "case": "B4",
           "no_converge": false,
           "big": null
         },
         {
-          "id": "V1-R-07",
-          "section": "Bloqueantes",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-04",
-          "problem": "(B1) T-04 debe devolver y comprobar cuántas cosas le tocan a Pedro por proyecto. Depende de T-01 y T-02, que no reconocen los siete tipos. Puede ejecutarse antes de T-03, que aporta esa interpretación.",
-          "change": "Hacer depender T-04 de T-03 o asignar a T-03 el cálculo y la comprobación de las cuentas compartidas.",
-          "case": "B1",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-08",
-          "section": "Bloqueantes",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Estados del detalle de un proyecto",
-          "problem": "(B1) Falta el evento de recarga del resumen en las tablas del detalle y del documento. «Recargar» solo pide el resumen. No se determina qué ocurre con el detalle abierto, el documento visible o sus peticiones pendientes si cambia el hito o desaparece el repo de la lista. La pantalla puede mezclar lecturas distintas tras la recarga de CU-09.",
-          "change": "Completar ambas tablas con el resultado de la recarga, incluida la desaparición del proyecto o documento seleccionado y el descarte de respuestas anteriores.",
-          "case": "B1",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-09",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-01",
-          "problem": "Falta `critica` en la tarea que limita la exposición del servidor, controla el acceso por `Host` y restringe las operaciones de `gh` con la sesión de Pedro.",
-          "change": "Marcar T-01 como `critica`.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-10",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-05",
-          "problem": "Falta `critica` en la tarea que autoriza rutas de documentos y muestra Markdown procedente de GitHub, incluidos los casos de HTML y enlaces maliciosos que sus propios criterios contemplan.",
-          "change": "Marcar T-05 como `critica`.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-11",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-03",
-          "problem": "(grande) Introduce dos piezas con estados propios, el filtro persistente en la dirección y el botón que pasa de «Copiar» a «Copiada» y vuelve. Ninguna tiene tabla para cambios de selección, navegación o fallo del portapapeles.",
-          "change": "Añadir las dos tablas de estados y registrar esta primera marca de tamaño.",
-          "case": "no",
-          "no_converge": false,
-          "big": "marcada"
-        },
-        {
           "id": "V1-R-12",
-          "section": "Mejoras",
+          "section": "",
           "document": "docs/specs/hito-1.tareas.yaml",
           "heading": "T-05",
           "problem": "Ningún criterio comprueba que `/api/proyectos/REPO` entregue la lista de documentos, el extracto y los metadatos de los ADR. T-04 solo comprueba la parte de proyectos y T-05 solo cita expresamente la ruta de documento individual.",
-          "change": "Añadir al primer criterio la comprobación de esos tres contenidos del detalle conforme al contrato de `diseno.md`.",
+          "change": "En docs/specs/hito-1.tareas.yaml, T-05, criterio 1, añadiría al principio: «/api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió y fecha;». Lo amplío en vez de añadir un criterio, para no pasar de 8.",
           "case": "no",
           "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-13",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-06",
-          "problem": "Su único criterio exige cerrar los hallazgos altos y medios, pero no exige comprobar los dos recuentos de salida. Sin contrastar la lista con GitHub y el director, una omisión puede pasar inadvertida.",
-          "change": "Exigir en la prueba real el contraste por repo de los pendientes con sus fuentes y registrar el número de omisiones y falsos.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-14",
-          "section": "Preguntas para Pedro",
-          "document": "docs/producto.md",
-          "heading": "Criterios de éxito",
-          "problem": "Se espera una recarga en menos de un segundo dentro de los minutos de caché, pero `diseno.md` § Servidor local obliga a «Recargar» a descartarla y volver a GitHub. ¿A qué operación se aplica el límite de un segundo?",
-          "change": "Aplicarlo a volver a abrir el panel con caché vigente y medir «Recargar» como lectura nueva.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-15",
-          "section": "Preguntas para Pedro",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-03",
-          "problem": "El segundo criterio solo admite lo publicado por `menairos-agente[bot]`. `diseno.md` § Intérprete de Menairos 3.2.1 admite también los documentos de la rama `director`. ¿Debe aparecer una pregunta de `siguiente.md` cuyo autor no sea la App?",
-          "change": "Admitir expresamente los documentos de `docs/director/` en la rama `director` con independencia del autor y conservar la comprobación de la App para las publicaciones de Menairos.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-16",
-          "section": "Preguntas para Pedro",
-          "document": "docs/diseno.md",
-          "heading": "Riesgos",
-          "problem": "Se prevén tests sobre respuestas reales de 3.2.1, mientras que `hito-1.md` § Objetivo y T-01 piden datos inventados. ¿Se exige contrastar los formatos con respuestas reales antes de dar por buena la interpretación?",
-          "change": "Mantener datos inventados en el repositorio y contrastarlos con la versión real en la prueba local de T-06, sin publicar respuestas de Pedro.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-17",
-          "section": "Predicción de paradas",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Formatos de Menairos 3.2.1",
-          "problem": "T-03 necesita distinguir una parada de una pausa. Se menciona la variable de Actions `MENAIROS_PAUSA`, pero no se establece qué hacer si la sesión de Pedro permite leer el repo y no sus variables.",
-          "change": "¿Qué debe mostrar el panel si no puede consultar la pausa? Recomiendo avisar de la falta de acceso, omitir las paradas que dependan de ese dato y conservar el resto del proyecto.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-18",
-          "section": "Predicción de paradas",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Documentos, especificación y decisiones",
-          "problem": "T-05 debe extraer tipo, autor de la decisión y fecha de las líneas de metadatos de los ADR. El encargo no da sus etiquetas, formato de fecha ni un ejemplo, y el juego de respuestas de T-01 tampoco exige un ADR.",
-          "change": "¿Qué formato de metadatos debe reconocer el panel? Recomiendo fijar un ejemplo representativo con las etiquetas y la fecha que usa el director e incluirlo en los datos de prueba.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-19",
-          "section": "Predicción de paradas",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Formatos de Menairos 3.2.1",
-          "problem": "T-04 y T-05 deben admitir `Hito N.1 — Corrección`, pero las marcas, la rama de cierre y el fichero de especificación solo se ejemplifican con `N`. No queda claro cómo distinguir los datos de la corrección de los del hito original.",
-          "change": "¿Qué identificador lleva una corrección en las marcas, el seguimiento, el cierre y la ruta de la especificación? Recomiendo documentar un ejemplo completo de un hito y su corrección con los identificadores reales de 3.2.1.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        }
-      ],
-      "cuentan": 4,
-      "evento": "con bloqueantes que cuentan",
-      "aplicar": [],
-      "paro": false
-    },
-    {
-      "estado": "vuelta-2",
-      "inicio": "856f60461fd6d1097767cb0f6e3c1658b9c4cdd3",
-      "revision": [
-        {
-          "id": "V1-R-20",
-          "section": "Bloqueantes",
-          "document": "docs/diseno.md",
-          "heading": "Contrato de la API",
-          "problem": "(B1) El cambio exige definir una sola vez los campos y tipos de cada respuesta, pero el contrato sigue describiendo las respuestas de éxito en prosa. No determina, por ejemplo, si los estados de las tareas son una lista de cadenas o de objetos. T-01 deja esa decisión a quien implemente el servidor.",
-          "change": "Especificar en esta sección los campos, tipos y estructura de las respuestas de éxito de las tres rutas, incluidos los datos que admiten `null`.",
-          "case": "B1",
-          "no_converge": true,
-          "big": null
-        },
-        {
-          "id": "V1-R-21",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Estados de un documento",
-          "problem": "En «Cargando × Llega un resumen nuevo», si desaparece el proyecto, se quita el documento pero no se indica que se descarte la respuesta pendiente. Si se abre otro documento antes de que llegue, la respuesta antigua puede mostrarse en el nuevo estado Cargando.",
-          "change": "Indicar que se descarta la respuesta pendiente también cuando desaparece el proyecto.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-22",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-04",
-          "problem": "El criterio de un test por fila permite cubrir las cuatro filas sin comprobar ninguna de las transiciones de la nueva columna «Llega un resumen nuevo».",
-          "change": "Exigir que las pruebas cubran también la conservación del proyecto, su desaparición, la lista vacía y el descarte de una respuesta anterior al renovar el resumen.",
-          "case": "no",
-          "no_converge": true,
           "big": null
         },
         {
           "id": "V1-R-23",
-          "section": "Mejoras",
+          "section": "",
           "document": "docs/specs/hito-1.tareas.yaml",
           "heading": "T-06",
           "problem": "El nuevo contraste exige contar omisiones y falsos, pero no determina cómo afectan al resultado de la prueba. Se podría dar por superada con omisiones registradas como hallazgos bajos.",
-          "change": "Exigir cero omisiones y cero falsos para superar el contraste con los repos reales.",
+          "change": "En docs/specs/hito-1.tareas.yaml, T-06, cambiaría la segunda mitad del criterio por esta: \"con los repos reales, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; el anexo anota el contraste de cada repo\". Así T-06 repite la condición que ya fija el hito en lugar de dejar el contraste sin consecuencia, y una omisión ya no se puede anotar como hallazgo bajo.",
           "case": "no",
-          "no_converge": true,
-          "big": null
-        },
-        {
-          "id": "V1-R-24",
-          "section": "Preguntas para Pedro",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Estados del detalle de un proyecto",
-          "problem": "La nueva celda «Vacía × Llega un resumen nuevo» pide el primer proyecto, mientras que T-04 exige que abrir `/proyecto/DUEÑO/REPO/tareas` muestre el proyecto de la dirección. Si el primer resumen llega con el detalle vacío y la dirección apunta a otro proyecto, falta decidir cuál prevalece.",
-          "change": "Dar prioridad al proyecto de la dirección si sigue en la lista y elegir el primero solo si no hay selección válida.",
-          "case": "no",
-          "no_converge": true,
-          "big": null
-        },
-        {
-          "id": "V1-R-25",
-          "section": "Predicción de paradas",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-06",
-          "problem": "El nuevo contraste requiere consultar GitHub y el director de cada repo real. El juego de respuestas inventadas de T-01 no permite completarlo y no se identifica qué repos reales forman la muestra de aceptación.",
-          "change": "¿Qué repos debe incluir el contraste real y qué se hace si alguno no es accesible? Recomiendo usar todos los de la lista de Pedro al iniciar la prueba y dejar el contraste pendiente si alguno no se puede verificar.",
-          "case": "no",
-          "no_converge": true,
-          "big": null
-        }
-      ],
-      "cuentan": 1,
-      "evento": "con bloqueantes que cuentan",
-      "aplicar": [],
-      "paro": false
-    },
-    {
-      "estado": "vuelta-3",
-      "inicio": "68872d745c7e5ec7afd19918b6fc36a955129a8d",
-      "revision": [
-        {
-          "id": "V1-R-26",
-          "section": "Bloqueantes",
-          "document": "docs/diseno.md",
-          "heading": "Contrato de la API",
-          "problem": "(B1) La nueva regla exige que cada documento y ADR sea un objeto con los datos de la tabla, pero la respuesta de `/api/proyectos/REPO` no incluye la ruta de ninguno. T-05 exige abrir el documento elegido y la ruta de lectura requiere `RUTA`. Ni el número ni el título de un ADR determinan su ruta según el contrato.",
-          "change": "Incluir en cada documento y ADR la ruta que admite `/api/proyectos/REPO/documento?ruta=RUTA`.",
-          "case": "B1",
-          "no_converge": true,
+          "no_converge": false,
           "big": null
         },
         {
           "id": "V1-R-27",
-          "section": "Mejoras",
+          "section": "",
           "document": "docs/specs/hito-1.tareas.yaml",
           "heading": "T-05",
           "problem": "El nuevo criterio excluye las celdas «Se ignora». En «Estados de un documento», si el proyecto desaparece durante la carga, una respuesta tardía llega en Vacía y se ignora. La prueba de esa transición podría terminar al pasar a Vacía sin comprobar el descarte que acaba de añadirse.",
-          "change": "Exigir que la prueba de desaparición del proyecto haga llegar después la respuesta pendiente y compruebe que el documento sigue ausente.",
+          "change": "En docs/specs/hito-1.tareas.yaml, T-05, añadiría al final del criterio 7 («La carga de un documento sigue la tabla «Estados de un documento»…») esta frase: «; en las celdas que descartan una respuesta, el test hace llegar después la respuesta descartada y comprueba que no cambia lo que se ve (con el proyecto quitado, el documento sigue ausente)». Lo añado al criterio que ya existe, sin crear uno nuevo, para que T-05 siga con 8 criterios. Es la única mejora aceptada en esta vuelta (1 de 5).",
           "case": "no",
           "no_converge": false,
           "big": null
         }
       ],
-      "cuentan": 1,
-      "evento": "esos bloqueantes no bajan respecto a la vuelta anterior",
+      "cuentan": null,
+      "evento": null,
       "aplicar": [],
-      "paro": true
+      "paro": false,
+      "parte": "decidir",
+      "pedro": [
+        "V1-R-03",
+        "V1-R-04",
+        "V1-R-09",
+        "V1-R-10",
+        "V1-R-11",
+        "V1-R-14",
+        "V1-R-15",
+        "V1-R-16",
+        "V1-R-17",
+        "V1-R-19",
+        "V1-R-24",
+        "V1-R-25"
+      ]
     }
   ]
 }

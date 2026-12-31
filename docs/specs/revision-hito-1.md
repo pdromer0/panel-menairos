@@ -1,224 +1,21 @@
 # Revisión del hito 1 — Hito 1 — Lo que me toca y cómo va cada proyecto
 
-> **Formato:** 2. **Validaciones:** 1. **En curso:** no. **Actualizado:** 2026-12-30.
+> **Formato:** 2. **Validaciones:** 1. **En curso:** sí. **Actualizado:** 2026-12-31.
 
 ## Resumen
 
 - V1: vuelta 1, vuelta 2, vuelta 3; paró porque los bloqueantes que cuentan no bajaron.
-- **Tiempo de Pedro:** 22 min (medido: cota superior; 1 bloque sin respuesta no suma)
+- **Tiempo de Pedro:** 904 min (medido: cota superior)
 - **Vueltas:** 3
 - **Pasadas:** 0
 - **Hallazgos:** 27 (refuerza 5, contradiccion-interna 4, mejora 5, alcance-coste-autonomia 2, opciones 3, duda 2, no-converge 6)
 - **Hallazgos que le llegaron a Pedro:** 12
 - **Revocado por Pedro:** 0 de 9 (0 %)
-- **Preguntas que escaló la CLI:** 4 (0 con la propuesta del solucionador)
+- **Preguntas que escaló la CLI:** 4 (4 con la propuesta del solucionador)
 
 ## De Pedro
 
-- **V1-R-03** · `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1
-  **Clase:** opciones
-  **Bloqueante:** B1
-  **Qué pasa:** (B1) No se identifica dónde se leen las dependencias de una tarea ni qué ejecuciones cuentan como vivas. La tabla de seguimiento solo da tarea, estado, paso, sesiones y tiempo. T-03 necesita ambos datos para reconocer una parada y decidir si recomienda relanzar el orquestador. Contexto: La tabla de seguimiento solo da tarea, estado, paso, sesiones y tiempo. hito-1.md dice que el paso `lista` es el de una tarea que podría empezar. No se dice qué ejecuciones cuentan ni qué fecha abre los 10 minutos.
-  **Cambio:** ¿De dónde saca el panel que las dependencias de una tarea están hechas, qué ejecuciones cuentan como vivas y desde cuándo corren los 10 minutos de una parada?
-  **Opciones:**
-  - **a)** En hito-1.md «Formatos de Menairos 3.2.1» y en la fila Parada de diseno.md: dependencias hechas = paso `lista` en el seguimiento. Ejecución viva = cualquier ejecución de Actions del repo en cola o en curso. Los 10 minutos cuentan desde lo más reciente entre el fin de la última ejecución y el último comentario de la App en el issue (el de la tarea en curso o el de seguimiento). **Consecuencia:** Todo sale de lo que ya se lee; una ejecución ajena al orquestador, como la de CI, retrasa el aviso de parada.
-  - **b)** Las dependencias salen de `depende_de` en docs/specs/hito-N.tareas.yaml, cruzado con las filas `hecha` del seguimiento, y solo cuentan las ejecuciones de orquestador.yml. **Consecuencia:** Más fiel, pero es una lectura más por repo y un formato más que el intérprete tiene que reconocer.
-  **Recomendación:** a), porque hito-1.md ya da `lista` como señal de que la tarea puede empezar y no añade lecturas.
-  **Apoyo:** diseno.md «Intérprete de Menairos 3.2.1», fila Parada. Las dos lecturas son razonables y cambian qué paradas ve Pedro (0 omisiones y 0 falsos, producto.md «Criterios de éxito»).
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-04** · `docs/diseno.md` § Intérprete de Menairos 3.2.1
-  **Clase:** opciones
-  **Bloqueante:** B1
-  **Qué pasa:** (B1) «Otro» exige la última actividad de una fila y «Prueba del director» exige cuándo se hizo la última tarea. El formato de seguimiento de `hito-1.md` solo contiene una duración por fila. La fecha de actualización del issue puede corresponder a otra tarea. Contexto: La tabla de seguimiento no tiene fechas por fila y la última actualización del issue puede venir de otra tarea. Sin una fuente fijada, cada implementación pondrá una hora distinta.
-  **Cambio:** ¿Qué fecha da el «desde» de «Prueba del director» y de «Otro», y qué se muestra si falta?
-  **Opciones:**
-  - **a)** En la columna Desde de diseno.md: «Prueba del director», desde la fusión más reciente de los PR de las demás tareas del hito; «Otro», desde el último comentario de la App con la marca de esa tarea. Si no hay ninguna de las dos fechas, se usa la última actualización del issue de seguimiento y la nota lo dice («desde aproximado»). **Consecuencia:** El tiempo es el de esa tarea; cuesta leer los PR y los comentarios del hito, que ya se leen para otros tipos.
-  - **b)** Los dos tipos usan la última actualización del issue de seguimiento. **Consecuencia:** Más simple, pero lo que espera puede parecer más reciente de lo que es y quedar más abajo en la lista.
-  **Recomendación:** a), porque el orden de la lista depende de esa fecha y b) puede esconder lo que más lleva esperando.
-  **Apoyo:** diseno.md «Intérprete de Menairos 3.2.1» (columna Desde). El tiempo esperando y el sitio en la escala son visibles para Pedro.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-05** · `docs/diseno.md` § Intérprete de Menairos 3.2.1
-  **Clase:** refuerza
-  **Bloqueante:** B3
-  **Qué pasa:** (B3) La orden `cd RUTA && claude --continue` incorpora una carpeta de la lista sin exigir que se trate como un valor literal. Una ruta con espacios puede fallar y una con metacaracteres del terminal puede ejecutar otra orden al pegarla.
-  **Cambio:** En docs/diseno.md, «Intérprete de Menairos 3.2.1», fila «El director pregunta», añadiría a la orden: "la ruta va citada como un único argumento literal, aunque lleve espacios, comillas o caracteres especiales del terminal". En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, añadiría «; la ruta de «El director pregunta» va como un único argumento literal, con tests de rutas con espacios, comillas y metacaracteres». Lo amplío en vez de añadir un criterio, para no pasar de 8.
-  **Apoyo:** producto.md «Criterios de éxito», «Órdenes que se pegan tal cual», y diseno.md «Riesgos» (una orden copiada con un valor equivocado). Es un B3 abierto que refuerza la regla.
-  **Depende de:** V1-R-04
-  **Decidido por:** sin-decidir
-  **Estado:** aparcado
-- **V1-R-06** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** contradiccion-interna
-  **Bloqueante:** B4
-  **Qué pasa:** (B4) El tercer criterio exige número, `-R DUEÑO/REPO` y SHA reales en cada orden. La tabla de diseño deja el SHA del PR retenido en la nota, la orden de parada no lleva número y la del director no lleva ninguno de esos valores.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, cambiaría «Cada orden es la de la tabla de diseno.md, con número, -R DUEÑO/REPO y SHA reales de la misma lectura» por «Cada orden y su nota son las de la tabla de diseno.md, con los valores reales que esa tabla pide para su tipo (número, -R DUEÑO/REPO y, en la nota del PR retenido, el SHA de la cabeza), de la misma lectura». El resto del criterio no cambia.
-  **Apoyo:** Tabla de tipos de diseno.md «Intérprete de Menairos 3.2.1»: el criterio exige valores que la tabla no pone. No cambia nada visible.
-  **Depende de:** V1-R-11, V1-R-15
-  **Decidido por:** sin-decidir
-  **Estado:** aparcado
-- **V1-R-09** · `docs/specs/hito-1.tareas.yaml` § T-01
-  **Clase:** alcance-coste-autonomia
-  **Bloqueante:** no
-  **Qué pasa:** Falta `critica` en la tarea que limita la exposición del servidor, controla el acceso por `Host` y restringe las operaciones de `gh` con la sesión de Pedro. Contexto: T-01 pone las barreras del producto: solo 127.0.0.1, la comprobación del `Host` y `gh` solo con lecturas, usando la sesión de Pedro, que puede escribir. Hoy no hay ninguna tarea marcada como crítica.
-  **Cambio:** ¿Marcamos T-01 (servidor local y lectura de GitHub) como `critica`?
-  **Opciones:**
-  - **a)** Marcar T-01 como `critica` en hito-1.tareas.yaml **Consecuencia:** Más revisión de Pedro en esa tarea; el fallo que más daño haría («Solo lee», producto.md) pasa por sus ojos.
-  - **b)** Dejarla sin marcar **Consecuencia:** Menos trabajo para Pedro; la protección depende solo de los tests de sus criterios 2 y 3.
-  **Recomendación:** a), porque la sesión de gh de Pedro puede escribir en todos sus repos, y T-01 es lo único que lo impide.
-  **Apoyo:** Cambia qué tareas son críticas, y eso es de Pedro (clase alcance-coste-autonomia).
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-10** · `docs/specs/hito-1.tareas.yaml` § T-05
-  **Clase:** alcance-coste-autonomia
-  **Bloqueante:** no
-  **Qué pasa:** Falta `critica` en la tarea que autoriza rutas de documentos y muestra Markdown procedente de GitHub, incluidos los casos de HTML y enlaces maliciosos que sus propios criterios contemplan. Contexto: T-05 decide qué rutas se pueden leer y muestra Markdown de GitHub sin HTML; sus criterios 1 y 5 ya prueban `..`, rutas absolutas, `<script>` y enlaces `javascript:`. diseno.md «Riesgos» da a ese riesgo impacto Medio, y los repos son públicos.
-  **Cambio:** ¿Marcamos T-05 (documentos, especificación y decisiones) como `critica`?
-  **Opciones:**
-  - **a)** Marcar T-05 como `critica` **Consecuencia:** Más revisión de Pedro en otra tarea más.
-  - **b)** Dejarla sin marcar **Consecuencia:** La protección queda en los tests de los criterios 1 y 5; un fallo dejaría ver contenido de repos públicos.
-  **Recomendación:** b), porque el impacto es Medio, los datos son de repos públicos y los criterios ya prueban los ataques típicos.
-  **Apoyo:** Cambia qué tareas son críticas, y eso es de Pedro (clase alcance-coste-autonomia).
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-11** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** duda
-  **Bloqueante:** no
-  **Qué pasa:** (grande) Introduce dos piezas con estados propios, el filtro persistente en la dirección y el botón que pasa de «Copiar» a «Copiada» y vuelve. Ninguna tiene tabla para cambios de selección, navegación o fallo del portapapeles. Contexto: El filtro (Todos o un proyecto, en la dirección) y el botón («Copiar» y «Copiada») tienen estados, pero ninguno tiene tabla. Es la primera vez que T-03 sale como grande: queda registrada y no se parte.
-  **Cambio:** ¿Añado ahora a hito-1.md las dos tablas de estados de T-03 (filtro y botón «Copiar»), aunque en esta vuelta la tarea solo queda marcada como grande y no se parte?
-  **Opciones:**
-  - **a)** Añadir ahora, en hito-1.md «Lo que le toca a Pedro», dos tablas sin celdas vacías. Filtro: Todos y Un proyecto, con los eventos elegir, volver atrás en el navegador, abrir una dirección con un proyecto sin pendientes o fuera de la lista (vuelve a Todos) y llegar un resumen sin ese proyecto. Botón: Copiar y Copiada, con los eventos pulsar, pasa el momento y falla el portapapeles (avisa y sigue en Copiar). Los criterios 5 y 7 de T-03 las citarían sin añadir criterios. **Consecuencia:** Se cumple la regla 4 ya, y la tarea no crece en criterios.
-  - **b)** Esperar a la vuelta siguiente: si el revisor vuelve a marcarla, se parte y cada parte lleva su tabla. **Consecuencia:** No se toca nada ahora, pero T-03 sigue sin decir qué pasa si falla el portapapeles o si el proyecto filtrado desaparece.
-  **Recomendación:** a), porque la regla 4 se aplica con o sin partición, y las tablas no cambian el alcance.
-  **Apoyo:** Regla de contenido 4 (tabla para todo lo que tenga dos estados o más) y regla 5 (en la primera marca no se parte). Con la primera marca, la CLI no admite `resuelto`, así que no puedo aplicar las tablas yo solo.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-12** · `docs/specs/hito-1.tareas.yaml` § T-05
-  **Clase:** mejora
-  **Bloqueante:** no
-  **Qué pasa:** Ningún criterio comprueba que `/api/proyectos/REPO` entregue la lista de documentos, el extracto y los metadatos de los ADR. T-04 solo comprueba la parte de proyectos y T-05 solo cita expresamente la ruta de documento individual.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, criterio 1, añadiría al principio: «/api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió y fecha;». Lo amplío en vez de añadir un criterio, para no pasar de 8.
-  **Apoyo:** Regla de contenido 3 (cuesta una frase y evita que esa parte del contrato quede sin probar). Contrato de la API de docs/diseno.md (fila /api/proyectos/REPO). Mejora 1 de 5.
-  **Depende de:** V1-R-10
-  **Decidido por:** sin-decidir
-  **Estado:** aparcado
-- **V1-R-14** · `docs/producto.md` § Criterios de éxito
-  **Clase:** contradiccion-interna
-  **Bloqueante:** no
-  **Qué pasa:** Se espera una recarga en menos de un segundo dentro de los minutos de caché, pero `diseno.md` § Servidor local obliga a «Recargar» a descartarla y volver a GitHub. ¿A qué operación se aplica el límite de un segundo? Contexto: La CLI te lo pasa: el revisor lo planteó como pregunta para Pedro.
-  **Cambio:** ¿Vale lo que propone el solucionador (la opción a)?
-  **Opciones:**
-  - **a)** En docs/producto.md, «Criterios de éxito», «Rápido», cambiaría el final por: "con 5 repos en la lista, la primera lectura y cada «Recargar» (que vuelve a leer GitHub) tardan menos de 10 s, y volver a abrir el panel dentro de los minutos de caché, menos de 1 s". **Consecuencia:** Se escribe en la pasada, como propone el solucionador.
-  - **b)** Dejar los documentos como están **Consecuencia:** No cambia nada: lo que señala el hallazgo sigue como está.
-  **Recomendación:** a), es lo que propone el solucionador: diseno.md «Servidor local» («Recargar» descarta la caché y lee de nuevo). Es la única lectura del supuesto que encaja con la caché, y no cambia el comportamiento.
-  **Apoyo:** diseno.md «Servidor local» («Recargar» descarta la caché y lee de nuevo). Es la única lectura del supuesto que encaja con la caché, y no cambia el comportamiento.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-15** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** contradiccion-interna
-  **Bloqueante:** no
-  **Qué pasa:** El segundo criterio solo admite lo publicado por `menairos-agente[bot]`. `diseno.md` § Intérprete de Menairos 3.2.1 admite también los documentos de la rama `director`. ¿Debe aparecer una pregunta de `siguiente.md` cuyo autor no sea la App? Contexto: La CLI te lo pasa: el revisor lo planteó como pregunta para Pedro.
-  **Cambio:** ¿Vale lo que propone el solucionador (la opción a)?
-  **Opciones:**
-  - **a)** En docs/specs/hito-1.tareas.yaml, T-03, criterio 2, cambiaría «Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot» por «Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot y, en la rama director, lo de docs/director/, sea cual sea su autor». En docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», primer párrafo, añadiría «, salvo `docs/director/` en la rama `director`» detrás de «Solo vale lo de la App». **Consecuencia:** Se escribe en la pasada, como propone el solucionador.
-  - **b)** Dejar los documentos como están **Consecuencia:** No cambia nada: lo que señala el hallazgo sigue como está.
-  **Recomendación:** a), es lo que propone el solucionador: diseno.md «Intérprete de Menairos 3.2.1» (cree lo de la App y lo de docs/director/), el tipo «El director pregunta» y CU-01 de producto.md. Leído al pie de la letra, el criterio haría imposible ese tipo.
-  **Apoyo:** diseno.md «Intérprete de Menairos 3.2.1» (cree lo de la App y lo de docs/director/), el tipo «El director pregunta» y CU-01 de producto.md. Leído al pie de la letra, el criterio haría imposible ese tipo.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-16** · `docs/diseno.md` § Riesgos
-  **Clase:** contradiccion-interna
-  **Bloqueante:** no
-  **Qué pasa:** Se prevén tests sobre respuestas reales de 3.2.1, mientras que `hito-1.md` § Objetivo y T-01 piden datos inventados. ¿Se exige contrastar los formatos con respuestas reales antes de dar por buena la interpretación? Contexto: La CLI te lo pasa: el revisor lo planteó como pregunta para Pedro.
-  **Cambio:** ¿Vale lo que propone el solucionador (la opción a)?
-  **Opciones:**
-  - **a)** En docs/diseno.md, «Riesgos», fila «Menairos cambia sus etiquetas o marcas», cambiaría «con tests sobre respuestas reales de 3.2.1» por «con tests sobre respuestas grabadas e inventadas con la forma de 3.2.1 (ver «Datos»), contrastadas con los repos reales en la «Prueba del director»». **Consecuencia:** Se escribe en la pasada, como propone el solucionador.
-  - **b)** Dejar los documentos como están **Consecuencia:** No cambia nada: lo que señala el hallazgo sigue como está.
-  **Recomendación:** a), es lo que propone el solucionador: diseno.md «Datos» (nada de Pedro va al repositorio; los datos de prueba son inventados), y hito-1.md «Objetivo» y T-01, que piden datos inventados.
-  **Apoyo:** diseno.md «Datos» (nada de Pedro va al repositorio; los datos de prueba son inventados), y hito-1.md «Objetivo» y T-01, que piden datos inventados.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-17** · `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1
-  **Clase:** opciones
-  **Bloqueante:** no
-  **Qué pasa:** T-03 necesita distinguir una parada de una pausa. Se menciona la variable de Actions `MENAIROS_PAUSA`, pero no se establece qué hacer si la sesión de Pedro permite leer el repo y no sus variables. Contexto: La parada de tareas pendientes depende de saber si hay pausa; el contrato solo prevé que falle el repo entero. Las paradas de issues `en-curso` no dependen de la pausa.
-  **Cambio:** ¿Qué hace el panel si puede leer un repo pero no su variable MENAIROS_PAUSA?
-  **Opciones:**
-  - **a)** El proyecto lleva el aviso «No se pudo leer la pausa» y no muestra paradas de tareas pendientes; lo demás del proyecto se ve igual. **Consecuencia:** No hay falsos; una parada real de pendientes puede quedar oculta, pero con el aviso a la vista.
-  - **b)** Suponer que no hay pausa y mostrar las paradas. **Consecuencia:** No se escapa ninguna parada, pero un proyecto en pausa sale como parado.
-  - **c)** Tratar el repo entero como no leído, con github-no-responde. **Consecuencia:** Más simple, pero Pedro pierde todo lo demás de ese proyecto.
-  **Recomendación:** a), porque producto.md pide que el panel diga lo que no sabe en vez de mostrar algo falso.
-  **Apoyo:** diseno.md, fila Parada («sin pausa»), y hito-1.md «Formatos» (Pausa). Cada opción cambia lo que ve Pedro y nada lo decide aún.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-19** · `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1
-  **Clase:** duda
-  **Bloqueante:** no
-  **Qué pasa:** T-04 y T-05 deben admitir `Hito N.1 — Corrección`, pero las marcas, la rama de cierre y el fichero de especificación solo se ejemplifican con `N`. No queda claro cómo distinguir los datos de la corrección de los del hito original. Contexto: Los ejemplos solo usan `N`; sin el formato real, los datos de una corrección se pueden mezclar con los del hito original. Afecta a T-04 y T-05.
-  **Cambio:** ¿Qué identificador lleva un «Hito N.1 — Corrección» en las marcas (hito=), en el issue de seguimiento, en la rama y el PR de cierre y en la ruta de su especificación?
-  **Opciones:**
-  - **a)** Pedro da los identificadores reales de 3.2.1, y se escribe en «Formatos» un ejemplo completo de un hito y su corrección (marca, seguimiento, cierre y ruta de la especificación) que también entra en las respuestas grabadas. **Consecuencia:** Queda fijado y se puede probar; Pedro tiene que dar ese dato.
-  - **b)** La tarea los saca del código de Menairos 3.2.1 y los deja en su anexo. **Consecuencia:** Pedro no hace nada ahora, pero la especificación no los fija y el revisor no puede comprobarlos.
-  - **c)** El hito 1 no admite correcciones: con un «Hito N.1» en curso, el proyecto muestra el aviso de formato no reconocido. **Consecuencia:** Más simple, pero Pedro no ve el estado de los proyectos que estén en una corrección.
-  **Recomendación:** a), porque solo Pedro sabe con certeza el formato, y así se puede probar con las respuestas grabadas.
-  **Apoyo:** hito-1.md «Formatos de Menairos 3.2.1» y diseno.md («El hito en curso» incluye las correcciones). Los documentos no lo dicen, y no puedo saberlo sin inventar el formato de Menairos.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-23** · `docs/specs/hito-1.tareas.yaml` § T-06
-  **Clase:** no-converge
-  **Bloqueante:** no
-  **Qué pasa:** El nuevo contraste exige contar omisiones y falsos, pero no determina cómo afectan al resultado de la prueba. Se podría dar por superada con omisiones registradas como hallazgos bajos.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-06, cambiaría la segunda mitad del criterio por esta: "con los repos reales, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; el anexo anota el contraste de cada repo". Así T-06 repite la condición que ya fija el hito en lugar de dejar el contraste sin consecuencia, y una omisión ya no se puede anotar como hallazgo bajo.
-  **Apoyo:** docs/hitos.md, Hito 1, «Criterios de salida» ("0 omisiones y 0 falsos en la «Prueba del director»"), y docs/producto.md, «Criterios de éxito», «Nada se escapa».
-  **Depende de:** V1-R-25
-  **Decidido por:** sin-decidir
-  **Estado:** aparcado
-- **V1-R-24** · `docs/specs/hito-1.md` § Estados del detalle de un proyecto
-  **Clase:** no-converge
-  **Bloqueante:** no
-  **Qué pasa:** La nueva celda «Vacía × Llega un resumen nuevo» pide el primer proyecto, mientras que T-04 exige que abrir `/proyecto/DUEÑO/REPO/tareas` muestre el proyecto de la dirección. Si el primer resumen llega con el detalle vacío y la dirección apunta a otro proyecto, falta decidir cuál prevalece. Contexto: La CLI te lo pasa: el revisor lo planteó como pregunta para Pedro.
-  **Cambio:** ¿Vale lo que propone el solucionador (la opción a)?
-  **Opciones:**
-  - **a)** En vez de parchear otra celda, propongo definir una sola vez cuál es el proyecto elegido y que la tabla lo use. En docs/specs/hito-1.md, «Proyectos», justo antes de «Estados del detalle de un proyecto», añadiría: "El proyecto elegido es el de la dirección (`/proyecto/DUEÑO/REPO/…`) si está en la lista; si no hay ninguno o ya no está, el primero de la lista." En la columna «Llega un resumen nuevo», las celdas quedarían así. Vacía: "Si hay proyectos, pide el del elegido y pasa a Cargando; si no, sigue en Vacía". Cargando: "Descarta la respuesta anterior y pide el del elegido; sigue en Cargando (sin proyectos, pasa a Vacía)". Con datos y Con error: "Pide el del elegido; pasa a Cargando (sin proyectos, pasa a Vacía)". No cambia lo que ve el usuario respecto de lo que ya está escrito: solo quita la contradicción con el texto y con T-04. **Consecuencia:** Se escribe en la pasada, como propone el solucionador.
-  - **b)** Dejar los documentos como están **Consecuencia:** No cambia nada: lo que señala el hallazgo sigue como está.
-  **Recomendación:** a), es lo que propone el solucionador: docs/specs/hito-1.md, «Proyectos» ("el detalle del elegido (el primero, si no se ha elegido ninguno)"), «Página base» (rutas /proyecto/DUEÑO/REPO/PESTAÑA) y el criterio de T-04 "abrir esa dirección muestra ese proyecto".
-  **Apoyo:** docs/specs/hito-1.md, «Proyectos» ("el detalle del elegido (el primero, si no se ha elegido ninguno)"), «Página base» (rutas /proyecto/DUEÑO/REPO/PESTAÑA) y el criterio de T-04 "abrir esa dirección muestra ese proyecto".
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-25** · `docs/specs/hito-1.tareas.yaml` § T-06
-  **Clase:** no-converge
-  **Bloqueante:** no
-  **Qué pasa:** El nuevo contraste requiere consultar GitHub y el director de cada repo real. El juego de respuestas inventadas de T-01 no permite completarlo y no se identifica qué repos reales forman la muestra de aceptación. Contexto: hitos.md pide el contraste con los repos reales de Pedro y producto.md, con un proyecto real; nada dice qué pasa si un repo no se puede leer. T-06 es manual: la hacen Pedro y el director con su gh real, no con las respuestas grabadas.
-  **Cambio:** ¿Con qué repos reales se hace el contraste de la «Prueba del director» y qué pasa si alguno no se puede leer? Propuesta: en docs/specs/hito-1.tareas.yaml, T-06, el criterio diría "el contraste usa todos los repos de la lista real de Pedro al empezar la prueba; si alguno no se puede leer o verificar, el contraste queda pendiente y la prueba no se cierra", y en docs/producto.md, «Criterios de éxito», «con un proyecto real de su lista» pasaría a «con los repos reales de su lista».
-  **Opciones:**
-  - **a)** Todos los repos de su lista al empezar; si alguno no se puede verificar, el contraste queda pendiente **Consecuencia:** Es la garantía más fuerte de «Nada se escapa»; un repo caído retrasa el cierre del hito.
-  - **b)** Todos los repos que se puedan leer; los que no, se anotan en el anexo y no bloquean **Consecuencia:** El hito se cierra antes; un repo sin contrastar puede esconder omisiones.
-  - **c)** Basta con un proyecto real de su lista, como dice producto.md **Consecuencia:** La prueba es más corta; la garantía de 0 omisiones queda probada en un solo repo.
-  **Recomendación:** a), porque el criterio de salida del hito habla de los repos reales de Pedro y el riesgo que se quiere evitar es justo una omisión.
-  **Apoyo:** docs/hitos.md («Con los repos reales de Pedro») y docs/producto.md («con un proyecto real de su lista») no dicen lo mismo, y la respuesta cambia cuándo se da por superada una tarea que cierra Pedro.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-27** · `docs/specs/hito-1.tareas.yaml` § T-05
-  **Clase:** mejora
-  **Bloqueante:** no
-  **Qué pasa:** El nuevo criterio excluye las celdas «Se ignora». En «Estados de un documento», si el proyecto desaparece durante la carga, una respuesta tardía llega en Vacía y se ignora. La prueba de esa transición podría terminar al pasar a Vacía sin comprobar el descarte que acaba de añadirse.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, añadiría al final del criterio 7 («La carga de un documento sigue la tabla «Estados de un documento»…») esta frase: «; en las celdas que descartan una respuesta, el test hace llegar después la respuesta descartada y comprueba que no cambia lo que se ve (con el proyecto quitado, el documento sigue ausente)». Lo añado al criterio que ya existe, sin crear uno nuevo, para que T-05 siga con 8 criterios. Es la única mejora aceptada en esta vuelta (1 de 5).
-  **Apoyo:** Regla de contenido 3 (cuesta una frase y evita un fallo probable: que una respuesta tardía pinte un documento de un proyecto que ya no está); docs/specs/hito-1.md, «Estados de un documento», celdas Cargando × «Llega un resumen nuevo» («Descarta la respuesta pendiente») y Cargando × «Se elige el documento» («descarta el anterior»); regla 5 (no pasar de 8 criterios).
-  **Depende de:** V1-R-10
-  **Decidido por:** sin-decidir
-  **Estado:** aparcado
+Ninguno.
 
 ## Resuelto
 
@@ -269,6 +66,48 @@
   **Mirar:** sin revisión completa
   **Estado:** resuelto
 
+### contradiccion-interna
+
+- **V1-R-14** · `docs/producto.md` § Criterios de éxito
+  **Clase:** contradiccion-interna
+  **Bloqueante:** no
+  **Qué pasa:** Se espera una recarga en menos de un segundo dentro de los minutos de caché, pero `diseno.md` § Servidor local obliga a «Recargar» a descartarla y volver a GitHub. ¿A qué operación se aplica el límite de un segundo? Contexto: La CLI te lo pasa: el revisor lo planteó como pregunta para Pedro.
+  **Cambio:** Decisión de Pedro (responde): opción a) En docs/producto.md, «Criterios de éxito», «Rápido», cambiaría el final por: "con 5 repos en la lista, la primera lectura y cada «Recargar» (que vuelve a leer GitHub) tardan menos de 10 s, y volver a abrir el panel dentro de los minutos de caché, menos de 1 s".
+  **Opciones:**
+  - **a)** En docs/producto.md, «Criterios de éxito», «Rápido», cambiaría el final por: "con 5 repos en la lista, la primera lectura y cada «Recargar» (que vuelve a leer GitHub) tardan menos de 10 s, y volver a abrir el panel dentro de los minutos de caché, menos de 1 s". **Consecuencia:** Se escribe en la pasada, como propone el solucionador.
+  - **b)** Dejar los documentos como están **Consecuencia:** No cambia nada: lo que señala el hallazgo sigue como está.
+  **Recomendación:** a), es lo que propone el solucionador: diseno.md «Servidor local» («Recargar» descarta la caché y lee de nuevo). Es la única lectura del supuesto que encaja con la caché, y no cambia el comportamiento.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+- **V1-R-15** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** contradiccion-interna
+  **Bloqueante:** no
+  **Qué pasa:** El segundo criterio solo admite lo publicado por `menairos-agente[bot]`. `diseno.md` § Intérprete de Menairos 3.2.1 admite también los documentos de la rama `director`. ¿Debe aparecer una pregunta de `siguiente.md` cuyo autor no sea la App? Contexto: La CLI te lo pasa: el revisor lo planteó como pregunta para Pedro.
+  **Cambio:** Decisión de Pedro (responde): opción a) En docs/specs/hito-1.tareas.yaml, T-03, criterio 2, cambiaría «Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot» por «Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot y, en la rama director, lo de docs/director/, sea cual sea su autor». En docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», primer párrafo, añadiría «, salvo `docs/director/` en la rama `director`» detrás de «Solo vale lo de la App».
+  **Opciones:**
+  - **a)** En docs/specs/hito-1.tareas.yaml, T-03, criterio 2, cambiaría «Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot» por «Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot y, en la rama director, lo de docs/director/, sea cual sea su autor». En docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», primer párrafo, añadiría «, salvo `docs/director/` en la rama `director`» detrás de «Solo vale lo de la App». **Consecuencia:** Se escribe en la pasada, como propone el solucionador.
+  - **b)** Dejar los documentos como están **Consecuencia:** No cambia nada: lo que señala el hallazgo sigue como está.
+  **Recomendación:** a), es lo que propone el solucionador: diseno.md «Intérprete de Menairos 3.2.1» (cree lo de la App y lo de docs/director/), el tipo «El director pregunta» y CU-01 de producto.md. Leído al pie de la letra, el criterio haría imposible ese tipo.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+- **V1-R-16** · `docs/diseno.md` § Riesgos
+  **Clase:** contradiccion-interna
+  **Bloqueante:** no
+  **Qué pasa:** Se prevén tests sobre respuestas reales de 3.2.1, mientras que `hito-1.md` § Objetivo y T-01 piden datos inventados. ¿Se exige contrastar los formatos con respuestas reales antes de dar por buena la interpretación? Contexto: La CLI te lo pasa: el revisor lo planteó como pregunta para Pedro.
+  **Cambio:** Decisión de Pedro (responde): opción a) En docs/diseno.md, «Riesgos», fila «Menairos cambia sus etiquetas o marcas», cambiaría «con tests sobre respuestas reales de 3.2.1» por «con tests sobre respuestas grabadas e inventadas con la forma de 3.2.1 (ver «Datos»), contrastadas con los repos reales en la «Prueba del director»».
+  **Opciones:**
+  - **a)** En docs/diseno.md, «Riesgos», fila «Menairos cambia sus etiquetas o marcas», cambiaría «con tests sobre respuestas reales de 3.2.1» por «con tests sobre respuestas grabadas e inventadas con la forma de 3.2.1 (ver «Datos»), contrastadas con los repos reales en la «Prueba del director»». **Consecuencia:** Se escribe en la pasada, como propone el solucionador.
+  - **b)** Dejar los documentos como están **Consecuencia:** No cambia nada: lo que señala el hallazgo sigue como está.
+  **Recomendación:** a), es lo que propone el solucionador: diseno.md «Datos» (nada de Pedro va al repositorio; los datos de prueba son inventados), y hito-1.md «Objetivo» y T-01, que piden datos inventados.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+
 ### mejora
 
 - **V1-R-13** · `docs/specs/hito-1.tareas.yaml` § T-06
@@ -305,8 +144,137 @@
   **Mirar:** sin revisión completa
   **Estado:** resuelto
 
+### alcance-coste-autonomia
+
+- **V1-R-09** · `docs/specs/hito-1.tareas.yaml` § T-01
+  **Clase:** alcance-coste-autonomia
+  **Bloqueante:** no
+  **Qué pasa:** Falta `critica` en la tarea que limita la exposición del servidor, controla el acceso por `Host` y restringe las operaciones de `gh` con la sesión de Pedro. Contexto: T-01 pone las barreras del producto: solo 127.0.0.1, la comprobación del `Host` y `gh` solo con lecturas, usando la sesión de Pedro, que puede escribir. Hoy no hay ninguna tarea marcada como crítica.
+  **Cambio:** Decisión de Pedro (responde): opción a) Marcar T-01 como `critica` en hito-1.tareas.yaml
+  **Opciones:**
+  - **a)** Marcar T-01 como `critica` en hito-1.tareas.yaml **Consecuencia:** Más revisión de Pedro en esa tarea; el fallo que más daño haría («Solo lee», producto.md) pasa por sus ojos.
+  - **b)** Dejarla sin marcar **Consecuencia:** Menos trabajo para Pedro; la protección depende solo de los tests de sus criterios 2 y 3.
+  **Recomendación:** a), porque la sesión de gh de Pedro puede escribir en todos sus repos, y T-01 es lo único que lo impide.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+- **V1-R-10** · `docs/specs/hito-1.tareas.yaml` § T-05
+  **Clase:** alcance-coste-autonomia
+  **Bloqueante:** no
+  **Qué pasa:** Falta `critica` en la tarea que autoriza rutas de documentos y muestra Markdown procedente de GitHub, incluidos los casos de HTML y enlaces maliciosos que sus propios criterios contemplan. Contexto: T-05 decide qué rutas se pueden leer y muestra Markdown de GitHub sin HTML; sus criterios 1 y 5 ya prueban `..`, rutas absolutas, `<script>` y enlaces `javascript:`. diseno.md «Riesgos» da a ese riesgo impacto Medio, y los repos son públicos.
+  **Cambio:** Decisión de Pedro (responde): opción b) Dejarla sin marcar
+  **Opciones:**
+  - **a)** Marcar T-05 como `critica` **Consecuencia:** Más revisión de Pedro en otra tarea más.
+  - **b)** Dejarla sin marcar **Consecuencia:** La protección queda en los tests de los criterios 1 y 5; un fallo dejaría ver contenido de repos públicos.
+  **Recomendación:** b), porque el impacto es Medio, los datos son de repos públicos y los criterios ya prueban los ataques típicos.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+
+### opciones
+
+- **V1-R-03** · `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1
+  **Clase:** opciones
+  **Bloqueante:** B1
+  **Qué pasa:** (B1) No se identifica dónde se leen las dependencias de una tarea ni qué ejecuciones cuentan como vivas. La tabla de seguimiento solo da tarea, estado, paso, sesiones y tiempo. T-03 necesita ambos datos para reconocer una parada y decidir si recomienda relanzar el orquestador. Contexto: La tabla de seguimiento solo da tarea, estado, paso, sesiones y tiempo. hito-1.md dice que el paso `lista` es el de una tarea que podría empezar. No se dice qué ejecuciones cuentan ni qué fecha abre los 10 minutos.
+  **Cambio:** Decisión de Pedro (responde): opción a) En hito-1.md «Formatos de Menairos 3.2.1» y en la fila Parada de diseno.md: dependencias hechas = paso `lista` en el seguimiento. Ejecución viva = cualquier ejecución de Actions del repo en cola o en curso. Los 10 minutos cuentan desde lo más reciente entre el fin de la última ejecución y el último comentario de la App en el issue (el de la tarea en curso o el de seguimiento).
+  **Opciones:**
+  - **a)** En hito-1.md «Formatos de Menairos 3.2.1» y en la fila Parada de diseno.md: dependencias hechas = paso `lista` en el seguimiento. Ejecución viva = cualquier ejecución de Actions del repo en cola o en curso. Los 10 minutos cuentan desde lo más reciente entre el fin de la última ejecución y el último comentario de la App en el issue (el de la tarea en curso o el de seguimiento). **Consecuencia:** Todo sale de lo que ya se lee; una ejecución ajena al orquestador, como la de CI, retrasa el aviso de parada.
+  - **b)** Las dependencias salen de `depende_de` en docs/specs/hito-N.tareas.yaml, cruzado con las filas `hecha` del seguimiento, y solo cuentan las ejecuciones de orquestador.yml. **Consecuencia:** Más fiel, pero es una lectura más por repo y un formato más que el intérprete tiene que reconocer.
+  **Recomendación:** a), porque hito-1.md ya da `lista` como señal de que la tarea puede empezar y no añade lecturas.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+- **V1-R-04** · `docs/diseno.md` § Intérprete de Menairos 3.2.1
+  **Clase:** opciones
+  **Bloqueante:** B1
+  **Qué pasa:** (B1) «Otro» exige la última actividad de una fila y «Prueba del director» exige cuándo se hizo la última tarea. El formato de seguimiento de `hito-1.md` solo contiene una duración por fila. La fecha de actualización del issue puede corresponder a otra tarea. Contexto: La tabla de seguimiento no tiene fechas por fila y la última actualización del issue puede venir de otra tarea. Sin una fuente fijada, cada implementación pondrá una hora distinta.
+  **Cambio:** Decisión de Pedro (responde): opción a) En la columna Desde de diseno.md: «Prueba del director», desde la fusión más reciente de los PR de las demás tareas del hito; «Otro», desde el último comentario de la App con la marca de esa tarea. Si no hay ninguna de las dos fechas, se usa la última actualización del issue de seguimiento y la nota lo dice («desde aproximado»).
+  **Opciones:**
+  - **a)** En la columna Desde de diseno.md: «Prueba del director», desde la fusión más reciente de los PR de las demás tareas del hito; «Otro», desde el último comentario de la App con la marca de esa tarea. Si no hay ninguna de las dos fechas, se usa la última actualización del issue de seguimiento y la nota lo dice («desde aproximado»). **Consecuencia:** El tiempo es el de esa tarea; cuesta leer los PR y los comentarios del hito, que ya se leen para otros tipos.
+  - **b)** Los dos tipos usan la última actualización del issue de seguimiento. **Consecuencia:** Más simple, pero lo que espera puede parecer más reciente de lo que es y quedar más abajo en la lista.
+  **Recomendación:** a), porque el orden de la lista depende de esa fecha y b) puede esconder lo que más lleva esperando.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+- **V1-R-17** · `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1
+  **Clase:** opciones
+  **Bloqueante:** no
+  **Qué pasa:** T-03 necesita distinguir una parada de una pausa. Se menciona la variable de Actions `MENAIROS_PAUSA`, pero no se establece qué hacer si la sesión de Pedro permite leer el repo y no sus variables. Contexto: La parada de tareas pendientes depende de saber si hay pausa; el contrato solo prevé que falle el repo entero. Las paradas de issues `en-curso` no dependen de la pausa.
+  **Cambio:** Decisión de Pedro (responde): opción a) El proyecto lleva el aviso «No se pudo leer la pausa» y no muestra paradas de tareas pendientes; lo demás del proyecto se ve igual.
+  **Opciones:**
+  - **a)** El proyecto lleva el aviso «No se pudo leer la pausa» y no muestra paradas de tareas pendientes; lo demás del proyecto se ve igual. **Consecuencia:** No hay falsos; una parada real de pendientes puede quedar oculta, pero con el aviso a la vista.
+  - **b)** Suponer que no hay pausa y mostrar las paradas. **Consecuencia:** No se escapa ninguna parada, pero un proyecto en pausa sale como parado.
+  - **c)** Tratar el repo entero como no leído, con github-no-responde. **Consecuencia:** Más simple, pero Pedro pierde todo lo demás de ese proyecto.
+  **Recomendación:** a), porque producto.md pide que el panel diga lo que no sabe en vez de mostrar algo falso.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+
+### duda
+
+- **V1-R-11** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** duda
+  **Bloqueante:** no
+  **Qué pasa:** (grande) Introduce dos piezas con estados propios, el filtro persistente en la dirección y el botón que pasa de «Copiar» a «Copiada» y vuelve. Ninguna tiene tabla para cambios de selección, navegación o fallo del portapapeles. Contexto: El filtro (Todos o un proyecto, en la dirección) y el botón («Copiar» y «Copiada») tienen estados, pero ninguno tiene tabla. Es la primera vez que T-03 sale como grande: queda registrada y no se parte.
+  **Cambio:** Decisión de Pedro (responde): opción a) Añadir ahora, en hito-1.md «Lo que le toca a Pedro», dos tablas sin celdas vacías. Filtro: Todos y Un proyecto, con los eventos elegir, volver atrás en el navegador, abrir una dirección con un proyecto sin pendientes o fuera de la lista (vuelve a Todos) y llegar un resumen sin ese proyecto. Botón: Copiar y Copiada, con los eventos pulsar, pasa el momento y falla el portapapeles (avisa y sigue en Copiar). Los criterios 5 y 7 de T-03 las citarían sin añadir criterios.
+  **Opciones:**
+  - **a)** Añadir ahora, en hito-1.md «Lo que le toca a Pedro», dos tablas sin celdas vacías. Filtro: Todos y Un proyecto, con los eventos elegir, volver atrás en el navegador, abrir una dirección con un proyecto sin pendientes o fuera de la lista (vuelve a Todos) y llegar un resumen sin ese proyecto. Botón: Copiar y Copiada, con los eventos pulsar, pasa el momento y falla el portapapeles (avisa y sigue en Copiar). Los criterios 5 y 7 de T-03 las citarían sin añadir criterios. **Consecuencia:** Se cumple la regla 4 ya, y la tarea no crece en criterios.
+  - **b)** Esperar a la vuelta siguiente: si el revisor vuelve a marcarla, se parte y cada parte lleva su tabla. **Consecuencia:** No se toca nada ahora, pero T-03 sigue sin decir qué pasa si falla el portapapeles o si el proyecto filtrado desaparece.
+  **Recomendación:** a), porque la regla 4 se aplica con o sin partición, y las tablas no cambian el alcance.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+- **V1-R-19** · `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1
+  **Clase:** duda
+  **Bloqueante:** no
+  **Qué pasa:** T-04 y T-05 deben admitir `Hito N.1 — Corrección`, pero las marcas, la rama de cierre y el fichero de especificación solo se ejemplifican con `N`. No queda claro cómo distinguir los datos de la corrección de los del hito original. Contexto: Los ejemplos solo usan `N`; sin el formato real, los datos de una corrección se pueden mezclar con los del hito original. Afecta a T-04 y T-05.
+  **Cambio:** Decisión de Pedro (responde): el formato real de 3.2.1. El milestone se llama «Hito N.1 — Corrección»; sus issues llevan la marca tarea=T-xx hito=N (el mismo N del hito, con ids que no repiten los del hito); sus tareas están en docs/specs/hito-N/correccion.tareas.yaml. No tiene PR de cierre propio: se publica después de fusionar el del hito N, así que puede haber tareas de corrección pendientes con el hito N ya cerrado, y el panel tiene que enseñarlas. Escríbelo en «Formatos de Menairos 3.2.1» con un ejemplo y que entre en las respuestas grabadas.
+  **Opciones:**
+  - **a)** Pedro da los identificadores reales de 3.2.1, y se escribe en «Formatos» un ejemplo completo de un hito y su corrección (marca, seguimiento, cierre y ruta de la especificación) que también entra en las respuestas grabadas. **Consecuencia:** Queda fijado y se puede probar; Pedro tiene que dar ese dato.
+  - **b)** La tarea los saca del código de Menairos 3.2.1 y los deja en su anexo. **Consecuencia:** Pedro no hace nada ahora, pero la especificación no los fija y el revisor no puede comprobarlos.
+  - **c)** El hito 1 no admite correcciones: con un «Hito N.1» en curso, el proyecto muestra el aviso de formato no reconocido. **Consecuencia:** Más simple, pero Pedro no ve el estado de los proyectos que estén en una corrección.
+  **Recomendación:** a), porque solo Pedro sabe con certeza el formato, y así se puede probar con las respuestas grabadas.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+
 ### no-converge
 
+- **V1-R-24** · `docs/specs/hito-1.md` § Estados del detalle de un proyecto
+  **Clase:** no-converge
+  **Bloqueante:** no
+  **Qué pasa:** La nueva celda «Vacía × Llega un resumen nuevo» pide el primer proyecto, mientras que T-04 exige que abrir `/proyecto/DUEÑO/REPO/tareas` muestre el proyecto de la dirección. Si el primer resumen llega con el detalle vacío y la dirección apunta a otro proyecto, falta decidir cuál prevalece. Contexto: La CLI te lo pasa: el revisor lo planteó como pregunta para Pedro.
+  **Cambio:** Decisión de Pedro (responde): opción a) En vez de parchear otra celda, propongo definir una sola vez cuál es el proyecto elegido y que la tabla lo use. En docs/specs/hito-1.md, «Proyectos», justo antes de «Estados del detalle de un proyecto», añadiría: "El proyecto elegido es el de la dirección (`/proyecto/DUEÑO/REPO/…`) si está en la lista; si no hay ninguno o ya no está, el primero de la lista." En la columna «Llega un resumen nuevo», las celdas quedarían así. Vacía: "Si hay proyectos, pide el del elegido y pasa a Cargando; si no, sigue en Vacía". Cargando: "Descarta la respuesta anterior y pide el del elegido; sigue en Cargando (sin proyectos, pasa a Vacía)". Con datos y Con error: "Pide el del elegido; pasa a Cargando (sin proyectos, pasa a Vacía)". No cambia lo que ve el usuario respecto de lo que ya está escrito: solo quita la contradicción con el texto y con T-04.
+  **Opciones:**
+  - **a)** En vez de parchear otra celda, propongo definir una sola vez cuál es el proyecto elegido y que la tabla lo use. En docs/specs/hito-1.md, «Proyectos», justo antes de «Estados del detalle de un proyecto», añadiría: "El proyecto elegido es el de la dirección (`/proyecto/DUEÑO/REPO/…`) si está en la lista; si no hay ninguno o ya no está, el primero de la lista." En la columna «Llega un resumen nuevo», las celdas quedarían así. Vacía: "Si hay proyectos, pide el del elegido y pasa a Cargando; si no, sigue en Vacía". Cargando: "Descarta la respuesta anterior y pide el del elegido; sigue en Cargando (sin proyectos, pasa a Vacía)". Con datos y Con error: "Pide el del elegido; pasa a Cargando (sin proyectos, pasa a Vacía)". No cambia lo que ve el usuario respecto de lo que ya está escrito: solo quita la contradicción con el texto y con T-04. **Consecuencia:** Se escribe en la pasada, como propone el solucionador.
+  - **b)** Dejar los documentos como están **Consecuencia:** No cambia nada: lo que señala el hallazgo sigue como está.
+  **Recomendación:** a), es lo que propone el solucionador: docs/specs/hito-1.md, «Proyectos» ("el detalle del elegido (el primero, si no se ha elegido ninguno)"), «Página base» (rutas /proyecto/DUEÑO/REPO/PESTAÑA) y el criterio de T-04 "abrir esa dirección muestra ese proyecto".
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+- **V1-R-25** · `docs/specs/hito-1.tareas.yaml` § T-06
+  **Clase:** no-converge
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo contraste requiere consultar GitHub y el director de cada repo real. El juego de respuestas inventadas de T-01 no permite completarlo y no se identifica qué repos reales forman la muestra de aceptación. Contexto: hitos.md pide el contraste con los repos reales de Pedro y producto.md, con un proyecto real; nada dice qué pasa si un repo no se puede leer. T-06 es manual: la hacen Pedro y el director con su gh real, no con las respuestas grabadas.
+  **Cambio:** Decisión de Pedro (responde): opción a) Todos los repos de su lista al empezar; si alguno no se puede verificar, el contraste queda pendiente
+  **Opciones:**
+  - **a)** Todos los repos de su lista al empezar; si alguno no se puede verificar, el contraste queda pendiente **Consecuencia:** Es la garantía más fuerte de «Nada se escapa»; un repo caído retrasa el cierre del hito.
+  - **b)** Todos los repos que se puedan leer; los que no, se anotan en el anexo y no bloquean **Consecuencia:** El hito se cierra antes; un repo sin contrastar puede esconder omisiones.
+  - **c)** Basta con un proyecto real de su lista, como dice producto.md **Consecuencia:** La prueba es más corta; la garantía de 0 omisiones queda probada en un solo repo.
+  **Recomendación:** a), porque el criterio de salida del hito habla de los repos reales de Pedro y el riesgo que se quiere evitar es justo una omisión.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
 - **V1-R-20** · `docs/diseno.md` § Contrato de la API
   **Clase:** no-converge
   **Bloqueante:** B1
@@ -332,6 +300,51 @@
 
 ## Sin resolver
 
+- **V1-R-05** · `docs/diseno.md` § Intérprete de Menairos 3.2.1
+  **Clase:** refuerza
+  **Bloqueante:** B3
+  **Qué pasa:** (B3) La orden `cd RUTA && claude --continue` incorpora una carpeta de la lista sin exigir que se trate como un valor literal. Una ruta con espacios puede fallar y una con metacaracteres del terminal puede ejecutar otra orden al pegarla.
+  **Cambio:** En docs/diseno.md, «Intérprete de Menairos 3.2.1», fila «El director pregunta», añadiría a la orden: "la ruta va citada como un único argumento literal, aunque lleve espacios, comillas o caracteres especiales del terminal". En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, añadiría «; la ruta de «El director pregunta» va como un único argumento literal, con tests de rutas con espacios, comillas y metacaracteres». Lo amplío en vez de añadir un criterio, para no pasar de 8.
+  **Apoyo:** producto.md «Criterios de éxito», «Órdenes que se pegan tal cual», y diseno.md «Riesgos» (una orden copiada con un valor equivocado). Es un B3 abierto que refuerza la regla.
+  **Depende de:** V1-R-04
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
+- **V1-R-06** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** contradiccion-interna
+  **Bloqueante:** B4
+  **Qué pasa:** (B4) El tercer criterio exige número, `-R DUEÑO/REPO` y SHA reales en cada orden. La tabla de diseño deja el SHA del PR retenido en la nota, la orden de parada no lleva número y la del director no lleva ninguno de esos valores.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, cambiaría «Cada orden es la de la tabla de diseno.md, con número, -R DUEÑO/REPO y SHA reales de la misma lectura» por «Cada orden y su nota son las de la tabla de diseno.md, con los valores reales que esa tabla pide para su tipo (número, -R DUEÑO/REPO y, en la nota del PR retenido, el SHA de la cabeza), de la misma lectura». El resto del criterio no cambia.
+  **Apoyo:** Tabla de tipos de diseno.md «Intérprete de Menairos 3.2.1»: el criterio exige valores que la tabla no pone. No cambia nada visible.
+  **Depende de:** V1-R-11, V1-R-15
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
+- **V1-R-12** · `docs/specs/hito-1.tareas.yaml` § T-05
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** Ningún criterio comprueba que `/api/proyectos/REPO` entregue la lista de documentos, el extracto y los metadatos de los ADR. T-04 solo comprueba la parte de proyectos y T-05 solo cita expresamente la ruta de documento individual.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, criterio 1, añadiría al principio: «/api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió y fecha;». Lo amplío en vez de añadir un criterio, para no pasar de 8.
+  **Apoyo:** Regla de contenido 3 (cuesta una frase y evita que esa parte del contrato quede sin probar). Contrato de la API de docs/diseno.md (fila /api/proyectos/REPO). Mejora 1 de 5.
+  **Depende de:** V1-R-10
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
+- **V1-R-23** · `docs/specs/hito-1.tareas.yaml` § T-06
+  **Clase:** no-converge
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo contraste exige contar omisiones y falsos, pero no determina cómo afectan al resultado de la prueba. Se podría dar por superada con omisiones registradas como hallazgos bajos.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-06, cambiaría la segunda mitad del criterio por esta: "con los repos reales, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; el anexo anota el contraste de cada repo". Así T-06 repite la condición que ya fija el hito en lugar de dejar el contraste sin consecuencia, y una omisión ya no se puede anotar como hallazgo bajo.
+  **Apoyo:** docs/hitos.md, Hito 1, «Criterios de salida» ("0 omisiones y 0 falsos en la «Prueba del director»"), y docs/producto.md, «Criterios de éxito», «Nada se escapa».
+  **Depende de:** V1-R-25
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
+- **V1-R-27** · `docs/specs/hito-1.tareas.yaml` § T-05
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo criterio excluye las celdas «Se ignora». En «Estados de un documento», si el proyecto desaparece durante la carga, una respuesta tardía llega en Vacía y se ignora. La prueba de esa transición podría terminar al pasar a Vacía sin comprobar el descarte que acaba de añadirse.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-05, añadiría al final del criterio 7 («La carga de un documento sigue la tabla «Estados de un documento»…») esta frase: «; en las celdas que descartan una respuesta, el test hace llegar después la respuesta descartada y comprueba que no cambia lo que se ve (con el proyecto quitado, el documento sigue ausente)». Lo añado al criterio que ya existe, sin crear uno nuevo, para que T-05 siga con 8 criterios. Es la única mejora aceptada en esta vuelta (1 de 5).
+  **Apoyo:** Regla de contenido 3 (cuesta una frase y evita un fallo probable: que una respuesta tardía pinte un documento de un proyecto que ya no está); docs/specs/hito-1.md, «Estados de un documento», celdas Cargando × «Llega un resumen nuevo» («Descarta la respuesta pendiente») y Cargando × «Se elige el documento» («descarta el anterior»); regla 5 (no pasar de 8 criterios).
+  **Depende de:** V1-R-10
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
 - **V1-R-26** · `docs/diseno.md` § Contrato de la API
   **Clase:** no-converge
   **Bloqueante:** B1
