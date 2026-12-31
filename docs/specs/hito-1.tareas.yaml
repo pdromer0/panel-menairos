@@ -92,6 +92,7 @@ tareas:
       - "Un test reproduce H-04 y pasa tras el arreglo: /proyecto/DUEÑO/REPO/PESTAÑA enseña lo que le toca arriba (titular, filtro, escala y lista) y los proyectos debajo, como /; en las pruebas de Playwright, sin pasar de cinco flujos"
       - "Un test reproduce H-05 y pasa tras el arreglo: elegir un proyecto o una pestaña no mueve la página y el detalle sigue a la vista, a 1280 y a 400 px de ancho; en las pruebas de Playwright, sin pasar de cinco flujos"
       - "Un test reproduce H-06 y pasa tras el arreglo: con nueve elementos que llevan esperando casi lo mismo, ninguna etiqueta de la escala tapa a otra y cada una se puede pulsar, a 1280 y a 400 px de ancho; en las pruebas de Playwright, sin pasar de cinco flujos"
+      - "El test «Llega un resumen nuevo sin ese proyecto: se elige el primero de la columna» de web/src/app/projects.test.tsx pasa siempre, también con toda la suite en paralelo como en el CI (falla con la suite en paralelo: comprueba la última petición en cuanto aparece el título «ejemplo/recetas», antes de que salga la del detalle); la causa queda anotada en el anexo"
   - id: T-06
     titulo: "Prueba del director"
     rama: chore/h1-prueba-director
