@@ -438,7 +438,7 @@ describe("ejemplo/tienda: lo que le toca, con cada tipo", () => {
     expect(ofType((await read("ejemplo/agenda")).items, "director")).toEqual([]);
     expect(ofType((await read("ejemplo/recetas")).items, "director")).toEqual([]);
     const without = await read("ejemplo/tienda", (data) => {
-      data.director = { present: true, next: null };
+      data.director = { present: true, next: null, tracking: null };
     });
     expect(ofType(without.items, "director")).toEqual([]);
   });
@@ -869,10 +869,13 @@ describe("sin hito en curso", () => {
     const data = await loadRecorded("ejemplo/blog");
     expect(data.runs).toBeNull();
     expect(data.pause).toBeNull();
-    expect(interpretRepo({ repo: "ejemplo/blog", folder: null, data, now: NOW })).toEqual({
-      items: [],
-      notices: [],
+    const { items, notices } = interpretRepo({
+      repo: "ejemplo/blog",
+      folder: null,
+      data,
+      now: NOW,
     });
+    expect({ items, notices }).toEqual({ items: [], notices: [] });
   });
 
   it("el hito en curso es el abierto de menor número: otro hito posterior no cambia nada", async () => {

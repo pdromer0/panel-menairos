@@ -166,6 +166,7 @@ describe("una lista de más de 100 elementos en dos páginas", () => {
   async function recordRepo() {
     await record(base, { full_name: "ejemplo/paginas" });
     await record(`${base}/milestones?state=all&per_page=100`, []);
+    await record(`${base}/releases?per_page=100`, []);
     await record(
       `${base}/issues?state=all&per_page=100`,
       filler(1, (n) => issue(n)),

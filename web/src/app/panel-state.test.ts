@@ -9,12 +9,14 @@ import {
   type Phase,
   transition,
 } from "./panel-state.ts";
+import { projectOf } from "./testing/projects.ts";
 
 const FIRST: Summary = {
   readAt: "2026-12-30T12:00:00Z",
   list: "ok",
   repos: [{ repo: "ejemplo/tienda", readAt: "2026-12-30T12:00:00Z", error: null, notices: [] }],
   toca: [],
+  projects: [projectOf("ejemplo/tienda")],
 };
 const SECOND: Summary = {
   readAt: "2026-12-30T12:05:00Z",
@@ -24,6 +26,7 @@ const SECOND: Summary = {
     { repo: "ejemplo/recetas", readAt: "2026-12-30T12:05:00Z", error: null, notices: [] },
   ],
   toca: [],
+  projects: [projectOf("ejemplo/tienda"), projectOf("ejemplo/recetas")],
 };
 
 const request = (id: number, reload: boolean) => ({ id, reload });

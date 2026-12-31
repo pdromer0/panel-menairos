@@ -1,6 +1,7 @@
 // The formats of Menairos 3.2.1 that the panel understands (hito-1.md, «Formatos de Menairos 3.2.1»):
 // the marks of tasks, comments and milestones, the title of a milestone and the tracking table. This
 // is the only place that knows them. What does not have the exact form is `bad`, never guessed.
+import { TASK_STATES, type TaskState } from "../shared/api.ts";
 
 /** The GitHub App of Menairos: only what it publishes counts. */
 export const APP_LOGIN = "menairos-agente[bot]";
@@ -135,6 +136,8 @@ export function readMilestoneMark(description: string): MarkResult<{ hito: numbe
 
 export interface MilestoneTitle {
   hito: number;
+  /** The title after the dash: «Pagos», «Corrección». */
+  title: string;
   /** `true` for «Hito N.1 — Corrección». */
   correction: boolean;
 }
@@ -143,21 +146,16 @@ export interface MilestoneTitle {
 export function readMilestoneTitle(title: string): MilestoneTitle | null {
   const correction = /^Hito (\d+)\.1 — Corrección$/.exec(title);
   if (correction !== null) {
-    return { hito: Number(correction[1]), correction: true };
+    return { hito: Number(correction[1]), title: "Corrección", correction: true };
   }
-  const normal = /^Hito (\d+) — \S.*$/.exec(title);
-  return normal === null ? null : { hito: Number(normal[1]), correction: false };
+  const normal = /^Hito (\d+) — (\S.*)$/.exec(title);
+  return normal === null
+    ? null
+    : { hito: Number(normal[1]), title: normal[2] ?? "", correction: false };
 }
 
-export const TRACKING_STATES = [
-  "pendiente",
-  "en curso",
-  "en revisión",
-  "esperando a Pedro",
-  "local pendiente",
-  "hecha",
-] as const;
-export type TrackingState = (typeof TRACKING_STATES)[number];
+export const TRACKING_STATES = TASK_STATES;
+export type TrackingState = TaskState;
 
 export interface TrackingRow {
   /** `T-NN`. */
@@ -167,6 +165,10 @@ export interface TrackingRow {
   state: TrackingState;
   /** The «Paso» cell. */
   step: string;
+  /** The «Sesiones» cell. */
+  sessions: number;
+  /** The «Tiempo» cell, `H:MM:SS`. */
+  time: string;
 }
 
 export type TrackingResult =
@@ -239,10 +241,67 @@ export function readTracking(body: string, hito: number, label: string): Trackin
         issue: Number(ref[2]),
         state: state as TrackingState,
         step,
+        sessions: Number(sessions),
+        time,
       });
     }
   }
   return problems.length > 0 ? { kind: "bad", problems } : { kind: "ok", rows };
+}
+
+export interface ClosingRelease {
+  /** `vX.Y.Z`. */
+  version: string;
+  /** The hito that was closed. */
+  hito: number;
+  /** Its title. */
+  title: string;
+}
+
+/**
+ * The release that closes a hito: tag `vX.Y.Z` and a body that starts with `Cierre del hito N: título`.
+ * A tag that is not `vX.Y.Z` is not a closing release (`none`); one that is, with another body, is `bad`.
+ */
+export function readClosingRelease(tag: string, body: string): MarkResult<ClosingRelease> {
+  if (!/^v\d+\.\d+\.\d+$/.test(tag)) {
+    return { kind: "none" };
+  }
+  const first = (lines(body)[0] ?? "").trimEnd();
+  const match = /^Cierre del hito (\d+): (\S.*)$/.exec(first);
+  if (match === null) {
+    return { kind: "bad", line: shorten(first) };
+  }
+  return { kind: "ok", value: { version: tag, hito: Number(match[1]), title: match[2] ?? "" } };
+}
+
+export interface DirectorTracking {
+  /** The hito `seguimiento.json` is about, if it says. */
+  hito: number | null;
+  /** `limite_sesiones`. */
+  limit: number;
+}
+
+const isWhole = (item: unknown): item is number =>
+  typeof item === "number" && Number.isSafeInteger(item) && item > 0;
+
+/** `docs/director/seguimiento.json`: an object with `limite_sesiones` as a whole number above 0. */
+export function readDirectorTracking(text: string): MarkResult<DirectorTracking> {
+  let value: unknown;
+  try {
+    value = JSON.parse(text);
+  } catch {
+    return { kind: "bad", line: shorten(text.trim().replace(/\s+/g, " ")) };
+  }
+  const object =
+    typeof value === "object" && value !== null && !Array.isArray(value)
+      ? (value as Record<string, unknown>)
+      : null;
+  const limit = object?.limite_sesiones;
+  const hito = object?.hito;
+  if (object === null || !isWhole(limit) || (hito !== undefined && !isWhole(hito))) {
+    return { kind: "bad", line: shorten(text.trim().replace(/\s+/g, " ")) };
+  }
+  return { kind: "ok", value: { hito: hito ?? null, limit } };
 }
 
 /** The «Esperando a Pedro» line of `siguiente.md`: `null` if there is none. */

@@ -249,15 +249,41 @@ export function labelEvent(value: unknown): LabelEventRecord | null {
   return { issue: issueNumber, label, at };
 }
 
+export interface ReleaseRecord {
+  tag: string;
+  body: string;
+  author: Author;
+  draft: boolean;
+  /** When it was published (or created, if it has no publication date). */
+  date: string | null;
+}
+
+export function release(value: unknown): ReleaseRecord | null {
+  const item = record(value);
+  const tag = text(item?.tag_name);
+  if (item === null || tag === null) {
+    return null;
+  }
+  return {
+    tag,
+    body: text(item.body) ?? "",
+    author: author(item.author),
+    draft: item.draft === true,
+    date: date(item.published_at) ?? date(item.created_at),
+  };
+}
+
 /** The pause variable of Actions: off, on (`1`), or not readable. */
 export type Pause = "off" | "on" | "unreadable";
 
-/** What is read of the `director` branch: only `siguiente.md`, when it exists. */
+/** What is read of the `director` branch: `siguiente.md` and `seguimiento.json`, when they exist. */
 export interface DirectorRecord {
   /** The branch has `docs/director/`. */
   present: boolean;
   /** `siguiente.md`, its text and the date of the last commit that changed it. */
   next: { text: string; changedAt: string | null } | null;
+  /** The text of `seguimiento.json`. */
+  tracking: string | null;
 }
 
 /** What is kept of a repo read. */
@@ -269,6 +295,7 @@ export interface RepoData {
   issues: IssueRecord[];
   pulls: PullRecord[];
   comments: CommentRecord[];
+  releases: ReleaseRecord[];
   /** The first page of runs; `null` if there was nothing that needed them. */
   runs: RunRecord[] | null;
   /** `null` if it was not read. */
@@ -285,6 +312,7 @@ export const normalize = {
   issue,
   pull,
   comment,
+  release,
   run,
   check,
   labelEvent,

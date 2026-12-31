@@ -5,6 +5,7 @@ import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Summary } from "../shared/api.ts";
 import { createPageRouter, pageRoutes } from "./render-app.tsx";
+import { projectOf } from "./testing/projects.ts";
 
 // 2026-12-30 12:00:00 en la hora local del equipo: el test no depende de la zona.
 const READ_AT = new Date(2026, 11, 30, 12, 0, 0);
@@ -24,12 +25,14 @@ const SUMMARY: Summary = {
     { repo: "ejemplo/recetas", readAt: READ, error: null, notices: [] },
   ],
   toca: [],
+  projects: [projectOf("ejemplo/tienda"), projectOf("ejemplo/recetas")],
 };
 const OTHER: Summary = {
   readAt: new Date(2026, 11, 30, 12, 10, 0).toISOString(),
   list: "ok",
   repos: [{ repo: "ejemplo/agenda", readAt: READ, error: null, notices: [] }],
   toca: [],
+  projects: [projectOf("ejemplo/agenda")],
 };
 
 function deferred<T>() {
@@ -114,7 +117,7 @@ describe("la cabecera", () => {
   });
 
   it("sin repos no hay hora de lectura que enseñar", async () => {
-    stubFetch(json({ readAt: null, list: "missing", repos: [], toca: [] }));
+    stubFetch(json({ readAt: null, list: "missing", repos: [], toca: [], projects: [] }));
     open();
     await screen.findByRole("heading", { name: "Falta la lista de repos" });
     expect(screen.queryByText(/Leído de GitHub/)).toBeNull();
@@ -314,7 +317,7 @@ describe("sin lista de repos", () => {
   ] as const)(
     "con la lista %s explica dónde va el fichero, su formato y un ejemplo",
     async (list, sentence) => {
-      stubFetch(json({ readAt: null, list, repos: [], toca: [] }));
+      stubFetch(json({ readAt: null, list, repos: [], toca: [], projects: [] }));
       open();
       const help = (
         await screen.findByRole("heading", { name: "Falta la lista de repos" })
@@ -331,7 +334,10 @@ describe("sin lista de repos", () => {
   );
 
   it("al recargar con repos, la ayuda desaparece", async () => {
-    stubFetch(json({ readAt: null, list: "missing", repos: [], toca: [] }), json(SUMMARY));
+    stubFetch(
+      json({ readAt: null, list: "missing", repos: [], toca: [], projects: [] }),
+      json(SUMMARY),
+    );
     const user = userEvent.setup();
     open();
     await screen.findByRole("heading", { name: "Falta la lista de repos" });
@@ -341,7 +347,10 @@ describe("sin lista de repos", () => {
   });
 
   it("al recargar con datos y quedarse sin repos, enseña la ayuda", async () => {
-    stubFetch(json(SUMMARY), json({ readAt: null, list: "empty", repos: [], toca: [] }));
+    stubFetch(
+      json(SUMMARY),
+      json({ readAt: null, list: "empty", repos: [], toca: [], projects: [] }),
+    );
     const user = userEvent.setup();
     open();
     await screen.findByRole("link", { name: "ejemplo/tienda" });
@@ -371,14 +380,16 @@ describe("un repo que no se pudo leer", () => {
   });
 
   it("sin ninguno que falle no hay sección de avisos", async () => {
-    stubFetch(json({ ...SUMMARY, repos: [SUMMARY.repos[0]] }));
+    stubFetch(
+      json({ ...SUMMARY, repos: [SUMMARY.repos[0]], projects: [projectOf("ejemplo/tienda")] }),
+    );
     open();
     await screen.findByRole("link", { name: "ejemplo/tienda" });
     expect(screen.queryByRole("heading", { name: "Repos que no se pudieron leer" })).toBeNull();
   });
 
   it("si ninguno se pudo leer, lo dice en vez de dejar la lista vacía", async () => {
-    stubFetch(json({ ...SUMMARY, repos: [SUMMARY.repos[1]] }));
+    stubFetch(json({ ...SUMMARY, repos: [SUMMARY.repos[1]], projects: [] }));
     open();
     await screen.findByText("Ningún proyecto se pudo leer.");
     expect(screen.getByText("repo-no-encontrado")).toBeTruthy();

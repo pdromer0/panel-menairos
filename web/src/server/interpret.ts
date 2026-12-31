@@ -6,7 +6,16 @@
 //
 // Only what the App publishes counts (`isApp`), and from the `director` branch, `docs/director/`. What
 // has the look of Menairos but not its form is reported, never guessed, and makes no item.
-import type { RepoNotice, TocaItem, TocaType } from "../shared/api.ts";
+import type {
+  ClosedMilestone,
+  ProjectMilestone,
+  ProjectPull,
+  ProjectSessions,
+  ProjectTask,
+  RepoNotice,
+  TocaItem,
+  TocaType,
+} from "../shared/api.ts";
 import { TOCA_TYPES } from "../shared/api.ts";
 import {
   approvalCommand,
@@ -20,8 +29,10 @@ import {
 import {
   APP_SLUG,
   isApp,
+  readClosingRelease,
   readCommentMark,
   readDirectorQuestion,
+  readDirectorTracking,
   readMilestoneMark,
   readMilestoneTitle,
   readTaskMark,
@@ -48,9 +59,19 @@ export interface InterpretInput {
   now: number;
 }
 
+/** What the interpreter says of the project itself: the hito in progress, its tasks and the closed ones. */
+export interface ProjectView {
+  milestone: ProjectMilestone | null;
+  /** The rows of the tracking table of the hito in progress; empty if there is none that can be read. */
+  tasks: ProjectTask[];
+  sessions: ProjectSessions | null;
+  closed: ClosedMilestone[];
+}
+
 export interface Interpretation {
   items: TocaItem[];
   notices: RepoNotice[];
+  project: ProjectView;
 }
 
 const MINUTE = 60_000;
@@ -83,6 +104,8 @@ interface Task {
 interface Hito {
   milestone: MilestoneRecord;
   hito: number;
+  /** The title after the dash. */
+  title: string;
   correction: boolean;
 }
 
@@ -213,7 +236,12 @@ export function interpretRepo(input: InterpretInput): Interpretation {
         `Milestone «${shorten(milestone.title, 40)}»: su título no es «Hito N — título» ni «Hito N.1 — Corrección», o no es el de su marca.`,
       );
     } else {
-      hitos.push({ milestone, hito: title.hito, correction: title.correction });
+      hitos.push({
+        milestone,
+        hito: title.hito,
+        title: title.title,
+        correction: title.correction,
+      });
     }
   }
   hitos.sort(
@@ -255,6 +283,28 @@ export function interpretRepo(input: InterpretInput): Interpretation {
   const pullsOf = (issue: number): PullRecord[] => {
     const named = Number(/PR #(\d+)/.exec(rowOf(issue)?.step ?? "")?.[1]);
     return data.pulls.filter((item) => closes(item.body).includes(issue) || item.number === named);
+  };
+
+  /**
+   * The pull request that shows next to a task: one of the App that closes its issue, or the one its
+   * «Paso» names. The open one first, then the merged one, then the closed one; the latest of each.
+   */
+  const pullOfTask = (issue: number, step: string): ProjectPull | null => {
+    const named = Number(/PR #(\d+)/.exec(step)?.[1]);
+    const rank = (item: PullRecord) => (item.open ? 0 : item.mergedAt !== null ? 1 : 2);
+    const best = data.pulls
+      .filter(
+        (item) =>
+          (isApp(item.author) && closes(item.body).includes(issue)) || item.number === named,
+      )
+      .sort((a, b) => rank(a) - rank(b) || b.number - a.number)[0];
+    return best === undefined
+      ? null
+      : {
+          number: best.number,
+          url: pullUrl(best.number),
+          state: best.open ? "open" : best.mergedAt !== null ? "merged" : "closed",
+        };
   };
 
   const items: Built[] = [];
@@ -563,6 +613,81 @@ export function interpretRepo(input: InterpretInput): Interpretation {
     }
   }
 
+  // ---- The project: hito in progress, tasks, sessions and closed hitos ------------------------------
+  const project = buildProject();
+
+  function buildProject(): ProjectView {
+    const tasks: ProjectTask[] = (rows ?? []).map((row) => {
+      const issueRecord = issueByNumber.get(row.issue);
+      return {
+        id: row.task,
+        title: (issueRecord?.title ?? row.task).replace(/^T-\d+ · /, ""),
+        state: row.state,
+        step: row.step,
+        sessions: row.sessions,
+        time: row.time,
+        issue: { number: row.issue, url: issueUrl(row.issue) },
+        pull: pullOfTask(row.issue, row.step),
+      };
+    });
+
+    let limit: number | null = null;
+    if (data.director.tracking !== null) {
+      const read = readDirectorTracking(data.director.tracking);
+      if (read.kind === "bad") {
+        problem(
+          `seguimiento.json: «${read.line}» no es un objeto con «limite_sesiones» como número entero mayor que 0.`,
+        );
+      } else if (
+        read.kind === "ok" &&
+        (read.value.hito === null || read.value.hito === current?.hito)
+      ) {
+        limit = read.value.limit;
+      }
+    }
+    const sessions =
+      rows === null ? null : { spent: rows.reduce((total, row) => total + row.sessions, 0), limit };
+
+    const closed: ClosedMilestone[] = [];
+    for (const release of data.releases) {
+      if (!isApp(release.author) || release.draft) {
+        continue;
+      }
+      const read = readClosingRelease(release.tag, release.body);
+      if (read.kind === "bad") {
+        problem(
+          `Release ${release.tag}: su cuerpo no empieza por «Cierre del hito N: título» («${read.line}»).`,
+        );
+      } else if (read.kind === "ok") {
+        if (release.date === null) {
+          problem(`Release ${release.tag}: no tiene fecha de publicación.`);
+          continue;
+        }
+        closed.push({
+          version: read.value.version,
+          number: read.value.hito,
+          title: read.value.title,
+          date: release.date,
+          url: `https://github.com/${repo}/releases/tag/${read.value.version}`,
+        });
+      }
+    }
+    closed.sort(
+      (a, b) =>
+        time(b.date) - time(a.date) || b.number - a.number || (a.version < b.version ? 1 : -1),
+    );
+
+    return {
+      milestone:
+        current === null
+          ? null
+          : { number: current.hito, title: current.title, correction: current.correction },
+      tasks,
+      sessions,
+      closed,
+    };
+  }
+
   // ---- The notices of the project ------------------------------------------------------------------
   if (problems.length > 0) {
     const shown = problems.slice(0, MAX_PROBLEMS);
@@ -576,7 +701,11 @@ export function interpretRepo(input: InterpretInput): Interpretation {
     });
   }
 
-  return { items: sortItems(items).map(({ subjects: _subjects, ...item }) => item), notices };
+  return {
+    items: sortItems(items).map(({ subjects: _subjects, ...item }) => item),
+    notices,
+    project,
+  };
 }
 
 /**

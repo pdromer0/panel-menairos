@@ -14,6 +14,16 @@ const ITEM = {
   note: "Antes, contesta en el issue",
 };
 
+const PROJECT = {
+  repo: "ejemplo/tienda",
+  milestone: { number: 2, title: "Pagos", correction: false },
+  tasksDone: 1,
+  tasksTotal: 3,
+  taskStates: ["hecha", "esperando a Pedro", "pendiente"],
+  sessions: { spent: 6, limit: 20 },
+  tocaCount: 2,
+};
+
 const OK = {
   readAt: "2026-12-30T12:00:00Z",
   list: "ok",
@@ -38,6 +48,7 @@ const OK = {
     },
   ],
   toca: [ITEM, { ...ITEM, type: "otro", reference: "T-05 · seguimiento #20", command: null }],
+  projects: [PROJECT],
 };
 
 function answer(body: unknown, status = 200) {
@@ -83,7 +94,7 @@ describe("qué evento da", () => {
   });
 
   it.each(["missing", "empty"])("con la lista %s, sin repos", async (list) => {
-    answer({ readAt: null, list, repos: [], toca: [] });
+    answer({ readAt: null, list, repos: [], toca: [], projects: [] });
     expect(await loadSummary(false)).toEqual({ type: "no-repos", list });
   });
 
@@ -138,11 +149,14 @@ describe("qué evento da", () => {
 describe("la forma de la respuesta", () => {
   it("admite la que da el servidor", () => {
     expect(parseSummary(OK)).toEqual(OK);
-    expect(parseSummary({ readAt: null, list: "missing", repos: [], toca: [] })).toEqual({
+    expect(
+      parseSummary({ readAt: null, list: "missing", repos: [], toca: [], projects: [] }),
+    ).toEqual({
       readAt: null,
       list: "missing",
       repos: [],
       toca: [],
+      projects: [],
     });
   });
 
@@ -152,7 +166,7 @@ describe("la forma de la respuesta", () => {
     ["es null", null],
     ["readAt no es fecha", { ...OK, readAt: "ayer" }],
     ["readAt es un número", { ...OK, readAt: 5 }],
-    ["falta readAt", { list: "ok", repos: [], toca: [] }],
+    ["falta readAt", { list: "ok", repos: [], toca: [], projects: [] }],
     ["la lista tiene otro estado", { ...OK, list: "otro" }],
     ["repos no es una lista", { ...OK, repos: {} }],
     [
@@ -220,7 +234,53 @@ describe("la forma de la respuesta", () => {
         repos: [{ repo: "a/b", readAt: OK.readAt, error: { error: "gh-sin-sesion" }, notices: [] }],
       },
     ],
-    ["falta toca", { readAt: OK.readAt, list: "ok", repos: [] }],
+    ["falta toca", { readAt: OK.readAt, list: "ok", repos: [], projects: [] }],
+    ["faltan los proyectos", { readAt: OK.readAt, list: "ok", repos: [], toca: [] }],
+    ["los proyectos no son una lista", { ...OK, projects: {} }],
+    ["un proyecto sin repo", { ...OK, projects: [{ ...PROJECT, repo: "" }] }],
+    [
+      "un proyecto de un repo que no se pudo leer",
+      { ...OK, projects: [{ ...PROJECT, repo: "ejemplo/borrado" }] },
+    ],
+    [
+      "un proyecto de un repo que no está en la lista",
+      { ...OK, projects: [{ ...PROJECT, repo: "ejemplo/otro" }] },
+    ],
+    [
+      "un hito en curso sin número",
+      { ...OK, projects: [{ ...PROJECT, milestone: { title: "x", correction: false } }] },
+    ],
+    [
+      "un hito en curso sin título",
+      { ...OK, projects: [{ ...PROJECT, milestone: { number: 1, correction: false } }] },
+    ],
+    [
+      "un hito en curso con el número a cero",
+      {
+        ...OK,
+        projects: [{ ...PROJECT, milestone: { number: 0, title: "x", correction: false } }],
+      },
+    ],
+    [
+      "un hito en curso sin «corrección»",
+      { ...OK, projects: [{ ...PROJECT, milestone: { number: 1, title: "x" } }] },
+    ],
+    [
+      "un estado de tarea que no es de 3.2.1",
+      { ...OK, projects: [{ ...PROJECT, taskStates: ["hecha", "atascada", "pendiente"] }] },
+    ],
+    ["más tareas que estados", { ...OK, projects: [{ ...PROJECT, tasksTotal: 4 }] }],
+    ["más hechas que totales", { ...OK, projects: [{ ...PROJECT, tasksDone: 4 }] }],
+    ["tareas hechas negativas", { ...OK, projects: [{ ...PROJECT, tasksDone: -1 }] }],
+    ["sesiones sin gastadas", { ...OK, projects: [{ ...PROJECT, sessions: { limit: 20 } }] }],
+    [
+      "un límite que no es un número",
+      { ...OK, projects: [{ ...PROJECT, sessions: { spent: 1, limit: "20" } }] },
+    ],
+    [
+      "una cuenta de lo que toca que no es un número",
+      { ...OK, projects: [{ ...PROJECT, tocaCount: "2" }] },
+    ],
     ["toca no es una lista", { ...OK, toca: {} }],
     ["un elemento de otro tipo", { ...OK, toca: [{ ...ITEM, type: "otro-tipo" }] }],
     ["un elemento sin texto de qué hacer", { ...OK, toca: [{ ...ITEM, what: undefined }] }],

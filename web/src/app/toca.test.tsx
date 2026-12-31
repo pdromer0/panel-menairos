@@ -4,6 +4,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Summary, TocaItem } from "../shared/api.ts";
 import { createPageRouter } from "./render-app.tsx";
+import { projectOf } from "./testing/projects.ts";
 
 const MINUTE = 60_000;
 const NOW = new Date(2026, 11, 30, 12, 0, 0).getTime();
@@ -53,15 +54,24 @@ const RECETAS_1 = item(40, {
 });
 
 function summary(toca: TocaItem[], repos?: Summary["repos"]): Summary {
+  const all = repos ?? [
+    { repo: "ejemplo/tienda", readAt: READ, error: null, notices: [] },
+    { repo: "ejemplo/recetas", readAt: READ, error: null, notices: [] },
+    { repo: "ejemplo/agenda", readAt: READ, error: null, notices: [] },
+  ];
   return {
     readAt: READ,
     list: "ok",
-    repos: repos ?? [
-      { repo: "ejemplo/tienda", readAt: READ, error: null, notices: [] },
-      { repo: "ejemplo/recetas", readAt: READ, error: null, notices: [] },
-      { repo: "ejemplo/agenda", readAt: READ, error: null, notices: [] },
-    ],
+    repos: all,
     toca,
+    // One project per repo that was read, with what waits for Pedro counted from `toca`.
+    projects: all
+      .filter((status) => status.error === null)
+      .map((status) =>
+        projectOf(status.repo, {
+          tocaCount: toca.filter((one) => one.repo === status.repo).length,
+        }),
+      ),
   };
 }
 
