@@ -25,9 +25,15 @@ export function pageRoutes(): RouteObject[] {
   });
 }
 
-/** The page at `path`: `<Root>` wrapping the routes, like the framework does. */
-export function createPageRouter(path: string) {
+/**
+ * The page at `path`: `<Root>` wrapping the routes, like the framework does. `history` starts it with
+ * entries behind it, to look at what going back does.
+ */
+export function createPageRouter(path: string, history?: { entries: string[]; index: number }) {
   const root: RouteObject = { path: "/", Component: Root, children: pageRoutes() };
-  const router = createMemoryRouter([root], { initialEntries: [path] });
+  const router = createMemoryRouter([root], {
+    initialEntries: history?.entries ?? [path],
+    initialIndex: history?.index,
+  });
   return { router, element: <RouterProvider router={router} /> };
 }

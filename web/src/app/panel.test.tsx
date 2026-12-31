@@ -136,7 +136,12 @@ describe("la cabecera", () => {
     );
     expect(ticks.length).toBeGreaterThan(0);
     vi.setSystemTime(new Date(2026, 11, 30, 12, 7, 0));
-    act(() => ticks.at(-1)?.());
+    // Cada pieza que enseña un tiempo (la cabecera, lo que le toca) tiene su propio reloj.
+    act(() => {
+      for (const tick of ticks) {
+        tick();
+      }
+    });
     expect(screen.getByText(/Leído de GitHub/).textContent).toBe("Leído de GitHub hace 7 min");
   });
 });
@@ -227,7 +232,7 @@ describe("los estados de la pantalla", () => {
   it("Con datos: el titular y los proyectos que se pudieron leer", async () => {
     stubFetch(json(SUMMARY));
     open();
-    expect((await screen.findByRole("heading", { level: 2, name: "2 proyectos leídos" })).id).toBe(
+    expect((await screen.findByRole("heading", { level: 2, name: "Nada te espera" })).id).toBe(
       "headline-title",
     );
     const nav = screen.getByRole("navigation", { name: "Proyectos" });
@@ -239,15 +244,6 @@ describe("los estados de la pantalla", () => {
     expect(within(nav).getByRole("link", { name: "ejemplo/tienda" }).getAttribute("href")).toBe(
       "/proyecto/ejemplo/tienda/tareas",
     );
-  });
-
-  it.each([
-    [[{ repo: "ejemplo/tienda", readAt: READ, error: null, notices: [] }], "1 proyecto leído"],
-    [[], "Ningún proyecto leído"],
-  ])("el titular cuenta bien con %j", async (repos, title) => {
-    stubFetch(json({ ...SUMMARY, repos }));
-    open();
-    await screen.findByRole("heading", { level: 2, name: title });
   });
 
   it("Con error: el motivo y «Reintentar», que hace lo mismo que «Recargar»", async () => {
@@ -469,7 +465,7 @@ describe("las direcciones", () => {
     stubFetch(json(SUMMARY));
     const router = open(path);
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
-    await screen.findByRole("heading", { level: 2, name: "2 proyectos leídos" });
+    await screen.findByRole("heading", { level: 2, name: "Nada te espera" });
   });
 
   it("una ruta desconocida lleva a / aunque la pantalla esté cargando", async () => {
