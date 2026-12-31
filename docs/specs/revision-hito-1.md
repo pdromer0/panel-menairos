@@ -11,7 +11,7 @@
 - **Pasadas:** 1
 - **Hallazgos:** 36 (detalle 1, refuerza 9, contradiccion-interna 5, jurisprudencia 1, mejora 4, alcance-coste-autonomia 4, opciones 4, duda 3, no-converge 5)
 - **Hallazgos que le llegaron a Pedro:** 16
-- **Revocado por Pedro:** 0 de 14 (0 %)
+- **Revocado por Pedro:** 0 de 15 (0 %)
 - **Preguntas que escaló la CLI:** 4 (4 con la propuesta del solucionador)
 
 ## De Pedro
@@ -155,6 +155,20 @@ Ninguno.
   **Revisión completa:** no
   **Mirar:** sin revisión completa
   **Estado:** resuelto
+
+### jurisprudencia
+
+- **V1-R-30** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** jurisprudencia
+  **Bloqueante:** no
+  **Qué pasa:** (grande) La tarea incorpora dos piezas nuevas con estados propios, el filtro y el botón «Copiar», con sus respectivas tablas y pruebas de Playwright.
+  **Cambio:** No se parte T-03 en esta vuelta y no cambio nada. Es la primera vez que se marca como grande, y la regla 5 solo pide partirla si se marca dos vueltas seguidas (este hallazgo, además, no trae la marca «tarea_grande»). Pedro ya decidió en V1-R-11 que las tablas «Estados del filtro» y «Estados del botón «Copiar»» van en hito-1.md, «Lo que le toca a Pedro», y que los criterios 5 y 7 de T-03 las citan sin añadir criterios. Así está escrito, y T-03 sigue con 8 criterios. Si vuelve a marcarse en la vuelta siguiente, se parte; T-03 no es crítica (V1-R-31), así que partirla no cambia qué tareas son críticas.
+  **Apoyo:** Decisión de Pedro V1-R-11 (docs/specs/hito-1.md, Decisiones de Pedro); regla de contenido 5; V1-R-31.
+  **Depende de:** V1-R-31
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** descartado: No se parte T-03 en esta vuelta y no cambio nada. Es la primera vez que se marca como grande, y la regla 5 solo pide partirla si se marca dos vueltas seguidas (este hallazgo, además, no trae la marca «tarea_grande»). Pedro ya decidió en V1-R-11 que las tablas «Estados del filtro» y «Estados del botón «Copiar»» van en hito-1.md, «Lo que le toca a Pedro», y que los criterios 5 y 7 de T-03 las citan sin añadir criterios. Así está escrito, y T-03 sigue con 8 criterios. Si vuelve a marcarse en la vuelta siguiente, se parte; T-03 no es crítica (V1-R-31), así que partirla no cambia qué tareas son críticas.
 
 ### mejora
 
@@ -412,15 +426,6 @@ Ninguno.
 
 ## Sin resolver
 
-- **V1-R-30** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** jurisprudencia
-  **Bloqueante:** no
-  **Qué pasa:** (grande) La tarea incorpora dos piezas nuevas con estados propios, el filtro y el botón «Copiar», con sus respectivas tablas y pruebas de Playwright.
-  **Cambio:** No se parte en esta vuelta: es la primera vez que se marca T-03 como grande, y la regla 5 solo pide partirla si se marca dos vueltas seguidas. Además, Pedro decidió en V1-R-11 que las tablas del filtro y del botón «Copiar» van en T-03 y que sus criterios 5 y 7 las citan sin añadir criterios. T-03 sigue teniendo 8 criterios.
-  **Apoyo:** Regla de contenido 5. Marca «tarea_grande: marcada». Decisión de Pedro V1-R-11 (docs/specs/hito-1.md, Decisiones de Pedro).
-  **Depende de:** V1-R-31
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
 - **V1-R-34** · `docs/specs/hito-1.tareas.yaml` § T-03
   **Clase:** refuerza
   **Bloqueante:** no
