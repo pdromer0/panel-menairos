@@ -1,12 +1,12 @@
 // La configuración de las pruebas de Playwright: servidor real, respuestas grabadas, lista propia y
 // ninguna salida del navegador que no sea el propio servidor.
+import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterAll, describe, expect, it } from "vitest";
 import config, { testHome, testRepos } from "../../playwright.config.ts";
-import globalTeardown from "../e2e/global-teardown.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const server = config.webServer as Exclude<typeof config.webServer, unknown[] | undefined>;
@@ -48,19 +48,35 @@ describe("el servidor de las pruebas de Playwright", () => {
     expect(process.env.PANEL_E2E_HOME).toBe(testHome);
   });
 
-  it("el cierre de Playwright borra ese HOME, y solo uno de los suyos", () => {
-    expect(config.globalTeardown).toBe("./web/e2e/global-teardown.ts");
-    const other = mkdtempSync(path.join(os.tmpdir(), "otra-cosa-"));
-    process.env.PANEL_E2E_HOME = other;
-    globalTeardown();
-    expect(existsSync(other)).toBe(true);
-    rmSync(other, { recursive: true });
+  it("quien crea el HOME lo borra al salir, y uno que viene de fuera no se toca", () => {
+    const loadInChild = (home: string | undefined): string => {
+      const env = { ...process.env };
+      delete env.PANEL_E2E_HOME;
+      if (home !== undefined) {
+        env.PANEL_E2E_HOME = home;
+      }
+      return execFileSync(
+        process.execPath,
+        [
+          "--input-type=module",
+          "-e",
+          "await import('./playwright.config.ts'); console.log(process.env.PANEL_E2E_HOME);",
+        ],
+        { cwd: root, env, encoding: "utf8" },
+      ).trim();
+    };
 
-    const ours = mkdtempSync(path.join(os.tmpdir(), "panel-menairos-e2e-"));
-    process.env.PANEL_E2E_HOME = ours;
-    globalTeardown();
-    expect(existsSync(ours)).toBe(false);
-    process.env.PANEL_E2E_HOME = testHome;
+    const own = loadInChild(undefined);
+    expect(path.basename(own)).toMatch(/^panel-menairos-e2e-[A-Za-z0-9]{6}$/);
+    expect(existsSync(own), "el proceso que lo creó ya salió").toBe(false);
+
+    const given = mkdtempSync(path.join(os.tmpdir(), "panel-menairos-e2e-"));
+    try {
+      expect(loadInChild(given)).toBe(given);
+      expect(existsSync(path.join(given, ".config", "panel-menairos", "repos"))).toBe(true);
+    } finally {
+      rmSync(given, { recursive: true, force: true });
+    }
   });
 
   it("su lista de repos solo tiene repos de ejemplo", () => {

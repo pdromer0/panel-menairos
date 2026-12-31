@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, renameSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { defineConfig } from "@playwright/test";
@@ -12,8 +12,13 @@ const url = `http://127.0.0.1:${port}`;
 //
 // That HOME is a new folder for each run (`mkdtemp` makes it private to the user, mode 0700), not a
 // fixed path in the shared temporary folder. The main process creates it and tells the workers, which
-// load this file again, through the environment; `web/e2e/global-teardown.ts` removes it.
-process.env.PANEL_E2E_HOME ||= mkdtempSync(path.join(os.tmpdir(), "panel-menairos-e2e-"));
+// load this file again, through the environment. Only the process that made the folder removes it,
+// when it exits: also after `--list`, a failed build or Ctrl-C, and never one that came from outside.
+if (!process.env.PANEL_E2E_HOME) {
+  const created = mkdtempSync(path.join(os.tmpdir(), "panel-menairos-e2e-"));
+  process.env.PANEL_E2E_HOME = created;
+  process.once("exit", () => rmSync(created, { recursive: true, force: true }));
+}
 export const testHome = process.env.PANEL_E2E_HOME;
 export const testRepos = ["ejemplo/tienda", "ejemplo/recetas", "ejemplo/borrado"];
 // This file is loaded several times (the main process and each worker) while the server already
@@ -36,7 +41,6 @@ export default defineConfig({
   outputDir: ".cache/playwright",
   forbidOnly: true,
   reporter: "list",
-  globalTeardown: "./web/e2e/global-teardown.ts",
   use: {
     baseURL: url,
     // The browser only reaches the tests' server: everything else goes to a proxy that does not

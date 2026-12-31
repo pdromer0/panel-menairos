@@ -76,6 +76,7 @@ describe("lo que nunca es la página", () => {
   );
 
   it.each([
+    "/assets",
     "/%61ssets/falta.js",
     "/ruta/../assets/falta.js",
     "/assets/falta.js",

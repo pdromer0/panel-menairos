@@ -130,11 +130,12 @@ test("se usa con el teclado, con foco visible y objetivos de 44 px", async ({ pa
   // anillo (2 px, sólido) y mide 44 px o más. No se fija cuáles son ni cuántas: se cuentan en la
   // página, así que lo que otras tareas añadan entra en la comprobación sin tocarla.
   const tabbableSelector =
-    "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
+    "a[href], button:not([disabled]), input:not([disabled]):not([type=hidden]), select:not([disabled]), textarea:not([disabled]), summary, [contenteditable=true], [tabindex]:not([tabindex='-1'])";
   const tabbable = await page.evaluate(
     (selector) =>
       [...document.querySelectorAll<HTMLElement>(selector)].filter(
-        (element) => element.getClientRects().length > 0,
+        (element) =>
+          element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden",
       ).length,
     tabbableSelector,
   );
@@ -145,7 +146,8 @@ test("se usa con el teclado, con foco visible y objetivos de 44 px", async ({ pa
     await page.keyboard.press("Tab");
     const focused = await page.evaluate((selector) => {
       const all = [...document.querySelectorAll<HTMLElement>(selector)].filter(
-        (element) => element.getClientRects().length > 0,
+        (element) =>
+          element.getClientRects().length > 0 && getComputedStyle(element).visibility !== "hidden",
       );
       const element = document.activeElement as HTMLElement;
       const style = getComputedStyle(element);
