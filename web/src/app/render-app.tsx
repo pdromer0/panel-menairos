@@ -1,0 +1,33 @@
+// Helper of the page's tests: the real root and the real routes of `routes.ts`, in a memory router.
+
+import type { ComponentType } from "react";
+import type { RouteObject } from "react-router";
+import { createMemoryRouter, RouterProvider } from "react-router";
+import Root from "./root.tsx";
+import routes from "./routes.ts";
+
+interface RouteModule {
+  default: ComponentType;
+  clientLoader?: RouteObject["loader"];
+}
+
+const modules = import.meta.glob<RouteModule>("./routes/*.tsx", { eager: true });
+
+/** The routes of the page, as `routes.ts` lists them, with the module each one points to. */
+export function pageRoutes(): RouteObject[] {
+  return routes.map((entry): RouteObject => {
+    const module = modules[entry.file];
+    if (module === undefined) {
+      throw new Error(`routes.ts apunta a ${entry.file}, que no existe`);
+    }
+    const common = { Component: module.default, loader: module.clientLoader };
+    return entry.index === true ? { index: true, ...common } : { path: entry.path, ...common };
+  });
+}
+
+/** The page at `path`: `<Root>` wrapping the routes, like the framework does. */
+export function createPageRouter(path: string) {
+  const root: RouteObject = { path: "/", Component: Root, children: pageRoutes() };
+  const router = createMemoryRouter([root], { initialEntries: [path] });
+  return { router, element: <RouterProvider router={router} /> };
+}
