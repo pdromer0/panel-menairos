@@ -193,9 +193,10 @@ Cada elemento con orden tiene su botón, con su propio estado; sin orden no hay 
 
 ## Proyectos
 
-Cada repo de la lista es un proyecto, en el orden de la lista. A la izquierda, cada uno con su
+Cada repo de la lista es un proyecto. Primero van los que tienen algo que le toca a Pedro y
+después los demás, cada grupo en el orden de la lista. A la izquierda, cada uno con su
 nombre, su hito en curso, una barra con un tramo por tarea según su estado y cuántas cosas le
-tocan a Pedro; a la derecha, el detalle del elegido (el primero, si no se ha elegido ninguno):
+tocan a Pedro; a la derecha, el detalle del elegido (el primero de la columna, si no se ha elegido ninguno):
 nombre, hito, tareas hechas de las totales, sesiones gastadas frente al límite (si el director
 tiene `seguimiento.json`) y enlaces a sus issues y PRs.
 
@@ -209,7 +210,8 @@ tiene `seguimiento.json`) y enlaces a sus issues y PRs.
 - **Con un formato no reconocido:** el aviso «Formato de Menairos no reconocido» con lo que falló.
 
 El proyecto elegido es el de la dirección (`/proyecto/DUEÑO/REPO/…`) si está en la lista; si no
-hay ninguno o ya no está, el primero de la lista.
+hay ninguno o ya no está, el primero de la columna (el primero con algo que le toca a Pedro, si
+lo hay).
 
 ### Estados del detalle de un proyecto
 
@@ -227,7 +229,7 @@ Tres pestañas del detalle de un proyecto. Cada documento se pide a
 con «Ver en GitHub».
 
 - **Documentos:** los de la rama `director` que existan, en el orden acuerdo, niveles,
-  decisiones, siguiente y hallazgos; se abre el acuerdo. Sin rama `director`, «Este proyecto no
+  decisiones, siguiente y hallazgos; se abre el siguiente paso (sin él, el primero que exista). Sin rama `director`, «Este proyecto no
   tiene director».
 - **Especificación:** del hito en curso, el `## Objetivo` de `docs/specs/hito-N.md`, los
   `### Criterios de salida` del hito en `docs/hitos.md` y la `## Validación funcional` de

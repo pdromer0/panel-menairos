@@ -57,7 +57,7 @@ tareas:
     criterios_aceptacion:
       - "/api/resumen devuelve por proyecto nombre, hito en curso (el de diseno.md), tareas hechas y totales y el estado de cada tarea en el orden del seguimiento, sesiones gastadas y límite (de seguimiento.json del director, si lo hay) y cuántas cosas le tocan a Pedro; con tests, también de una corrección pendiente con el hito N y su issue de seguimiento ya cerrados, en la que el hito en curso es la corrección y las tareas y sus cuentas son solo las de la corrección"
       - "/api/proyectos/REPO devuelve el hito, sus tareas del issue de seguimiento con issue y PR, los hitos cerrados de las releases de cierre y los enlaces a issues y PRs, según el contrato de diseno.md, y 404 repo-fuera-de-la-lista; con tests"
-      - "La lista de proyectos va en el orden de la lista de repos, cada uno con nombre, hito, una barra con un tramo por tarea según su estado y la cuenta de lo que le toca a Pedro; con tests"
+      - "La lista de proyectos pone primero los que tienen algo que le toca a Pedro y después los demás, cada grupo en el orden de la lista de repos, y sin proyecto en la dirección se elige el primero de la columna; cada uno con nombre, hito, una barra con un tramo por tarea según su estado y la cuenta de lo que le toca a Pedro; con tests"
       - "El detalle y la pestaña Tareas muestran lo que dice hito-1.md «Proyectos», con «esperando a Pedro» en el color de acento; con tests, también de esa corrección pendiente con el hito N cerrado, en la que solo se ven las tareas de la corrección"
       - "La pestaña Hitos cerrados lista versión, hito, fecha y enlace, de la más reciente a la más antigua, o «Aún no hay hitos cerrados»; con tests"
       - "Sin hito en curso el detalle lo dice y muestra los hitos cerrados, y con un formato no reconocido muestra el aviso; con tests"
@@ -71,7 +71,7 @@ tareas:
     especificacion: ["hito-1.md#documentos-especificación-y-decisiones", "hito-1.md#v1-r-10-respuesta-de-pedro", "hito-1.md#v1-r-26-respuesta-de-pedro"]
     criterios_aceptacion:
       - "/api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, cada uno con su ruta, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió, fecha y ruta, cada ruta tal como la admite /api/proyectos/REPO/documento; /api/proyectos/REPO/documento devuelve título, Markdown y enlace de una ruta de docs/director/ (rama director), docs/decisiones/ o docs/specs/; cualquier otra, también con .. o absoluta, da 400 ruta-no-permitida, y una que no existe, 404 documento-no-encontrado; con tests"
-      - "La pestaña Documentos lista los documentos del director que existan, en el orden de hito-1.md, abre el acuerdo y, sin rama director, dice «Este proyecto no tiene director»; con tests"
+      - "La pestaña Documentos lista los documentos del director que existan, en el orden de hito-1.md, abre el siguiente paso (sin él, el primero que exista) y, sin rama director, dice «Este proyecto no tiene director»; con tests"
       - "La pestaña Especificación muestra tal cual el objetivo, los criterios de salida y la validación funcional del hito en curso, con el enlace a la especificación completa, y dice en su sitio la sección que falte; con tests"
       - "La pestaña Decisiones lista los ADR con número, título, tipo, decidido por y fecha, del más reciente al más antiguo, y al elegir uno se lee entero; con tests"
       - "El Markdown se muestra formateado, sin HTML incrustado y con enlaces solo http o https; un test con un documento que lleva <script> y un enlace javascript: lo comprueba"
@@ -86,4 +86,4 @@ tareas:
     area: general
     especificacion: ["hito-1.md#validación-funcional", "hito-1.md#v1-r-25-respuesta-de-pedro", "hito-1.md#v1-r-36-respuesta-de-pedro"]
     criterios_aceptacion:
-      - "Prueba de usuario y de romper sin hallazgos altos ni medios abiertos; con todos los repos de la lista de Pedro al empezar la prueba, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; si un repo no se puede verificar, su contraste queda pendiente; el anexo anota el contraste de cada repo"
+      - "Prueba de usuario y de romper sin hallazgos altos ni medios abiertos; con todos los repos de la lista de Pedro al empezar la prueba, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; si un repo no se puede verificar, su contraste queda pendiente; si el repo se puede leer y solo falta verificar algún dato, ese pendiente no impide cerrar la prueba y el anexo anota el repo, el dato y por qué no se pudo verificar; el anexo anota el contraste de cada repo"
