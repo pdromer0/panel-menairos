@@ -1,0 +1,15 @@
+# ADR 0001 — Node con PostgreSQL
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-01
+- **Tipo:** stack
+- **Decidido por:** pedro
+- **Reversibilidad:** costosa: cambiar la base de datos obliga a migrar los pedidos.
+
+## Contexto
+
+La tienda necesita guardar pedidos y productos.
+
+## Decisión
+
+Node 26 con PostgreSQL.

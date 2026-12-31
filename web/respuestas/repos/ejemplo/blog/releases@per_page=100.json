@@ -1,0 +1,26 @@
+[
+  {
+    "id": 55002,
+    "tag_name": "v0.2.0",
+    "name": "v0.2.0",
+    "body": "Cierre del hito 2: Comentarios\n\nComentarios moderados en cada entrada.\n",
+    "draft": false,
+    "prerelease": false,
+    "author": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "html_url": "https://github.com/ejemplo/blog/releases/tag/v0.2.0",
+    "created_at": "2026-12-05T18:00:00Z",
+    "published_at": "2026-12-05T18:00:00Z"
+  },
+  {
+    "id": 55001,
+    "tag_name": "v0.1.0",
+    "name": "v0.1.0",
+    "body": "Cierre del hito 1: Entradas\n\nPublicar y listar entradas.\n",
+    "draft": false,
+    "prerelease": false,
+    "author": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "html_url": "https://github.com/ejemplo/blog/releases/tag/v0.1.0",
+    "created_at": "2026-11-15T18:00:00Z",
+    "published_at": "2026-11-15T18:00:00Z"
+  }
+]

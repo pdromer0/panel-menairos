@@ -1,0 +1,15 @@
+# ADR 0002 — Una sola pasarela de pago
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-28
+- **Tipo:** arquitectura
+- **Decidido por:** director
+- **Reversibilidad:** media: cambiar de pasarela afecta solo al módulo de pagos.
+
+## Contexto
+
+Hay que cobrar con tarjeta.
+
+## Decisión
+
+Una sola pasarela, detrás de un módulo propio.

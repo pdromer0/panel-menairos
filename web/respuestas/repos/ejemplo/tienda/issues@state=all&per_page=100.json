@@ -1,0 +1,142 @@
+[
+  {
+    "number": 29,
+    "title": "T-07 · Tarea que no es de la App",
+    "state": "open",
+    "user": { "login": "ejemplo-persona", "id": 9200001, "type": "User" },
+    "labels": [{ "name": "tipo:tarea" }, { "name": "necesita-pedro" }],
+    "milestone": { "number": 2, "title": "Hito 2 — Pagos", "state": "open" },
+    "body": "Señuelo: lleva la marca, pero no la publicó la App.\n\n<!-- menairos:tarea=T-07 hito=2 huella=7a7a7a7a7a7a7a7a -->",
+    "html_url": "https://github.com/ejemplo/tienda/issues/29",
+    "created_at": "2026-12-30T10:00:00Z",
+    "updated_at": "2026-12-30T10:00:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 28,
+    "title": "feat: pasarela de pago",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [],
+    "milestone": null,
+    "body": "Closes #22",
+    "html_url": "https://github.com/ejemplo/tienda/pull/28",
+    "pull_request": { "html_url": "https://github.com/ejemplo/tienda/pull/28", "merged_at": null },
+    "created_at": "2026-12-30T08:30:00Z",
+    "updated_at": "2026-12-30T08:40:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 27,
+    "title": "feat: modelo de pedidos",
+    "state": "closed",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [],
+    "milestone": null,
+    "body": "Closes #21",
+    "html_url": "https://github.com/ejemplo/tienda/pull/27",
+    "pull_request": {
+      "html_url": "https://github.com/ejemplo/tienda/pull/27",
+      "merged_at": "2026-12-28T17:00:00Z"
+    },
+    "created_at": "2026-12-28T15:00:00Z",
+    "updated_at": "2026-12-28T17:00:00Z",
+    "closed_at": "2026-12-28T17:00:00Z"
+  },
+  {
+    "number": 26,
+    "title": "T-06 · Recibos por correo",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }, { "name": "area:pagos" }],
+    "milestone": { "number": 2, "title": "Hito 2 — Pagos", "state": "open" },
+    "body": "Tarea **T-06** del hito 2.\n\n<!-- menairos:tarea=T-06 hito=2 huella=6f6f6f6f6f6f6f6f -->",
+    "html_url": "https://github.com/ejemplo/tienda/issues/26",
+    "created_at": "2026-12-20T09:05:00Z",
+    "updated_at": "2026-12-20T09:05:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 25,
+    "title": "T-05 · Devoluciones",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }, { "name": "area:pagos" }, { "name": "modo:manual" }],
+    "milestone": { "number": 2, "title": "Hito 2 — Pagos", "state": "open" },
+    "body": "Tarea **T-05** del hito 2.\n\n<!-- menairos:tarea=T-05 hito=2 modo=manual huella=5e5e5e5e5e5e5e5e -->",
+    "html_url": "https://github.com/ejemplo/tienda/issues/25",
+    "created_at": "2026-12-20T09:05:00Z",
+    "updated_at": "2026-12-30T06:00:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 24,
+    "title": "T-04 · Cupones de descuento",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }, { "name": "area:pagos" }, { "name": "en-curso" }],
+    "milestone": { "number": 2, "title": "Hito 2 — Pagos", "state": "open" },
+    "body": "Tarea **T-04** del hito 2.\n\n<!-- menairos:tarea=T-04 hito=2 huella=4d4d4d4d4d4d4d4d -->",
+    "html_url": "https://github.com/ejemplo/tienda/issues/24",
+    "created_at": "2026-12-20T09:05:00Z",
+    "updated_at": "2026-12-30T11:55:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 23,
+    "title": "T-03 · Elegir la pasarela",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [
+      { "name": "tipo:tarea" },
+      { "name": "area:pagos" },
+      { "name": "critica" },
+      { "name": "necesita-pedro" }
+    ],
+    "milestone": { "number": 2, "title": "Hito 2 — Pagos", "state": "open" },
+    "body": "Tarea **T-03** del hito 2.\n\n<!-- menairos:tarea=T-03 hito=2 huella=3c3c3c3c3c3c3c3c -->",
+    "html_url": "https://github.com/ejemplo/tienda/issues/23",
+    "created_at": "2026-12-20T09:05:00Z",
+    "updated_at": "2026-12-30T07:30:05Z",
+    "closed_at": null
+  },
+  {
+    "number": 22,
+    "title": "T-02 · Pasarela de pago",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }, { "name": "area:pagos" }],
+    "milestone": { "number": 2, "title": "Hito 2 — Pagos", "state": "open" },
+    "body": "Tarea **T-02** del hito 2.\n\n<!-- menairos:tarea=T-02 hito=2 huella=2b2b2b2b2b2b2b2b -->",
+    "html_url": "https://github.com/ejemplo/tienda/issues/22",
+    "created_at": "2026-12-20T09:05:00Z",
+    "updated_at": "2026-12-30T08:30:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 21,
+    "title": "T-01 · Modelo de pedidos",
+    "state": "closed",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }, { "name": "area:pagos" }],
+    "milestone": { "number": 2, "title": "Hito 2 — Pagos", "state": "open" },
+    "body": "Tarea **T-01** del hito 2.\n\n<!-- menairos:tarea=T-01 hito=2 huella=1a1a1a1a1a1a1a1a -->",
+    "html_url": "https://github.com/ejemplo/tienda/issues/21",
+    "created_at": "2026-12-20T09:05:00Z",
+    "updated_at": "2026-12-28T17:00:00Z",
+    "closed_at": "2026-12-28T17:00:00Z"
+  },
+  {
+    "number": 20,
+    "title": "Seguimiento del hito 2",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [],
+    "milestone": { "number": 2, "title": "Hito 2 — Pagos", "state": "open" },
+    "body": "<!-- menairos:comentario tipo=seguimiento hito=2 tarea=cierre papel=seguimiento intento=1 ejecucion=900020 huella=2020202020202020 -->\n### Seguimiento del hito 2\n\n| Tarea | Estado | Paso | Sesiones | Tiempo |\n| --- | --- | --- | ---: | ---: |\n| T-01 · #21 | hecha | PR #27 fusionado | 2 | 0:12:40 |\n| T-02 · #22 | en revisión | PR #28 retenido por politica | 1 | 0:08:15 |\n| T-03 · #23 | esperando a Pedro | escalado: elegir la pasarela | 1 | 0:05:02 |\n| T-04 · #24 | en curso | implementar · intento 1 | 1 | 0:03:10 |\n| T-05 · #25 | esperando a Pedro | pruébala en tu PC y comenta | 1 | 0:06:30 |\n| T-06 · #26 | pendiente | espera a T-04 | 0 | 0:00:00 |\n\n### Avisos\n\n- Ninguno.\n",
+    "html_url": "https://github.com/ejemplo/tienda/issues/20",
+    "created_at": "2026-12-20T09:00:00Z",
+    "updated_at": "2026-12-30T09:00:00Z",
+    "closed_at": null
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "sha": "d1d2d3d4d5d6d7d8d9d0e1e2e3e4e5e6e7e8e9e0",
+    "commit": {
+      "message": "docs: el director pregunta por la transferencia",
+      "author": { "name": "director", "date": "2026-12-30T10:00:00Z" },
+      "committer": { "name": "director", "date": "2026-12-30T10:00:00Z" }
+    },
+    "html_url": "https://github.com/ejemplo/tienda/commit/d1d2d3d4d5d6d7d8d9d0e1e2e3e4e5e6e7e8e9e0"
+  }
+]

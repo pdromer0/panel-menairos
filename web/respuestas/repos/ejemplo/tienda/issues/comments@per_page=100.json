@@ -1,0 +1,47 @@
+[
+  {
+    "id": 70001,
+    "issue_url": "https://api.github.com/repos/ejemplo/tienda/issues/22",
+    "html_url": "https://github.com/ejemplo/tienda/issues/22#issuecomment-70001",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "body": "<!-- menairos:comentario tipo=sesion hito=2 tarea=T-02 papel=implementar intento=1 ejecucion=900002 huella=0202020202020202 -->\n### Sesión · `implementar` · intento 1\n\nPR #28 abierto.\n",
+    "created_at": "2026-12-30T08:30:00Z",
+    "updated_at": "2026-12-30T08:30:00Z"
+  },
+  {
+    "id": 70002,
+    "issue_url": "https://api.github.com/repos/ejemplo/tienda/issues/23",
+    "html_url": "https://github.com/ejemplo/tienda/issues/23#issuecomment-70002",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "body": "<!-- menairos:comentario tipo=escalado hito=2 tarea=T-03 papel=implementar intento=1 ejecucion=900003 huella=0303030303030303 -->\n### Escalado · T-03\n\n¿Qué pasarela usamos?\n",
+    "created_at": "2026-12-30T07:30:00Z",
+    "updated_at": "2026-12-30T07:30:00Z"
+  },
+  {
+    "id": 70003,
+    "issue_url": "https://api.github.com/repos/ejemplo/tienda/issues/24",
+    "html_url": "https://github.com/ejemplo/tienda/issues/24#issuecomment-70003",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "body": "<!-- menairos:comentario tipo=lanzamiento hito=2 tarea=T-04 papel=implementar intento=1 ejecucion=900004 huella=0404040404040404 -->\n### Lanzamiento · `implementar` · intento 1\n",
+    "created_at": "2026-12-30T09:00:00Z",
+    "updated_at": "2026-12-30T09:00:00Z"
+  },
+  {
+    "id": 70004,
+    "issue_url": "https://api.github.com/repos/ejemplo/tienda/issues/24",
+    "html_url": "https://github.com/ejemplo/tienda/issues/24#issuecomment-70004",
+    "user": { "login": "ejemplo-persona", "id": 9200001, "type": "User" },
+    "body": "<!-- menairos:comentario tipo=sesion hito=2 tarea=T-04 papel=implementar intento=2 ejecucion=900099 huella=9999999999999999 -->\nSeñuelo: la marca no vale porque no es de la App.\n",
+    "created_at": "2026-12-30T11:55:00Z",
+    "updated_at": "2026-12-30T11:55:00Z"
+  },
+  {
+    "id": 70005,
+    "issue_url": "https://api.github.com/repos/ejemplo/tienda/issues/25",
+    "html_url": "https://github.com/ejemplo/tienda/issues/25#issuecomment-70005",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "body": "<!-- menairos:comentario tipo=sesion hito=2 tarea=T-05 papel=implementar intento=1 ejecucion=900005 huella=0505050505050505 -->\n### Sesión · `implementar` · intento 1\n\nFalta que Pedro la pruebe en su PC.\n",
+    "created_at": "2026-12-30T06:00:00Z",
+    "updated_at": "2026-12-30T06:00:00Z"
+  }
+]

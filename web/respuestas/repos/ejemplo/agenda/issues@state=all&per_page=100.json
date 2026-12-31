@@ -1,0 +1,67 @@
+[
+  {
+    "number": 5,
+    "title": "T-04 · Prueba del director",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }, { "name": "modo:manual" }],
+    "milestone": { "number": 1, "title": "Hito 1 — Citas", "state": "open" },
+    "body": "Tarea **T-04** del hito 1.\n\n<!-- menairos:tarea=T-04 hito=1 modo=manual huella=d4d4d4d4d4d4d4d4 -->",
+    "html_url": "https://github.com/ejemplo/agenda/issues/5",
+    "created_at": "2026-12-18T09:05:00Z",
+    "updated_at": "2026-12-18T09:05:00Z",
+    "closed_at": null
+  },
+  {
+    "number": 4,
+    "title": "T-03 · Recordatorios",
+    "state": "closed",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }],
+    "milestone": { "number": 1, "title": "Hito 1 — Citas", "state": "open" },
+    "body": "Tarea **T-03** del hito 1.\n\n<!-- menairos:tarea=T-03 hito=1 huella=c3c3c3c3c3c3c3c4 -->",
+    "html_url": "https://github.com/ejemplo/agenda/issues/4",
+    "created_at": "2026-12-18T09:05:00Z",
+    "updated_at": "2026-12-29T16:00:00Z",
+    "closed_at": "2026-12-29T16:00:00Z"
+  },
+  {
+    "number": 3,
+    "title": "T-02 · Calendario semanal",
+    "state": "closed",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }],
+    "milestone": { "number": 1, "title": "Hito 1 — Citas", "state": "open" },
+    "body": "Tarea **T-02** del hito 1.\n\n<!-- menairos:tarea=T-02 hito=1 huella=b2b2b2b2b2b2b2b3 -->",
+    "html_url": "https://github.com/ejemplo/agenda/issues/3",
+    "created_at": "2026-12-18T09:05:00Z",
+    "updated_at": "2026-12-27T16:00:00Z",
+    "closed_at": "2026-12-27T16:00:00Z"
+  },
+  {
+    "number": 2,
+    "title": "T-01 · Crear una cita",
+    "state": "closed",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [{ "name": "tipo:tarea" }],
+    "milestone": { "number": 1, "title": "Hito 1 — Citas", "state": "open" },
+    "body": "Tarea **T-01** del hito 1.\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a2 -->",
+    "html_url": "https://github.com/ejemplo/agenda/issues/2",
+    "created_at": "2026-12-18T09:05:00Z",
+    "updated_at": "2026-12-25T16:00:00Z",
+    "closed_at": "2026-12-25T16:00:00Z"
+  },
+  {
+    "number": 1,
+    "title": "Seguimiento del hito 1",
+    "state": "open",
+    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "labels": [],
+    "milestone": { "number": 1, "title": "Hito 1 — Citas", "state": "open" },
+    "body": "<!-- menairos:comentario tipo=seguimiento hito=1 tarea=cierre papel=seguimiento intento=1 ejecucion=920001 huella=1111111111111112 -->\n### Seguimiento del hito 1\n\n| Tarea | Estado | Paso | Sesiones | Tiempo |\n| --- | --- | --- | ---: | ---: |\n| T-01 · #2 | hecha | PR #6 fusionado | 1 | 0:07:10 |\n| T-02 · #3 | hecha | PR #7 fusionado | 1 | 0:09:00 |\n| T-03 · #4 | hecha | PR #8 fusionado | 2 | 0:11:30 |\n| T-04 · #5 | local pendiente | prueba del director en tu PC | 0 | 0:00:00 |\n\n### Avisos\n\n- Ninguno.\n",
+    "html_url": "https://github.com/ejemplo/agenda/issues/1",
+    "created_at": "2026-12-18T09:00:00Z",
+    "updated_at": "2026-12-29T16:05:00Z",
+    "closed_at": null
+  }
+]

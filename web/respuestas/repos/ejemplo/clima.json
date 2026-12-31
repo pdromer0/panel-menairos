@@ -1,0 +1,9 @@
+{
+  "id": 9100004,
+  "name": "clima",
+  "full_name": "ejemplo/clima",
+  "private": false,
+  "owner": { "login": "ejemplo", "type": "Organization" },
+  "html_url": "https://github.com/ejemplo/clima",
+  "default_branch": "main"
+}
