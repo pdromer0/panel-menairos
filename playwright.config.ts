@@ -20,7 +20,14 @@ if (!process.env.PANEL_E2E_HOME) {
   process.once("exit", () => rmSync(created, { recursive: true, force: true }));
 }
 export const testHome = process.env.PANEL_E2E_HOME;
-export const testRepos = ["ejemplo/tienda", "ejemplo/recetas", "ejemplo/borrado"];
+export const testRepos = [
+  "ejemplo/tienda",
+  "ejemplo/recetas",
+  "ejemplo/agenda",
+  "ejemplo/clima",
+  "ejemplo/notas",
+  "ejemplo/borrado",
+];
 // This file is loaded several times (the main process and each worker) while the server already
 // runs: the list is written whole to a separate file and renamed, so nobody reads it half-written.
 const listFolder = path.join(testHome, ".config", "panel-menairos");

@@ -1,14 +1,22 @@
-// The read of one repo, with the failures of `gh` translated to the codes of the contract
-// (hito-1.md, «Servidor y lectura de GitHub»). T-03 and T-04 add what else they read.
+// The read of one repo, with the failures of `gh` translated to the codes of the contract (hito-1.md,
+// «Servidor y lectura de GitHub»). It reads only what the interpreter needs for what waits for Pedro,
+// all the pages of each list, and keeps it already normalized (`repo-data.ts`).
 import type { RepoError } from "../shared/api.ts";
-import type { GitHub, GitHubFailure } from "./github.ts";
+import type { GitHub, GitHubFailure, GitHubResult } from "./github.ts";
+import { isApp } from "./menairos-formats.ts";
+import { checkRunsOf, readPages } from "./paginate.ts";
 import type { Outcome } from "./read-cache.ts";
+import {
+  type CheckRecord,
+  type DirectorRecord,
+  type LabelEventRecord,
+  normalize,
+  type Pause,
+  type RepoData,
+  type RunRecord,
+} from "./repo-data.ts";
 
-/** What is kept of a repo read. */
-export interface RepoData {
-  /** The `repos/OWNER/REPO` response, as GitHub gives it. */
-  repo: unknown;
-}
+export type { RepoData } from "./repo-data.ts";
 
 /** The error of a repo read. `repoRoute` says whether the failure was on `repos/OWNER/REPO`. */
 export function repoError(failure: GitHubFailure, repo: string, repoRoute: boolean): RepoError {
@@ -42,18 +50,212 @@ export function repoError(failure: GitHubFailure, repo: string, repoRoute: boole
   }
 }
 
+/** A failed read, carried up to the one place that turns it into the error of the repo. */
+class ReadFailure extends Error {
+  override name = "ReadFailure";
+  readonly failure: GitHubFailure;
+  /** The failure was on `repos/OWNER/REPO`, the only route whose 404 is «the repo does not exist». */
+  readonly repoRoute: boolean;
+
+  constructor(failure: GitHubFailure, repoRoute = false) {
+    super("lectura fallida");
+    this.failure = failure;
+    this.repoRoute = repoRoute;
+  }
+}
+
+function unwrap<T>(result: GitHubResult<T>, repoRoute = false): T {
+  if (!result.ok) {
+    throw new ReadFailure(result.failure, repoRoute);
+  }
+  return result.data;
+}
+
+function isNotFound(result: GitHubResult<unknown>): boolean {
+  return !result.ok && result.failure.kind === "http" && result.failure.status === 404;
+}
+
+function list<T>(items: unknown[], make: (item: unknown) => T | null): T[] {
+  return items.flatMap((item) => {
+    const made = make(item);
+    return made === null ? [] : [made];
+  });
+}
+
+function runsOf(data: unknown): unknown[] | null {
+  const runs = (data as { workflow_runs?: unknown } | null)?.workflow_runs;
+  return Array.isArray(runs) ? runs : null;
+}
+
+/** The pause: the variable `MENAIROS_PAUSA` with value `1`. 404 is «not set»; other HTTP errors, unreadable. */
+async function readPause(github: GitHub, base: string): Promise<Pause> {
+  const result = await github.getJson("GET", `${base}/actions/variables/MENAIROS_PAUSA`);
+  if (result.ok) {
+    return normalize.text(normalize.record(result.data)?.value) === "1" ? "on" : "off";
+  }
+  if (isNotFound(result)) {
+    return "off";
+  }
+  if (result.failure.kind === "http") {
+    return "unreadable";
+  }
+  throw new ReadFailure(result.failure);
+}
+
+/**
+ * When each wanted issue got its `necesita-pedro`: pages are read until every one is found. If the
+ * history is so long that the guard is reached first, what was found is enough: the issue that is still
+ * missing shows «desde aproximado» instead of the whole repo failing.
+ */
+async function readEvents(
+  github: GitHub,
+  base: string,
+  wanted: Set<number>,
+): Promise<LabelEventRecord[]> {
+  const found = (items: unknown[]) => {
+    const seen = new Set(
+      list(items, normalize.labelEvent)
+        .filter((event) => event.label === "necesita-pedro")
+        .map((event) => event.issue),
+    );
+    return [...wanted].every((number) => seen.has(number));
+  };
+  const items = unwrap(
+    await readPages(github, `${base}/issues/events?per_page=100`, {
+      enough: found,
+      atLimit: "stop",
+    }),
+  );
+  return list(items, normalize.labelEvent);
+}
+
+async function readChecks(github: GitHub, base: string, sha: string): Promise<CheckRecord[]> {
+  const items = unwrap(
+    await readPages(github, `${base}/commits/${sha}/check-runs?per_page=100`, {
+      extract: checkRunsOf,
+    }),
+  );
+  return list(items, normalize.check);
+}
+
+/** `siguiente.md` of the `director` branch and the date of its last commit. */
+async function readDirector(github: GitHub, base: string): Promise<DirectorRecord> {
+  const files = await github.getJson("GET", `${base}/contents/docs/director?ref=director`);
+  if (isNotFound(files)) {
+    return { present: false, next: null };
+  }
+  const entries = unwrap(files);
+  const hasNext =
+    Array.isArray(entries) &&
+    entries.some((entry) => {
+      const file = normalize.record(entry);
+      return file?.name === "siguiente.md" && file.type === "file";
+    });
+  if (!hasNext) {
+    return { present: true, next: null };
+  }
+  const [textResult, commitsResult] = await Promise.all([
+    github.getText("GET", `${base}/contents/docs/director/siguiente.md?ref=director`),
+    github.getJson(
+      "GET",
+      `${base}/commits?sha=director&path=docs%2Fdirector%2Fsiguiente.md&per_page=1`,
+    ),
+  ]);
+  const text = unwrap(textResult);
+  const commits = unwrap(commitsResult);
+  const commit = normalize.record(
+    normalize.record(Array.isArray(commits) ? commits[0] : null)?.commit,
+  );
+  const changedAt =
+    normalize.date(normalize.record(commit?.committer)?.date) ??
+    normalize.date(normalize.record(commit?.author)?.date);
+  return { present: true, next: { text, changedAt } };
+}
+
+async function readAll(github: GitHub, repo: string): Promise<RepoData> {
+  const base = `repos/${repo}`;
+  const repoData = unwrap(await github.getJson("GET", base), true);
+  const [milestones, issues, pulls, comments, director] = await Promise.all([
+    readPages(github, `${base}/milestones?state=all&per_page=100`),
+    readPages(github, `${base}/issues?state=all&per_page=100`),
+    readPages(github, `${base}/pulls?state=all&per_page=100`),
+    readPages(github, `${base}/issues/comments?per_page=100`),
+    readDirector(github, base).then(
+      (value) => ({ ok: true as const, value }),
+      (error: unknown) => ({ ok: false as const, error }),
+    ),
+  ]);
+  const data: RepoData = {
+    repo: repoData,
+    milestones: list(unwrap(milestones), normalize.milestone),
+    issues: list(unwrap(issues), normalize.issue),
+    pulls: list(unwrap(pulls), normalize.pull),
+    comments: list(unwrap(comments), normalize.comment),
+    runs: null,
+    pause: null,
+    events: [],
+    checks: {},
+    director: { present: false, next: null },
+  };
+  if (!director.ok) {
+    throw director.error;
+  }
+  data.director = director.value;
+
+  // The runs and the pause only matter with a hito in progress, or with a task in progress.
+  const hasCurrent = data.milestones.some(
+    (milestone) => milestone.open && milestone.description.includes("<!-- menairos:publicado"),
+  );
+  const hasTaskInProgress = data.issues.some(
+    (item) => item.open && !item.isPull && isApp(item.author) && item.labels.includes("en-curso"),
+  );
+  const waiting = new Set(
+    data.issues
+      .filter((item) => item.open && isApp(item.author) && item.labels.includes("necesita-pedro"))
+      .map((item) => item.number),
+  );
+  const appPulls = data.pulls.filter(
+    (item) => item.open && isApp(item.author) && item.headSha !== "",
+  );
+  const [runs, pause, events, checks] = await Promise.all([
+    hasCurrent || hasTaskInProgress
+      ? github.getJson("GET", `${base}/actions/runs?per_page=100`)
+      : Promise.resolve(null),
+    hasCurrent || hasTaskInProgress ? readPause(github, base) : Promise.resolve(null),
+    waiting.size > 0 ? readEvents(github, base, waiting) : Promise.resolve([]),
+    Promise.all(
+      appPulls.map(
+        async (item) => [item.number, await readChecks(github, base, item.headSha)] as const,
+      ),
+    ),
+  ]);
+  if (runs !== null) {
+    const items = runsOf(unwrap(runs));
+    if (items === null) {
+      throw new ReadFailure({
+        kind: "no-response",
+        detail: "respuesta de ejecuciones que no se entiende",
+      });
+    }
+    data.runs = list<RunRecord>(items, normalize.run);
+  }
+  data.pause = pause;
+  data.events = events;
+  data.checks = Object.fromEntries(checks);
+  return data;
+}
+
 /** Reads a repo. Never rejects: anything unexpected is `github-no-responde`. */
 export async function readRepo(
   github: GitHub,
   repo: string,
 ): Promise<Outcome<RepoData, RepoError>> {
   try {
-    const result = await github.getJson("GET", `repos/${repo}`);
-    if (!result.ok) {
-      return { ok: false, error: repoError(result.failure, repo, true) };
-    }
-    return { ok: true, value: { repo: result.data } };
+    return { ok: true, value: await readAll(github, repo) };
   } catch (error) {
+    if (error instanceof ReadFailure) {
+      return { ok: false, error: repoError(error.failure, repo, error.repoRoute) };
+    }
     const detail = error instanceof Error ? error.message : String(error);
     return { ok: false, error: repoError({ kind: "no-response", detail }, repo, true) };
   }

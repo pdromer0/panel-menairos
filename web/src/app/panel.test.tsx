@@ -14,19 +14,22 @@ const SUMMARY: Summary = {
   readAt: READ,
   list: "ok",
   repos: [
-    { repo: "ejemplo/tienda", readAt: READ, error: null },
+    { repo: "ejemplo/tienda", readAt: READ, error: null, notices: [] },
     {
       repo: "ejemplo/borrado",
       readAt: READ,
       error: { error: "repo-no-encontrado", detalle: "Ese repo no existe o gh no lo ve." },
+      notices: [],
     },
-    { repo: "ejemplo/recetas", readAt: READ, error: null },
+    { repo: "ejemplo/recetas", readAt: READ, error: null, notices: [] },
   ],
+  toca: [],
 };
 const OTHER: Summary = {
   readAt: new Date(2026, 11, 30, 12, 10, 0).toISOString(),
   list: "ok",
-  repos: [{ repo: "ejemplo/agenda", readAt: READ, error: null }],
+  repos: [{ repo: "ejemplo/agenda", readAt: READ, error: null, notices: [] }],
+  toca: [],
 };
 
 function deferred<T>() {
@@ -111,7 +114,7 @@ describe("la cabecera", () => {
   });
 
   it("sin repos no hay hora de lectura que enseñar", async () => {
-    stubFetch(json({ readAt: null, list: "missing", repos: [] }));
+    stubFetch(json({ readAt: null, list: "missing", repos: [], toca: [] }));
     open();
     await screen.findByRole("heading", { name: "Falta la lista de repos" });
     expect(screen.queryByText(/Leído de GitHub/)).toBeNull();
@@ -133,7 +136,12 @@ describe("la cabecera", () => {
     );
     expect(ticks.length).toBeGreaterThan(0);
     vi.setSystemTime(new Date(2026, 11, 30, 12, 7, 0));
-    act(() => ticks.at(-1)?.());
+    // Cada pieza que enseña un tiempo (la cabecera, lo que le toca) tiene su propio reloj.
+    act(() => {
+      for (const tick of ticks) {
+        tick();
+      }
+    });
     expect(screen.getByText(/Leído de GitHub/).textContent).toBe("Leído de GitHub hace 7 min");
   });
 });
@@ -224,7 +232,7 @@ describe("los estados de la pantalla", () => {
   it("Con datos: el titular y los proyectos que se pudieron leer", async () => {
     stubFetch(json(SUMMARY));
     open();
-    expect((await screen.findByRole("heading", { level: 2, name: "2 proyectos leídos" })).id).toBe(
+    expect((await screen.findByRole("heading", { level: 2, name: "Nada te espera" })).id).toBe(
       "headline-title",
     );
     const nav = screen.getByRole("navigation", { name: "Proyectos" });
@@ -236,15 +244,6 @@ describe("los estados de la pantalla", () => {
     expect(within(nav).getByRole("link", { name: "ejemplo/tienda" }).getAttribute("href")).toBe(
       "/proyecto/ejemplo/tienda/tareas",
     );
-  });
-
-  it.each([
-    [[{ repo: "ejemplo/tienda", readAt: READ, error: null }], "1 proyecto leído"],
-    [[], "Ningún proyecto leído"],
-  ])("el titular cuenta bien con %j", async (repos, title) => {
-    stubFetch(json({ ...SUMMARY, repos }));
-    open();
-    await screen.findByRole("heading", { level: 2, name: title });
   });
 
   it("Con error: el motivo y «Reintentar», que hace lo mismo que «Recargar»", async () => {
@@ -315,7 +314,7 @@ describe("sin lista de repos", () => {
   ] as const)(
     "con la lista %s explica dónde va el fichero, su formato y un ejemplo",
     async (list, sentence) => {
-      stubFetch(json({ readAt: null, list, repos: [] }));
+      stubFetch(json({ readAt: null, list, repos: [], toca: [] }));
       open();
       const help = (
         await screen.findByRole("heading", { name: "Falta la lista de repos" })
@@ -332,7 +331,7 @@ describe("sin lista de repos", () => {
   );
 
   it("al recargar con repos, la ayuda desaparece", async () => {
-    stubFetch(json({ readAt: null, list: "missing", repos: [] }), json(SUMMARY));
+    stubFetch(json({ readAt: null, list: "missing", repos: [], toca: [] }), json(SUMMARY));
     const user = userEvent.setup();
     open();
     await screen.findByRole("heading", { name: "Falta la lista de repos" });
@@ -342,7 +341,7 @@ describe("sin lista de repos", () => {
   });
 
   it("al recargar con datos y quedarse sin repos, enseña la ayuda", async () => {
-    stubFetch(json(SUMMARY), json({ readAt: null, list: "empty", repos: [] }));
+    stubFetch(json(SUMMARY), json({ readAt: null, list: "empty", repos: [], toca: [] }));
     const user = userEvent.setup();
     open();
     await screen.findByRole("link", { name: "ejemplo/tienda" });
@@ -466,7 +465,7 @@ describe("las direcciones", () => {
     stubFetch(json(SUMMARY));
     const router = open(path);
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
-    await screen.findByRole("heading", { level: 2, name: "2 proyectos leídos" });
+    await screen.findByRole("heading", { level: 2, name: "Nada te espera" });
   });
 
   it("una ruta desconocida lleva a / aunque la pantalla esté cargando", async () => {

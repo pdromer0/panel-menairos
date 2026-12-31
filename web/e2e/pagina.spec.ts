@@ -120,6 +120,22 @@ test("los dos temas, sin selector, y Geist servida en local", async ({ page }) =
   });
   expect(families.some((family) => family.replaceAll('"', "") === "Geist")).toBe(true);
   expect(await page.evaluate(() => getComputedStyle(document.body).fontFamily)).toMatch(/^Geist,/);
+
+  // Sin movimiento si el sistema pide reducirlo (va aquí para no pasar de cinco flujos).
+  const duration = () =>
+    page.evaluate(() => {
+      const styles = [
+        getComputedStyle(document.querySelector("button") as Element),
+        getComputedStyle(document.querySelector("a.pbtn") as Element),
+      ];
+      return styles.map((style) => style.transitionDuration);
+    });
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await openPanel(page);
+  expect(await duration()).toEqual(["0s", "0s"]);
+  // Y sin la petición, la transición existe: la regla es lo que la apaga, no su ausencia.
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  expect(await duration()).toEqual(["0.15s", "0.15s"]);
   expect(foreign).toEqual([]);
 });
 
@@ -201,25 +217,6 @@ test("se usa con el teclado, con foco visible y objetivos de 44 px", async ({ pa
   expect(small).toEqual([]);
 });
 
-test("sin movimiento si el sistema pide reducirlo", async ({ page }) => {
-  const duration = () =>
-    page.evaluate(() => {
-      const styles = [
-        getComputedStyle(document.querySelector("button") as Element),
-        getComputedStyle(document.querySelector("a.pbtn") as Element),
-      ];
-      return styles.map((style) => style.transitionDuration);
-    });
-
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await openPanel(page);
-  expect(await duration()).toEqual(["0s", "0s"]);
-
-  // Y sin la petición, la transición existe: la regla es lo que la apaga, no su ausencia.
-  await page.emulateMedia({ reducedMotion: "no-preference" });
-  expect(await duration()).toEqual(["0.15s", "0.15s"]);
-});
-
 test("a 400 px de ancho no hay desbordamiento horizontal", async ({ page }) => {
   await page.setViewportSize({ width: 400, height: 800 });
   for (const path of ["/", "/proyecto/ejemplo/tienda/especificacion"]) {
@@ -239,4 +236,105 @@ test("a 400 px de ancho no hay desbordamiento horizontal", async ({ page }) => {
     }
   }
   await captura(page, "estrecha");
+});
+
+interface TocaJson {
+  repo: string;
+  since: string;
+  shortReference: string;
+  command: string | null;
+}
+
+test("lo que le toca a Pedro: filtro, escala y «Copiar»", async ({ page, context }) => {
+  // La hora de la página, fija: lo que espera cada cosa se calcula contra ella.
+  const fixed = Date.parse("2026-12-30T12:00:00Z");
+  await page.clock.setFixedTime(fixed);
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+
+  await openPanel(page);
+  // Lo que dice el servidor de los tests es lo que la página tiene que enseñar.
+  const toca = await page.evaluate(
+    async () => ((await (await fetch("/api/resumen")).json()) as { toca: TocaJson[] }).toca,
+  );
+  expect(toca.length).toBeGreaterThan(2);
+  const byRepo = (repo: string) => toca.filter((item) => item.repo === repo);
+  const withItems = [...new Set(toca.map((item) => item.repo))];
+  const project = withItems.find((repo) => byRepo(repo).length >= 2) as string;
+  expect(project).toBeDefined();
+
+  const headline = page.locator("#headline-title");
+  await expect(headline).toHaveText(`Te tocan ${toca.length} cosas`);
+  const list = page.getByRole("list", { name: "Lo que te toca" });
+  await expect(list.getByRole("listitem")).toHaveCount(toca.length);
+  await captura(page, "lo-que-te-toca");
+
+  // Cada cosa lleva lo que lleva esperando, contra la hora fija de la página.
+  const minutes = (since: string) => Math.floor((fixed - Date.parse(since)) / 60_000);
+  const waited = (since: string) => {
+    const total = minutes(since);
+    if (total < 60) return `${Math.max(total, 0)} min`;
+    if (total < 1440) return `${Math.floor(total / 60)} h`;
+    return `${Math.floor(total / 1440)} d`;
+  };
+  const times = await list.locator(".waited").allTextContents();
+  expect(times).toEqual(toca.map((item) => waited(item.since)));
+
+  // La escala: una marca por cosa, enlazada con su elemento de la lista; la marca activa la lleva allí.
+  const scale = page.getByRole("navigation", { name: "Lo que espera, por tiempo" });
+  const needles = scale.getByRole("link");
+  await expect(needles).toHaveCount(toca.length);
+  await expect(needles.first()).toHaveText(toca[0]?.shortReference as string);
+  const target = (await needles.last().getAttribute("href")) as string;
+  await needles.last().focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(`${ORIGIN}/${target}`);
+  await expect(page.locator(target)).toBeInViewport();
+  await page.goto("/");
+  await expect(headline).toBeVisible();
+
+  // El filtro: «Todos» más cada proyecto con su cuenta; elegir uno lo pone en la dirección.
+  const filter = page.getByRole("group", { name: "Filtrar por proyecto" });
+  await expect(filter.getByRole("button", { name: `Todos ${toca.length}` })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await filter.getByRole("button", { name: `${project} ${byRepo(project).length}` }).click();
+  await expect(page).toHaveURL(`${ORIGIN}/?proyecto=${encodeURIComponent(project)}`);
+  await expect(headline).toHaveText(`Te tocan ${byRepo(project).length} en ${project}`);
+  await expect(list.getByRole("listitem")).toHaveCount(byRepo(project).length);
+  await expect(needles).toHaveCount(byRepo(project).length);
+
+  // Atrás vuelve a Todos; una dirección con un proyecto que no se puede filtrar pierde el filtro y,
+  // al sustituir esa dirección, atrás no vuelve a ella.
+  await page.goBack();
+  await expect(page).toHaveURL(`${ORIGIN}/`);
+  await expect(headline).toHaveText(`Te tocan ${toca.length} cosas`);
+  await page.goto("/?proyecto=ejemplo/no-existe");
+  await expect(page).toHaveURL(`${ORIGIN}/`);
+  await expect(headline).toHaveText(`Te tocan ${toca.length} cosas`);
+
+  // «Copiar»: copia la orden exacta; «Copiada» vuelve a «Copiar» al pasar el momento.
+  const order = list
+    .getByRole("listitem")
+    .filter({ has: page.locator(".order") })
+    .first();
+  const command = (await order.locator("code").textContent()) as string;
+  expect(command).not.toBe("");
+  const copy = order.getByRole("button", { name: /^(Copiar|Copiada)$/ });
+  await expect(copy).toHaveText("Copiar");
+  await copy.click();
+  await expect(copy).toHaveText("Copiada");
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(command);
+  await expect(copy).toHaveText("Copiar", { timeout: 4000 });
+
+  // Y si el portapapeles falla: avisa y sigue en «Copiar».
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText: () => Promise.reject(new Error("denegado")) },
+    });
+  });
+  await copy.click();
+  await expect(order.getByText(/No se pudo copiar/)).toBeVisible();
+  await expect(copy).toHaveText("Copiar");
 });

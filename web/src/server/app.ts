@@ -1,8 +1,16 @@
 // The HTTP app of the local server (diseno.md, «Servidor local» and «Contrato de la API»): only
 // requests whose `Host` is the panel itself, only GET, and the JSON API.
 import { Hono } from "hono";
-import type { ApiError, ErrorCode, RepoError, RepoStatus, Summary } from "../shared/api.ts";
+import type {
+  ApiError,
+  ErrorCode,
+  RepoError,
+  RepoStatus,
+  Summary,
+  TocaItem,
+} from "../shared/api.ts";
 import type { GitHub } from "./github.ts";
+import { interpretRepo, sortItems } from "./interpret.ts";
 import { createReadCache, type ReadCache } from "./read-cache.ts";
 import { type RepoData, readRepo, repoError } from "./read-repo.ts";
 import { readRepoList } from "./repo-list.ts";
@@ -57,36 +65,62 @@ export function createApp(options: AppOptions): Hono {
       return c.json(apiError("lista-no-legible", list.detail), 500);
     }
     if (list.state !== "ok") {
-      const summary: Summary = { readAt: null, list: list.state, repos: [] };
+      const summary: Summary = { readAt: null, list: list.state, repos: [], toca: [] };
       return c.json(summary);
     }
     const reload = c.req.query("recargar") === "1";
     // In parallel: the failure of one repo does not stop the others.
-    const repos = await Promise.all(
-      list.repos.map(async ({ repo }): Promise<RepoStatus> => {
-        try {
-          const settled = await cache.get(
-            repo.toLowerCase(),
-            () => readRepo(options.github, repo),
-            reload,
-          );
-          return {
-            repo,
-            readAt: new Date(settled.at).toISOString(),
-            error: settled.outcome.ok ? null : settled.outcome.error,
-          };
-        } catch (error) {
-          const detail = error instanceof Error ? error.message : String(error);
-          return {
-            repo,
-            readAt: new Date(now()).toISOString(),
-            error: repoError({ kind: "no-response", detail }, repo, true),
-          };
-        }
-      }),
+    const read = await Promise.all(
+      list.repos.map(
+        async ({ repo, folder }): Promise<{ status: RepoStatus; items: TocaItem[] }> => {
+          const failed = (detail: string) => ({
+            status: {
+              repo,
+              readAt: new Date(now()).toISOString(),
+              error: repoError({ kind: "no-response", detail }, repo, true),
+              notices: [],
+            },
+            items: [],
+          });
+          try {
+            const settled = await cache.get(
+              repo.toLowerCase(),
+              () => readRepo(options.github, repo),
+              reload,
+            );
+            const readAt = new Date(settled.at).toISOString();
+            if (!settled.outcome.ok) {
+              return {
+                status: { repo, readAt, error: settled.outcome.error, notices: [] },
+                items: [],
+              };
+            }
+            // The read is kept; what it means is worked out on every request, with the clock of now.
+            const { items, notices } = interpretRepo({
+              repo,
+              folder,
+              data: settled.outcome.value,
+              now: now(),
+            });
+            return { status: { repo, readAt, error: null, notices }, items };
+          } catch (error) {
+            return failed(error instanceof Error ? error.message : String(error));
+          }
+        },
+      ),
     );
+    const repos = read.map((entry) => entry.status);
     const oldest = repos.map((status) => status.readAt).sort()[0] ?? null;
-    const summary: Summary = { readAt: oldest, list: "ok", repos };
+    const order = new Map(repos.map((status, index) => [status.repo, index]));
+    const summary: Summary = {
+      readAt: oldest,
+      list: "ok",
+      repos,
+      toca: sortItems(
+        read.flatMap((entry) => entry.items),
+        order,
+      ),
+    };
     return c.json(summary);
   });
 

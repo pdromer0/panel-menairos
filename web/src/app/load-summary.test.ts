@@ -1,17 +1,43 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { BAD_ANSWER, loadSummary, NO_SERVER, parseSummary } from "./load-summary.ts";
 
+const ITEM = {
+  type: "escalado",
+  label: "Escalado",
+  repo: "ejemplo/tienda",
+  what: "Responde al escalado: T-03 · Elegir la pasarela",
+  reference: "T-03 · #23",
+  shortReference: "T-03",
+  url: "https://github.com/ejemplo/tienda/issues/23",
+  since: "2026-12-30T07:30:05Z",
+  command: "gh issue edit 23 -R ejemplo/tienda --remove-label necesita-pedro",
+  note: "Antes, contesta en el issue",
+};
+
 const OK = {
   readAt: "2026-12-30T12:00:00Z",
   list: "ok",
   repos: [
-    { repo: "ejemplo/tienda", readAt: "2026-12-30T12:00:00Z", error: null },
+    {
+      repo: "ejemplo/tienda",
+      readAt: "2026-12-30T12:00:00Z",
+      error: null,
+      notices: [
+        {
+          code: "formato-no-reconocido",
+          title: "Formato de Menairos no reconocido",
+          details: ["Issue #2: la marca no es la de 3.2.1."],
+        },
+      ],
+    },
     {
       repo: "ejemplo/borrado",
       readAt: "2026-12-30T12:00:01Z",
       error: { error: "repo-no-encontrado", detalle: "No existe" },
+      notices: [],
     },
   ],
+  toca: [ITEM, { ...ITEM, type: "otro", reference: "T-05 · seguimiento #20", command: null }],
 };
 
 function answer(body: unknown, status = 200) {
@@ -57,7 +83,7 @@ describe("qué evento da", () => {
   });
 
   it.each(["missing", "empty"])("con la lista %s, sin repos", async (list) => {
-    answer({ readAt: null, list, repos: [] });
+    answer({ readAt: null, list, repos: [], toca: [] });
     expect(await loadSummary(false)).toEqual({ type: "no-repos", list });
   });
 
@@ -112,10 +138,11 @@ describe("qué evento da", () => {
 describe("la forma de la respuesta", () => {
   it("admite la que da el servidor", () => {
     expect(parseSummary(OK)).toEqual(OK);
-    expect(parseSummary({ readAt: null, list: "missing", repos: [] })).toEqual({
+    expect(parseSummary({ readAt: null, list: "missing", repos: [], toca: [] })).toEqual({
       readAt: null,
       list: "missing",
       repos: [],
+      toca: [],
     });
   });
 
@@ -125,27 +152,89 @@ describe("la forma de la respuesta", () => {
     ["es null", null],
     ["readAt no es fecha", { ...OK, readAt: "ayer" }],
     ["readAt es un número", { ...OK, readAt: 5 }],
-    ["falta readAt", { list: "ok", repos: [] }],
+    ["falta readAt", { list: "ok", repos: [], toca: [] }],
     ["la lista tiene otro estado", { ...OK, list: "otro" }],
     ["repos no es una lista", { ...OK, repos: {} }],
-    ["un repo sin nombre", { ...OK, repos: [{ repo: "", readAt: OK.readAt, error: null }] }],
-    ["un repo sin hora", { ...OK, repos: [{ repo: "a/b", error: null }] }],
-    ["un repo sin error", { ...OK, repos: [{ repo: "a/b", readAt: OK.readAt }] }],
+    [
+      "un repo sin nombre",
+      { ...OK, repos: [{ repo: "", readAt: OK.readAt, error: null, notices: [] }] },
+    ],
+    ["un repo sin hora", { ...OK, repos: [{ repo: "a/b", error: null, notices: [] }] }],
+    ["un repo sin error", { ...OK, repos: [{ repo: "a/b", readAt: OK.readAt, notices: [] }] }],
+    ["un repo sin avisos", { ...OK, repos: [{ repo: "a/b", readAt: OK.readAt, error: null }] }],
+    [
+      "un aviso con otro código",
+      {
+        ...OK,
+        repos: [
+          {
+            repo: "a/b",
+            readAt: OK.readAt,
+            error: null,
+            notices: [{ code: "otro", title: "x", details: [] }],
+          },
+        ],
+      },
+    ],
+    [
+      "un aviso sin título",
+      {
+        ...OK,
+        repos: [
+          {
+            repo: "a/b",
+            readAt: OK.readAt,
+            error: null,
+            notices: [{ code: "pausa-ilegible", title: "", details: [] }],
+          },
+        ],
+      },
+    ],
+    [
+      "un aviso con detalles que no son texto",
+      {
+        ...OK,
+        repos: [
+          {
+            repo: "a/b",
+            readAt: OK.readAt,
+            error: null,
+            notices: [{ code: "pausa-ilegible", title: "x", details: [3] }],
+          },
+        ],
+      },
+    ],
     [
       "un error con otro código",
       {
         ...OK,
-        repos: [{ repo: "a/b", readAt: OK.readAt, error: { error: "otro", detalle: "x" } }],
+        repos: [
+          { repo: "a/b", readAt: OK.readAt, error: { error: "otro", detalle: "x" }, notices: [] },
+        ],
       },
     ],
     [
       "un error sin texto",
       {
         ...OK,
-        repos: [{ repo: "a/b", readAt: OK.readAt, error: { error: "gh-sin-sesion" } }],
+        repos: [{ repo: "a/b", readAt: OK.readAt, error: { error: "gh-sin-sesion" }, notices: [] }],
       },
     ],
-  ])("rechaza si %s", (_name, value) => {
+    ["falta toca", { readAt: OK.readAt, list: "ok", repos: [] }],
+    ["toca no es una lista", { ...OK, toca: {} }],
+    ["un elemento de otro tipo", { ...OK, toca: [{ ...ITEM, type: "otro-tipo" }] }],
+    ["un elemento sin texto de qué hacer", { ...OK, toca: [{ ...ITEM, what: undefined }] }],
+    ["un elemento con la espera que no es fecha", { ...OK, toca: [{ ...ITEM, since: "ayer" }] }],
+    ["un elemento con la orden vacía", { ...OK, toca: [{ ...ITEM, command: "" }] }],
+    ["un elemento con la orden que no es texto", { ...OK, toca: [{ ...ITEM, command: 4 }] }],
+    ["un elemento sin repo", { ...OK, toca: [{ ...ITEM, repo: "" }] }],
+    ...["javascript:alert(1)", "http://github.com/x", "//github.com/x", "/x", "", 3, null].map(
+      (url): [string, unknown] => [
+        `un enlace que no es de GitHub (${String(url)})`,
+        { ...OK, toca: [{ ...ITEM, url }] },
+      ],
+    ),
+  ] as [string, unknown][])("rechaza si %s", (_name, value) => {
     expect(parseSummary(value)).toBeNull();
   });
 

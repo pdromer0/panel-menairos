@@ -7,6 +7,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { DEFAULT_PORT, PortInUseError, parsePort, startServer } from "./server.ts";
+import { RECORDINGS } from "./testing/recorded.ts";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
 const main = path.join(root, "web", "src", "server", "main.ts");
@@ -96,10 +97,6 @@ describe("main.ts", () => {
     const list = path.join(folder, "casa", ".config", "panel-menairos");
     await mkdir(list, { recursive: true });
     await writeFile(path.join(list, "repos"), "ejemplo/tienda\nejemplo/borrado\n");
-    const recordings = path.join(folder, "respuestas", "repos", "ejemplo");
-    await mkdir(recordings, { recursive: true });
-    await writeFile(path.join(recordings, "tienda.json"), '{"full_name":"ejemplo/tienda"}');
-    await writeFile(path.join(recordings, "borrado.404.json"), '{"message":"Not Found"}');
   });
 
   afterEach(async () => {
@@ -130,7 +127,8 @@ describe("main.ts", () => {
 
   it("arranca en 127.0.0.1, escribe la dirección y responde con las respuestas grabadas", async () => {
     const port = await freePort();
-    const started = run({ PANEL_PUERTO: String(port), PANEL_RESPUESTAS: "respuestas" });
+    // Las respuestas grabadas del repositorio: `ejemplo/tienda` se lee entera y `ejemplo/borrado` da 404.
+    const started = run({ PANEL_PUERTO: String(port), PANEL_RESPUESTAS: RECORDINGS });
     const url = `http://127.0.0.1:${port}/`;
     await expect.poll(started.stdout, { timeout: 10_000 }).toContain(`Panel Menairos en ${url}`);
     const response = await get(`${url}api/resumen`, `localhost:${port}`);

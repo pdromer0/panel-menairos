@@ -139,6 +139,202 @@ button[aria-disabled="true"] {
   letter-spacing: -0.02em;
 }
 
+.reading p {
+  margin: 10px 0 0;
+  color: var(--mute);
+}
+
+/* What waits for Pedro: filter, scale and list */
+.filter {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 22px;
+}
+
+.filter button {
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.filter button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.filter button em {
+  font: 500 12px var(--mono);
+  margin-left: 6px;
+  opacity: 0.7;
+}
+
+.scale {
+  position: relative;
+  margin: 28px 0 8px;
+  height: 118px;
+}
+
+.ruler {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 64px;
+  height: 2px;
+  background: var(--ink);
+}
+
+.tick {
+  position: absolute;
+  top: 58px;
+  width: 1px;
+  height: 14px;
+  background: var(--ink);
+}
+
+.tick span {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  font: 12px var(--mono);
+  color: var(--mute);
+  white-space: nowrap;
+}
+
+.needle {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.needle b {
+  font: 500 12px var(--mono);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 6px;
+  white-space: nowrap;
+}
+
+.needle i {
+  width: 2px;
+  height: 30px;
+  background: var(--acc);
+  margin-top: 2px;
+}
+
+.needle.high b {
+  position: relative;
+  top: -26px;
+}
+
+.needle.high i {
+  height: 56px;
+  margin-top: -24px;
+}
+
+.needle:hover b {
+  border-color: var(--acc);
+}
+
+.toca-list {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.toca-list > li {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 84px;
+  gap: 8px 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.kind {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.kind.escalado,
+.kind.director {
+  color: var(--acc2);
+}
+
+.toca-list .what {
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.toca-list .meta {
+  font-size: 14px;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+}
+
+.ref {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  color: inherit;
+}
+
+.toca-list .waited {
+  font: 500 15px var(--mono);
+  text-align: right;
+}
+
+.order {
+  grid-column: 2 / 4;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.order code {
+  flex: 1 1 18em;
+  min-width: 0;
+  font: 13px / 1.4 var(--mono);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.copy-status {
+  flex-basis: 100%;
+  font-size: 13px;
+  color: var(--mute);
+}
+
+.copy-status:empty {
+  display: none;
+}
+
+.toca-list .note {
+  grid-column: 2 / 4;
+  font-size: 13px;
+  color: var(--mute);
+  overflow-wrap: anywhere;
+}
+
 /* Projects and detail */
 .proy {
   display: grid;
@@ -297,10 +493,33 @@ button[aria-disabled="true"] {
   overflow-wrap: anywhere;
 }
 
+.repo-notices .title {
+  color: var(--acc2);
+}
+
+.repo-notices .details {
+  flex-basis: 100%;
+  border-top: 0;
+  color: var(--mute);
+}
+
+.repo-notices .details li {
+  display: list-item;
+  padding: 2px 0;
+  border-bottom: 0;
+  overflow-wrap: anywhere;
+}
+
 .repo-notices .detail {
   flex: 1 1 18em;
   color: var(--mute);
   overflow-wrap: anywhere;
+}
+
+/* The item a mark of the scale points to */
+.toca-list > li:target {
+  outline: 2px solid var(--acc2);
+  outline-offset: 2px;
 }
 
 /* No list of repos */
@@ -346,6 +565,16 @@ button[aria-disabled="true"] {
 }
 
 @media (max-width: 600px) {
+  .toca-list > li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .toca-list .kind,
+  .order,
+  .toca-list .note {
+    grid-column: 1 / 3;
+  }
+
   .read-at {
     margin-left: 0;
     width: 100%;

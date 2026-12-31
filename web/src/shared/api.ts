@@ -45,6 +45,8 @@ export interface RepoStatus {
   readAt: string;
   /** `null` if the repo could be read. */
   error: RepoError | null;
+  /** Warnings of the project; empty if it could not be read. */
+  notices: RepoNotice[];
 }
 
 /** `GET /api/resumen`. */
@@ -54,7 +56,58 @@ export interface Summary {
   list: ListState;
   /** In the order of the list. */
   repos: RepoStatus[];
+  /** What waits for Pedro, from what waits longest to what waits least. */
+  toca: TocaItem[];
 }
 
 /** Where the repo list lives, as it is shown to Pedro. */
 export const REPO_LIST_PATH = "~/.config/panel-menairos/repos";
+
+/** The seven kinds of what is waiting for Pedro (diseno.md, «Intérprete de Menairos 3.2.1»). */
+export type TocaType =
+  "escalado" | "retenido" | "cierre" | "prueba" | "parada" | "director" | "otro";
+
+/** The order of the kinds in the table of diseno.md; it breaks the ties of the list. */
+export const TOCA_TYPES: readonly TocaType[] = [
+  "escalado",
+  "retenido",
+  "cierre",
+  "prueba",
+  "parada",
+  "director",
+  "otro",
+];
+
+/** One thing that waits for Pedro. */
+export interface TocaItem {
+  type: TocaType;
+  /** The kind as Pedro reads it: «Escalado», «PR retenido», «Cierre listo»… */
+  label: string;
+  /** `owner/repo`, as written in the list. */
+  repo: string;
+  /** What to do. */
+  what: string;
+  /** What it is about, with its number: «T-03 · #23», «PR #28», «siguiente.md». */
+  reference: string;
+  /** The short form of the reference, for the time scale: «T-03», «PR #28», «Director». */
+  shortReference: string;
+  /** The page of the reference on GitHub (always `https://github.com/…`). */
+  url: string;
+  /** Since when it waits. */
+  since: string;
+  /** The command to copy, from the same read as the item; `null` without real values. */
+  command: string | null;
+  /** The note of the table. Without a command it says why there is none. */
+  note: string;
+}
+
+/** The warnings of a project. */
+export type NoticeCode = "formato-no-reconocido" | "pausa-ilegible";
+
+export interface RepoNotice {
+  code: NoticeCode;
+  /** «Formato de Menairos no reconocido», «No se pudo leer la pausa». */
+  title: string;
+  /** What failed or what it means; may be empty. */
+  details: string[];
+}
