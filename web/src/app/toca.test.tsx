@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
 // «Lo que le toca a Pedro» en la página: titular, filtro, escala, lista y botón «Copiar».
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Summary, TocaItem } from "../shared/api.ts";
 import { createPageRouter } from "./render-app.tsx";
-import { projectOf } from "./testing/projects.ts";
+import { detailOf, projectOf } from "./testing/projects.ts";
 
 const MINUTE = 60_000;
 const NOW = new Date(2026, 11, 30, 12, 0, 0).getTime();
@@ -78,9 +78,13 @@ function summary(toca: TocaItem[], repos?: Summary["repos"]): Summary {
 const ALL = summary([TIENDA_1, TIENDA_2, RECETAS_1]);
 const json = (body: unknown) => new Response(JSON.stringify(body), { status: 200 });
 
+/** `fetch` that answers each call to the summary with the next response; the detail of a project, always. */
 function stubFetch(...answers: Response[]) {
   const pending = [...answers];
-  const fetchMock = vi.fn(async () => {
+  const fetchMock = vi.fn(async (url: string) => {
+    if (url.startsWith("/api/proyectos/")) {
+      return json(detailOf(decodeURIComponent(url.slice("/api/proyectos/".length))));
+    }
     const next = pending.shift();
     if (next === undefined) {
       throw new Error("fetch sin respuesta preparada");
@@ -417,8 +421,9 @@ describe("el filtro", () => {
     ])("%s", async (_name, path, title, finalAddress) => {
       stubFetch(json(ALL));
       const { router } = await open(path);
+      // The address is fixed by an effect, and a navigation settles after the heading is there.
+      await waitFor(() => expect(address(router)).toBe(finalAddress));
       expect(headline()).toBe(title);
-      expect(address(router)).toBe(finalAddress);
     });
 
     it("lo que no se puede filtrar se quita sustituyendo esa dirección, sin añadir otra", async () => {

@@ -1,29 +1,81 @@
+import { useId } from "react";
 import { Link } from "react-router";
-import type { Summary } from "../shared/api.ts";
+import type { ProjectSummary, Summary } from "../shared/api.ts";
+import { barLabel, milestoneLabel, stateClass, tocaCountLabel } from "./project-labels.ts";
+import { orderProjects } from "./project-order.ts";
 import { projectPath } from "./tabs.ts";
 
-/** The repos that were read, each one a link to its project. `current` is `owner/repo` or `null`. */
-export function ProjectList({ summary, current }: { summary: Summary; current: string | null }) {
-  const readable = summary.repos.filter((status) => status.error === null);
+/** One project: its name (the link), its hito, a bar with a segment per task and what waits for Pedro. */
+function ProjectItem({
+  project,
+  chosen,
+  onAddress,
+}: {
+  project: ProjectSummary;
+  chosen: boolean;
+  onAddress: boolean;
+}) {
+  const description = useId();
+  // The name is the link, and the rest describes it: a link named only «ejemplo/tienda» is what a
+  // screen reader lists, and the card is clickable as a whole (the link stretches over it).
+  return (
+    <li className="pitem" data-chosen={chosen || undefined}>
+      <Link
+        className="pbtn"
+        to={projectPath(project.repo)}
+        aria-current={chosen ? (onAddress ? "page" : "true") : undefined}
+        aria-describedby={description}
+      >
+        {project.repo}
+      </Link>
+      <div id={description}>
+        <p className="hito">{milestoneLabel(project.milestone)}</p>
+        <span className="seg" role="img" aria-label={barLabel(project.taskStates)}>
+          {project.taskStates.map((state, index) => (
+            // The order of the tracking table is the identity of a segment: nothing is reordered.
+            // biome-ignore lint/suspicious/noArrayIndexKey: segments have no other identity
+            <span key={index} className={stateClass(state)} />
+          ))}
+        </span>
+        {project.tocaCount > 0 && (
+          <span className="count">{tocaCountLabel(project.tocaCount)}</span>
+        )}
+      </div>
+    </li>
+  );
+}
+
+/**
+ * The projects of the column: first those with something waiting for Pedro, then the others, each group in
+ * the order of the list (hito-1.md «Proyectos»). `current` is the chosen `owner/repo` and `onAddress`
+ * says whether the address names it.
+ */
+export function ProjectList({
+  summary,
+  current,
+  onAddress = false,
+}: {
+  summary: Summary;
+  current: string | null;
+  onAddress?: boolean;
+}) {
+  const projects = orderProjects(summary.projects);
   return (
     <nav aria-labelledby="projects-title">
       <h2 id="projects-title" className="list-title">
         Proyectos
       </h2>
-      {readable.length === 0 ? (
+      {projects.length === 0 ? (
         <p className="empty">Ningún proyecto se pudo leer.</p>
       ) : (
         <ul className="plist">
-          {readable.map(({ repo }) => (
-            <li key={repo.toLowerCase()}>
-              <Link
-                className="pbtn"
-                to={projectPath(repo)}
-                aria-current={repo.toLowerCase() === current?.toLowerCase() ? "page" : undefined}
-              >
-                {repo}
-              </Link>
-            </li>
+          {projects.map((project) => (
+            <ProjectItem
+              key={project.repo.toLowerCase()}
+              project={project}
+              chosen={project.repo.toLowerCase() === current?.toLowerCase()}
+              onAddress={onAddress}
+            />
           ))}
         </ul>
       )}

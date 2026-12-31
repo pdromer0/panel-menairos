@@ -5,7 +5,7 @@ import { StrictMode } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { Summary } from "../shared/api.ts";
 import { createPageRouter, pageRoutes } from "./render-app.tsx";
-import { projectOf } from "./testing/projects.ts";
+import { detailOf, projectOf } from "./testing/projects.ts";
 
 // 2026-12-30 12:00:00 en la hora local del equipo: el test no depende de la zona.
 const READ_AT = new Date(2026, 11, 30, 12, 0, 0);
@@ -46,9 +46,19 @@ function deferred<T>() {
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status });
 
 /** `fetch` that answers each call with the next response; the calls are kept to be looked at. */
+const PROJECTS_PATH = "/api/proyectos/";
+
+/**
+ * `fetch` that answers each call to the summary with the next response, in order. The detail of a project
+ * (`/api/proyectos/…`) has its own answer: an empty detail of the repo that is asked, unless `detail`
+ * says otherwise.
+ */
 function stubFetch(...answers: Array<Response | Promise<Response> | Error>) {
   const pending = [...answers];
-  const fetchMock = vi.fn(async (_url: string, _init?: RequestInit) => {
+  const fetchMock = vi.fn(async (url: string, _init?: RequestInit) => {
+    if (url.startsWith(PROJECTS_PATH)) {
+      return detailAnswer(decodeURIComponent(url.slice(PROJECTS_PATH.length)));
+    }
     const next = pending.shift();
     if (next === undefined) {
       throw new Error("fetch sin respuesta preparada");
@@ -62,8 +72,15 @@ function stubFetch(...answers: Array<Response | Promise<Response> | Error>) {
   return fetchMock;
 }
 
+/** The addresses of the summary that were asked, in order. */
 const urls = (fetchMock: ReturnType<typeof stubFetch>) =>
-  fetchMock.mock.calls.map((call) => call[0]);
+  fetchMock.mock.calls.map((call) => call[0]).filter((url) => !url.startsWith(PROJECTS_PATH));
+
+/** The addresses of the details that were asked, in order. */
+const projectUrls = (fetchMock: ReturnType<typeof stubFetch>) =>
+  fetchMock.mock.calls.map((call) => call[0]).filter((url) => url.startsWith(PROJECTS_PATH));
+
+let detailAnswer: (repo: string) => Response | Promise<Response> = (repo) => json(detailOf(repo));
 
 function open(path = "/") {
   const page = createPageRouter(path);
@@ -72,6 +89,7 @@ function open(path = "/") {
 }
 
 beforeEach(() => {
+  detailAnswer = (repo) => json(detailOf(repo));
   // Solo la fecha: el resto de temporizadores corre de verdad, que es lo que Testing Library espera.
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date(2026, 11, 30, 12, 3, 0));
@@ -218,7 +236,7 @@ describe("«Recargar»", () => {
     await screen.findByRole("link", { name: "ejemplo/tienda" });
     await user.click(screen.getByRole("button", { name: "Recargar" }));
     await user.click(screen.getByRole("button", { name: "Recargar" }));
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(urls(fetchMock)).toEqual(["/api/resumen", "/api/resumen?recargar=1"]);
     await act(async () => second.resolve(json(OTHER)));
     await screen.findByRole("link", { name: "ejemplo/agenda" });
   });
@@ -450,17 +468,28 @@ describe("las direcciones", () => {
     await screen.findByRole("navigation", { name: "Pestañas del proyecto" });
   });
 
-  it("un repo que no está en la lista lo dice, sin pestañas", async () => {
-    stubFetch(json(SUMMARY));
-    open("/proyecto/ejemplo/otro/tareas");
-    await screen.findByText("Este repo no está en la lista de repos.");
-    expect(screen.queryByRole("navigation", { name: "Pestañas del proyecto" })).toBeNull();
+  it("un repo que no está en la lista no es el elegido: lo es el primero de la columna", async () => {
+    const fetchMock = stubFetch(json(SUMMARY));
+    const router = open("/proyecto/ejemplo/otro/decisiones");
+    await screen.findByRole("heading", { level: 2, name: "ejemplo/tienda" });
+    // La dirección no se toca, la pestaña es la de la dirección y ningún enlace dice «página actual».
+    expect(router.state.location.pathname).toBe("/proyecto/ejemplo/otro/decisiones");
+    const tabs = within(screen.getByRole("navigation", { name: "Pestañas del proyecto" }));
+    expect(tabs.getByRole("link", { name: "Decisiones", current: true })).toBeTruthy();
+    expect(screen.queryByRole("link", { current: "page" })).toBeNull();
+    await waitFor(() => expect(projectUrls(fetchMock)).toEqual(["/api/proyectos/ejemplo/tienda"]));
   });
 
-  it("un repo que no se pudo leer remite al aviso", async () => {
-    stubFetch(json(SUMMARY));
+  it("un repo de la lista que no se pudo leer es el elegido: el detalle dice por qué y deja reintentar", async () => {
+    detailAnswer = () =>
+      json({ error: "repo-no-encontrado", detalle: "GitHub no encuentra ejemplo/borrado." }, 502);
+    const fetchMock = stubFetch(json(SUMMARY));
     open("/proyecto/ejemplo/borrado/tareas");
-    await screen.findByText("Este proyecto no se pudo leer: el motivo está arriba.");
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toContain("GitHub no encuentra ejemplo/borrado.");
+    expect(within(alert).getByRole("button", { name: "Reintentar" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "ejemplo/borrado" })).toBeTruthy();
+    await waitFor(() => expect(projectUrls(fetchMock)).toEqual(["/api/proyectos/ejemplo/borrado"]));
   });
 
   it.each([
