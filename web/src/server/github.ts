@@ -24,6 +24,8 @@ export type RunResult =
 export interface RunOptions {
   timeoutMs: number;
   env: NodeJS.ProcessEnv;
+  /** Only tests lower it; 64 MiB otherwise. */
+  maxOutputBytes?: number;
 }
 
 export type Runner = (command: string, args: string[], options: RunOptions) => Promise<RunResult>;
@@ -101,17 +103,26 @@ function checkMethod(method: string): void {
 }
 
 /** Runs a command without a shell. Never rejects. */
-export const runProcess: Runner = (command, args, { timeoutMs, env }) =>
+export const runProcess: Runner = (command, args, { timeoutMs, env, maxOutputBytes }) =>
   new Promise((resolve) => {
     execFile(
       command,
       args,
-      { timeout: timeoutMs, maxBuffer: MAX_OUTPUT_BYTES, env, encoding: "utf8", windowsHide: true },
+      {
+        timeout: timeoutMs,
+        maxBuffer: maxOutputBytes ?? MAX_OUTPUT_BYTES,
+        env,
+        encoding: "utf8",
+        windowsHide: true,
+      },
       (error, stdout, stderr) => {
         if (error === null) {
           resolve({ kind: "exited", code: 0, stdout, stderr });
         } else if (error.code === "ENOENT") {
           resolve({ kind: "not-found" });
+        } else if (error.code === "ERR_CHILD_PROCESS_STDIO_MAXBUFFER") {
+          // Checked before `killed`: Node also kills the child when the output is too long.
+          resolve({ kind: "failed", detail: "respuesta demasiado grande" });
         } else if (error.killed) {
           resolve({ kind: "timeout" });
         } else if (typeof error.code === "number") {

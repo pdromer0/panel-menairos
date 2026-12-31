@@ -39,14 +39,32 @@ export function createReadCache<T, E>(options: ReadCacheOptions = {}): ReadCache
   const now = options.now ?? Date.now;
   const entries = new Map<string, Entry<T, E>>();
 
-  /** «Pasan 5 minutos»: what is kept goes back to Sin leer; a read in progress does not expire. */
+  /** «Pasan 5 minutos». A clock that went back also expires it: it cannot say how old it is. */
+  function expired(entry: Entry<T, E>): boolean {
+    if (entry.state === "reading") {
+      return false;
+    }
+    const elapsed = now() - entry.settled.at;
+    return elapsed >= ttlMs || elapsed < 0;
+  }
+
+  /** What is kept goes back to Sin leer once expired; a read in progress does not expire. */
   function current(key: string): Entry<T, E> | undefined {
     const entry = entries.get(key);
-    if (entry !== undefined && entry.state !== "reading" && now() - entry.settled.at >= ttlMs) {
+    if (entry !== undefined && expired(entry)) {
       entries.delete(key);
       return undefined;
     }
     return entry;
+  }
+
+  /** Drops every expired entry, so repos taken out of the list do not stay in memory. */
+  function sweep(): void {
+    for (const [key, entry] of entries) {
+      if (expired(entry)) {
+        entries.delete(key);
+      }
+    }
   }
 
   function start(key: string, read: () => Promise<Outcome<T, E>>): Promise<Settled<T, E>> {
@@ -77,6 +95,7 @@ export function createReadCache<T, E>(options: ReadCacheOptions = {}): ReadCache
 
   return {
     get(key, read, reload = false) {
+      sweep();
       const entry = current(key);
       if (entry === undefined) {
         return start(key, read);

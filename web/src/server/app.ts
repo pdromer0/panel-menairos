@@ -25,6 +25,11 @@ export function createApp(options: AppOptions): Hono {
   const now = options.now ?? Date.now;
   const cache: ReadCache<RepoData, RepoError> = createReadCache({ now });
   const allowedHosts = new Set([`127.0.0.1:${options.port}`, `localhost:${options.port}`]);
+  // On port 80, browsers leave the port out of `Host`.
+  if (options.port === 80) {
+    allowedHosts.add("127.0.0.1");
+    allowedHosts.add("localhost");
+  }
   const app = new Hono();
 
   // `Host` as the browser sent it: the URL the adapter builds from it may drop the port.
@@ -84,9 +89,10 @@ export function createApp(options: AppOptions): Hono {
 
   app.notFound((c) => c.json(apiError("ruta-no-encontrada", "Esa ruta no existe."), 404));
 
-  app.onError((_error, c) =>
-    c.json(apiError("error-interno", "El panel ha fallado al responder."), 500),
-  );
+  app.onError((error, c) => {
+    console.error("Error del panel:", error);
+    return c.json(apiError("error-interno", "El panel ha fallado al responder."), 500);
+  });
 
   return app;
 }

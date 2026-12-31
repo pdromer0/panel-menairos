@@ -225,6 +225,19 @@ describe("fallos de gh", () => {
     });
     expect(result).toEqual({ kind: "timeout" });
   });
+
+  it("runProcess no da por tiempo agotado una salida demasiado grande", async () => {
+    const result = await runProcess(
+      process.execPath,
+      ["-e", "process.stdout.write('x'.repeat(4096))"],
+      {
+        timeoutMs: 10_000,
+        env: process.env,
+        maxOutputBytes: 100,
+      },
+    );
+    expect(result).toEqual({ kind: "failed", detail: "respuesta demasiado grande" });
+  });
 });
 
 describe("respuestas grabadas", () => {

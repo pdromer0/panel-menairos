@@ -42,10 +42,16 @@ export function startServer(
 ): Promise<RunningServer> {
   const server = createAdaptorServer({ fetch });
   return new Promise((resolve, reject) => {
-    server.once("error", (error: NodeJS.ErrnoException) => {
+    const failToStart = (error: NodeJS.ErrnoException) => {
       reject(error.code === "EADDRINUSE" ? new PortInUseError(port) : error);
-    });
+    };
+    server.once("error", failToStart);
     server.listen(port, LISTEN_ADDRESS, () => {
+      // Once listening, a server error is reported, not swallowed by a settled promise.
+      server.off("error", failToStart);
+      server.on("error", (error) => {
+        console.error("Error del servidor del panel:", error);
+      });
       const address = server.address() as AddressInfo;
       resolve({
         url: `http://${LISTEN_ADDRESS}:${address.port}/`,

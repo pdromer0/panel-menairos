@@ -57,7 +57,7 @@ decisiones:
     impacto: bajo
     reversibilidad: reversible
   - id: T-01-D8
-    decision: "Peticiones rechazadas: primero el Host (de la cabecera, en minúsculas, exacto; sin Host, 403), después el método (405 con Allow: GET, también HEAD y OPTIONS). Cuerpos { error, detalle } con host-no-permitido, metodo-no-permitido y, para una ruta que no existe, 404 ruta-no-encontrada; un fallo propio, 500 error-interno. Sin CORS."
+    decision: "Peticiones rechazadas: primero el Host (de la cabecera, en minúsculas, exacto; sin Host, 403; en el puerto 80, también 127.0.0.1 y localhost sin puerto, que es lo que manda el navegador), después el método (405 con Allow: GET, también HEAD y OPTIONS). Cuerpos { error, detalle } con host-no-permitido, metodo-no-permitido y, para una ruta que no existe, 404 ruta-no-encontrada; un fallo propio, 500 error-interno. Sin CORS."
     motivo: "El Host de la URL que arma el adaptador puede perder el puerto; todo error lleva error y detalle (diseno.md)."
     decidido_por: agente
     alternativas: ["Mirar el método antes que el Host"]

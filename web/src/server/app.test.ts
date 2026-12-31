@@ -91,9 +91,23 @@ describe("Host", () => {
   });
 
   it("con otro puerto configurado, solo vale ese", async () => {
-    const app = createApp({ port: 80, github: stubGitHub(okRepo).github, repoListPath: listPath });
-    expect((await request(app, "/api/resumen", { host: "127.0.0.1:80" })).status).toBe(200);
+    const app = createApp({
+      port: 8080,
+      github: stubGitHub(okRepo).github,
+      repoListPath: listPath,
+    });
+    expect((await request(app, "/api/resumen", { host: "127.0.0.1:8080" })).status).toBe(200);
     expect((await request(app, "/api/resumen", { host: HOST })).status).toBe(403);
+    expect((await request(app, "/api/resumen", { host: "127.0.0.1" })).status).toBe(403);
+  });
+
+  it("en el puerto 80 vale también el Host sin puerto, que es el que manda el navegador", async () => {
+    const app = createApp({ port: 80, github: stubGitHub(okRepo).github, repoListPath: listPath });
+    for (const host of ["127.0.0.1:80", "localhost:80", "127.0.0.1", "localhost"]) {
+      expect((await request(app, "/api/resumen", { host })).status, host).toBe(200);
+    }
+    expect((await request(app, "/api/resumen", { host: HOST })).status).toBe(403);
+    expect((await request(app, "/api/resumen", { host: "evil.example" })).status).toBe(403);
   });
 });
 

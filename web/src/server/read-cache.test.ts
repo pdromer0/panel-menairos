@@ -214,6 +214,12 @@ describe("Con error", () => {
 });
 
 describe("otros casos", () => {
+  it("si el reloj va hacia atrás, lo guardado caduca: no se sabe cuánto tiene", async () => {
+    const s = await cached();
+    s.advance(-1);
+    expect(s.cache.state(KEY)).toBe("unread");
+  });
+
   it("cada clave tiene su propia lectura", async () => {
     const s = setup();
     void s.cache.get("ejemplo/a", s.read);
