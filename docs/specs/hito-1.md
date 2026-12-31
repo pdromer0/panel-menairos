@@ -322,6 +322,22 @@ Respuestas de Pedro a los informes de revisión de la especificación.
 
 2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-06. Su respuesta: la a, solo para un repo que el panel sí puede leer pero del que no se ha podido verificar algún dato del contraste. Si el repo no se puede leer, manda V1-R-25.
 
+### V1-R-26, respuesta de Pedro
+
+2026-12-31. Sobre `docs/diseno.md` § Contrato de la API. Su respuesta: aplica el cambio propuesto (la ruta de cada documento y de cada ADR en la respuesta de /api/proyectos/REPO, tal como la admite /api/proyectos/REPO/documento). Lo decide el director por delegación de Pedro.
+
+### V1-R-29, respuesta de Pedro
+
+2026-12-31. Sobre `docs/diseno.md` § Intérprete de Menairos 3.2.1. Su respuesta: aplica el cambio propuesto (si solo hay una de las dos fechas, esa; si no hay ninguna, la creación de ese issue, con «desde aproximado» en la nota). Lo decide el director por delegación de Pedro.
+
+### V1-R-32, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.md` § Estados del filtro. Su respuesta: aplica el cambio propuesto (al volver atrás, el filtro se trata igual que al abrir la dirección). Lo decide el director por delegación de Pedro.
+
+### V1-R-33, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-04. Su respuesta: aplica el cambio propuesto (T-04 comprueba la corrección pendiente con el hito N cerrado, con solo sus tareas). Lo decide el director por delegación de Pedro.
+
 ## Anexo
 
 <!--

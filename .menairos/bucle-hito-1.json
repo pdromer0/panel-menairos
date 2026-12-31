@@ -2,81 +2,24 @@
   "version": 1,
   "hito": 1,
   "validacion": 1,
-  "estado": "informe",
-  "paso": null,
+  "estado": "pasada",
+  "paso": "aplicar",
   "vueltas": [
     {
       "estado": "pasada",
-      "inicio": "1f49acf25bee7eced1aa91efeca01b0167dc23fa",
-      "revision": [
-        {
-          "id": "V1-R-30",
-          "section": "",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-03",
-          "problem": "(grande) La tarea incorpora dos piezas nuevas con estados propios, el filtro y el botón «Copiar», con sus respectivas tablas y pruebas de Playwright.",
-          "change": "No se parte en esta vuelta: es la primera vez que se marca T-03 como grande, y la regla 5 solo pide partirla si se marca dos vueltas seguidas. Además, Pedro decidió en V1-R-11 que las tablas del filtro y del botón «Copiar» van en T-03 y que sus criterios 5 y 7 las citan sin añadir criterios. T-03 sigue teniendo 8 criterios.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-34",
-          "section": "",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-03",
-          "problem": "El nuevo caso de pausa ilegible distingue las paradas de tareas pendientes de las de tareas en curso. El criterio de un caso negativo por tipo permite comprobar «Parada» sin verificar esa distinción.",
-          "change": "En docs/specs/hito-1.tareas.yaml, T-03, criterio 1, detrás de «con un caso en que no debe aparecer» añadiría: \"y, para «Parada», un caso con la pausa ilegible que comprueba el aviso «No se pudo leer la pausa», que no sale la parada de una tarea pendiente y que sí sale la de una tarea en curso que cumple las demás condiciones\". No se añaden criterios: T-03 sigue con 8.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        }
-      ],
+      "inicio": null,
+      "revision": [],
       "cuentan": null,
       "evento": null,
       "aplicar": [],
       "paro": false,
       "parte": "decidir",
       "pedro": [
-        "V1-R-28",
-        "V1-R-31",
-        "V1-R-35",
-        "V1-R-36"
+        "V1-R-26",
+        "V1-R-29",
+        "V1-R-32",
+        "V1-R-33"
       ]
-    },
-    {
-      "estado": "pasada",
-      "inicio": "6df3a548df3600943be0b41a21d5b0a1752c0a60",
-      "revision": [
-        {
-          "id": "V1-R-37",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-03",
-          "problem": "El nuevo caso de pausa ilegible exige que no aparezca la parada de una tarea pendiente, pero solo exige que la tarea en curso cumpla las demás condiciones. La prueba podría pasar aunque la pendiente se descarte por otro motivo.",
-          "change": "Exigir que la tarea pendiente también cumpla todas las demás condiciones para generar una parada.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-38",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-01",
-          "problem": "El nuevo ejemplo de seguimiento cerrado no exige que convivan en la tabla filas del hito N y de su corrección. Con solo filas de la corrección, leer la tabla entera daría el mismo resultado que seleccionar las filas por milestone.",
-          "change": "Incluir en el seguimiento cerrado al menos una fila del hito N y otra de la corrección, con sus issues en los respectivos milestones.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        }
-      ],
-      "cuentan": 0,
-      "evento": "revisión sin bloqueantes que cuenten",
-      "aplicar": [],
-      "paro": false,
-      "parte": "cambios",
-      "pedro": []
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Revisión del hito 1 — Hito 1 — Lo que me toca y cómo va cada proyecto
 
-> **Formato:** 2. **Validaciones:** 1. **En curso:** no. **Actualizado:** 2026-12-31.
+> **Formato:** 2. **Validaciones:** 1. **En curso:** sí. **Actualizado:** 2026-12-31.
 
 ## Resumen
 
@@ -8,11 +8,11 @@
 - V1: pasada tras las respuestas de Pedro.
 - V1: pasada tras las respuestas de Pedro.
 - V1: se escribieron sin otra revisión, en la pasada: V1-R-37, V1-R-38.
-- **Tiempo de Pedro:** 930 min (medido: cota superior; 1 bloque sin respuesta no suma)
+- **Tiempo de Pedro:** 931 min (medido: cota superior)
 - **Vueltas:** 3
 - **Pasadas:** 2
 - **Hallazgos:** 38 (detalle 1, refuerza 8, contradiccion-interna 5, jurisprudencia 1, mejora 7, alcance-coste-autonomia 4, opciones 4, duda 3, no-converge 5)
-- **Hallazgos que le llegaron a Pedro:** 16
+- **Hallazgos que le llegaron a Pedro:** 20
 - **Revocado por Pedro:** 0 de 18 (0 %)
 - **Preguntas que escaló la CLI:** 4 (4 con la propuesta del solucionador)
 
@@ -104,6 +104,24 @@ Ninguno.
   **Revisión completa:** no
   **Mirar:** sin revisión completa
   **Estado:** resuelto
+- **V1-R-29** · `docs/diseno.md` § Intérprete de Menairos 3.2.1
+  **Clase:** refuerza
+  **Bloqueante:** B1
+  **Qué pasa:** (B1) El nuevo cálculo de los 10 minutos de «Parada» carece de referencia si el repo todavía no tiene ejecuciones terminadas ni comentarios de la App en el issue correspondiente. Una tarea pendiente con paso `lista` puede cumplir las demás condiciones y no se puede determinar cuándo debe aparecer.
+  **Cambio:** Decisión de Pedro (responde): aplica el cambio propuesto (si solo hay una de las dos fechas, esa; si no hay ninguna, la creación de ese issue, con «desde aproximado» en la nota). Lo decide el director por delegación de Pedro.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+- **V1-R-33** · `docs/specs/hito-1.tareas.yaml` § T-04
+  **Clase:** refuerza
+  **Bloqueante:** no
+  **Qué pasa:** T-01 incorpora las respuestas de una corrección pendiente con el hito original cerrado, pero ningún criterio de T-04 exige comprobar ese caso. Los tests podrían pasar mostrando las tareas del hito cerrado.
+  **Cambio:** Decisión de Pedro (responde): aplica el cambio propuesto (T-04 comprueba la corrección pendiente con el hito N cerrado, con solo sus tareas). Lo decide el director por delegación de Pedro.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
 
 ### contradiccion-interna
 
@@ -156,6 +174,15 @@ Ninguno.
   **Decidido por:** solucionador
   **Revisión completa:** no
   **Mirar:** sin revisión completa
+  **Estado:** resuelto
+- **V1-R-32** · `docs/specs/hito-1.md` § Estados del filtro
+  **Clase:** contradiccion-interna
+  **Bloqueante:** no
+  **Qué pasa:** En ambas filas, «Se vuelve atrás en el navegador» permite pasar a Todos dejando en la dirección un proyecto que ya no se puede filtrar. Abrir esa misma dirección exige quitar el filtro.
+  **Cambio:** Decisión de Pedro (responde): aplica el cambio propuesto (al volver atrás, el filtro se trata igual que al abrir la dirección). Lo decide el director por delegación de Pedro.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
   **Estado:** resuelto
 
 ### jurisprudencia
@@ -458,42 +485,16 @@ Ninguno.
   **Revisión completa:** no
   **Mirar:** sin revisión completa
   **Estado:** resuelto
-
-## Sin resolver
-
 - **V1-R-26** · `docs/diseno.md` § Contrato de la API
   **Clase:** no-converge
   **Bloqueante:** B1
   **Qué pasa:** (B1) La nueva regla exige que cada documento y ADR sea un objeto con los datos de la tabla, pero la respuesta de `/api/proyectos/REPO` no incluye la ruta de ninguno. T-05 exige abrir el documento elegido y la ruta de lectura requiere `RUTA`. Ni el número ni el título de un ADR determinan su ruta según el contrato.
-  **Cambio:** El «Contrato de la API» vuelve a tener hallazgos, así que en vez de añadirle otra regla general propongo completar la tabla, que es la que manda («La tabla fija qué datos lleva cada respuesta»). En docs/diseno.md, «Contrato de la API», fila `/api/proyectos/REPO`, cambiaría «los documentos del director que existan» por «los documentos del director que existan (la ruta de cada uno)» y «los ADR (número, título, tipo, quién decidió, fecha)» por «los ADR (ruta, número, título, tipo, quién decidió, fecha)». Debajo de la tabla, al final del párrafo, añadiría esta frase: «La ruta de un documento o de un ADR es la que admite `/api/proyectos/REPO/documento?ruta=RUTA` tal cual». No toco la regla de los objetos por elemento ni las Decisiones de Pedro. Así T-05 puede abrir el documento elegido sin tener que deducir la ruta.
-  **Apoyo:** Regla de contenido 2 (B1: sin la ruta, T-05 no puede abrir el documento elegido); docs/diseno.md, «Contrato de la API» («La tabla fija qué datos lleva cada respuesta»); docs/specs/hito-1.md, «Documentos, especificación y decisiones». No cambia lo que ve el usuario, ni el alcance, ni el coste, ni ninguna decisión de Pedro.
+  **Cambio:** Decisión de Pedro (responde): aplica el cambio propuesto (la ruta de cada documento y de cada ADR en la respuesta de /api/proyectos/REPO, tal como la admite /api/proyectos/REPO/documento). Lo decide el director por delegación de Pedro.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
   **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** sin-resolver
-- **V1-R-29** · `docs/diseno.md` § Intérprete de Menairos 3.2.1
-  **Clase:** refuerza
-  **Bloqueante:** B1
-  **Qué pasa:** (B1) El nuevo cálculo de los 10 minutos de «Parada» carece de referencia si el repo todavía no tiene ejecuciones terminadas ni comentarios de la App en el issue correspondiente. Una tarea pendiente con paso `lista` puede cumplir las demás condiciones y no se puede determinar cuándo debe aparecer.
-  **Cambio:** En docs/diseno.md, «Intérprete de Menairos 3.2.1», fila «Parada», columna «Desde», detrás de «(el de la tarea en curso o el de seguimiento)» añadiría: "; si solo hay una de las dos fechas, esa; si no hay ninguna, la creación de ese issue, y la nota lo dice («desde aproximado»)". En docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», viñeta «Ejecución viva», añadiría al final la misma frase: "Si solo hay una de las dos fechas, cuenta esa; si no hay ninguna, la creación de ese issue, y la nota lo dice («desde aproximado»)".
-  **Apoyo:** Rellena un hueco de la decisión de Pedro V1-R-03 (referencia de los 10 minutos) sin cambiarla: «lo más reciente entre» las fechas que haya. Para el caso sin ninguna fecha sigue la convención de V1-R-04 («desde aproximado» en la nota). Sigue también la regla de diseno.md «Formato que no reconoce»: no se inventa nada.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** sin-resolver
-- **V1-R-32** · `docs/specs/hito-1.md` § Estados del filtro
-  **Clase:** contradiccion-interna
-  **Bloqueante:** no
-  **Qué pasa:** En ambas filas, «Se vuelve atrás en el navegador» permite pasar a Todos dejando en la dirección un proyecto que ya no se puede filtrar. Abrir esa misma dirección exige quitar el filtro.
-  **Cambio:** En docs/specs/hito-1.md, «Estados del filtro», columna «Se vuelve atrás en el navegador», dejaría las celdas así. Fila Todos: "Aplica el filtro de la dirección anterior: si nombra un proyecto que se puede filtrar, pasa a Un proyecto; si no, quita el filtro de la dirección y sigue en Todos". Fila Un proyecto: "Aplica el filtro de la dirección anterior: si nombra un proyecto que se puede filtrar, sigue en Un proyecto con ese; si no, quita el filtro de la dirección y pasa a Todos".
-  **Apoyo:** La misma dirección se trataba de dos formas en dos celdas: la columna «Se abre una dirección con ?proyecto=…» ya quita el filtro y la de volver atrás no. Elijo la versión de la columna que ya lo hace. No contradice la decisión V1-R-11, que no dice nada sobre la dirección al volver atrás. La tabla sigue sin celdas vacías (regla 4).
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** sin-resolver
-- **V1-R-33** · `docs/specs/hito-1.tareas.yaml` § T-04
-  **Clase:** refuerza
-  **Bloqueante:** no
-  **Qué pasa:** T-01 incorpora las respuestas de una corrección pendiente con el hito original cerrado, pero ningún criterio de T-04 exige comprobar ese caso. Los tests podrían pasar mostrando las tareas del hito cerrado.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-04, criterio 6, lo cambiaría por: "Sin hito en curso el detalle lo dice y muestra los hitos cerrados; con un formato no reconocido muestra el aviso; y con la corrección «Hito N.1 — Corrección» pendiente y el hito N ya cerrado de las respuestas grabadas, el resumen y el detalle la muestran como hito en curso, con solo sus tareas, y el hito N entre los hitos cerrados; con tests". Se amplía un criterio existente, sin añadir otro, así que T-04 sigue en 8. El texto vale sea cual sea la respuesta a V1-R-28.
-  **Apoyo:** Decisión de Pedro V1-R-19 («el panel tiene que enseñarlas» y «que entre en las respuestas grabadas»). El criterio 7 de T-01 ya pide esas respuestas, pero ningún criterio de T-04 comprueba lo que se ve.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** sin-resolver
+  **Decidido por:** pedro
+  **Estado:** resuelto
+
+## Sin resolver
+
+Ninguno.

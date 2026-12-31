@@ -53,7 +53,7 @@ tareas:
     rama: feat/h1-proyectos
     depende_de: [T-01, T-02, T-03]
     area: proyectos
-    especificacion: ["hito-1.md#proyectos", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-19-respuesta-de-pedro", "hito-1.md#v1-r-24-respuesta-de-pedro", "hito-1.md#v1-r-28-respuesta-de-pedro"]
+    especificacion: ["hito-1.md#proyectos", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-19-respuesta-de-pedro", "hito-1.md#v1-r-24-respuesta-de-pedro", "hito-1.md#v1-r-28-respuesta-de-pedro", "hito-1.md#v1-r-33-respuesta-de-pedro"]
     criterios_aceptacion:
       - "/api/resumen devuelve por proyecto nombre, hito en curso (el de diseno.md), tareas hechas y totales y el estado de cada tarea en el orden del seguimiento, sesiones gastadas y límite (de seguimiento.json del director, si lo hay) y cuántas cosas le tocan a Pedro; con tests"
       - "/api/proyectos/REPO devuelve el hito, sus tareas del issue de seguimiento con issue y PR, los hitos cerrados de las releases de cierre y los enlaces a issues y PRs, según el contrato de diseno.md, y 404 repo-fuera-de-la-lista; con tests"
