@@ -10,7 +10,7 @@
   /* El naranja de lo que espera a Pedro. */
   --acc: #ff4f00;
   /* El naranja con contraste suficiente para texto y para el anillo de foco. */
-  --acc2: light-dark(#c23c00, #ff7a3d);
+  --acc2: light-dark(#b73700, #ff7a3d);
   --font: Geist, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
