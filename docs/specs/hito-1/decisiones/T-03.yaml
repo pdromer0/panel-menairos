@@ -1,0 +1,90 @@
+tarea: T-03
+decisiones:
+  - id: T-03-D1
+    decision: "El servidor guarda en la caché (5 min) la lectura sin interpretar (RepoData) e interpreta en cada petición con la hora del servidor. Así «desde», los 10 minutos de la Parada y la ordenación no se quedan viejos hasta 5 minutos, y interpretar es una función pura que se prueba sin GitHub."
+    motivo: "Las paradas aparecen al cumplirse 10 minutos: si se guardara el resultado, aparecerían hasta 5 minutos tarde."
+    decidido_por: agente
+    alternativas: ["Guardar en la caché el resultado ya interpretado", "Interpretar al leer y volver a interpretar solo al recargar"]
+    por_que_no_escalo: "No cambia lo que ve Pedro ni el contrato de /api/resumen; es dónde se hace un cálculo barato."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D2
+    decision: "Las marcas de hito (menairos:publicado) se aceptan por su marca y su título sin comprobar quién creó el milestone: las grabaciones de GitHub de milestones no traen creator. Todo lo demás (issues, PR, comentarios) solo cuenta si lo publica menairos-agente[bot] de tipo Bot; el resto es dato ignorado. Lo de docs/director/ de la rama director cuenta sea quien sea su autor."
+    motivo: "La especificación pide el filtro de autor sobre lo que se publica en issues y comentarios y no dice qué hacer con los milestones; exigirlo contradiría las grabaciones de la propia especificación."
+    decidido_por: agente
+    alternativas: ["Exigir creator = App en los milestones", "Ignorar los milestones y sacar el hito de los issues"]
+    por_que_no_escalo: "Un milestone ajeno solo podría cambiar qué hito se considera en curso; no inventa ninguna orden ni ningún elemento de la lista."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D3
+    decision: "Un Escalado sin evento labeled de necesita-pedro (no se pudo saber desde cuándo) usa updated_at del issue como «desde» y su nota termina en « · desde aproximado». Igual para la Parada con ninguna de las dos horas: created_at del issue y «desde aproximado»."
+    motivo: "La especificación manda decir que es aproximado cuando no hay hora exacta, y los eventos se leen solo hasta dar con la etiqueta."
+    decidido_por: agente
+    alternativas: ["No enseñar el elemento sin hora", "Enseñarlo sin tiempo de espera"]
+    por_que_no_escalo: "Es lo que pide el criterio 1 para la Parada y se aplica igual al Escalado; ocultar lo que le toca a Pedro sería peor."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D4
+    decision: "La Parada de tareas pendientes es un solo elemento por proyecto: la primera tarea en paso lista, con «y N más» en el texto si hay más. La Parada de una tarea en curso es un elemento por tarea."
+    motivo: "Cada tarea pendiente en lista solo se puede empezar de una en una; N elementos iguales llenarían la lista sin dar otra orden que ejecutar."
+    decidido_por: agente
+    alternativas: ["Un elemento por tarea pendiente en lista"]
+    por_que_no_escalo: "La orden del orquestador es la misma y Pedro ve el aviso del resto; cambiarlo es una línea."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D5
+    decision: "PR retenido: se mira el último check de política de la App con título que empieza por «Retenido», el último de ci en verde, el último de revisión de la App en verde y todos los CodeQL/Analyze en verde, todo con el SHA de la cabeza del PR de esa misma lectura. Con aprobado-pedro ya puesta, la orden son dos líneas (quitar y volver a poner). La nota lleva el SHA completo de 40 caracteres."
+    motivo: "diseno.md dice «con valores reales de la misma lectura»: sin el SHA de la cabeza no hay orden. Un check antiguo no puede hacer salir un PR que ya se resolvió."
+    decidido_por: agente
+    alternativas: ["Tomar el primer check de política", "Aceptar cualquier título de política en rojo"]
+    por_que_no_escalo: "Es la lectura literal de la tabla; las versiones incorrectas (primero en vez de último) están probadas."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D6
+    decision: "La orden de El director pregunta es cd 'RUTA' && claude --continue con la carpeta entre comillas simples (una sola palabra para el shell, también con espacios, comillas y metacaracteres). ~ y ~/… quedan fuera de las comillas para que el shell los expanda; una ruta que empieza por - lleva ./ delante; con caracteres de control o sin carpeta, la orden es claude --continue y la nota dice «En la carpeta del proyecto (…)»."
+    motivo: "La especificación pide un único argumento literal; con comillas dobles se expandiría $ o el acento grave. Un test ejecuta sh -c de verdad con nombres difíciles."
+    decidido_por: agente
+    alternativas: ["Comillas dobles escapando los caracteres especiales", "Rechazar toda ruta con caracteres raros"]
+    por_que_no_escalo: "Cumple el criterio 3 y es comprobable; la ruta sale de la lista de Pedro, no de un tercero."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D7
+    decision: "La pausa (variable MENAIROS_PAUSA): 404 es que no hay pausa, el valor 1 es pausa y otro error HTTP (403…) es pausa ilegible: aviso «No se pudo leer la pausa» en el proyecto y sin Paradas de tareas pendientes (las de tareas en curso sí salen). Un fallo que no es HTTP (GitHub no responde) falla la lectura del repo entero. Las ejecuciones y la pausa solo se leen con un hito en curso o una tarea en curso de la App; los eventos, solo con un issue o PR abierto de la App con necesita-pedro; los checks, por cada PR abierto de la App."
+    motivo: "Reducir las lecturas a lo que hace falta y no inventar una pausa que no se sabe si está."
+    decidido_por: agente
+    alternativas: ["Leer siempre todo", "Tratar 403 como sin pausa"]
+    por_que_no_escalo: "La tabla de Parada distingue estos casos y todos se prueban; las lecturas son GET."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D8
+    decision: "Los enlaces de la lista se construyen con DUEÑO/REPO de la lista y el número, nunca con html_url de la respuesta, y la página solo acepta direcciones https://github.com/… (si no, descarta la respuesta como inválida)."
+    motivo: "Un enlace que viene de un tercero no debe ser lo que Pedro pulsa; así el destino solo depende de lo que él mismo puso en la lista."
+    decidido_por: agente
+    alternativas: ["Usar html_url", "No validar la dirección en la página"]
+    por_que_no_escalo: "Es una barrera más; no cambia lo que se ve."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D9
+    decision: "Un elemento sin orden enseña la nota «Sin orden: <motivo>» y ningún botón; Otro no lleva orden por diseño (su nota es el paso de la fila). Otro no repite lo que ya es un Escalado, Cierre, Prueba, Parada u otro elemento del mismo issue."
+    motivo: "La tabla de Estados del botón dice que sin orden no hay botón y la nota dice por qué."
+    decidido_por: agente
+    alternativas: ["Enseñar Otro con una orden genérica"]
+    por_que_no_escalo: "Una orden inventada sería peor que ninguna."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D10
+    decision: "El filtro vive solo en la dirección (?proyecto=DUEÑO/REPO): la página calcula el filtro efectivo a partir de ella y del resumen (sin distinguir mayúsculas) y, si nombra un proyecto que no se puede filtrar, lo quita con replace. Elegir pasa por una función pura (chooseFilter) y añade al historial; «Todos» en Todos o el mismo proyecto no hacen nada. La escala se coloca con ln(m/10)/ln(432) entre el 4 % y el 96 %, recortada entre 10 min y 3 d, y sus marcas son enlaces de 44 px a #toca-N."
+    motivo: "Abrir una dirección, volver atrás y recibir un resumen nuevo reciben así el mismo tratamiento, que es lo que pide la tabla; sin estado propio no hay otro estado que sincronizar."
+    decidido_por: agente
+    alternativas: ["Estado en React más la dirección", "Guardar el filtro en localStorage"]
+    por_que_no_escalo: "La tabla de Estados del filtro lo describe con la dirección como estado."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-03-D11
+    decision: "Los flujos de Playwright siguen siendo cinco: «sin movimiento» se unió al de los temas y el quinto es el de lo que le toca (filtro, escala y Copiar con y sin fallo del portapapeles), con page.clock.setFixedTime y permisos del portapapeles. testRepos pasa a incluir agenda, clima y notas para que haya elementos de varios tipos."
+    motivo: "AGENTS.md y la especificación fijan cinco flujos como máximo."
+    decidido_por: agente
+    alternativas: ["Un sexto flujo"]
+    por_que_no_escalo: "Es reorganizar tests sin perder ninguna comprobación."
+    impacto: bajo
+    reversibilidad: reversible
