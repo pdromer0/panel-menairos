@@ -41,11 +41,11 @@ decisiones:
     impacto: bajo
     reversibilidad: reversible
   - id: T-02-D6
-    decision: "«Leído de GitHub hace …» usa la lectura más antigua (Summary.readAt): «hace unos segundos» por debajo de un minuto (también un instante futuro), «hace N min» hasta 59, «hace N h» hasta 23 y «hace N d». Se recalcula cada 30 s y al llegar datos. La hora exacta, DD/MM/AAAA HH:MM:SS en hora local, va en el title del texto. Sin readAt (sin repos) no se enseña."
-    motivo: "La especificación fija el texto y la hora exacta al pasar por encima, no los tramos. Un title funciona con el ratón, que es lo que pide la especificación."
+    decision: "«Leído de GitHub hace …» usa la lectura más antigua (Summary.readAt): «hace unos segundos» por debajo de un minuto (también un instante futuro), «hace N min» hasta 59, «hace N h» hasta 23 y «hace N d». Se recalcula cada 30 s y al llegar datos. La hora exacta, DD/MM/AAAA HH:MM:SS en hora local, va en el title del texto (al pasar por encima) y, para el teclado, el texto recibe el foco (tabindex=0, 44 px) y el CSS añade « · » y la hora tras el texto mientras tiene :focus-visible (data-exact). Sin readAt (sin repos) no se enseña."
+    motivo: "La especificación fija el texto y la hora exacta al pasar por encima, no los tramos. Un title no se ve con el teclado ni en una pantalla táctil y el criterio 6 pide que todo se use con el teclado (hallazgo de la revisión, ronda 1). Con el ratón sigue siendo el title, sin duplicarse: :focus-visible no se activa al pasar el ratón."
     decidido_por: agente
-    alternativas: ["Intl.RelativeTimeFormat", "Mostrar la hora exacta también para el teclado"]
-    por_que_no_escalo: "Es formato de presentación; el teclado y los lectores de pantalla leen el «hace …» y el atributo datetime de <time>."
+    alternativas: ["Intl.RelativeTimeFormat", "Dejar solo el title", "Quitar el title y pintar siempre un tooltip propio"]
+    por_que_no_escalo: "Cumple la especificación (la hora exacta al pasar por encima sigue igual) y suma el teclado; es presentación, reversible y sin dependencias."
     impacto: bajo
     reversibilidad: reversible
   - id: T-02-D7
@@ -57,10 +57,10 @@ decisiones:
     impacto: bajo
     reversibilidad: reversible
   - id: T-02-D8
-    decision: "Playwright arranca «npm run build && node web/src/server/main.ts» con PANEL_PUERTO=4173, PANEL_RESPUESTAS=web/respuestas y HOME=un directorio temporal del sistema con ~/.config/panel-menairos/repos (ejemplo/tienda, ejemplo/recetas y ejemplo/borrado). Ya no se usa vite preview. El bypass del proxy del navegador no cambia. Un test de Vitest (e2e-config.test.ts) comprueba esto sin navegador."
-    motivo: "«Las pruebas de Playwright arrancan el servidor con PANEL_RESPUESTAS y nunca llaman a GitHub»; la lista nunca se lee de dentro del repo (anexo de T-01)."
+    decision: "Playwright arranca «npm run build && node web/src/server/main.ts» con PANEL_PUERTO=4173, PANEL_RESPUESTAS=web/respuestas y HOME=una carpeta nueva de cada ejecución (mkdtemp en el temporal del sistema, modo 0700, panel-menairos-e2e-XXXXXX) con ~/.config/panel-menairos/repos (ejemplo/tienda, ejemplo/recetas y ejemplo/borrado). El proceso principal la crea y la pasa a los workers por PANEL_E2E_HOME; web/e2e/global-teardown.ts la borra (solo si lleva ese prefijo). Ya no se usa vite preview. El bypass del proxy del navegador no cambia. Un test de Vitest (e2e-config.test.ts) comprueba esto sin navegador."
+    motivo: "«Las pruebas de Playwright arrancan el servidor con PANEL_RESPUESTAS y nunca llaman a GitHub»; la lista nunca se lee de dentro del repo (anexo de T-01). Una ruta fija y predecible en el temporal compartido se podía adelantar o cambiar (hallazgo de la revisión, ronda 1)."
     decidido_por: agente
-    alternativas: ["Un HOME dentro de .cache/ del repo", "Sembrar la lista desde cada test"]
+    alternativas: ["Un HOME dentro de .cache/ del repo", "Sembrar la lista desde cada test", "Una ruta fija en el temporal (la primera versión)"]
     por_que_no_escalo: "No toca scripts de package.json ni la barrera del proxy; es configuración de la propia prueba."
     impacto: bajo
     reversibilidad: reversible
@@ -86,5 +86,29 @@ decisiones:
     decidido_por: agente
     alternativas: ["Dejar la prueba de ejemplo como sexto flujo"]
     por_que_no_escalo: "Código de ejemplo que T-02 sustituye por el real."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D12
+    decision: "El servidor decide que algo es de /api o de /assets por la ruta ya decodificada y normalizada (su primera carpeta dentro de la raíz), no por el texto de la petición: /%61pi/x, /a/../api/x y //api/x son /api y dan 404 JSON; /assets (a secas) también es 404, como /api."
+    motivo: "La regla «la API desconocida es 404» no se cumplía si la ruta venía codificada (hallazgo de la revisión, ronda 1)."
+    decidido_por: agente
+    alternativas: ["Decodificar solo para el filtro de /api y dejar /assets como estaba"]
+    por_que_no_escalo: "Cierra un hueco de la misma regla de D2; /assets a secas no es ninguna ruta de la página."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D13
+    decision: "Los nombres nuevos de clases, ids y comentarios del código van en inglés (site-header, read-at, reloading, repo-notices, list-help, headline-title, status, notice, empty…). Se quedan los de la maqueta A (wrap, proy, plist, pbtn, det, tabs). Los textos que ve Pedro y los nombres de los tests, en español."
+    motivo: "AGENTS.md: código, nombres y docstrings en inglés (hallazgo de la revisión, ronda 1)."
+    decidido_por: agente
+    alternativas: ["Dejar los nombres en español"]
+    por_que_no_escalo: "Es una regla del proyecto, no una elección."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-02-D14
+    decision: "Los flujos de teclado de Playwright no fijan qué hay en la pantalla ni cuántos botones o enlaces son: el test cuenta en la página lo que se puede enfocar, recorre todo con Tab una vez y comprueba en cada uno el anillo, los 44 px y que la hora exacta se vea con el foco. «Sin selector de tema» comprueba que ningún control habla del tema, no que «Recargar» sea el único botón."
+    motivo: "AGENTS.md «Tests»: lo que depende de otras tareas (T-03 añade el filtro y «Copiar») se calcula en el test (hallazgo de la revisión, ronda 1)."
+    decidido_por: agente
+    alternativas: ["Mantener las listas fijas y actualizarlas en cada tarea"]
+    por_que_no_escalo: "Es lo que dice AGENTS.md."
     impacto: bajo
     reversibilidad: reversible
