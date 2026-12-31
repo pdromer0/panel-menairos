@@ -1,12 +1,12 @@
 # Revisión del hito 1 — Hito 1 — Lo que me toca y cómo va cada proyecto
 
-> **Formato:** 2. **Validaciones:** 1. **En curso:** no. **Actualizado:** 2026-12-31.
+> **Formato:** 2. **Validaciones:** 1. **En curso:** sí. **Actualizado:** 2026-12-31.
 
 ## Resumen
 
 - V1: vuelta 1, vuelta 2, vuelta 3; paró porque los bloqueantes que cuentan no bajaron.
 - V1: pasada tras las respuestas de Pedro.
-- **Tiempo de Pedro:** 904 min (medido: cota superior; 1 bloque sin respuesta no suma)
+- **Tiempo de Pedro:** 930 min (medido: cota superior)
 - **Vueltas:** 3
 - **Pasadas:** 1
 - **Hallazgos:** 36 (detalle 1, refuerza 9, contradiccion-interna 5, jurisprudencia 1, mejora 4, alcance-coste-autonomia 4, opciones 4, duda 3, no-converge 5)
@@ -16,77 +16,7 @@
 
 ## De Pedro
 
-- **V1-R-28** · `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1
-  **Clase:** duda
-  **Bloqueante:** B1
-  **Qué pasa:** (B1) La corrección comparte el número N con el hito cerrado. El milestone distingue sus issues de tarea, pero falta indicar de dónde salen sus filas de seguimiento. La marca del seguimiento lleva `hito=N` y `tarea=cierre`, sin identificar la corrección. T-04 necesita esas filas para mostrar los estados y las sesiones de las tareas de la corrección. Contexto: La corrección comparte el número N con el hito, y la marca del issue de seguimiento solo lleva hito=N y tarea=cierre. Hoy «Formatos de Menairos 3.2.1» no dice de dónde salen las filas de la corrección, así que T-04 no puede enseñar sus tareas.
-  **Cambio:** En Menairos 3.2.1, ¿de qué issue de seguimiento salen las filas (estado, paso, sesiones, tiempo) de las tareas de una corrección «Hito N.1 — Corrección»?
-  **Opciones:**
-  - **a)** La corrección tiene su propio issue de seguimiento, con la misma marca, dentro del milestone «Hito N.1 — Corrección», y se reconoce por ese milestone. En hito-1.md, «Formatos de Menairos 3.2.1», viñeta «Corrección del hito N», añadiría: "Su issue de seguimiento lleva la misma marca (hito=N, tarea=cierre) y es el que está en su milestone; sus filas son las tareas de la corrección", y su ejemplo tendría una línea «Seguimiento:». **Consecuencia:** Sigue la regla que ya está escrita: lo que separa la corrección del hito es el milestone. El panel lee las filas igual que en un hito normal.
-  - **b)** Reutiliza el issue de seguimiento del hito N, que suma las filas de las tareas de la corrección; el panel solo cuenta las filas cuyo issue está en el milestone «Hito N.1 — Corrección». Lo escribiría en la misma viñeta, con su ejemplo. **Consecuencia:** El panel tiene que cruzar cada fila con el milestone de su issue, y además leer un seguimiento que puede estar cerrado con el hito N.
-  - **c)** La corrección no tiene seguimiento: el estado de cada tarea sale de su issue y de su PR, y las sesiones y el tiempo quedan vacíos (null). Lo escribiría en la misma viñeta. **Consecuencia:** El detalle de la corrección muestra menos información (sin sesiones, tiempo ni paso), y «Parada» y «Otro» no pueden salir para sus tareas.
-  **Recomendación:** a), porque mantiene la regla de que el milestone separa la corrección del hito, siempre que 3.2.1 lo haga así. Si no, la opción que coincida con el formato real.
-  **Apoyo:** Es un dato del formato real de 3.2.1 que solo conoce Pedro: su decisión V1-R-19 (docs/specs/hito-1.md, Decisiones de Pedro) describe el milestone, las marcas de los issues y el fichero de tareas, pero no el seguimiento. La marca del seguimiento (hito=N, tarea=cierre) no distingue la corrección, y T-04 necesita esas filas. Si me lo invento, el panel podría enseñar algo falso.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-30** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** jurisprudencia
-  **Bloqueante:** no
-  **Qué pasa:** (grande) La tarea incorpora dos piezas nuevas con estados propios, el filtro y el botón «Copiar», con sus respectivas tablas y pruebas de Playwright.
-  **Cambio:** No se parte en esta vuelta: es la primera vez que se marca T-03 como grande, y la regla 5 solo pide partirla si se marca dos vueltas seguidas. Además, Pedro decidió en V1-R-11 que las tablas del filtro y del botón «Copiar» van en T-03 y que sus criterios 5 y 7 las citan sin añadir criterios. T-03 sigue teniendo 8 criterios.
-  **Apoyo:** Regla de contenido 5. Marca «tarea_grande: marcada». Decisión de Pedro V1-R-11 (docs/specs/hito-1.md, Decisiones de Pedro).
-  **Depende de:** V1-R-31
-  **Decidido por:** sin-decidir
-  **Estado:** aparcado
-- **V1-R-31** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** alcance-coste-autonomia
-  **Bloqueante:** no
-  **Qué pasa:** La tarea carece de `critica` y ahora debe garantizar que una ruta con comillas y metacaracteres se pueda pegar en el terminal como argumento literal. Un fallo puede ejecutar órdenes adicionales con los permisos de Pedro. Contexto: El criterio 3 de T-03 ya exige que la ruta vaya como un único argumento literal, con tests de espacios, comillas y metacaracteres. La ruta sale del fichero de repos de Pedro (~/.config/panel-menairos/repos), no de GitHub, y Pedro ve la orden antes de pegarla.
-  **Cambio:** ¿Se marca T-03 como `critica` por el riesgo de que la orden de «El director pregunta» ejecute algo de más al pegarla en el terminal?
-  **Opciones:**
-  - **a)** Dejar T-03 sin marcar **Consecuencia:** Se queda como está. El riesgo lo cubren el criterio 3 con sus tests y la comprobación de Pedro en la Validación funcional («una orden copiada funciona en el terminal sin editarla»).
-  - **b)** Marcar T-03 como `critica` en hito-1.tareas.yaml, con el motivo «Una ruta mal citada en la orden copiada puede ejecutar órdenes con los permisos de Pedro» **Consecuencia:** T-03 pasa por Pedro antes de fusionarse. Más seguridad, pero el hito es menos autónomo.
-  **Recomendación:** a), porque la ruta la escribe el propio Pedro en su fichero local, el criterio 3 ya obliga a probar los casos peligrosos y es coherente con V1-R-10 (T-05 sin marcar).
-  **Apoyo:** Marcar una tarea como crítica cambia la autonomía (qué pasa por Pedro). Pedro ya decidió esto tarea a tarea: T-01 crítica (V1-R-09) y T-05 sin marcar (V1-R-10), aunque T-05 también tiene un criterio de seguridad.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-34** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** refuerza
-  **Bloqueante:** no
-  **Qué pasa:** El nuevo caso de pausa ilegible distingue las paradas de tareas pendientes de las de tareas en curso. El criterio de un caso negativo por tipo permite comprobar «Parada» sin verificar esa distinción.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-03, criterio 1, detrás de «con un caso en que no debe aparecer» añadiría: "y, para «Parada», un caso con la pausa ilegible que comprueba el aviso «No se pudo leer la pausa», que no sale la parada de una tarea pendiente y que sí sale la de una tarea en curso que cumple las demás condiciones". No se añaden criterios: T-03 sigue con 8.
-  **Apoyo:** Decisión de Pedro V1-R-17 (sin paradas de tareas pendientes y lo demás del proyecto igual). docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», viñeta «Pausa».
-  **Depende de:** V1-R-31
-  **Decidido por:** sin-decidir
-  **Estado:** aparcado
-- **V1-R-35** · `docs/specs/hito-1.md` § Estados del botón «Copiar»
-  **Clase:** opciones
-  **Bloqueante:** no
-  **Qué pasa:** La nueva tabla da un botón a cada elemento y exige copiar la orden exacta. La fila «Otro» de `docs/diseno.md` exige que no haya orden, al igual que los elementos sin valores reales. T-03 pide mostrar «Copiar» en cada elemento. Contexto: La tabla del botón dice «Cada elemento de la lista tiene su botón», pero «Otro» nunca tiene orden y otros elementos pueden quedarse sin ella. «Lo que le toca a Pedro» ya dice «Sin orden, la nota dice por qué».
-  **Cambio:** En un elemento sin orden («Otro», o uno sin valores reales), ¿qué se ve en lugar de la orden y del botón «Copiar»?
-  **Opciones:**
-  - **a)** Sin orden no hay ni orden ni botón, solo la nota. En hito-1.md, «Estados del botón «Copiar»», cambiaría la primera frase por "Cada elemento con orden tiene su botón, con su propio estado; sin orden no hay botón y la nota dice por qué". En T-03, criterio 4, cambiaría «orden, «Copiar» y nota» por «orden y «Copiar» (si hay orden) y nota». **Consecuencia:** La lista es más limpia y no hay botones que no hacen nada. Los elementos sin orden quedan algo más cortos.
-  - **b)** El botón «Copiar» sale desactivado y la nota dice por qué. Se añade a la tabla del botón un estado «Desactivado» (sin eventos que lo cambien) y se cambia el criterio 4 de T-03. **Consecuencia:** Todos los elementos tienen la misma forma, pero hay un botón que no se puede usar, con su estado y sus tests de accesibilidad.
-  **Recomendación:** a), porque un botón que nunca copia nada no le sirve a Pedro y la nota ya explica por qué no hay orden.
-  **Apoyo:** Dos textos chocan y lo que se resuelva cambia lo que ve Pedro. «Estados del botón «Copiar»» (docs/specs/hito-1.md) y el criterio 4 de T-03 dan un botón a cada elemento. La fila «Otro» de docs/diseno.md y «sin valores reales no hay orden» dicen que no hay nada que copiar. Ninguna decisión de Pedro lo resuelve.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
-- **V1-R-36** · `docs/specs/hito-1.tareas.yaml` § T-06
-  **Clase:** alcance-coste-autonomia
-  **Bloqueante:** no
-  **Qué pasa:** El contraste ahora abarca todos los repos de la lista inicial. Si uno resulta inaccesible, su contraste queda pendiente, pero el criterio no dice si Pedro puede dar por terminada la prueba con ese pendiente. Contexto: El criterio de T-06 pide el contraste de todos los repos de la lista inicial, con 0 omisiones y 0 falsos, y deja pendiente el de un repo que no se puede verificar. No dice si con un contraste pendiente T-06 se puede cerrar.
-  **Cambio:** ¿Se puede dar por terminada T-06 (Prueba del director) si el contraste de algún repo de la lista ha quedado pendiente porque no se pudo verificar?
-  **Opciones:**
-  - **a)** Se puede cerrar: en T-06 añadiría "un contraste pendiente no impide cerrar la prueba; el anexo anota el repo, por qué no se pudo verificar y que queda pendiente" **Consecuencia:** Un repo que no se puede verificar por causas ajenas al panel (sin acceso, borrado) no bloquea el hito, y el pendiente queda anotado.
-  - **b)** No se puede cerrar: en T-06 añadiría "la prueba no se cierra mientras quede algún contraste pendiente" **Consecuencia:** Es más exigente, pero el criterio puede volverse imposible de cumplir si un repo no se puede verificar nunca, y el hito queda parado.
-  **Recomendación:** a), porque es la lectura literal de V1-R-25 («queda pendiente») y evita un criterio que podría no cumplirse nunca.
-  **Apoyo:** Lo que hace falta para cerrar T-06, y con ella el hito, es alcance de Pedro. Su decisión V1-R-25 («si alguno no se puede verificar, el contraste queda pendiente») no dice si un contraste pendiente impide cerrar T-06.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** de-pedro
+Ninguno.
 
 ## Resuelto
 
@@ -275,6 +205,32 @@
 
 ### alcance-coste-autonomia
 
+- **V1-R-31** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** alcance-coste-autonomia
+  **Bloqueante:** no
+  **Qué pasa:** La tarea carece de `critica` y ahora debe garantizar que una ruta con comillas y metacaracteres se pueda pegar en el terminal como argumento literal. Un fallo puede ejecutar órdenes adicionales con los permisos de Pedro. Contexto: El criterio 3 de T-03 ya exige que la ruta vaya como un único argumento literal, con tests de espacios, comillas y metacaracteres. La ruta sale del fichero de repos de Pedro (~/.config/panel-menairos/repos), no de GitHub, y Pedro ve la orden antes de pegarla.
+  **Cambio:** Decisión de Pedro (responde): opción a) Dejar T-03 sin marcar
+  **Opciones:**
+  - **a)** Dejar T-03 sin marcar **Consecuencia:** Se queda como está. El riesgo lo cubren el criterio 3 con sus tests y la comprobación de Pedro en la Validación funcional («una orden copiada funciona en el terminal sin editarla»).
+  - **b)** Marcar T-03 como `critica` en hito-1.tareas.yaml, con el motivo «Una ruta mal citada en la orden copiada puede ejecutar órdenes con los permisos de Pedro» **Consecuencia:** T-03 pasa por Pedro antes de fusionarse. Más seguridad, pero el hito es menos autónomo.
+  **Recomendación:** a), porque la ruta la escribe el propio Pedro en su fichero local, el criterio 3 ya obliga a probar los casos peligrosos y es coherente con V1-R-10 (T-05 sin marcar).
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
+- **V1-R-36** · `docs/specs/hito-1.tareas.yaml` § T-06
+  **Clase:** alcance-coste-autonomia
+  **Bloqueante:** no
+  **Qué pasa:** El contraste ahora abarca todos los repos de la lista inicial. Si uno resulta inaccesible, su contraste queda pendiente, pero el criterio no dice si Pedro puede dar por terminada la prueba con ese pendiente. Contexto: El criterio de T-06 pide el contraste de todos los repos de la lista inicial, con 0 omisiones y 0 falsos, y deja pendiente el de un repo que no se puede verificar. No dice si con un contraste pendiente T-06 se puede cerrar.
+  **Cambio:** Decisión de Pedro (responde): la a, solo para un repo que el panel sí puede leer pero del que no se ha podido verificar algún dato del contraste. Si el repo no se puede leer, manda V1-R-25.
+  **Opciones:**
+  - **a)** Se puede cerrar: en T-06 añadiría "un contraste pendiente no impide cerrar la prueba; el anexo anota el repo, por qué no se pudo verificar y que queda pendiente" **Consecuencia:** Un repo que no se puede verificar por causas ajenas al panel (sin acceso, borrado) no bloquea el hito, y el pendiente queda anotado.
+  - **b)** No se puede cerrar: en T-06 añadiría "la prueba no se cierra mientras quede algún contraste pendiente" **Consecuencia:** Es más exigente, pero el criterio puede volverse imposible de cumplir si un repo no se puede verificar nunca, y el hito queda parado.
+  **Recomendación:** a), porque es la lectura literal de V1-R-25 («queda pendiente») y evita un criterio que podría no cumplirse nunca.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
 - **V1-R-09** · `docs/specs/hito-1.tareas.yaml` § T-01
   **Clase:** alcance-coste-autonomia
   **Bloqueante:** no
@@ -304,6 +260,19 @@
 
 ### opciones
 
+- **V1-R-35** · `docs/specs/hito-1.md` § Estados del botón «Copiar»
+  **Clase:** opciones
+  **Bloqueante:** no
+  **Qué pasa:** La nueva tabla da un botón a cada elemento y exige copiar la orden exacta. La fila «Otro» de `docs/diseno.md` exige que no haya orden, al igual que los elementos sin valores reales. T-03 pide mostrar «Copiar» en cada elemento. Contexto: La tabla del botón dice «Cada elemento de la lista tiene su botón», pero «Otro» nunca tiene orden y otros elementos pueden quedarse sin ella. «Lo que le toca a Pedro» ya dice «Sin orden, la nota dice por qué».
+  **Cambio:** Decisión de Pedro (responde): opción a) Sin orden no hay ni orden ni botón, solo la nota. En hito-1.md, «Estados del botón «Copiar»», cambiaría la primera frase por "Cada elemento con orden tiene su botón, con su propio estado; sin orden no hay botón y la nota dice por qué". En T-03, criterio 4, cambiaría «orden, «Copiar» y nota» por «orden y «Copiar» (si hay orden) y nota».
+  **Opciones:**
+  - **a)** Sin orden no hay ni orden ni botón, solo la nota. En hito-1.md, «Estados del botón «Copiar»», cambiaría la primera frase por "Cada elemento con orden tiene su botón, con su propio estado; sin orden no hay botón y la nota dice por qué". En T-03, criterio 4, cambiaría «orden, «Copiar» y nota» por «orden y «Copiar» (si hay orden) y nota». **Consecuencia:** La lista es más limpia y no hay botones que no hacen nada. Los elementos sin orden quedan algo más cortos.
+  - **b)** El botón «Copiar» sale desactivado y la nota dice por qué. Se añade a la tabla del botón un estado «Desactivado» (sin eventos que lo cambien) y se cambia el criterio 4 de T-03. **Consecuencia:** Todos los elementos tienen la misma forma, pero hay un botón que no se puede usar, con su estado y sus tests de accesibilidad.
+  **Recomendación:** a), porque un botón que nunca copia nada no le sirve a Pedro y la nota ya explica por qué no hay orden.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
 - **V1-R-03** · `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1
   **Clase:** opciones
   **Bloqueante:** B1
@@ -347,6 +316,20 @@
 
 ### duda
 
+- **V1-R-28** · `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1
+  **Clase:** duda
+  **Bloqueante:** B1
+  **Qué pasa:** (B1) La corrección comparte el número N con el hito cerrado. El milestone distingue sus issues de tarea, pero falta indicar de dónde salen sus filas de seguimiento. La marca del seguimiento lleva `hito=N` y `tarea=cierre`, sin identificar la corrección. T-04 necesita esas filas para mostrar los estados y las sesiones de las tareas de la corrección. Contexto: La corrección comparte el número N con el hito, y la marca del issue de seguimiento solo lleva hito=N y tarea=cierre. Hoy «Formatos de Menairos 3.2.1» no dice de dónde salen las filas de la corrección, así que T-04 no puede enseñar sus tareas.
+  **Cambio:** Decisión de Pedro (responde): la b, y además: el issue de seguimiento del hito N se cierra al fusionar su PR de cierre, y Menairos lo sigue usando cerrado para las tareas de la corrección. El panel tiene que leerlo también cerrado, y las respuestas grabadas incluyen ese caso.
+  **Opciones:**
+  - **a)** La corrección tiene su propio issue de seguimiento, con la misma marca, dentro del milestone «Hito N.1 — Corrección», y se reconoce por ese milestone. En hito-1.md, «Formatos de Menairos 3.2.1», viñeta «Corrección del hito N», añadiría: "Su issue de seguimiento lleva la misma marca (hito=N, tarea=cierre) y es el que está en su milestone; sus filas son las tareas de la corrección", y su ejemplo tendría una línea «Seguimiento:». **Consecuencia:** Sigue la regla que ya está escrita: lo que separa la corrección del hito es el milestone. El panel lee las filas igual que en un hito normal.
+  - **b)** Reutiliza el issue de seguimiento del hito N, que suma las filas de las tareas de la corrección; el panel solo cuenta las filas cuyo issue está en el milestone «Hito N.1 — Corrección». Lo escribiría en la misma viñeta, con su ejemplo. **Consecuencia:** El panel tiene que cruzar cada fila con el milestone de su issue, y además leer un seguimiento que puede estar cerrado con el hito N.
+  - **c)** La corrección no tiene seguimiento: el estado de cada tarea sale de su issue y de su PR, y las sesiones y el tiempo quedan vacíos (null). Lo escribiría en la misma viñeta. **Consecuencia:** El detalle de la corrección muestra menos información (sin sesiones, tiempo ni paso), y «Parada» y «Otro» no pueden salir para sus tareas.
+  **Recomendación:** a), porque mantiene la regla de que el milestone separa la corrección del hito, siempre que 3.2.1 lo haga así. Si no, la opción que coincida con el formato real.
+  **Apoyo:** Respuesta de Pedro al informe de la validación.
+  **Depende de:** ninguno
+  **Decidido por:** pedro
+  **Estado:** resuelto
 - **V1-R-11** · `docs/specs/hito-1.tareas.yaml` § T-03
   **Clase:** duda
   **Bloqueante:** no
@@ -429,6 +412,24 @@
 
 ## Sin resolver
 
+- **V1-R-30** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** jurisprudencia
+  **Bloqueante:** no
+  **Qué pasa:** (grande) La tarea incorpora dos piezas nuevas con estados propios, el filtro y el botón «Copiar», con sus respectivas tablas y pruebas de Playwright.
+  **Cambio:** No se parte en esta vuelta: es la primera vez que se marca T-03 como grande, y la regla 5 solo pide partirla si se marca dos vueltas seguidas. Además, Pedro decidió en V1-R-11 que las tablas del filtro y del botón «Copiar» van en T-03 y que sus criterios 5 y 7 las citan sin añadir criterios. T-03 sigue teniendo 8 criterios.
+  **Apoyo:** Regla de contenido 5. Marca «tarea_grande: marcada». Decisión de Pedro V1-R-11 (docs/specs/hito-1.md, Decisiones de Pedro).
+  **Depende de:** V1-R-31
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
+- **V1-R-34** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** refuerza
+  **Bloqueante:** no
+  **Qué pasa:** El nuevo caso de pausa ilegible distingue las paradas de tareas pendientes de las de tareas en curso. El criterio de un caso negativo por tipo permite comprobar «Parada» sin verificar esa distinción.
+  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-03, criterio 1, detrás de «con un caso en que no debe aparecer» añadiría: "y, para «Parada», un caso con la pausa ilegible que comprueba el aviso «No se pudo leer la pausa», que no sale la parada de una tarea pendiente y que sí sale la de una tarea en curso que cumple las demás condiciones". No se añaden criterios: T-03 sigue con 8.
+  **Apoyo:** Decisión de Pedro V1-R-17 (sin paradas de tareas pendientes y lo demás del proyecto igual). docs/specs/hito-1.md, «Formatos de Menairos 3.2.1», viñeta «Pausa».
+  **Depende de:** V1-R-31
+  **Decidido por:** sin-decidir
+  **Estado:** abierto
 - **V1-R-26** · `docs/diseno.md` § Contrato de la API
   **Clase:** no-converge
   **Bloqueante:** B1

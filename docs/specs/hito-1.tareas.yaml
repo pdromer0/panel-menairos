@@ -9,7 +9,7 @@ tareas:
     area: servidor
     critica: true
     motivo_critica: "Es lo único que impide que el panel escriba en GitHub con la sesión de gh de Pedro"
-    especificacion: ["hito-1.md#servidor-y-lectura-de-github", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-03-respuesta-de-pedro", "hito-1.md#v1-r-09-respuesta-de-pedro", "hito-1.md#v1-r-17-respuesta-de-pedro", "hito-1.md#v1-r-19-respuesta-de-pedro"]
+    especificacion: ["hito-1.md#servidor-y-lectura-de-github", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-03-respuesta-de-pedro", "hito-1.md#v1-r-09-respuesta-de-pedro", "hito-1.md#v1-r-17-respuesta-de-pedro", "hito-1.md#v1-r-19-respuesta-de-pedro", "hito-1.md#v1-r-28-respuesta-de-pedro"]
     criterios_aceptacion:
       - "«npm start» construye la página y arranca el servidor solo en 127.0.0.1, en el puerto 4317 o en el de PANEL_PUERTO, y escribe la dirección en el terminal; con el puerto ocupado termina con un mensaje que lo dice; con tests"
       - "Responde 403 si el Host no es 127.0.0.1:PUERTO ni localhost:PUERTO, y 405 a cualquier método que no sea GET; con tests"
@@ -38,7 +38,7 @@ tareas:
     rama: feat/h1-lo-que-me-toca
     depende_de: [T-01, T-02]
     area: toca
-    especificacion: ["hito-1.md#lo-que-le-toca-a-pedro", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-03-respuesta-de-pedro", "hito-1.md#v1-r-11-respuesta-de-pedro", "hito-1.md#v1-r-15-respuesta-de-pedro", "hito-1.md#v1-r-17-respuesta-de-pedro", "hito-1.md#v1-r-19-respuesta-de-pedro"]
+    especificacion: ["hito-1.md#lo-que-le-toca-a-pedro", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-03-respuesta-de-pedro", "hito-1.md#v1-r-11-respuesta-de-pedro", "hito-1.md#v1-r-15-respuesta-de-pedro", "hito-1.md#v1-r-17-respuesta-de-pedro", "hito-1.md#v1-r-19-respuesta-de-pedro", "hito-1.md#v1-r-28-respuesta-de-pedro", "hito-1.md#v1-r-31-respuesta-de-pedro"]
     criterios_aceptacion:
       - "/api/resumen devuelve lo que le toca a Pedro con los siete tipos de diseno.md «Intérprete de Menairos 3.2.1», cada uno con su condición y su «desde»; un test por tipo sobre las respuestas grabadas, con un caso en que no debe aparecer"
       - "Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot y, en la rama director, lo de docs/director/, sea cual sea su autor, con los formatos de hito-1.md; lo que no se reconoce da el aviso «Formato de Menairos no reconocido» en su proyecto y no genera elementos; con tests"
@@ -53,7 +53,7 @@ tareas:
     rama: feat/h1-proyectos
     depende_de: [T-01, T-02, T-03]
     area: proyectos
-    especificacion: ["hito-1.md#proyectos", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-19-respuesta-de-pedro", "hito-1.md#v1-r-24-respuesta-de-pedro"]
+    especificacion: ["hito-1.md#proyectos", "hito-1.md#formatos-de-menairos-321", "hito-1.md#v1-r-19-respuesta-de-pedro", "hito-1.md#v1-r-24-respuesta-de-pedro", "hito-1.md#v1-r-28-respuesta-de-pedro"]
     criterios_aceptacion:
       - "/api/resumen devuelve por proyecto nombre, hito en curso (el de diseno.md), tareas hechas y totales y el estado de cada tarea en el orden del seguimiento, sesiones gastadas y límite (de seguimiento.json del director, si lo hay) y cuántas cosas le tocan a Pedro; con tests"
       - "/api/proyectos/REPO devuelve el hito, sus tareas del issue de seguimiento con issue y PR, los hitos cerrados de las releases de cierre y los enlaces a issues y PRs, según el contrato de diseno.md, y 404 repo-fuera-de-la-lista; con tests"
@@ -84,6 +84,6 @@ tareas:
     modo: manual
     depende_de: [T-01, T-02, T-03, T-04, T-05]
     area: general
-    especificacion: ["hito-1.md#validación-funcional", "hito-1.md#v1-r-25-respuesta-de-pedro"]
+    especificacion: ["hito-1.md#validación-funcional", "hito-1.md#v1-r-25-respuesta-de-pedro", "hito-1.md#v1-r-36-respuesta-de-pedro"]
     criterios_aceptacion:
       - "Prueba de usuario y de romper sin hallazgos altos ni medios abiertos; con todos los repos de la lista de Pedro al empezar la prueba, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; si un repo no se puede verificar, su contraste queda pendiente; el anexo anota el contraste de cada repo"

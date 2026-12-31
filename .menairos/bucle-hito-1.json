@@ -2,64 +2,31 @@
   "version": 1,
   "hito": 1,
   "validacion": 1,
-  "estado": "informe",
-  "paso": null,
+  "estado": "pasada",
+  "paso": "clasificar",
   "vueltas": [
     {
       "estado": "pasada",
-      "inicio": "1c3de6e6c8ceeb3dca9193270b0530273eaf0d23",
+      "inicio": null,
       "revision": [
         {
-          "id": "V1-R-05",
-          "section": "",
-          "document": "docs/diseno.md",
-          "heading": "Intérprete de Menairos 3.2.1",
-          "problem": "(B3) La orden `cd RUTA && claude --continue` incorpora una carpeta de la lista sin exigir que se trate como un valor literal. Una ruta con espacios puede fallar y una con metacaracteres del terminal puede ejecutar otra orden al pegarla.",
-          "change": "En docs/diseno.md, «Intérprete de Menairos 3.2.1», fila «El director pregunta», añadiría a la orden: \"la ruta va citada como un único argumento literal, aunque lleve espacios, comillas o caracteres especiales del terminal\". En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, añadiría «; la ruta de «El director pregunta» va como un único argumento literal, con tests de rutas con espacios, comillas y metacaracteres». Lo amplío en vez de añadir un criterio, para no pasar de 8.",
-          "case": "B3",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-06",
+          "id": "V1-R-30",
           "section": "",
           "document": "docs/specs/hito-1.tareas.yaml",
           "heading": "T-03",
-          "problem": "(B4) El tercer criterio exige número, `-R DUEÑO/REPO` y SHA reales en cada orden. La tabla de diseño deja el SHA del PR retenido en la nota, la orden de parada no lleva número y la del director no lleva ninguno de esos valores.",
-          "change": "En docs/specs/hito-1.tareas.yaml, T-03, criterio 3, cambiaría «Cada orden es la de la tabla de diseno.md, con número, -R DUEÑO/REPO y SHA reales de la misma lectura» por «Cada orden y su nota son las de la tabla de diseno.md, con los valores reales que esa tabla pide para su tipo (número, -R DUEÑO/REPO y, en la nota del PR retenido, el SHA de la cabeza), de la misma lectura». El resto del criterio no cambia.",
-          "case": "B4",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-12",
-          "section": "",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-05",
-          "problem": "Ningún criterio comprueba que `/api/proyectos/REPO` entregue la lista de documentos, el extracto y los metadatos de los ADR. T-04 solo comprueba la parte de proyectos y T-05 solo cita expresamente la ruta de documento individual.",
-          "change": "En docs/specs/hito-1.tareas.yaml, T-05, criterio 1, añadiría al principio: «/api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió y fecha;». Lo amplío en vez de añadir un criterio, para no pasar de 8.",
+          "problem": "(grande) La tarea incorpora dos piezas nuevas con estados propios, el filtro y el botón «Copiar», con sus respectivas tablas y pruebas de Playwright.",
+          "change": "No se parte en esta vuelta: es la primera vez que se marca T-03 como grande, y la regla 5 solo pide partirla si se marca dos vueltas seguidas. Además, Pedro decidió en V1-R-11 que las tablas del filtro y del botón «Copiar» van en T-03 y que sus criterios 5 y 7 las citan sin añadir criterios. T-03 sigue teniendo 8 criterios.",
           "case": "no",
           "no_converge": false,
           "big": null
         },
         {
-          "id": "V1-R-23",
+          "id": "V1-R-34",
           "section": "",
           "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-06",
-          "problem": "El nuevo contraste exige contar omisiones y falsos, pero no determina cómo afectan al resultado de la prueba. Se podría dar por superada con omisiones registradas como hallazgos bajos.",
-          "change": "En docs/specs/hito-1.tareas.yaml, T-06, cambiaría la segunda mitad del criterio por esta: \"con los repos reales, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; el anexo anota el contraste de cada repo\". Así T-06 repite la condición que ya fija el hito en lugar de dejar el contraste sin consecuencia, y una omisión ya no se puede anotar como hallazgo bajo.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-27",
-          "section": "",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-05",
-          "problem": "El nuevo criterio excluye las celdas «Se ignora». En «Estados de un documento», si el proyecto desaparece durante la carga, una respuesta tardía llega en Vacía y se ignora. La prueba de esa transición podría terminar al pasar a Vacía sin comprobar el descarte que acaba de añadirse.",
-          "change": "En docs/specs/hito-1.tareas.yaml, T-05, añadiría al final del criterio 7 («La carga de un documento sigue la tabla «Estados de un documento»…») esta frase: «; en las celdas que descartan una respuesta, el test hace llegar después la respuesta descartada y comprueba que no cambia lo que se ve (con el proyecto quitado, el documento sigue ausente)». Lo añado al criterio que ya existe, sin crear uno nuevo, para que T-05 siga con 8 criterios. Es la única mejora aceptada en esta vuelta (1 de 5).",
+          "heading": "T-03",
+          "problem": "El nuevo caso de pausa ilegible distingue las paradas de tareas pendientes de las de tareas en curso. El criterio de un caso negativo por tipo permite comprobar «Parada» sin verificar esa distinción.",
+          "change": "En docs/specs/hito-1.tareas.yaml, T-03, criterio 1, detrás de «con un caso en que no debe aparecer» añadiría: \"y, para «Parada», un caso con la pausa ilegible que comprueba el aviso «No se pudo leer la pausa», que no sale la parada de una tarea pendiente y que sí sale la de una tarea en curso que cumple las demás condiciones\". No se añaden criterios: T-03 sigue con 8.",
           "case": "no",
           "no_converge": false,
           "big": null
@@ -71,130 +38,11 @@
       "paro": false,
       "parte": "decidir",
       "pedro": [
-        "V1-R-03",
-        "V1-R-04",
-        "V1-R-09",
-        "V1-R-10",
-        "V1-R-11",
-        "V1-R-14",
-        "V1-R-15",
-        "V1-R-16",
-        "V1-R-17",
-        "V1-R-19",
-        "V1-R-24",
-        "V1-R-25"
+        "V1-R-28",
+        "V1-R-31",
+        "V1-R-35",
+        "V1-R-36"
       ]
-    },
-    {
-      "estado": "pasada",
-      "inicio": "c44b2b7f9499476a1aae71e7df6534798a25585f",
-      "revision": [
-        {
-          "id": "V1-R-28",
-          "section": "Bloqueantes",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Formatos de Menairos 3.2.1",
-          "problem": "(B1) La corrección comparte el número N con el hito cerrado. El milestone distingue sus issues de tarea, pero falta indicar de dónde salen sus filas de seguimiento. La marca del seguimiento lleva `hito=N` y `tarea=cierre`, sin identificar la corrección. T-04 necesita esas filas para mostrar los estados y las sesiones de las tareas de la corrección.",
-          "change": "Precisar si la corrección reutiliza el seguimiento del hito N o tiene uno propio, cómo se reconoce y qué filas le corresponden.",
-          "case": "B1",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-29",
-          "section": "Bloqueantes",
-          "document": "docs/diseno.md",
-          "heading": "Intérprete de Menairos 3.2.1",
-          "problem": "(B1) El nuevo cálculo de los 10 minutos de «Parada» carece de referencia si el repo todavía no tiene ejecuciones terminadas ni comentarios de la App en el issue correspondiente. Una tarea pendiente con paso `lista` puede cumplir las demás condiciones y no se puede determinar cuándo debe aparecer.",
-          "change": "Si falta una de las dos fechas, usar la otra. Si faltan ambas, contar desde la creación del issue correspondiente e indicar «desde aproximado».",
-          "case": "B1",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-30",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-03",
-          "problem": "(grande) La tarea incorpora dos piezas nuevas con estados propios, el filtro y el botón «Copiar», con sus respectivas tablas y pruebas de Playwright.",
-          "change": "Separar el filtro y su comprobación en otra tarea si se confirma la marca en dos vueltas consecutivas.",
-          "case": "no",
-          "no_converge": false,
-          "big": "marcada"
-        },
-        {
-          "id": "V1-R-31",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-03",
-          "problem": "La tarea carece de `critica` y ahora debe garantizar que una ruta con comillas y metacaracteres se pueda pegar en el terminal como argumento literal. Un fallo puede ejecutar órdenes adicionales con los permisos de Pedro.",
-          "change": "Marcar T-03 como `critica` por el riesgo de ejecución de órdenes al pegar la ruta del proyecto.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-32",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Estados del filtro",
-          "problem": "En ambas filas, «Se vuelve atrás en el navegador» permite pasar a Todos dejando en la dirección un proyecto que ya no se puede filtrar. Abrir esa misma dirección exige quitar el filtro.",
-          "change": "En ambas celdas, quitar también el parámetro de la dirección cuando el proyecto anterior ya no se pueda filtrar.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-33",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-04",
-          "problem": "T-01 incorpora las respuestas de una corrección pendiente con el hito original cerrado, pero ningún criterio de T-04 exige comprobar ese caso. Los tests podrían pasar mostrando las tareas del hito cerrado.",
-          "change": "Añadir al criterio del resumen y el detalle que, con esas respuestas, ambos muestran la corrección como hito en curso, solo sus tareas y el hito N entre los cerrados.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-34",
-          "section": "Mejoras",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-03",
-          "problem": "El nuevo caso de pausa ilegible distingue las paradas de tareas pendientes de las de tareas en curso. El criterio de un caso negativo por tipo permite comprobar «Parada» sin verificar esa distinción.",
-          "change": "Exigir un caso con pausa ilegible que compruebe el aviso, la exclusión de las paradas de pendientes y la conservación de las de tareas en curso que cumplan las demás condiciones.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-35",
-          "section": "Preguntas para Pedro",
-          "document": "docs/specs/hito-1.md",
-          "heading": "Estados del botón «Copiar»",
-          "problem": "La nueva tabla da un botón a cada elemento y exige copiar la orden exacta. La fila «Otro» de `docs/diseno.md` exige que no haya orden, al igual que los elementos sin valores reales. T-03 pide mostrar «Copiar» en cada elemento.",
-          "change": "¿Qué se muestra cuando no hay orden? Recomiendo omitir el botón y la orden, conservar la nota y aplicar la tabla únicamente a los elementos con orden.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        },
-        {
-          "id": "V1-R-36",
-          "section": "Predicción de paradas",
-          "document": "docs/specs/hito-1.tareas.yaml",
-          "heading": "T-06",
-          "problem": "El contraste ahora abarca todos los repos de la lista inicial. Si uno resulta inaccesible, su contraste queda pendiente, pero el criterio no dice si Pedro puede dar por terminada la prueba con ese pendiente.",
-          "change": "¿Puede cerrarse T-06 con algún repo sin verificar? Recomiendo exigir el contraste de todos los repos de la lista inicial y dejar T-06 abierta hasta poder verificar los pendientes.",
-          "case": "no",
-          "no_converge": false,
-          "big": null
-        }
-      ],
-      "cuentan": 1,
-      "evento": "con bloqueantes que cuentan",
-      "aplicar": [],
-      "paro": false,
-      "parte": "cambios",
-      "pedro": []
     }
   ]
 }

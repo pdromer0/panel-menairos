@@ -299,6 +299,22 @@ Respuestas de Pedro a los informes de revisión de la especificación.
 
 2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-06. Elige la opción a) Todos los repos de su lista al empezar; si alguno no se puede verificar, el contraste queda pendiente
 
+### V1-R-28, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.md` § Formatos de Menairos 3.2.1. Su respuesta: la b, y además: el issue de seguimiento del hito N se cierra al fusionar su PR de cierre, y Menairos lo sigue usando cerrado para las tareas de la corrección. El panel tiene que leerlo también cerrado, y las respuestas grabadas incluyen ese caso.
+
+### V1-R-31, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-03. Elige la opción a) Dejar T-03 sin marcar
+
+### V1-R-35, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.md` § Estados del botón «Copiar». Elige la opción a) Sin orden no hay ni orden ni botón, solo la nota. En hito-1.md, «Estados del botón «Copiar»», cambiaría la primera frase por "Cada elemento con orden tiene su botón, con su propio estado; sin orden no hay botón y la nota dice por qué". En T-03, criterio 4, cambiaría «orden, «Copiar» y nota» por «orden y «Copiar» (si hay orden) y nota».
+
+### V1-R-36, respuesta de Pedro
+
+2026-12-31. Sobre `docs/specs/hito-1.tareas.yaml` § T-06. Su respuesta: la a, solo para un repo que el panel sí puede leer pero del que no se ha podido verificar algún dato del contraste. Si el repo no se puede leer, manda V1-R-25.
+
 ## Anexo
 
 <!--
