@@ -1,5 +1,18 @@
 # Decisiones
 
+## 2026-12-31 · Respuestas al informe de /validar-spec (V1)
+- **Qué:** T-01 pasa a `critica` (su PR espera `aprobado-pedro`); T-05 no. Paradas: dependencias
+  hechas = paso `lista`, cualquier ejecución viva cuenta, 10 minutos desde la última actividad.
+  «Desde» de la «Prueba del director» y de «Otro», con «desde aproximado» si falta. Sin acceso a la
+  pausa, aviso y sin paradas de pendientes. La «Prueba del director» contrasta todos los repos de
+  la lista. Formato real de la corrección N.1, incluidas sus tareas con el hito N ya cerrado.
+  Tablas del filtro y del botón «Copiar». Cuatro contradicciones menores, como propuso el
+  solucionador.
+- **Por qué:** respuestas de Pedro (V1-R-03, 04, 09, 10, 11, 14, 15, 16, 17, 19, 24 y 25).
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar el hito 1.
+
 ## 2026-12-30 · Especificación del hito 1 completa
 - **Qué:** repo `pdromer0/panel-menairos` público (Pedro). Seis tareas: T-01 servidor y lectura
   de GitHub, T-02 página base, T-03 lo que le toca, T-04 proyectos, T-05 documentos,
