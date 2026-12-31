@@ -12,6 +12,12 @@
       "bloque": "informe-V1",
       "presentado": "2026-12-30T19:10:57Z",
       "respondido": "2026-12-31T09:52:37Z"
+    },
+    {
+      "origen": "validar-spec",
+      "bloque": "informe-V1",
+      "presentado": "2026-12-31T10:20:56Z",
+      "respondido": null
     }
   ],
   "revocados": [],
@@ -19,7 +25,8 @@
     "V1-R-14",
     "V1-R-15",
     "V1-R-16",
-    "V1-R-24"
+    "V1-R-24",
+    "V1-R-35"
   ],
   "escaladas": [
     "V1-R-14",
