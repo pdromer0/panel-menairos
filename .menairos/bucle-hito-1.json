@@ -3,7 +3,7 @@
   "hito": 1,
   "validacion": 1,
   "estado": "pasada",
-  "paso": "revisar",
+  "paso": "clasificar",
   "vueltas": [
     {
       "estado": "pasada",
@@ -87,8 +87,108 @@
     },
     {
       "estado": "pasada",
-      "inicio": null,
-      "revision": null,
+      "inicio": "c44b2b7f9499476a1aae71e7df6534798a25585f",
+      "revision": [
+        {
+          "id": "V1-R-28",
+          "section": "Bloqueantes",
+          "document": "docs/specs/hito-1.md",
+          "heading": "Formatos de Menairos 3.2.1",
+          "problem": "(B1) La corrección comparte el número N con el hito cerrado. El milestone distingue sus issues de tarea, pero falta indicar de dónde salen sus filas de seguimiento. La marca del seguimiento lleva `hito=N` y `tarea=cierre`, sin identificar la corrección. T-04 necesita esas filas para mostrar los estados y las sesiones de las tareas de la corrección.",
+          "change": "Precisar si la corrección reutiliza el seguimiento del hito N o tiene uno propio, cómo se reconoce y qué filas le corresponden.",
+          "case": "B1",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-29",
+          "section": "Bloqueantes",
+          "document": "docs/diseno.md",
+          "heading": "Intérprete de Menairos 3.2.1",
+          "problem": "(B1) El nuevo cálculo de los 10 minutos de «Parada» carece de referencia si el repo todavía no tiene ejecuciones terminadas ni comentarios de la App en el issue correspondiente. Una tarea pendiente con paso `lista` puede cumplir las demás condiciones y no se puede determinar cuándo debe aparecer.",
+          "change": "Si falta una de las dos fechas, usar la otra. Si faltan ambas, contar desde la creación del issue correspondiente e indicar «desde aproximado».",
+          "case": "B1",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-30",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-03",
+          "problem": "(grande) La tarea incorpora dos piezas nuevas con estados propios, el filtro y el botón «Copiar», con sus respectivas tablas y pruebas de Playwright.",
+          "change": "Separar el filtro y su comprobación en otra tarea si se confirma la marca en dos vueltas consecutivas.",
+          "case": "no",
+          "no_converge": false,
+          "big": "marcada"
+        },
+        {
+          "id": "V1-R-31",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-03",
+          "problem": "La tarea carece de `critica` y ahora debe garantizar que una ruta con comillas y metacaracteres se pueda pegar en el terminal como argumento literal. Un fallo puede ejecutar órdenes adicionales con los permisos de Pedro.",
+          "change": "Marcar T-03 como `critica` por el riesgo de ejecución de órdenes al pegar la ruta del proyecto.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-32",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.md",
+          "heading": "Estados del filtro",
+          "problem": "En ambas filas, «Se vuelve atrás en el navegador» permite pasar a Todos dejando en la dirección un proyecto que ya no se puede filtrar. Abrir esa misma dirección exige quitar el filtro.",
+          "change": "En ambas celdas, quitar también el parámetro de la dirección cuando el proyecto anterior ya no se pueda filtrar.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-33",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-04",
+          "problem": "T-01 incorpora las respuestas de una corrección pendiente con el hito original cerrado, pero ningún criterio de T-04 exige comprobar ese caso. Los tests podrían pasar mostrando las tareas del hito cerrado.",
+          "change": "Añadir al criterio del resumen y el detalle que, con esas respuestas, ambos muestran la corrección como hito en curso, solo sus tareas y el hito N entre los cerrados.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-34",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-03",
+          "problem": "El nuevo caso de pausa ilegible distingue las paradas de tareas pendientes de las de tareas en curso. El criterio de un caso negativo por tipo permite comprobar «Parada» sin verificar esa distinción.",
+          "change": "Exigir un caso con pausa ilegible que compruebe el aviso, la exclusión de las paradas de pendientes y la conservación de las de tareas en curso que cumplan las demás condiciones.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-35",
+          "section": "Preguntas para Pedro",
+          "document": "docs/specs/hito-1.md",
+          "heading": "Estados del botón «Copiar»",
+          "problem": "La nueva tabla da un botón a cada elemento y exige copiar la orden exacta. La fila «Otro» de `docs/diseno.md` exige que no haya orden, al igual que los elementos sin valores reales. T-03 pide mostrar «Copiar» en cada elemento.",
+          "change": "¿Qué se muestra cuando no hay orden? Recomiendo omitir el botón y la orden, conservar la nota y aplicar la tabla únicamente a los elementos con orden.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-36",
+          "section": "Predicción de paradas",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-06",
+          "problem": "El contraste ahora abarca todos los repos de la lista inicial. Si uno resulta inaccesible, su contraste queda pendiente, pero el criterio no dice si Pedro puede dar por terminada la prueba con ese pendiente.",
+          "change": "¿Puede cerrarse T-06 con algún repo sin verificar? Recomiendo exigir el contraste de todos los repos de la lista inicial y dejar T-06 abierta hasta poder verificar los pendientes.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        }
+      ],
       "cuentan": null,
       "evento": null,
       "aplicar": [],
