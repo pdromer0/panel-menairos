@@ -43,7 +43,8 @@ pedido. Si falta el fichero de una ruta, es como `github-no-responde`. El reposi
 juego de respuestas grabadas, inventadas, con la forma de Menairos 3.2.1 (sección siguiente), que
 cubre cada tipo de «lo que le toca a Pedro», un proyecto sin hito en curso, uno sin rama
 `director`, uno con un formato que no se reconoce, uno con una corrección `Hito N.1 — Corrección`
-con tareas pendientes, el hito N ya cerrado y su issue de seguimiento cerrado, y un ADR.
+con tareas pendientes, el hito N ya cerrado y su issue de seguimiento cerrado, con filas del hito N
+y de la corrección, cada una con su issue en su milestone, y un ADR.
 
 ### Estados de una lectura
 

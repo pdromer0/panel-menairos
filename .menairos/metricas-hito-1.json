@@ -18,6 +18,12 @@
       "bloque": "informe-V1",
       "presentado": "2026-12-31T10:20:56Z",
       "respondido": "2026-12-31T10:47:35Z"
+    },
+    {
+      "origen": "validar-spec",
+      "bloque": "informe-V1",
+      "presentado": "2026-12-31T11:09:48Z",
+      "respondido": null
     }
   ],
   "revocados": [],
