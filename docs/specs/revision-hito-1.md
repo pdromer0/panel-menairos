@@ -1,6 +1,6 @@
 # Revisión del hito 1 — Hito 1 — Lo que me toca y cómo va cada proyecto
 
-> **Formato:** 2. **Validaciones:** 1. **En curso:** sí. **Actualizado:** 2026-12-31.
+> **Formato:** 2. **Validaciones:** 1. **En curso:** no. **Actualizado:** 2026-12-31.
 
 ## Resumen
 
@@ -8,12 +8,14 @@
 - V1: pasada tras las respuestas de Pedro.
 - V1: pasada tras las respuestas de Pedro.
 - V1: se escribieron sin otra revisión, en la pasada: V1-R-37, V1-R-38.
+- V1: pasada tras las respuestas de Pedro.
+- V1: se escribieron sin otra revisión, en la pasada: V1-R-39, V1-R-40.
 - **Tiempo de Pedro:** 931 min (medido: cota superior)
 - **Vueltas:** 3
-- **Pasadas:** 2
+- **Pasadas:** 3
 - **Hallazgos:** 40 (detalle 1, refuerza 8, contradiccion-interna 5, jurisprudencia 1, mejora 9, alcance-coste-autonomia 4, opciones 4, duda 3, no-converge 5)
 - **Hallazgos que le llegaron a Pedro:** 20
-- **Revocado por Pedro:** 0 de 18 (0 %)
+- **Revocado por Pedro:** 0 de 20 (0 %)
 - **Preguntas que escaló la CLI:** 4 (4 con la propuesta del solucionador)
 
 ## De Pedro
@@ -278,6 +280,28 @@ Ninguno.
   **Revisión completa:** no
   **Mirar:** sin revisión completa
   **Estado:** resuelto
+- **V1-R-39** · `docs/specs/hito-1.tareas.yaml` § T-03
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** El criterio de «Parada» exige un test por tipo y otro de pausa ilegible, pero ambos pueden pasar sin comprobar las nuevas reglas para cuando faltan fechas.
+  **Cambio:** Añadido en docs/specs/hito-1.tareas.yaml, T-03, criterio 1, al final, detrás de «…y que sí sale la de una tarea en curso que cumple las demás condiciones»: "; y, para «Parada», un caso con solo una de las dos fechas (cuenta desde esa) y otro sin ninguna (cuenta desde la creación del issue y la nota dice «desde aproximado»), cada uno con una tarea por debajo de los 10 minutos que no sale y otra por encima que sí". T-03 sigue con 8 criterios. Es la mejora 1 de 2 de esta vuelta.
+  **Apoyo:** Decisión de Pedro V1-R-29 (docs/specs/hito-1.md, Decisiones de Pedro), ya escrita en docs/diseno.md, «Intérprete de Menairos 3.2.1», fila Parada; regla de contenido 3 (mejoras: cuesta una frase y evita un fallo probable, dentro del tope de cinco).
+  **Depende de:** ninguno
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
+- **V1-R-40** · `docs/specs/hito-1.md` § Estados del filtro
+  **Clase:** mejora
+  **Bloqueante:** no
+  **Qué pasa:** En ambas celdas de «Se vuelve atrás en el navegador», quitar un filtro inválido puede añadir una entrada al historial y hacer que el siguiente retroceso vuelva a la misma dirección inválida.
+  **Cambio:** Añadido en docs/specs/hito-1.md, «Estados del filtro», justo debajo de la tabla: "Quitar de la dirección un filtro que no se puede filtrar sustituye esa dirección en el historial sin añadir otra: volver atrás después lleva a la dirección de antes, no otra vez a la que no se podía filtrar." Las celdas de la tabla no cambian, y el criterio 7 de T-03 ya pide seguir «Estados del filtro». Es la mejora 2 de 2 de esta vuelta.
+  **Apoyo:** Decisión de Pedro V1-R-32 (al volver atrás, el filtro se trata igual que al abrir la dirección), en docs/specs/hito-1.md, Decisiones de Pedro; regla de contenido 3 (mejoras: cuesta una frase y evita un fallo probable, dentro del tope de cinco).
+  **Depende de:** ninguno
+  **Decidido por:** solucionador
+  **Revisión completa:** no
+  **Mirar:** sin revisión completa
+  **Estado:** resuelto
 
 ### alcance-coste-autonomia
 
@@ -497,21 +521,4 @@ Ninguno.
 
 ## Sin resolver
 
-- **V1-R-39** · `docs/specs/hito-1.tareas.yaml` § T-03
-  **Clase:** mejora
-  **Bloqueante:** no
-  **Qué pasa:** El criterio de «Parada» exige un test por tipo y otro de pausa ilegible, pero ambos pueden pasar sin comprobar las nuevas reglas para cuando faltan fechas.
-  **Cambio:** En docs/specs/hito-1.tareas.yaml, T-03, criterio 1, al final, detrás de «…y que sí sale la de una tarea en curso que cumple las demás condiciones», añadiría: "; y, para «Parada», un caso con solo una de las dos fechas (cuenta desde esa) y otro sin ninguna (cuenta desde la creación del issue y la nota dice «desde aproximado»), cada uno con una tarea por debajo de los 10 minutos que no sale y otra por encima que sí". T-03 sigue con 8 criterios. Es la mejora 1 de 2 de esta vuelta, por debajo del tope de 5.
-  **Apoyo:** Decisión de Pedro V1-R-29 (docs/specs/hito-1.md, Decisiones de Pedro), escrita en la fila «Parada» de docs/diseno.md («Intérprete de Menairos 3.2.1») y en hito-1.md «Formatos de Menairos 3.2.1», «Ejecución viva». Regla de contenido 3: cuesta una frase en un criterio que ya existe y evita que esa regla quede sin probar.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
-- **V1-R-40** · `docs/specs/hito-1.md` § Estados del filtro
-  **Clase:** mejora
-  **Bloqueante:** no
-  **Qué pasa:** En ambas celdas de «Se vuelve atrás en el navegador», quitar un filtro inválido puede añadir una entrada al historial y hacer que el siguiente retroceso vuelva a la misma dirección inválida.
-  **Cambio:** En docs/specs/hito-1.md, «Estados del filtro», justo debajo de la tabla, añadiría: "Quitar de la dirección un filtro que no se puede filtrar sustituye esa dirección en el historial sin añadir otra: volver atrás después lleva a la dirección de antes, no otra vez a la que no se podía filtrar." Las celdas de la tabla no cambian, y el criterio 7 de T-03 ya pide seguir la tabla «Estados del filtro». Es la mejora 2 de 2 de esta vuelta.
-  **Apoyo:** Decisión de Pedro V1-R-32 (al volver atrás, el filtro se trata igual que al abrir la dirección; docs/specs/hito-1.md, Decisiones de Pedro) y hito-1.md «Página base», «Rutas» («se puede guardar y volver atrás»). Regla de contenido 3: es una frase y evita un bucle probable con el botón de volver atrás. No hay otra opción razonable: si se añadiera otra entrada al historial, volver atrás no saldría nunca de esa dirección.
-  **Depende de:** ninguno
-  **Decidido por:** sin-decidir
-  **Estado:** abierto
+Ninguno.

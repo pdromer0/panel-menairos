@@ -2,8 +2,8 @@
   "version": 1,
   "hito": 1,
   "validacion": 1,
-  "estado": "pasada",
-  "paso": "aplicar",
+  "estado": "cerrado",
+  "paso": null,
   "vueltas": [
     {
       "estado": "pasada",
@@ -50,10 +50,7 @@
       ],
       "cuentan": 0,
       "evento": "revisión sin bloqueantes que cuenten",
-      "aplicar": [
-        "V1-R-39",
-        "V1-R-40"
-      ],
+      "aplicar": [],
       "paro": false,
       "parte": "cambios",
       "pedro": []

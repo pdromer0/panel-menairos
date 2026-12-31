@@ -178,6 +178,10 @@ ellos (fuera de la lista o sin nada pendiente) no se puede filtrar.
 | Todos | No cambia nada; sigue en Todos | Pone `?proyecto=DUEÑO/REPO` en la dirección y muestra solo lo de ese proyecto; pasa a Un proyecto | Trata la dirección anterior igual que al abrirla: si nombra un proyecto que se puede filtrar, muestra solo lo suyo y pasa a Un proyecto; si no, quita el filtro de la dirección y sigue en Todos | Si el proyecto se puede filtrar, muestra solo lo suyo y pasa a Un proyecto; si no, quita el filtro de la dirección y sigue en Todos | No hay proyecto filtrado: muestra el resumen nuevo; sigue en Todos |
 | Un proyecto | Quita el filtro de la dirección y muestra todo; pasa a Todos | Cambia la dirección y muestra solo lo del proyecto elegido; sigue en Un proyecto | Trata la dirección anterior igual que al abrirla: si nombra un proyecto que se puede filtrar, muestra solo lo suyo y sigue en Un proyecto con ese; si no, quita el filtro de la dirección y pasa a Todos | Si el proyecto se puede filtrar, muestra solo lo suyo y sigue en Un proyecto; si no, quita el filtro de la dirección y pasa a Todos | Quita el filtro de la dirección y muestra todo; pasa a Todos |
 
+Quitar de la dirección un filtro que no se puede filtrar sustituye esa dirección en el historial sin
+añadir otra: volver atrás después lleva a la dirección de antes, no otra vez a la que no se podía
+filtrar.
+
 ### Estados del botón «Copiar»
 
 Cada elemento con orden tiene su botón, con su propio estado; sin orden no hay botón y la nota dice por qué.
