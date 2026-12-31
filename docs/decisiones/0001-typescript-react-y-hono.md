@@ -18,8 +18,11 @@ director, a petición de Pedro (lo técnico que no se nota al usar el panel).
 - Plantillas `base` y `typescript-node` (Node 26, TypeScript 7, Vite 8, Vitest, Playwright, Biome).
 - Página: React 19 con React Router 8 en modo SPA (`ssr: false`), el framework recomendado por la
   plantilla.
-- Servidor: Hono 4 con su adaptador de Node, que sirve la página construida y la API.
+- Servidor: Hono 4 con su adaptador de Node (`@hono/node-server`, serie 2.x), que sirve la página
+  construida y la API.
 - Markdown: markdown-it con el HTML incrustado desactivado.
+- Fuentes: Geist y Geist Mono, servidas en local con Fontsource (`@fontsource/geist` y
+  `@fontsource/geist-mono`), sin llamar a Google Fonts.
 - Versiones: las más recientes con 7 días o más publicadas, fijadas en `package-lock.json`.
 
 ## Alternativas consideradas
@@ -34,7 +37,8 @@ Consultadas en el registro de npm el 2026-12-30. Todas son compatibles con Node 
 - **Servidor con el módulo `http` de Node, sin librería**: ninguna dependencia, pero el enrutado y
   los errores se escriben a mano.
 - **Hono 4** ([hono](https://www.npmjs.com/package/hono), 4.13.28 del 2026-12-22;
-  [@hono/node-server](https://www.npmjs.com/package/@hono/node-server), 1.19.20 del 2026-12-15;
+  [@hono/node-server](https://www.npmjs.com/package/@hono/node-server), 2.1.13 del 2026-12-15, de la
+  serie 2.x, que admite Hono 4 (la 1.x es de mantenimiento);
   requieren Node ≥ 22.12): elegida. Hono 5.0.7 salió el 2026-12-30 y no tiene aún 7 días.
 - **Fastify 5** ([fastify](https://www.npmjs.com/package/fastify), 5.12.10): más completo y más
   pesado para unas pocas rutas de lectura.
@@ -44,7 +48,7 @@ Consultadas en el registro de npm el 2026-12-30. Todas son compatibles con Node 
 
 ## Consecuencias
 
-- Las dependencias (React, React Router, Hono, markdown-it y sus tipos) entran con
+- Las dependencias (React, React Router, Hono, markdown-it, las fuentes de Fontsource y sus tipos) entran con
   `/preparar-entorno`, antes del primer commit: ninguna tarea añade dependencias.
 - Las sesiones pueden leer la documentación de react.dev, reactrouter.com, hono.dev y
   markdown-it (`sesion.dominios_documentacion`).

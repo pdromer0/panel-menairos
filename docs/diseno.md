@@ -92,7 +92,8 @@ maqueta B queda solo como registro.
 
 - **Colores:** fondo aluminio `#e9eaec` y tinta casi negra en claro; fondo `#141517` y tinta clara
   en oscuro; un solo acento naranja `#ff4f00` para lo que espera a Pedro.
-- **Tipografía:** Geist y Geist Mono (con fuentes del sistema de reserva, si no cargan).
+- **Tipografía:** Geist y Geist Mono, servidas en local con Fontsource, sin llamar a Google Fonts
+  (con fuentes del sistema de reserva, si no cargan).
 - **Tema:** claro u oscuro según el sistema; sin selector en el producto.
 - **Pantalla:** arriba, el titular con cuántas cosas le tocan, el filtro por proyecto, la escala
   de tiempo y la lista con la orden y «Copiar»; abajo, la lista de proyectos a la izquierda y el
@@ -123,8 +124,10 @@ Decisión y alternativas en [ADR 0001](decisiones/0001-typescript-react-y-hono.m
   Playwright y Biome).
 - **Página:** React 19 con React Router 8 en modo SPA (`ssr: false`), el framework recomendado de
   la plantilla.
-- **Servidor:** Hono 4 con su adaptador de Node.
+- **Servidor:** Hono 4 con su adaptador de Node (`@hono/node-server`, serie 2.x).
 - **Markdown:** markdown-it, con el HTML incrustado desactivado.
+- **Fuentes:** Geist y Geist Mono de Fontsource (`@fontsource/geist` y `@fontsource/geist-mono`),
+  servidas en local: la página no llama a Google Fonts.
 - **GitHub:** la orden `gh` de Pedro (no es una dependencia de npm).
 - **Versiones:** ninguna con menos de 7 días publicada (la regla de la plantilla); se fijan en
   `package-lock.json`.
