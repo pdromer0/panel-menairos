@@ -14,19 +14,19 @@ Rondas: 1 (rápidas de T-02 a T-04 y romper de T-01 hechas; prueba del director:
 - **Caso:** la escala de tiempo de lo que le toca, con varias cosas que llevan esperando lo mismo.
 - **Observado:** las etiquetas se montan unas sobre otras: con los datos de prueba, 7 de 9 no se
   pueden pulsar con el ratón ni leer (con el teclado sí se llega, y la lista tiene lo mismo).
-- **Estado:** abierto
+- **Estado:** en T-07
 
 ### H-05 · medio · De usuario
 - **Caso:** elegir un proyecto o una pestaña del detalle.
 - **Observado:** cada pulsación lleva la página arriba del todo; en el móvil el detalle queda
   unos 1 600 px más abajo y hay que volver a bajar tras cada pestaña.
-- **Estado:** abierto
+- **Estado:** en T-07
 
 ### H-04 · medio · De usuario
 - **Caso:** abrir un proyecto (`/proyecto/DUEÑO/REPO/…`).
 - **Observado:** desaparece lo que le toca (titular, filtro, escala y lista); queda solo lo de los
   proyectos. El acuerdo y `diseno.md` («Pantalla») piden las dos cosas en una sola pantalla.
-- **Estado:** abierto
+- **Estado:** en T-07
 
 ### H-03 · alto · Prueba del director (contraste con los repos de Pedro)
 - **Caso:** con la lista real de Pedro, lo que le toca y los proyectos.
@@ -35,7 +35,7 @@ Rondas: 1 (rápidas de T-02 a T-04 y romper de T-01 hechas; prueba del director:
   a Pedro» del #109. La especificación supone que solo cuenta lo de la App y que el milestone de un
   hito lleva la marca `menairos:publicado`; en Menairos 3.2.1 los issues de tarea son del dueño del
   repo (`is_trusted`) y esa marca solo la lleva el milestone de una corrección.
-- **Estado:** abierto
+- **Estado:** en T-07
 
 ### H-02 · bajo · De romper
 - **Caso:** la lista de repos es una tubería con nombre (FIFO) en vez de un fichero.

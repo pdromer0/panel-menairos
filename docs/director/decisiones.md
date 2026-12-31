@@ -1,5 +1,13 @@
 # Decisiones
 
+## 2026-12-31 · Los tres medios de la prueba de usuario, dentro de T-07
+- **Qué:** T-07 corrige H-03 y también H-04 (lo que le toca en `/proyecto/…`), H-05 (elegir sin
+  saltar) y H-06 (escala legible). PR #16 ampliado antes de publicar.
+- **Por qué:** decisión de Pedro (D-06 de la hoja).
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar T-07.
+
 ## 2026-12-31 · Se añade T-07 para corregir H-03
 - **Qué:** tarea de corrección T-07 en el hito 1 (PR #16): el panel cree lo del dueño del repo y
   de la App, como `is_trusted` de Menairos 3.2.1, y los hitos activos siguen
