@@ -1,5 +1,5 @@
 # Siguiente paso
-- **Qué:** preparar el entorno del hito 1: crea el repo, instala dependencias y publica la especificación
+- **Qué:** quitar la pausa para que el orquestador empiece el hito 1 en automático (entorno preparado; hito 1 publicado, issues #2 a #7)
 - **Quién:** Pedro
-- **Cómo:** en una sesión normal, `cd ~/proyectos/panel-menairos && claude` y `/menairos:preparar-entorno`
+- **Cómo:** `gh variable delete MENAIROS_PAUSA -R pdromer0/panel-menairos`
 - **Esperando a Pedro:** sí
