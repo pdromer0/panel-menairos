@@ -1,4 +1,4 @@
-import { mkdirSync, renameSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, renameSync, writeFileSync } from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import { defineConfig } from "@playwright/test";
@@ -6,13 +6,18 @@ import { defineConfig } from "@playwright/test";
 const port = 4173;
 const url = `http://127.0.0.1:${port}`;
 
-// El servidor de los tests es el de verdad (`web/src/server/main.ts`), pero nunca llama a GitHub:
-// con PANEL_RESPUESTAS lee las respuestas inventadas de `web/respuestas/`. La lista de repos se
-// lee de `~/.config/panel-menairos/repos`, así que los tests llevan su propio HOME, fuera del repo.
-export const testHome = path.join(os.tmpdir(), "panel-menairos-e2e-home");
+// The tests' server is the real one (`web/src/server/main.ts`), but it never calls GitHub: with
+// PANEL_RESPUESTAS it reads the made-up answers of `web/respuestas/`. The list of repos is read from
+// `~/.config/panel-menairos/repos`, so the tests have their own HOME, outside the repo.
+//
+// That HOME is a new folder for each run (`mkdtemp` makes it private to the user, mode 0700), not a
+// fixed path in the shared temporary folder. The main process creates it and tells the workers, which
+// load this file again, through the environment; `web/e2e/global-teardown.ts` removes it.
+process.env.PANEL_E2E_HOME ||= mkdtempSync(path.join(os.tmpdir(), "panel-menairos-e2e-"));
+export const testHome = process.env.PANEL_E2E_HOME;
 export const testRepos = ["ejemplo/tienda", "ejemplo/recetas", "ejemplo/borrado"];
-// Esta configuración se carga varias veces (el proceso principal y cada worker) mientras el servidor
-// ya corre: la lista se escribe entera en un fichero aparte y se renombra, para que nadie la lea a medias.
+// This file is loaded several times (the main process and each worker) while the server already
+// runs: the list is written whole to a separate file and renamed, so nobody reads it half-written.
 const listFolder = path.join(testHome, ".config", "panel-menairos");
 mkdirSync(listFolder, { recursive: true });
 const draft = path.join(listFolder, `repos.${process.pid}`);
@@ -31,10 +36,11 @@ export default defineConfig({
   outputDir: ".cache/playwright",
   forbidOnly: true,
   reporter: "list",
+  globalTeardown: "./web/e2e/global-teardown.ts",
   use: {
     baseURL: url,
-    // El navegador solo llega al servidor de los tests: lo demás va a un proxy que no existe. Así una
-    // captura no enseña datos de fuera. No amplíes `bypass`.
+    // The browser only reaches the tests' server: everything else goes to a proxy that does not
+    // exist, so a capture never shows outside data. Do not widen `bypass`.
     proxy: { server: "http://127.0.0.1:9", bypass: new URL(url).host },
   },
   webServer: {

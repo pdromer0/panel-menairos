@@ -93,8 +93,22 @@ test("los dos temas, sin selector, y Geist servida en local", async ({ page }) =
     }
   }
 
-  // Sin selector de tema: el único botón de la pantalla es «Recargar».
-  await expect(page.getByRole("button")).toHaveText(["Recargar"]);
+  // Sin selector de tema: ningún control de la pantalla habla del tema, sean los que sean y los
+  // que sean los controles que otras tareas añadan.
+  const controls = await page.evaluate(() =>
+    [
+      ...document.querySelectorAll(
+        "button, input, select, textarea, summary, [role=button], [role=switch], [role=checkbox], [role=radio], [role=combobox], [role=menuitem]",
+      ),
+    ].map((control) =>
+      [control.textContent, control.getAttribute("aria-label"), control.getAttribute("title")].join(
+        " ",
+      ),
+    ),
+  );
+  for (const control of controls) {
+    expect(control).not.toMatch(/tema|theme|claro|oscuro|dark|light/i);
+  }
   await expect(page.locator("[data-theme]")).toHaveCount(0);
 
   // Geist, de Fontsource y cargada del propio servidor: con el proxy cerrado no hay otra salida.
@@ -112,31 +126,53 @@ test("los dos temas, sin selector, y Geist servida en local", async ({ page }) =
 test("se usa con el teclado, con foco visible y objetivos de 44 px", async ({ page }) => {
   await openPanel(page);
 
-  // El orden de tabulación: «Recargar» y los proyectos.
-  const focused: string[] = [];
-  for (let step = 0; step < 3; step++) {
+  // Todo lo que se puede enfocar se alcanza con Tab, una vez cada cosa, y al recibir el foco tiene
+  // anillo (2 px, sólido) y mide 44 px o más. No se fija cuáles son ni cuántas: se cuentan en la
+  // página, así que lo que otras tareas añadan entra en la comprobación sin tocarla.
+  const tabbableSelector =
+    "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])";
+  const tabbable = await page.evaluate(
+    (selector) =>
+      [...document.querySelectorAll<HTMLElement>(selector)].filter(
+        (element) => element.getClientRects().length > 0,
+      ).length,
+    tabbableSelector,
+  );
+  expect(tabbable).toBeGreaterThan(0);
+  const visited: number[] = [];
+  const failures: string[] = [];
+  for (let step = 0; step < tabbable; step++) {
     await page.keyboard.press("Tab");
-    focused.push(
-      await page.evaluate(() => {
-        const element = document.activeElement as HTMLElement;
-        const style = getComputedStyle(element);
-        const box = element.getBoundingClientRect();
-        // El anillo: 2 px, sólido, y el elemento mide 44 px o más.
-        const ring = style.outlineStyle === "solid" && style.outlineWidth === "2px";
-        const big = box.height >= 44 && box.width >= 44;
-        return `${element.textContent}|${ring}|${big}`;
-      }),
-    );
+    const focused = await page.evaluate((selector) => {
+      const all = [...document.querySelectorAll<HTMLElement>(selector)].filter(
+        (element) => element.getClientRects().length > 0,
+      );
+      const element = document.activeElement as HTMLElement;
+      const style = getComputedStyle(element);
+      const box = element.getBoundingClientRect();
+      const exact = element.dataset.exact;
+      return {
+        index: all.indexOf(element),
+        name: element.textContent,
+        ring: style.outlineStyle === "solid" && style.outlineWidth === "2px",
+        big: box.height >= 44 && box.width >= 44,
+        // Lo que solo dice un `title` no llega al teclado: con el foco, la hora exacta se ve.
+        exactShown:
+          exact === undefined || getComputedStyle(element, "::after").content.includes(exact),
+      };
+    }, tabbableSelector);
+    visited.push(focused.index);
+    if (!(focused.ring && focused.big && focused.exactShown)) {
+      failures.push(`${focused.name}: ${JSON.stringify(focused)}`);
+    }
   }
-  expect(focused).toEqual([
-    "Recargar|true|true",
-    "ejemplo/tienda|true|true",
-    "ejemplo/recetas|true|true",
-  ]);
+  expect(failures).toEqual([]);
+  expect([...visited].sort((a, b) => a - b)).toEqual(
+    Array.from({ length: tabbable }, (_, index) => index),
+  );
 
   // Intro en un proyecto lo abre, y las pestañas se alcanzan y se abren con el teclado.
-  await page.keyboard.press("Shift+Tab");
-  await expect(page.getByRole("link", { name: "ejemplo/tienda" })).toBeFocused();
+  await page.getByRole("link", { name: "ejemplo/tienda" }).focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(`${ORIGIN}/proyecto/ejemplo/tienda/tareas`);
   const tabs = page.getByRole("navigation", { name: "Pestañas del proyecto" }).getByRole("link");
