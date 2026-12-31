@@ -4,5 +4,14 @@
   "desde": "2026-12-30",
   "limite_sesiones": 20,
   "resumen_diario": "21:00",
-  "esperas": []
+  "esperas": [
+    {
+      "id": "orq-T-01",
+      "que": "PR de T-01 (orquestador lanzado, run 52969182707)",
+      "para": "2026-12-31T14:31:00Z",
+      "si_no": "mirar gh run list del orquestador y de implementar y relanzar el orquestador",
+      "estado": "activa",
+      "tarea": "T-01"
+    }
+  ]
 }

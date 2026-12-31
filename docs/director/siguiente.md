@@ -1,5 +1,5 @@
 # Siguiente paso
-- **Qué:** quitar la pausa para que el orquestador empiece el hito 1 en automático (entorno preparado; hito 1 publicado, issues #2 a #7)
-- **Quién:** Pedro
-- **Cómo:** `gh variable delete MENAIROS_PAUSA -R pdromer0/panel-menairos`
-- **Esperando a Pedro:** sí
+- **Qué:** esperar el PR de T-01; el orquestador está lanzado (run 52969182707) y la pausa quitada
+- **Quién:** director (vigilante armado)
+- **Cómo:** si a las 14:31 UTC no hay PR de T-01, mirar `gh run list` y relanzar el orquestador
+- **Esperando a Pedro:** no
