@@ -3,7 +3,7 @@
   "hito": 1,
   "validacion": 1,
   "estado": "pasada",
-  "paso": "revisar",
+  "paso": "clasificar",
   "vueltas": [
     {
       "estado": "pasada",
@@ -23,8 +23,31 @@
     },
     {
       "estado": "pasada",
-      "inicio": null,
-      "revision": null,
+      "inicio": "bee780844343113523c92cfde1bd02cca8169dfa",
+      "revision": [
+        {
+          "id": "V1-R-39",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.tareas.yaml",
+          "heading": "T-03",
+          "problem": "El criterio de «Parada» exige un test por tipo y otro de pausa ilegible, pero ambos pueden pasar sin comprobar las nuevas reglas para cuando faltan fechas.",
+          "change": "Añadir al primer criterio casos con solo una de las dos fechas y sin ninguna, comprobando en este último el umbral de 10 minutos desde la creación del issue y la nota «desde aproximado».",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        },
+        {
+          "id": "V1-R-40",
+          "section": "Mejoras",
+          "document": "docs/specs/hito-1.md",
+          "heading": "Estados del filtro",
+          "problem": "En ambas celdas de «Se vuelve atrás en el navegador», quitar un filtro inválido puede añadir una entrada al historial y hacer que el siguiente retroceso vuelva a la misma dirección inválida.",
+          "change": "Indicar que al quitar un filtro inválido se conserva la posibilidad de retroceder a la dirección anterior sin volver a pasar por la inválida.",
+          "case": "no",
+          "no_converge": false,
+          "big": null
+        }
+      ],
       "cuentan": null,
       "evento": null,
       "aplicar": [],
