@@ -65,8 +65,10 @@ y de la corrección, cada una con su issue en su milestone, y un ADR.
 ## Formatos de Menairos 3.2.1
 
 Lo que el intérprete reconoce, tal como lo deja Menairos 3.2.1. Solo vale lo de la App
-(`menairos-agente[bot]`, tipo `Bot`), salvo `docs/director/` en la rama `director`; lo demás se
-ignora.
+(`menairos-agente[bot]`, tipo `Bot`) y lo del dueño del repo (su login, tipo `User`), como en
+Menairos (`is_trusted`), salvo `docs/director/` en la rama `director`; lo demás se ignora. Los
+issues de tarea y los milestones los publica el dueño con `menairos spec publicar`; el issue de
+seguimiento, los comentarios con marca y los PR de las tareas, la App.
 
 **Listas de más de 100.** Un repo puede tener más de 100 issues, PR, comentarios, milestones,
 releases o checks, y el panel los lee todos: nada que le toque a Pedro ni ninguna tarea se queda
@@ -94,8 +96,11 @@ solo están en la segunda página, que sale con sus enlaces.
   `modo:didactico`, `tipo:*`, `area:*`.
 - **Issue de tarea:** título `T-NN · título`; su cuerpo acaba en la línea
   `<!-- menairos:tarea=T-NN hito=N [modo=…] huella=… -->`.
-- **Milestone del hito:** título `Hito N — título` (o `Hito N.1 — Corrección`); publicado si su
-  descripción lleva `<!-- menairos:publicado hito=N huella=HEX16 -->`.
+- **Milestone del hito:** título `Hito N — título`, sin marca en la descripción. Un hito está
+  activo si su issue de seguimiento está abierto (o cerrado con alguna fila que no está `hecha`)
+  o si tiene algún issue de tarea abierto (`../diseno.md`, «Intérprete de Menairos 3.2.1»). Solo
+  el milestone de una corrección, `Hito N.1 — Corrección`, lleva en su descripción
+  `<!-- menairos:publicado hito=N huella=HEX16 -->`, y solo con ella está publicada.
 - **Corrección del hito N:** su milestone se llama `Hito N.1 — Corrección`; sus issues llevan la
   marca `tarea=T-NN hito=N`, con el mismo `N` del hito y con ids que no repiten los del hito, así
   que lo que separa una tarea de la corrección de una del hito es el milestone de su issue. Sus
@@ -157,9 +162,12 @@ solo están en la segunda página, que sale con sus enlaces.
 La página de `../diseno.md` («Aspecto»), con React Router en modo SPA:
 
 - **Rutas:** `/` (todo) y `/proyecto/DUEÑO/REPO/PESTAÑA`, con `PESTAÑA` una de `tareas`,
-  `documentos`, `especificacion`, `decisiones` y `cerrados`. El filtro de lo que le toca va en la
-  dirección (`?proyecto=DUEÑO/REPO`), así que se puede guardar y volver atrás. Una ruta que no
-  existe lleva a `/`.
+  `documentos`, `especificacion`, `decisiones` y `cerrados`. Las dos enseñan la pantalla entera:
+  lo que le toca arriba y los proyectos debajo; la segunda solo elige el proyecto y la pestaña. El
+  filtro de lo que le toca va en la dirección (`?proyecto=DUEÑO/REPO`), así que se puede guardar y
+  volver atrás. Una ruta que no existe lleva a `/`.
+- **Elegir sin saltar:** elegir un proyecto o una pestaña no mueve la página: el detalle sigue a
+  la vista, también en el móvil, donde va debajo de la lista de proyectos.
 - **Cabecera:** «Panel Menairos», «Leído de GitHub hace …» (con la hora exacta al pasar por
   encima) y el botón «Recargar», que pide `/api/resumen?recargar=1`.
 - **Avisos por repo:** el repo que no se pudo leer sale en una línea con su código y un texto
@@ -189,7 +197,9 @@ Los siete tipos, cuándo aparecen, desde cuándo esperan y su orden están en `.
   cambia el titular, la escala y la lista.
 - **Escala de tiempo:** de 10 minutos a 3 días (escala logarítmica); cada elemento es una marca en
   el sitio de lo que lleva esperando, con su referencia; lo de menos de 10 minutos va al principio
-  y lo de más de 3 días, al final. Pulsar una marca lleva a su elemento de la lista.
+  y lo de más de 3 días, al final. Pulsar una marca lleva a su elemento de la lista. Aunque varias
+  lleven esperando casi lo mismo, ninguna etiqueta tapa a otra: se leen todas y cada una se puede
+  pulsar con el ratón o el dedo, en ordenador y a 400 px de ancho.
 - **Lista:** de lo que más espera a lo que menos; cada elemento con su tipo, qué hacer, proyecto,
   referencia con enlace, tiempo esperando, orden y botón «Copiar» (si hay orden; pasa a «Copiada»
   un momento) y nota. Sin orden no hay botón, y la nota dice por qué.

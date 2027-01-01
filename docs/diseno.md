@@ -39,12 +39,19 @@ navegador de Pedro ──HTTP──▶ servidor local (Node) ──gh api, solo 
 ### Intérprete de Menairos 3.2.1
 
 Convierte lo que hay en GitHub en «lo que le toca a Pedro» y en el estado de cada proyecto. Solo
-cree lo que publica la App de Menairos (autor `menairos-agente[bot]`, de tipo `Bot`) y, en la rama
+cree lo que cree Menairos 3.2.1 (`is_trusted`): lo de la App de Menairos (autor
+`menairos-agente[bot]`, de tipo `Bot`) y lo del dueño del repo (su login, de tipo `User`), que es
+quien publica los issues de tarea y los milestones con `menairos spec publicar`; y, en la rama
 `director`, lo que hay en `docs/director/`.
 
-**El hito en curso** es el milestone abierto de Menairos (con la marca `menairos:publicado` en su
-descripción) de número más bajo, incluido un «Hito N.1 — Corrección». Si no hay ninguno, el
-proyecto no tiene hito en curso.
+**Los hitos activos** son, como en Menairos 3.2.1 (`milestone_status.active`), los hitos N con su
+issue de seguimiento abierto (o cerrado con alguna fila que no está `hecha`) o con algún issue de
+tarea abierto. **El hito en curso** es el activo de número más bajo; si es un hito N con su
+milestone `Hito N — …` cerrado y su corrección publicada (`Hito N.1 — Corrección`, con la marca
+`menairos:publicado` en su descripción), el hito en curso es la corrección. El milestone de un
+hito no lleva marca: solo la lleva el de una corrección. Si no hay ningún hito activo, el
+proyecto no tiene hito en curso. Lo que le toca a Pedro sale de **todos** los hitos activos, no
+solo del hito en curso.
 
 **Lo que le toca a Pedro.** Cada elemento tiene tipo, proyecto, referencia, qué hacer, desde
 cuándo espera, enlace, orden y nota. La orden es la de `ordenes-pedro.md` del director, con valores
