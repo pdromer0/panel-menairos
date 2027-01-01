@@ -10,7 +10,7 @@ import type { ProjectDetail, Summary } from "../shared/api.ts";
 import { createApp } from "./app.ts";
 import { createGitHub } from "./github.ts";
 import { read } from "./testing/interpreted.ts";
-import { NOW, RECORDINGS } from "./testing/recorded.ts";
+import { NOW, RECORDINGS, recordedClosings } from "./testing/recorded.ts";
 
 describe("H-15: el hito 0 en la interpretación", () => {
   it("la corrección «Hito 0.1 — Corrección» es el hito en curso, con el número 0", async () => {
@@ -149,9 +149,10 @@ describe("H-15 y H-13 por la API", () => {
   it("H-13: ejemplo/blog lleva una release de parche del dueño y no da aviso ni la cuenta como cerrada", async () => {
     const detail = await get<ProjectDetail>(["ejemplo/blog"], "/api/proyectos/ejemplo/blog");
     expect(detail.notices).toEqual([]);
-    expect(detail.closed.map((one) => [one.version, one.number])).toEqual([
-      ["v0.2.0", 2],
-      ["v0.1.0", 1],
-    ]);
+    // Lo propio de esta tarea: la de parche (v0.2.1) no sale. Lo demás sale de las releases grabadas de cierre.
+    expect(detail.closed.map((one) => one.version)).not.toContain("v0.2.1");
+    expect(detail.closed.map((one) => [one.version, one.number])).toEqual(
+      await recordedClosings("ejemplo/blog"),
+    );
   });
 });

@@ -9,7 +9,7 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createApp } from "../server/app.ts";
 import { createGitHub } from "../server/github.ts";
-import { NOW, RECORDINGS } from "../server/testing/recorded.ts";
+import { NOW, RECORDINGS, recordedClosings } from "../server/testing/recorded.ts";
 import { BAD_ANSWER } from "./load-summary.ts";
 import { createPageRouter } from "./render-app.tsx";
 
@@ -120,7 +120,10 @@ describe("H-13: la página con una release de parche", () => {
       expect(list).not.toBeNull();
       return list;
     });
-    expect(within(closed).getAllByRole("listitem")).toHaveLength(2);
+    // Lo propio de esta tarea: la release de parche (v0.2.1) no sale; salen tantas como releases de cierre grabadas.
+    expect(within(closed).getAllByRole("listitem")).toHaveLength(
+      (await recordedClosings("ejemplo/blog")).length,
+    );
     expect(within(closed).queryByText("v0.2.1")).toBeNull();
     expect(document.querySelector(".det-notices")).toBeNull();
   });

@@ -1,5 +1,6 @@
 // Helpers of the server tests: the recorded responses of `web/respuestas/`, read the way the server
 // reads them, to build the data a test then changes. Only tests import this.
+import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createGitHub } from "../github.ts";
@@ -25,3 +26,33 @@ export async function loadRecorded(repo: string): Promise<RepoData> {
 }
 
 export const iso = (milliseconds: number) => new Date(milliseconds).toISOString();
+
+/**
+ * The hitos a recorded repo has closed, from its recorded releases and not from the code that reads them:
+ * `[version, hito]`, latest first, for each published release whose first line with text is «Cierre del hito
+ * N: título». A test that only cares about what a patch release does (H-13) compares against this, so a closing
+ * release that another task adds to the recordings does not break it.
+ */
+export async function recordedClosings(repo: string): Promise<Array<[string, number]>> {
+  const file = path.join(RECORDINGS, "repos", ...repo.split("/"), "releases@per_page=100.json");
+  const releases = JSON.parse(await readFile(file, "utf8")) as Array<{
+    tag_name: string;
+    body: string | null;
+    draft: boolean;
+    published_at: string | null;
+  }>;
+  const closings: Array<{ version: string; hito: number; at: string }> = [];
+  for (const release of releases) {
+    const first = (release.body ?? "").split(/\r?\n/).find((line) => line.trim() !== "");
+    const match = /^Cierre del hito (\d+): \S/.exec(first ?? "");
+    if (!release.draft && match !== null && release.published_at !== null) {
+      closings.push({
+        version: release.tag_name,
+        hito: Number(match[1]),
+        at: release.published_at,
+      });
+    }
+  }
+  closings.sort((a, b) => b.at.localeCompare(a.at));
+  return closings.map((one) => [one.version, one.hito]);
+}
