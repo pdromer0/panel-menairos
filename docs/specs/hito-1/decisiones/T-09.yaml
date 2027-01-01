@@ -17,11 +17,11 @@ decisiones:
     impacto: bajo
     reversibilidad: reversible
   - id: T-09-D3
-    decision: "seguimiento.json se lee como lo valida el vigilante del director: limite_sesiones es opcional (sin él, el límite es null y las sesiones salen sin límite y sin aviso) y, si está, un entero desde 1; hito, si está, un entero desde 0. Un limite_sesiones null o un hito null dan el aviso de formato (solo la ausencia de la clave vale). Sigue sin exigirse hito, como hasta ahora."
-    motivo: "H-15 y el criterio 3: el lector exigía limite_sesiones y rechazaba hito 0, y el vigilante admite lo primero que falte y lo segundo desde 0."
+    decision: "seguimiento.json se lee como dice la especificación (hito-1.md, «Rama director»): hito es obligatorio, un entero desde 0; limite_sesiones es opcional (sin él, el límite es null y las sesiones salen sin límite y sin aviso) y, si está, un entero desde 1. Un fichero sin hito, o con limite_sesiones o hito en null (que no son un entero), da el aviso de formato; solo la ausencia de la clave limite_sesiones vale."
+    motivo: "H-15 y el criterio 3: el lector exigía limite_sesiones y rechazaba hito 0. La revisión de la ronda 1 señaló que dejar hito opcional contradecía la letra de la especificación, que solo marca como opcional limite_sesiones."
     decidido_por: agente
-    alternativas: ["Exigir hito, como parece decir «hito, entero desde 0» sin «opcional»", "Tratar limite_sesiones null como ausente"]
-    por_que_no_escalo: "El código del vigilante (vigil/config.py) no está en este repo y no se ha podido comprobar si admite null o un fichero sin hito; se elige lo más parecido a lo que ya había (hito opcional) y lo más estricto con null. Queda dicho en el anexo."
+    alternativas: ["Dejar hito opcional, como había antes (contradice la letra de la especificación)", "Tratar limite_sesiones null como ausente (la especificación dice «entero desde 1»: null no lo es)"]
+    por_que_no_escalo: "Es lo que dice la especificación, letra por letra: «hito, entero desde 0; limite_sesiones, opcional, entero desde 1». El código del vigilante (vigil/config.py) no está en este repo y no se ha podido comprobar; si admite null o un fichero sin hito, es un cambio de una línea y lo decide Pedro (anexo, «Para Pedro»)."
     impacto: bajo
     reversibilidad: reversible
   - id: T-09-D4
