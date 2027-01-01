@@ -1,5 +1,5 @@
 import { useId } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import type { ProjectSummary, Summary } from "../shared/api.ts";
 import { barLabel, milestoneLabel, stateClass, tocaCountLabel } from "./project-labels.ts";
 import { orderProjects } from "./project-order.ts";
@@ -16,13 +16,17 @@ function ProjectItem({
   onAddress: boolean;
 }) {
   const description = useId();
+  // The filter of what waits for Pedro lives in the address (`?proyecto=`): choosing a project keeps it.
+  const { search } = useLocation();
   // The name is the link, and the rest describes it: a link named only «ejemplo/tienda» is what a
   // screen reader lists, and the card is clickable as a whole (the link stretches over it).
   return (
     <li className="pitem" data-chosen={chosen || undefined}>
       <Link
         className="pbtn"
-        to={projectPath(project.repo)}
+        to={{ pathname: projectPath(project.repo), search }}
+        // Choosing a project does not move the page: the detail stays in view (hito-1.md «Página base»).
+        preventScrollReset
         aria-current={chosen ? (onAddress ? "page" : "true") : undefined}
         aria-describedby={description}
       >

@@ -13,6 +13,9 @@ import { TocaList } from "./toca-list.tsx";
 import { TocaScale } from "./toca-scale.tsx";
 import { useNow } from "./use-now.ts";
 
+/** Changing the filter does not move the page (hito-1.md «Página base»). */
+const KEEP_PLACE = { preventScrollReset: true } as const;
+
 /** The buttons «Todos» and one per project with something waiting, each with its count. */
 function Filter({
   options,
@@ -67,7 +70,7 @@ export function TocaSection({ summary }: { summary: Summary }) {
           next.delete(FILTER_PARAM);
           return next;
         },
-        { replace: true },
+        { replace: true, ...KEEP_PLACE },
       );
     }
   }, [fixAddress, setParams]);
@@ -88,7 +91,7 @@ export function TocaSection({ summary }: { summary: Summary }) {
         next.set(FILTER_PARAM, change.param);
       }
       return next;
-    });
+    }, KEEP_PLACE);
   }
 
   return (

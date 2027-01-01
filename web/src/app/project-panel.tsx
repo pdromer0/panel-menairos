@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef } from "react";
-import { Link } from "react-router";
+import { Link, useLocation } from "react-router";
 import type { ProjectDetail, RepoNotice, Summary } from "../shared/api.ts";
 import { ClosedList } from "./closed-list.tsx";
 import { DecisionsTab } from "./decisions-tab.tsx";
@@ -115,6 +115,8 @@ export function ProjectPanel({
   onAddress: boolean;
 }) {
   const [state, dispatch] = useReducer(detailTransition, initialDetailState);
+  // The filter of what waits for Pedro lives in the address (`?proyecto=`): choosing a tab keeps it.
+  const { search } = useLocation();
   const seen = useRef<{ summary: Summary; chosen: string | null } | null>(null);
   // The machines of the documents live here, above the detail, so a new summary reaches them while the
   // detail is loading again.
@@ -167,7 +169,9 @@ export function ProjectPanel({
           {TABS.map(({ slug, label }) => (
             <li key={slug}>
               <Link
-                to={projectPath(chosen, slug)}
+                to={{ pathname: projectPath(chosen, slug), search }}
+                // Choosing a tab does not move the page: the detail stays in view.
+                preventScrollReset
                 aria-current={slug === tab ? (onAddress ? "page" : "true") : undefined}
               >
                 {label}

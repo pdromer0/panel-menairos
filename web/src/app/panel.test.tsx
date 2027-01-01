@@ -103,8 +103,13 @@ afterEach(() => {
 });
 
 describe("las rutas", () => {
-  it("son las de hito-1.md «Página base»", () => {
-    const paths = pageRoutes().map((route) => (route.index ? "(index)" : route.path));
+  it("son las de hito-1.md «Página base»: una sola pantalla, con `/` y la de un proyecto dentro", () => {
+    // La pantalla es el padre sin ruta propia de las tres: así no se rehace al pasar de una a otra.
+    const [screen, ...others] = pageRoutes();
+    expect(others).toEqual([]);
+    expect(screen?.path).toBeUndefined();
+    expect(screen?.index).toBeUndefined();
+    const paths = (screen?.children ?? []).map((route) => (route.index ? "(index)" : route.path));
     expect(paths).toEqual(["(index)", "proyecto/:owner/:repo/:tab", "*"]);
   });
 });
