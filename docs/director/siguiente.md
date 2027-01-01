@@ -1,5 +1,5 @@
 # Siguiente paso
 
-- **Qué:** ronda 2 cerrada sin altos ni medios; PR #22 (anexo de la Prueba del director, Closes #7) con `ci` en verde. Al fusionarlo se cierra el #7 y arranca el cierre del hito 1; en el primer `cierre-listo`, la lista de bajos (H-01, H-02, H-07, H-11, H-13, H-14) para que Pedro elija
+- **Qué:** PR #23 (especificación de T-09: hito 0, releases de parche y `seguimiento.json`) con `ci` en verde; PR #22 (Prueba del director) en espera hasta después de T-09. Tras fusionar el #23: prueba en seco de publicar, OK de Pedro, publicar y orquestador. Tras fusionarse T-09: abrir el detalle y las cinco pestañas de los cuatro repos reales y corregir la nota del PR #22
 - **Quién:** Pedro
-- **Cómo:** `gh pr merge 22 -R pdromer0/panel-menairos --squash --admin --match-head-commit cde20f8e2736e1174527f4a84ddc84272b2e3496`
+- **Cómo:** `gh pr merge 23 -R pdromer0/panel-menairos --squash --admin --match-head-commit 5129f1e69340d0cf2f2bf62da314b15c8fec2fd7`
