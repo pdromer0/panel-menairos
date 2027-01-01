@@ -1,5 +1,5 @@
 # Siguiente paso
 
-- **Qué:** PR #19 (formatos reales de Menairos 3.2.1, respuestas grabadas reales y T-08) abierto; cuando `ci` esté en verde, Pedro lo revisa y lo fusiona. Después, su OK para `menairos spec publicar` (T-08) y lanzar el orquestador
-- **Quién:** Pedro
-- **Cómo:** la orden de fusión con `--match-head-commit 1870005e4658d4bab5f17111a7298a08c5b9d486`, dada en la conversación
+- **Qué:** publicar T-08 (en seco: issue nuevo, T-08 depende de #17, #7 depende de T-08 y el cuerpo de #7 cambia; 4 escrituras) y lanzar el orquestador
+- **Quién:** Pedro da el OK; después, el director
+- **Esperando a Pedro:** OK para `menairos spec publicar --hito 1` y lanzar el orquestador

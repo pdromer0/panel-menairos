@@ -3,7 +3,7 @@
 ## 2027-01-01 · PR #19 de la ronda 2
 
 - «Formatos» de hito-1.md reescritos desde el código de Menairos 3.2.1, con fichero y función; respuestas reales de los dos repos públicos en `web/respuestas-reales/`; T-08 antes de T-06.
-- Decidido por el director y avisado en el PR: en el móvil, elegir un proyecto lleva la página hasta su detalle (H-05). La rama de la especificación es `docs/h1-formatos-reales`, porque `fix/h1-formatos-reales` es la de T-08.
+- Decidido por el director y confirmado por Pedro al fusionar el PR #19 (`4763ec6`): en el móvil, elegir un proyecto lleva la página hasta su detalle (H-05). La rama de la especificación es `docs/h1-formatos-reales`, porque `fix/h1-formatos-reales` es la de T-08.
 
 ## 2027-01-01 · Ronda 2: T-08 corrige los altos y los medios, con datos reales
 - **Qué:** T-08 corrige H-05 (móvil), H-08, H-09 y H-10; H-11 va a la lista del cierre. Dos
