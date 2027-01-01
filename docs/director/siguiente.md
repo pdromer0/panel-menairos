@@ -1,4 +1,4 @@
 # Siguiente paso
-- **Qué:** T-07 fusionada (#18). Contraste repetido: H-08 (alto, la tabla de seguimiento real se rechaza por `—` en «Tiempo»). Revisión completa de «Formatos» contra Menairos 3.2.1 en curso, para una segunda y última ronda; verificación de H-04 a H-06 en curso
+- **Qué:** preparar el PR de la ronda 2: T-08, «Formatos» copiados del código de Menairos 3.2.1 y respuestas grabadas reales de `menairos-prueba` y `panel-menairos`
 - **Quién:** director
-- **Cómo:** con la revisión, proponer a Pedro la corrección de la ronda 2 (17 de 24 sesiones)
+- **Cómo:** rama `fix/h1-formatos-reales`; enseñar el PR a Pedro con la orden de fusión

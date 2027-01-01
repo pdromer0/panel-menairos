@@ -1,5 +1,19 @@
 # Decisiones
 
+## 2027-01-01 · Ronda 2: T-08 corrige los altos y los medios, con datos reales
+- **Qué:** T-08 corrige H-05 (móvil), H-08, H-09 y H-10; H-11 va a la lista del cierre. Dos
+  condiciones de Pedro: (1) respuestas grabadas de datos reales, con `gh api` solo GET, de
+  `pdromer0/menairos-prueba` y `pdromer0/panel-menairos` (issues, milestones, PR, comentarios y
+  seguimiento), recortadas, revisadas para que no lleven nada privado y dentro del PR de la
+  especificación; T-08 lleva un test que las lee y comprueba la prueba #7 de `panel-menairos`,
+  el escalado #83 y el #109 de `menairos-prueba` y la corrección T-11; (2) los formatos se
+  copian del código de Menairos 3.2.1, citando fichero y función. El límite de sesiones sube a
+  28. Pedro ve el PR antes de fusionarlo.
+- **Por qué:** decisión de Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** publicar T-08.
+
 ## 2027-01-01 · T-07 publicada
 - **Qué:** `menairos spec publicar`: issue #17 (T-07) y T-06 depende de él. Orquestador lanzado.
   Al fusionarse T-07, el director repite el contraste con los repos reales de Pedro y le avisa.
