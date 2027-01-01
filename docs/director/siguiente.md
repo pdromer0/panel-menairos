@@ -1,5 +1,5 @@
 # Siguiente paso
 
-- **Qué:** T-08 fusionada (PR #21). Contraste real de la ronda 2: 0 omisiones y 0 falsos en lo que le toca a Pedro (4 repos). Falta la prueba de verificación del probador (H-05 en el móvil, H-12 y repaso)
-- **Quién:** director
-- **Cómo:** con su resultado, avisar a Pedro; si no queda nada alto ni medio, queda la Prueba del director (#7) y el cierre
+- **Qué:** ronda 2 cerrada sin altos ni medios; PR #22 (anexo de la Prueba del director, Closes #7) con `ci` en verde. Al fusionarlo se cierra el #7 y arranca el cierre del hito 1; en el primer `cierre-listo`, la lista de bajos (H-01, H-02, H-07, H-11, H-13, H-14) para que Pedro elija
+- **Quién:** Pedro
+- **Cómo:** `gh pr merge 22 -R pdromer0/panel-menairos --squash --admin --match-head-commit cde20f8e2736e1174527f4a84ddc84272b2e3496`
