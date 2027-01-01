@@ -1,5 +1,11 @@
 # Decisiones
 
+## 2027-01-01 · Pedro fusiona el PR #25 (T-09) con --admin (excepción suya)
+
+- **Qué:** T-09 escaló por `fusion` tras sus 2 rondas automáticas. Pedro no eligió A ni B: probó el PR #25 con sus repos y lo fusionó él con `--admin` (`5e1b416`, 22:06 UTC), como excepción suya, porque lo que faltaba era solo documentación (los rechazos de `load-document.ts:57` y `load-project.ts:37` en el anexo).
+- **T-09-D3:** `hito` es obligatorio (así queda). `limite_sesiones` en `null` debería valer como si faltara, como en `vigil/config.py`; hoy el panel avisa: bajo para el hito 2 (H-16), no se corrige ahora.
+- **Después:** añadir esos dos rechazos a la nota del PR #22, abrir en la página el detalle y las cinco pestañas de los cuatro repos reales, corregir la nota y avisar a Pedro.
+
 ## 2027-01-01 · T-09: hito 0 y releases de parche (decidido por Pedro)
 
 - **Qué:** Pedro no fusiona el PR #22 porque encontró H-15 (alto): el hito 0 rompe el detalle de `pdromer0/menairos`. Pide una T-09 pequeña, en un PR de especificación como los anteriores y con T-06 dependiendo de ella: (1) el hito 0 vale en todas partes, con tests en la página y en el servidor; (2) H-13, las releases de parche no dan aviso; (3) buscar otros datos válidos de Menairos 3.2.1 que la página rechace.
