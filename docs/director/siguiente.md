@@ -1,5 +1,5 @@
 # Siguiente paso
 
-- **Qué:** T-09 (#24) escalada por `fusion`: el PR #25 gastó sus 2 rondas automáticas y la revisión de `a0f3ae1` sigue pidiendo cambios (criterio 5: faltan en el anexo los rechazos de `load-document.ts:57` y `load-project.ts:37`; decisión T-09-D3 sobre `seguimiento.json`). Presupuesto: 23 de 28 sesiones
+- **Qué:** T-09 fusionada por Pedro (PR #25). Prueba en la página: 20 vistas (5 pestañas × 4 repos reales) sin error y sin avisos; lo que le toca, 0 omisiones y 0 falsos. Nota del PR #22 corregida. Pedro fusiona el PR #22, que cierra #7 y arranca el cierre del hito 1
 - **Quién:** Pedro
-- **Esperando a Pedro:** ¿A (corrección con un matiz, 2 rondas nuevas) o B (arregla él la rama)? Y T-09-D3: cómo se lee `seguimiento.json`
+- **Cómo:** la orden de fusión del PR #22, dada en la conversación
