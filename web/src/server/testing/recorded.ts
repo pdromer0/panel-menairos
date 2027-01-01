@@ -40,12 +40,20 @@ export async function recordedClosings(repo: string): Promise<Array<[string, num
     body: string | null;
     draft: boolean;
     published_at: string | null;
+    author: { login: string };
   }>;
+  // Only what the App and the owner of the repo publish counts, as for the reader.
+  const trusted = new Set(["menairos-agente[bot]", repo.split("/")[0]?.toLowerCase() ?? ""]);
   const closings: Array<{ version: string; hito: number; at: string }> = [];
   for (const release of releases) {
     const first = (release.body ?? "").split(/\r?\n/).find((line) => line.trim() !== "");
     const match = /^Cierre del hito (\d+): \S/.exec(first ?? "");
-    if (!release.draft && match !== null && release.published_at !== null) {
+    if (
+      !release.draft &&
+      trusted.has(release.author.login.toLowerCase()) &&
+      match !== null &&
+      release.published_at !== null
+    ) {
       closings.push({
         version: release.tag_name,
         hito: Number(match[1]),
@@ -53,6 +61,10 @@ export async function recordedClosings(repo: string): Promise<Array<[string, num
       });
     }
   }
-  closings.sort((a, b) => b.at.localeCompare(a.at));
+  // Latest date first; on a tie, the higher hito, then the higher version (as the panel orders them).
+  closings.sort(
+    (a, b) =>
+      Date.parse(b.at) - Date.parse(a.at) || b.hito - a.hito || (a.version < b.version ? 1 : -1),
+  );
   return closings.map((one) => [one.version, one.hito]);
 }
