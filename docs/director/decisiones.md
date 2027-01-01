@@ -1,5 +1,11 @@
 # Decisiones
 
+## 2027-01-01 · T-09: hito 0 y releases de parche (decidido por Pedro)
+
+- **Qué:** Pedro no fusiona el PR #22 porque encontró H-15 (alto): el hito 0 rompe el detalle de `pdromer0/menairos`. Pide una T-09 pequeña, en un PR de especificación como los anteriores y con T-06 dependiendo de ella: (1) el hito 0 vale en todas partes, con tests en la página y en el servidor; (2) H-13, las releases de parche no dan aviso; (3) buscar otros datos válidos de Menairos 3.2.1 que la página rechace.
+- **Después:** repetir la prueba abriendo el detalle y las cinco pestañas de cada uno de sus cuatro repos reales y corregir la nota del PR #22.
+- **Por qué fuera de las rondas:** lo decide Pedro; las dos rondas del probador ya estaban hechas.
+
 ## 2027-01-01 · PR #19 de la ronda 2
 
 - «Formatos» de hito-1.md reescritos desde el código de Menairos 3.2.1, con fichero y función; respuestas reales de los dos repos públicos en `web/respuestas-reales/`; T-08 antes de T-06.

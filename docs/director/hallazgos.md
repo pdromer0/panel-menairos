@@ -1,7 +1,15 @@
 # Hallazgos
 
 ## Hito 1
-Rondas: 1 (hecha; T-07, PR #18) · 2 (hecha; T-08, PR #21; contraste real sin omisiones ni falsos y verificación sin altos ni medios)
+Rondas: 1 (hecha; T-07, PR #18) · 2 (hecha; T-08, PR #21; contraste real sin omisiones ni falsos y verificación sin altos ni medios) · T-09 por decisión de Pedro (H-15 alto, H-13)
+
+### H-15 · alto · El hito 0 rompe el detalle (lo encontró Pedro)
+- **Observado:** con los repos reales, el detalle de `pdromer0/menairos` dice «El servidor del
+  panel contestó algo que la página no entiende»: la página exige número de hito mayor que 0 y
+  ese repo tiene cerrado el hito 0. Con un hito 0 en curso se rechazaría `/api/resumen` entero.
+  `seguimiento.json` tiene el mismo límite. Se le escapó al contraste del director, que leyó la
+  API pero no abrió en la página el detalle de cada repo.
+- **Estado:** en T-09 (decidido por Pedro, fuera de las dos rondas)
 
 ### H-14 · bajo · Verificación de la ronda 2 (varios)
 - **Observado:** (a) abrir `/proyecto/DUEÑO/REPO` sin pestaña lleva a `/` y enseña el primer
@@ -19,7 +27,7 @@ Rondas: 1 (hecha; T-07, PR #18) · 2 (hecha; T-08, PR #21; contraste real sin om
 - **Observado:** en `pdromer0/menairos`, las releases de parche de Pedro (v3.2.1, v3.1.1,
   v3.0.1), que no son de un cierre, dan «Formato de Menairos no reconocido» («»: su cuerpo
   empieza por una línea vacía). No oculta nada que le toque.
-- **Estado:** lista de Pedro
+- **Estado:** en T-09 (Pedro)
 
 ### H-12 · medio · Test inestable en el CI
 - **Observado:** el `ci` del PR #19 (solo documentos) falló en «conserva otros parámetros de la
