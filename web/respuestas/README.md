@@ -36,9 +36,11 @@ página sigue la misma regla de nombres (`issues@state=all&per_page=100&page=2.j
 | `issues/comments?per_page=100`                                        | Siempre                                                                                                                                                                    |
 | `releases?per_page=100`                                               | Siempre (T-04: los hitos cerrados salen de las releases `vX.Y.Z` de la App con el cuerpo «Cierre del hito N: título»)                                                      |
 | `contents/docs/director?ref=director`                                 | Siempre; 404 si no hay rama `director`                                                                                                                                     |
+| `contents/docs/specs`                                                 | Siempre (T-08, H-09): el listado de la carpeta; un hito existe solo si trae `hito-N.tareas.yaml`. 404 si no hay carpeta (ningún hito)                                      |
+| `contents/menairos.toml` (`.raw`)                                     | Siempre (T-08, H-10): `[modo] defecto` y `[autonomia] paralelismo`; 404 si no hay fichero (`automatico` y 1)                                                                |
 | `contents/docs/decisiones`                                            | T-05, con cualquier proyecto; 404 si no hay ADR                                                                                                                            |
 | `contents/docs/specs/hito-N.md` y `contents/docs/hitos.md` (`.raw`)   | T-05, con hito en curso (N es su número, también en una corrección); 404 si no están                                                                                       |
-| `actions/runs?per_page=100` y `actions/variables/MENAIROS_PAUSA`      | Con hito en curso o una tarea `en-curso` de la App; la variable da 404 si no está (sin pausa) y un error HTTP (403…) si no se puede leer: aviso «No se pudo leer la pausa» |
+| `actions/runs?per_page=100` y `actions/variables/MENAIROS_PAUSA`      | Con hito en curso o una tarea `en-curso` de la App; la variable da 404 o vacía (sin pausa), `1` (pausa), cualquier otro valor (aviso «Pausa ilegible») y un error HTTP (403…) si no se puede leer: aviso «No se pudo leer la pausa» |
 | `issues/events?per_page=100`                                          | Si un issue o PR abierto de la App lleva `necesita-pedro`; se pide hasta dar con la etiqueta                                                                               |
 | `commits/SHA/check-runs?per_page=100`                                 | Por cada PR abierto de la App, con el SHA de su cabeza                                                                                                                     |
 | `contents/docs/director/FICHERO?ref=director` (`.raw`)                | `siguiente.md` y `seguimiento.json` (el límite de sesiones, T-04) siempre que existan; los demás ficheros, solo como documento (T-05), y 404 si no están                   |
@@ -53,6 +55,12 @@ issues de tarea y el creador (`creator`) de los milestones, como los deja `menai
 (T-07). El milestone de un hito no lleva marca en la descripción; solo el de una corrección,
 `Hito N.1 — Corrección`, lleva `<!-- menairos:publicado hito=N huella=… -->`. Otra persona,
 `ejemplo-persona` (`User`), es la del señuelo. Las horas, alrededor del 2026-12-30T12:00:00Z.
+
+Los issues de tarea llevan su bloque `## Datos` (`Rama`, `Necesita el portátil`, `La hace`) y cada PR, su
+`head.repo.full_name`: el PR de una tarea es el de su rama, no el que dice «Closes #N» (T-08, H-10). Cada repo
+trae `contents/docs/specs` con los `hito-N.tareas.yaml` de sus hitos (un hito existe solo por él) y
+`contents/menairos.toml` o su 404. Una fila del seguimiento que no se entiende avisa solo de ella: las demás
+se leen.
 
 | Repo              | Qué cubre                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

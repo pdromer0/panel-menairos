@@ -1,0 +1,66 @@
+tarea: T-08
+decisiones:
+  - id: T-08-D1
+    decision: "Una fila de la tabla de seguimiento que no se entiende (columnas, estado, sesiones, tiempo, o una referencia que no es «T-NN · #N» ni «T-NN») da un aviso solo de esa fila y las demás se leen; solo un encabezado que falta o una cabecera cambiada dejan la tabla entera ilegible. «Tiempo» se guarda tal cual y vale «—», «sin dato», «H:MM:SS» o «H:MM:SS (N sin dato)». Una fila «T-NN» sin issue es la tarea sin publicar (su paso, «sin publicar»); un paso que no se conoce se enseña tal cual."
+    motivo: "H-08: con las respuestas reales una sola fila con «—» en el tiempo o sin issue tiraba toda la tabla y el panel no enseñaba el hito en curso ni lo que le toca a Pedro."
+    decidido_por: agente
+    alternativas: ["Seguir rechazando la tabla entera y ampliar solo el tiempo", "Tratar la fila mala como una tarea pendiente"]
+    por_que_no_escalo: "Lo fija el criterio 2 de la tarea y el formato de milestone_status de Menairos 3.2.1; no hay nada que elegir."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-08-D2
+    decision: "Un hito existe solo si hay docs/specs/hito-N.tareas.yaml en la rama por defecto (se lee el listado de docs/specs; 404 es ningún hito). Se cierra cuando su PR chore/hN-cierre está fusionado (de la App o del dueño, del mismo repo), aunque su milestone siga abierto. Una fila T-NN sin issue pertenece al milestone del propio hito, no a la corrección. Un hito cerrado sin corrección publicada, o con todas sus filas hechas, se salta sin avisar."
+    motivo: "H-09: el panel sacaba un «Hito 0» de un milestone sin fichero de tareas y daba por cerrado un hito por su milestone, que Menairos nunca cierra."
+    decidido_por: agente
+    alternativas: ["Seguir mirando el milestone y añadir el fichero como una pista más", "Avisar de un hito cerrado sin corrección"]
+    por_que_no_escalo: "Lo dicen «Hitos y milestones», «Corrección del hito N» y «Hito en curso» de Formatos, y el criterio 3 de la tarea."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-08-D3
+    decision: "La fecha de «hoy» del presupuesto («Presupuesto del día agotado (AAAA-MM-DD)» bajo «### Avisos» del seguimiento) es la de UTC del instante de lectura; un día distinto no cuenta."
+    motivo: "Menairos escribe y compara esas fechas en UTC; con la hora local del servidor el mismo repo daría una Parada u otra según dónde corra el panel."
+    decidido_por: agente
+    alternativas: ["Usar la hora local del servidor", "Comparar solo el mes y el día"]
+    por_que_no_escalo: "Es lo que hace el orquestador de Menairos; cambiarlo daría paradas que el orquestador no entiende."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-08-D4
+    decision: "Una tarea es lanzable (y solo entonces puede tener Parada) si su modo efectivo es automático (una sola etiqueta modo:*, si no el modo= de la marca, si no modo.defecto de menairos.toml; dos etiquetas, ninguno), su «La hace» no es Codex y su «Necesita el portátil» no es «sí». La Parada de una tarea en curso da «gh workflow run repaso.yml» (nota «Relanza el repaso») y la de una tarea pendiente, el orquestador. Una fila «local pendiente» sale como «Otro» con «Lánzala con /implementar N en local» en la nota."
+    motivo: "H-10: las tareas manuales, didácticas, locales o de Codex las lleva Pedro, y el orquestador y el repaso no las tocan; avisar de ellas es pedirle que relance lo que no va a arrancar."
+    decidido_por: agente
+    alternativas: ["Avisar de todas y decir en la nota quién la lleva", "Leer el modo solo de la etiqueta"]
+    por_que_no_escalo: "Lo piden los criterios de H-10 y lo hace task_issues.py; no cambia la API."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-08-D5
+    decision: "Las plazas de la Parada pendiente salen de autonomia.paralelismo de menairos.toml (1 si falta el fichero o el valor); solo ocupan plaza las tareas lanzables con fila «en curso» o con el issue abierto y la etiqueta en-curso, no las «en revisión». Con «Presupuesto del día agotado» de hoy, con MENAIROS_PAUSA a 1 o con un valor que no es vacío ni 1 (aviso «Pausa ilegible») no hay Parada pendiente. Un menairos.toml con un valor que no vale da el valor por defecto y un aviso de «Formato no reconocido»."
+    motivo: "H-10: con las plazas fijas a 1 el panel enseñaba Paradas que el orquestador no lanzaría, o las ocultaba cuando sí había hueco."
+    decidido_por: agente
+    alternativas: ["Contar también las filas «en revisión»", "Tratar un valor raro de la pausa como sin pausa"]
+    por_que_no_escalo: "Es lo que decide orchestrator.py (decide) y lo que piden los criterios; los valores por defecto son los de Menairos."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-08-D6
+    decision: "La marca de la tarea vale en cualquier línea del cuerpo que esté fuera de un bloque de código (``` o ~~~); dos marcas o una mal formada son «marca ilegible». El PR de una tarea es el de su rama (la «Rama» de su issue), de la App o del dueño y del mismo repo, sin mirar «Closes #N»; el PR que nombra su «Paso» se sigue enseñando si existe."
+    motivo: "H-10: los issues reales llevan la marca antes de otros textos, y sus PR no siempre dicen «Closes»; con la última línea y el Closes el panel perdía tareas y PR."
+    decidido_por: agente
+    alternativas: ["Aceptar la marca también dentro de un bloque de código", "Buscar el PR solo por el paso"]
+    por_que_no_escalo: "Lo fijan los criterios de H-10 y is_own_pull de Menairos."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-08-D7
+    decision: "En una pantalla estrecha (hasta 860 px, donde el detalle va debajo de la lista) elegir un proyecto lleva la página, una sola vez, al principio de su detalle con scrollIntoView; el enlace del proyecto lo pide con un estado de la navegación y el panel lo hace solo en una navegación que no es «atrás». Elegir una pestaña o abrir la dirección no la mueve, y en una pantalla ancha tampoco elegir un proyecto."
+    motivo: "H-05 en el móvil: con preventScrollReset el detalle del último proyecto quedaba fuera de la pantalla al elegirlo."
+    decidido_por: agente
+    alternativas: ["Volver a subir la página a la cabecera al elegir", "Poner la lista de proyectos en un desplegable o en una barra fija"]
+    por_que_no_escalo: "Lo dice hito-1.md («Elegir sin saltar») y es solo presentación: no toca direcciones ni la API."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-08-D8
+    decision: "Los tests de toca.test.tsx que miran la dirección después de que la pantalla la arregle con un efecto (quitar un filtro que no vale, o uno que ya no está en el resumen) esperan con waitFor."
+    motivo: "«conserva otros parámetros de la dirección al quitar el filtro» fallaba a veces: el titular aparece antes de que termine la navegación que quita el filtro. Era el test, no la página."
+    decidido_por: agente
+    alternativas: ["Retrasar el titular hasta quitar el filtro", "Subir el tiempo del test"]
+    por_que_no_escalo: "El comportamiento de la página es el del diseño; solo el test asumía un orden que nadie promete."
+    impacto: bajo
+    reversibilidad: reversible
