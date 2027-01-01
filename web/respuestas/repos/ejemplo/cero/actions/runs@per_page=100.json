@@ -1,0 +1,15 @@
+{
+  "total_count": 1,
+  "workflow_runs": [
+    {
+      "id": 930120,
+      "name": "seguimiento",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-30T09:25:00Z",
+      "run_started_at": "2026-12-30T09:25:10Z",
+      "updated_at": "2026-12-30T09:31:00Z",
+      "html_url": "https://github.com/ejemplo/cero/actions/runs/930120"
+    }
+  ]
+}

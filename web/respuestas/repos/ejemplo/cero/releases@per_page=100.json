@@ -1,0 +1,14 @@
+[
+  {
+    "id": 59001,
+    "tag_name": "v0.1.0",
+    "name": "v0.1.0",
+    "body": "Cierre del hito 0: Cimientos\n\nLo mínimo para empezar.\n",
+    "draft": false,
+    "prerelease": false,
+    "author": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "html_url": "https://github.com/ejemplo/cero/releases/tag/v0.1.0",
+    "created_at": "2026-12-20T18:00:00Z",
+    "published_at": "2026-12-20T18:00:00Z"
+  }
+]

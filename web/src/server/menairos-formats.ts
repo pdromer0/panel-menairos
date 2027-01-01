@@ -446,14 +446,20 @@ export interface ClosingRelease {
 }
 
 /**
- * The release that closes a hito: tag `vX.Y.Z` and a body that starts with `Cierre del hito N: título`.
- * A tag that is not `vX.Y.Z` is not a closing release (`none`); one that is, with another body, is `bad`.
+ * The release that closes a hito: tag `vX.Y.Z` and a body whose first line with text is
+ * `Cierre del hito N: título` (`milestone_closing.py`; hito-1.md, «Formatos de Menairos 3.2.1», «Cierre»).
+ * A tag that is not `vX.Y.Z` is not a closing release (`none`), and neither is one whose first line with
+ * text does not start with «Cierre del hito » (the patches Pedro publishes by hand start with a blank line
+ * and «Parche de la v…»). One that starts with it and does not follow the format is `bad`.
  */
 export function readClosingRelease(tag: string, body: string): MarkResult<ClosingRelease> {
   if (!/^v\d+\.\d+\.\d+$/.test(tag)) {
     return { kind: "none" };
   }
-  const first = (lines(body)[0] ?? "").trimEnd();
+  const first = (lines(body).find((line) => line.trim() !== "") ?? "").trimEnd();
+  if (!first.startsWith("Cierre del hito ")) {
+    return { kind: "none" };
+  }
   const match = /^Cierre del hito (\d+): (\S.*)$/.exec(first);
   if (match === null) {
     return { kind: "bad", line: shorten(first) };
@@ -462,16 +468,21 @@ export function readClosingRelease(tag: string, body: string): MarkResult<Closin
 }
 
 export interface DirectorTracking {
-  /** The hito `seguimiento.json` is about, if it says. */
-  hito: number | null;
-  /** `limite_sesiones`. */
-  limit: number;
+  /** The hito `seguimiento.json` is about (`hito`, a whole number from 0: it is required). */
+  hito: number;
+  /** `limite_sesiones`; `null` if the file does not have it (the sessions are then shown without a limit). */
+  limit: number | null;
 }
 
-const isWhole = (item: unknown): item is number =>
-  typeof item === "number" && Number.isSafeInteger(item) && item > 0;
+const isWhole = (item: unknown, least: number): item is number =>
+  typeof item === "number" && Number.isSafeInteger(item) && item >= least;
 
-/** `docs/director/seguimiento.json`: an object with `limite_sesiones` as a whole number above 0. */
+/**
+ * `docs/director/seguimiento.json`, read as the director's watchman validates it (`vigil/config.py`, `parse`;
+ * hito-1.md, «Formatos», «Rama director»): an object where `hito` is a whole number from 0 (required) and
+ * `limite_sesiones` is optional, a whole number from 1 when it is there (a `null` is not a number: `bad`).
+ * Anything else it carries is not the panel's business.
+ */
 export function readDirectorTracking(text: string): MarkResult<DirectorTracking> {
   let value: unknown;
   try {
@@ -485,10 +496,10 @@ export function readDirectorTracking(text: string): MarkResult<DirectorTracking>
       : null;
   const limit = object?.limite_sesiones;
   const hito = object?.hito;
-  if (object === null || !isWhole(limit) || (hito !== undefined && !isWhole(hito))) {
+  if (object === null || (limit !== undefined && !isWhole(limit, 1)) || !isWhole(hito, 0)) {
     return { kind: "bad", line: shorten(text.trim().replace(/\s+/g, " ")) };
   }
-  return { kind: "ok", value: { hito: hito ?? null, limit } };
+  return { kind: "ok", value: { hito, limit: limit ?? null } };
 }
 
 /** The «Esperando a Pedro» line of `siguiente.md`: `null` if there is none. */

@@ -843,12 +843,9 @@ export function interpretRepo(input: InterpretInput): Interpretation {
       const read = readDirectorTracking(data.director.tracking);
       if (read.kind === "bad") {
         problem(
-          `seguimiento.json: «${read.line}» no es un objeto con «limite_sesiones» como número entero mayor que 0.`,
+          `seguimiento.json: «${read.line}» no es un objeto con «hito», un número entero desde 0, y, si lleva «limite_sesiones», un número entero mayor que 0.`,
         );
-      } else if (
-        read.kind === "ok" &&
-        (read.value.hito === null || read.value.hito === current?.hito)
-      ) {
+      } else if (read.kind === "ok" && read.value.hito === current?.hito) {
         limit = read.value.limit;
       }
     }

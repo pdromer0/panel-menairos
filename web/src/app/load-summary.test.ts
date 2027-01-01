@@ -147,6 +147,16 @@ describe("qué evento da", () => {
 });
 
 describe("la forma de la respuesta", () => {
+  it("H-15: admite un proyecto con el hito 0 en curso (y su corrección) y sesiones sin límite", () => {
+    for (const milestone of [
+      { number: 0, title: "Cimientos", correction: false },
+      { number: 0, title: "Corrección", correction: true },
+    ]) {
+      const project = { ...PROJECT, milestone, sessions: { spent: 0, limit: null } };
+      expect(parseSummary({ ...OK, projects: [project] })?.projects).toEqual([project]);
+    }
+  });
+
   it("admite la que da el servidor", () => {
     expect(parseSummary(OK)).toEqual(OK);
     expect(
@@ -255,11 +265,22 @@ describe("la forma de la respuesta", () => {
       { ...OK, projects: [{ ...PROJECT, milestone: { number: 1, correction: false } }] },
     ],
     [
-      "un hito en curso con el número a cero",
+      "un hito en curso con el número negativo",
       {
         ...OK,
-        projects: [{ ...PROJECT, milestone: { number: 0, title: "x", correction: false } }],
+        projects: [{ ...PROJECT, milestone: { number: -1, title: "x", correction: false } }],
       },
+    ],
+    [
+      "un hito en curso con el número decimal",
+      {
+        ...OK,
+        projects: [{ ...PROJECT, milestone: { number: 0.5, title: "x", correction: false } }],
+      },
+    ],
+    [
+      "un límite de sesiones de 0",
+      { ...OK, projects: [{ ...PROJECT, sessions: { spent: 1, limit: 0 } }] },
     ],
     [
       "un hito en curso sin «corrección»",
