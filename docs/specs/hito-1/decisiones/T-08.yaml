@@ -18,7 +18,7 @@ decisiones:
     reversibilidad: reversible
   - id: T-08-D3
     decision: "La fecha de «hoy» del presupuesto («Presupuesto del día agotado (AAAA-MM-DD)» bajo «### Avisos» del seguimiento) es la de UTC del instante de lectura; un día distinto no cuenta."
-    motivo: "Menairos escribe y compara esas fechas en UTC; con la hora local del servidor el mismo repo daría una Parada u otra según dónde corra el panel."
+    motivo: "Las horas de GitHub son UTC (Z) y los runners de Actions, donde Menairos escribe el aviso, también; con la hora local del servidor el mismo repo daría una Parada u otra según dónde corra el panel. El código de budget_notice no está en este repo y no se ha podido comprobar: queda dicho en el anexo."
     decidido_por: agente
     alternativas: ["Usar la hora local del servidor", "Comparar solo el mes y el día"]
     por_que_no_escalo: "Es lo que hace el orquestador de Menairos; cambiarlo daría paradas que el orquestador no entiende."

@@ -123,7 +123,10 @@ function outsideCode(body: string): string[] {
   for (const line of lines(body)) {
     const edge = /^ {0,3}(`{3,}|~{3,})/.exec(line);
     if (fence === null) {
-      if (edge !== null) {
+      // In Markdown a fence of backticks cannot have a backtick in its info string: that line is text.
+      const opens =
+        edge !== null && !(edge[1]?.[0] === "`" && line.slice(edge[0].length).includes("`"));
+      if (edge !== null && opens) {
         fence = { char: edge[1]?.[0] ?? "`", size: edge[1]?.length ?? 3 };
         continue;
       }
@@ -188,7 +191,7 @@ export function readTaskFields(body: string): TaskFields {
   return {
     branch,
     byCodex: (field("La hace") ?? "").toLowerCase().startsWith("codex"),
-    local: (field("Necesita el portátil") ?? "").toLowerCase().startsWith("s"),
+    local: /^s[ií]$/i.test((field("Necesita el portátil") ?? "").trim()),
   };
 }
 

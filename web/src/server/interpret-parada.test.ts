@@ -160,6 +160,14 @@ describe("H-10: el presupuesto del día y la pausa frenan la Parada de una pendi
     ]);
   });
 
+  it("con una fila del seguimiento que no se entiende no se sabe cuántas tareas corren: ninguna Parada de pendiente", async () => {
+    const broken = await stops("ejemplo/clima", (data) => {
+      const table = must(data.issues.find((item) => item.number === 1));
+      table.body = table.body.replace("| T-05 · #12 |", "| T-05 · #12 · roto |");
+    });
+    expect(broken).toEqual([]);
+  });
+
   it("la pausa ilegible no quita la Parada de una tarea en curso, solo la de las pendientes", async () => {
     const { items } = await read("ejemplo/tienda", (data) => {
       data.pause = "invalid";

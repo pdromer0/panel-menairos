@@ -200,6 +200,25 @@ describe("los datos de un issue de tarea", () => {
     expect(readTaskFields(body.replaceAll("\n", "\r\n")).branch).toBe("feat/h1-algo");
   });
 
+  it("«necesita el portátil» es local solo con «sí» o «si», no con otro texto que empiece por «s»", () => {
+    const local = (value: string) =>
+      readTaskFields(body.replace("portátil:** no", `portátil:** ${value}`)).local;
+    expect([local("sí"), local("Sí"), local("si"), local("SI")]).toEqual([true, true, true, true]);
+    expect([local("no"), local("sin necesidad"), local("solo si hace falta"), local("")]).toEqual([
+      false,
+      false,
+      false,
+      false,
+    ]);
+  });
+
+  it("una línea de tres comillas invertidas con otra en su texto no abre un bloque: es texto", () => {
+    const mark = "<!-- menairos:tarea=T-01 hito=1 huella=aaaaaaaaaaaaaaaa -->";
+    expect(readTaskMark(`\`\`\`a\`b\n${mark}`)).toMatchObject({ kind: "ok" });
+    expect(readTaskMark(`\`\`\`ts\n${mark}\n\`\`\``)).toEqual({ kind: "none" });
+    expect(readTaskMark(`~~~a\`b\n${mark}\n~~~`)).toEqual({ kind: "none" });
+  });
+
   it("sin las líneas no hay nada; y las de un bloque de código no cuentan", () => {
     expect(readTaskFields("Un issue cualquiera")).toEqual({
       branch: null,

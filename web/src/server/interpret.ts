@@ -327,6 +327,15 @@ export function interpretRepo(input: InterpretInput): Interpretation {
     return read?.kind === "ok" ? read.rows : null;
   };
   /**
+   * Is the table of a hito read whole? With a row that is not understood the others are still read, but what
+   * depends on ALL the rows (the last task of the hito is the proof; how many tasks are running) is not
+   * decided: a missing row would make it look done or free.
+   */
+  const wholeTable = (hito: number): boolean => {
+    const read = trackings.get(hito)?.read;
+    return read?.kind === "ok" && read.problems.length === 0;
+  };
+  /**
    * Is the row of the tracking table of a hito one of the tasks of this milestone? A task not published yet
    * (`T-NN` alone) has no issue, so it is one of the hito itself, never of its correction.
    */
@@ -604,6 +613,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
       !inMilestoneOfHito ||
       trackingOfTask === undefined ||
       hitoRows === null ||
+      !wholeTable(mark.hito) ||
       !/^T-\d+ · Prueba del director$/.test(item.title)
     ) {
       continue;
@@ -713,6 +723,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
       current !== null &&
       tracking !== null &&
       rows !== null &&
+      wholeTable(current.hito) &&
       data.pause === "off" &&
       !budgetSpent &&
       running.size < data.config.parallelism

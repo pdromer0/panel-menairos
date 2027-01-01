@@ -584,6 +584,16 @@ describe("ejemplo/agenda: Prueba del director", () => {
     }
   });
 
+  it("con una fila del seguimiento que no se entiende no se decide que las demás estén hechas", async () => {
+    const { items, notices } = await read("ejemplo/agenda", (data) => {
+      const tracking = must(data.issues.find((item) => item.number === 1));
+      tracking.body = tracking.body.replace("| T-03 · #4 | hecha |", "| T-03 · #4 | rota |");
+    });
+    // La fila mala avisa, y sin saber si T-03 está hecha la Prueba no se enseña todavía.
+    expect(ofType(items, "prueba")).toEqual([]);
+    expect(notices.map((notice) => notice.code)).toContain("formato-no-reconocido");
+  });
+
   it("con la Prueba del director en pantalla, su fila «local pendiente» no sale también como Otro", async () => {
     const { items } = await read("ejemplo/agenda");
     expect(items.map((item) => item.type)).toEqual(["prueba"]);
