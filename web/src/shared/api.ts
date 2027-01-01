@@ -85,7 +85,7 @@ export interface ProjectMilestone {
 /** Sessions spent in the hito in progress, against the limit of the director's `seguimiento.json`. */
 export interface ProjectSessions {
   spent: number;
-  /** `null` without `seguimiento.json` (or with one that is not of this hito). */
+  /** `null` without `seguimiento.json`, with one that is not of this hito, or with one without `limite_sesiones`. */
   limit: number | null;
 }
 

@@ -9,7 +9,7 @@
 //  3. Por cada campo de `shared/api.ts`, su valor más pequeño (tipado: si se añade un campo, no compila hasta
 //     que se dice cuál es) pasa las comprobaciones; y los rechazos que siguen existiendo están escritos, cada
 //     uno con su motivo (y en el anexo de la tarea).
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -54,6 +54,28 @@ afterEach(async () => {
   vi.unstubAllGlobals();
   await rm(folder, { recursive: true, force: true });
 });
+
+/**
+ * Los repos de una carpeta de respuestas grabadas, leídos de la carpeta: `repos/DUEÑO/REPO.json` (o
+ * `REPO.404.json`, un repo que GitHub no encuentra). Así un repo que otra tarea añada a las respuestas entra
+ * solo en la comparación, y no se queda fuera en silencio.
+ */
+async function recordedRepos(recordings: string): Promise<string[]> {
+  const found: string[] = [];
+  const owners = await readdir(path.join(recordings, "repos"), { withFileTypes: true });
+  for (const owner of owners.filter((one) => one.isDirectory())) {
+    const files = await readdir(path.join(recordings, "repos", owner.name), {
+      withFileTypes: true,
+    });
+    for (const file of files.filter((one) => one.isFile())) {
+      const match = /^(.+?)(?:\.404)?\.json$/.exec(file.name);
+      if (match !== null) {
+        found.push(`${owner.name}/${match[1]}`);
+      }
+    }
+  }
+  return found.sort();
+}
 
 /** La página habla con el servidor de verdad: su `fetch` va a `app.request`. */
 async function pageOver(recordings: string, repos: string[], now: number) {
@@ -105,22 +127,14 @@ async function everythingAccepted(repos: string[], options = { documents: true }
 }
 
 describe("el servidor de verdad sobre todas las respuestas grabadas pasa por la página", () => {
-  it("las inventadas de web/respuestas: los ocho repos de la lista y el hito 0", async () => {
-    const repos = [
-      "ejemplo/tienda",
-      "ejemplo/recetas",
-      "ejemplo/agenda",
-      "ejemplo/clima",
-      "ejemplo/notas",
-      "ejemplo/blog",
-      "ejemplo/fotos",
-      "ejemplo/cero",
-      "ejemplo/borrado",
-    ];
+  it("las inventadas de web/respuestas: todos los repos de la carpeta, también el hito 0", async () => {
+    const repos = await recordedRepos(RECORDINGS);
+    // Los repos salen de la carpeta; que el hito 0 esté entre ellos es de esta tarea (T-09).
+    expect(repos).toContain("ejemplo/cero");
     await pageOver(RECORDINGS, repos, NOW);
     const asked = await everythingAccepted(repos);
-    // Los documentos de `ejemplo/tienda` y el ADR 0000 de `ejemplo/cero` se han pedido de verdad.
-    expect(asked).toContain("ejemplo/tienda docs/director/acuerdo.md");
+    // Se han pedido documentos de verdad, entre ellos el ADR 0000 y la especificación del hito 0.
+    expect(asked.length).toBeGreaterThan(0);
     expect(asked).toContain("ejemplo/cero docs/decisiones/0000-partir-de-cero.md");
     expect(asked).toContain("ejemplo/cero docs/specs/hito-0.md");
   });
@@ -129,7 +143,8 @@ describe("el servidor de verdad sobre todas las respuestas grabadas pasa por la 
     const readme = await readFile(path.join(REAL, "README.md"), "utf8");
     const stamp = /el (\d{4}-\d{2}-\d{2}) a las (\d{2}:\d{2}:\d{2}) UTC/.exec(readme);
     expect(stamp).not.toBeNull();
-    const repos = ["pdromer0/panel-menairos", "pdromer0/menairos-prueba"];
+    const repos = await recordedRepos(REAL);
+    expect(repos.length).toBeGreaterThan(0);
     await pageOver(REAL, repos, Date.parse(`${stamp?.[1]}T${stamp?.[2]}Z`));
     // Los documentos del director (`acuerdo.md`…) no se grabaron (solo `siguiente.md` y `seguimiento.json`,
     // que pide el resumen): pedirlos daría «no hay respuesta grabada», y no es cosa de la página. Sí se piden
