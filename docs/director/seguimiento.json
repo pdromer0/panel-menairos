@@ -51,6 +51,14 @@
       "si_no": "mirar gh run list del orquestador y relanzarlo",
       "estado": "cumplida",
       "tarea": "T-07"
+    },
+    {
+      "id": "orq-T-08",
+      "que": "PR de T-08 (#20), orquestador lanzado (run 53180824248)",
+      "para": "2027-01-01T19:45:00Z",
+      "si_no": "mirar gh run list del orquestador y relanzarlo",
+      "estado": "abierta",
+      "tarea": "T-08"
     }
   ]
 }
