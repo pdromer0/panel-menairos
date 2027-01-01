@@ -597,7 +597,10 @@ describe("los estados del detalle, en la pantalla", () => {
     await screen.findByRole("heading", { level: 2, name: "ejemplo/clima" });
     await user.click(screen.getByRole("button", { name: "Recargar" }));
     await screen.findByRole("heading", { level: 2, name: "ejemplo/recetas" });
-    expect(asked(fetchMock).at(-1)).toBe("/api/proyectos/ejemplo/recetas");
+    // El título sale en cuanto llega el resumen, con el proyecto elegido; la petición de su detalle sale
+    // después (el resumen pasa por la máquina del detalle y el efecto que la ejecuta). Con la suite en
+    // paralelo `findByRole` puede acabar en ese hueco: se espera a la petición, no al título.
+    await waitFor(() => expect(asked(fetchMock).at(-1)).toBe("/api/proyectos/ejemplo/recetas"));
   });
 
   it("Llega un resumen nuevo sin proyectos: Vacía, sin pedir nada", async () => {
