@@ -1,7 +1,17 @@
 # Hallazgos
 
 ## Hito 1
-Rondas: 1 (rápidas de T-02 a T-04 y romper de T-01 hechas; prueba del director: un alto, tres medios; una dirección con un proyecto que no está lleva al primero de la columna, como dice hito-1.md: descartado) · 2 (sin hacer)
+Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en parte; H-08 alto; verificación de H-04 a H-06 en curso)
+
+### H-08 · alto · Prueba del director (contraste repetido tras T-07)
+- **Caso:** con la lista real de Pedro, tras fusionarse T-07.
+- **Observado:** ya salen el hito en curso, el escalado #83 y no sale el falso del director, pero
+  `panel-menairos` sigue sin tareas ni «Prueba del director» (#7) y falta la fila «esperando a
+  Pedro» del #109 de `menairos-prueba`: el panel rechaza la tabla de seguimiento entera porque la
+  columna «Tiempo» vale `—` en una tarea sin sesiones. Menairos 3.2.1 escribe `—`, `sin dato`,
+  `H:MM:SS` o `H:MM:SS (N sin dato)` (`milestone_status._time`); la especificación solo da
+  `0:09:50`.
+- **Estado:** abierto
 
 ### H-07 · bajo · De usuario
 - **Caso:** textos.
@@ -35,7 +45,7 @@ Rondas: 1 (rápidas de T-02 a T-04 y romper de T-01 hechas; prueba del director:
   a Pedro» del #109. La especificación supone que solo cuenta lo de la App y que el milestone de un
   hito lleva la marca `menairos:publicado`; en Menairos 3.2.1 los issues de tarea son del dueño del
   repo (`is_trusted`) y esa marca solo la lleva el milestone de una corrección.
-- **Estado:** en T-07
+- **Estado:** en parte: sigue en H-08
 
 ### H-02 · bajo · De romper
 - **Caso:** la lista de repos es una tubería con nombre (FIFO) en vez de un fichero.

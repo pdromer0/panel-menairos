@@ -1,4 +1,4 @@
 # Siguiente paso
-- **Qué:** esperar el PR de T-07 (#17); al fusionarse, repetir el contraste con los repos reales de Pedro (y la verificación de H-03 a H-06) y avisarle
-- **Quién:** director (vigilante armado)
-- **Cómo:** si a las 18:30 UTC no hay PR de T-07, mirar `gh run list` y relanzar el orquestador
+- **Qué:** T-07 fusionada (#18). Contraste repetido: H-08 (alto, la tabla de seguimiento real se rechaza por `—` en «Tiempo»). Revisión completa de «Formatos» contra Menairos 3.2.1 en curso, para una segunda y última ronda; verificación de H-04 a H-06 en curso
+- **Quién:** director
+- **Cómo:** con la revisión, proponer a Pedro la corrección de la ronda 2 (17 de 24 sesiones)

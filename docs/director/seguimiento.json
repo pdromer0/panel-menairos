@@ -49,7 +49,7 @@
       "que": "PR de T-07 (#17), orquestador lanzado (run 53168994922)",
       "para": "2027-01-01T18:30:00Z",
       "si_no": "mirar gh run list del orquestador y relanzarlo",
-      "estado": "activa",
+      "estado": "cumplida",
       "tarea": "T-07"
     }
   ]
