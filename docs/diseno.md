@@ -44,14 +44,14 @@ cree lo que cree Menairos 3.2.1 (`is_trusted`): lo de la App de Menairos (autor
 quien publica los issues de tarea y los milestones con `menairos spec publicar`; y, en la rama
 `director`, lo que hay en `docs/director/`.
 
-**Los hitos activos** son, como en Menairos 3.2.1 (`milestone_status.active`), los hitos N con su
-issue de seguimiento abierto (o cerrado con alguna fila que no está `hecha`) o con algún issue de
-tarea abierto. **El hito en curso** es el activo de número más bajo; si es un hito N con su
-milestone `Hito N — …` cerrado y su corrección publicada (`Hito N.1 — Corrección`, con la marca
-`menairos:publicado` en su descripción), el hito en curso es la corrección. El milestone de un
-hito no lleva marca: solo la lleva el de una corrección. Si no hay ningún hito activo, el
-proyecto no tiene hito en curso. Lo que le toca a Pedro sale de **todos** los hitos activos, no
-solo del hito en curso.
+**Hitos activos, cerrados y en curso:** como los define `docs/specs/hito-1.md`, «Formatos de
+Menairos 3.2.1» («Hitos y milestones», «Corrección del hito N» y «Hito en curso»), copiados del
+código de Menairos 3.2.1. En resumen: un hito es activo si tiene su fichero de tareas en la rama
+por defecto y su seguimiento abierto o sin terminar, o un issue de tarea abierto; está cerrado
+cuando su PR `chore/hN-cierre` está fusionado (Menairos nunca cierra su milestone); el hito en
+curso es el activo sin cerrar de número más bajo, y un hito cerrado con su corrección publicada
+y pendiente cuenta como su corrección. Lo que le toca a Pedro sale de **todos** los hitos
+activos, no solo del hito en curso.
 
 **Lo que le toca a Pedro.** Cada elemento tiene tipo, proyecto, referencia, qué hacer, desde
 cuándo espera, enlace, orden y nota. La orden es la de `ordenes-pedro.md` del director, con valores
@@ -64,9 +64,9 @@ por qué.
 | PR retenido | PR abierto de la App, que no es el de cierre, con el último check `politica` en `failure` y título que empieza por «Retenido», y `ci`, `revision` y CodeQL (si lo hay) terminados en verde | Cuando terminó ese check | `gh pr edit N -R REPO --add-label aprobado-pedro`; si la etiqueta ya está, antes la orden que la quita, en la línea de arriba. La nota da el SHA de la cabeza |
 | Cierre listo | PR abierto de la rama `chore/hN-cierre` con todos sus checks terminados | Cuando terminó el último | `gh pr view N -R REPO --web`, con la nota «Marca el informe; después, `/menairos:cerrar-hito N --aprobar`» |
 | Prueba del director | Issue abierta de la tarea «Prueba del director» con todas las demás tareas del hito hechas | La fusión más reciente de los PR de las demás tareas del hito; si no la hay, la última actualización del issue de seguimiento, y la nota lo dice («desde aproximado») | `gh issue close N -R REPO`, con la nota «Cuando la hayas probado» |
-| Parada | Issue abierta con `en-curso` sin PR abierto y sin ejecución viva desde hace 10 minutos o más; o tareas `pendiente` con sus dependencias hechas (paso `lista` en el seguimiento), sin pausa, sin nada en curso ni en revisión y sin ejecuciones vivas desde hace 10 minutos o más. Ejecución viva: cualquier ejecución de Actions del repo en cola o en curso | Lo más reciente entre el fin de la última ejecución del repo y el último comentario de la App en el issue (el de la tarea en curso o el de seguimiento); si solo hay una de las dos fechas, esa; si no hay ninguna, la creación de ese issue, y la nota lo dice («desde aproximado»); de ahí cuentan los 10 minutos | `gh workflow run orquestador.yml -R REPO` |
+| Parada | De una tarea en curso: issue abierto con `en-curso` de una tarea lanzable (modo automático, ni local ni de Codex; «Formatos», «Orquestador y repaso»), sin PR abierto de su rama, sin `necesita-pedro` y sin ejecución viva desde hace 10 minutos o más. De una tarea pendiente: una fila `pendiente` con paso `lista` de una tarea lanzable, con menos tareas lanzables `en curso` que `autonomia.paralelismo` (1 si falta), sin pausa (ni ilegible ni sin leer), sin «Presupuesto del día agotado» de hoy en los avisos del seguimiento y sin ejecuciones vivas desde hace 10 minutos o más. Ejecución viva: cualquier ejecución de Actions del repo en cola o en curso | Lo más reciente entre el fin de la última ejecución del repo y el último comentario de la App en el issue (el de la tarea en curso o el de seguimiento); si solo hay una de las dos fechas, esa; si no hay ninguna, la creación de ese issue, y la nota lo dice («desde aproximado»); de ahí cuentan los 10 minutos | De una tarea en curso, `gh workflow run repaso.yml -R REPO` (la recupera el repaso); de una pendiente, `gh workflow run orquestador.yml -R REPO` |
 | El director pregunta | `docs/director/siguiente.md` de la rama `director` tiene «Esperando a Pedro» | El último commit que cambió ese fichero | `cd RUTA && claude --continue` si la lista da la carpeta del proyecto, con la ruta citada como un único argumento literal, aunque lleve espacios, comillas o caracteres especiales del terminal; si no, `claude --continue` con la nota «En la carpeta del proyecto» |
-| Otro | Fila «esperando a Pedro» del issue de seguimiento que no es ninguna de las de arriba | El último comentario de la App con la marca de esa tarea; si no lo hay, la última actualización del issue de seguimiento, y la nota lo dice («desde aproximado») | Sin orden; la nota es el «Paso» de la fila y el enlace va al issue de seguimiento |
+| Otro | Fila «esperando a Pedro» o «local pendiente» del issue de seguimiento de un hito activo que no es ninguna de las de arriba | El último comentario de la App con la marca de esa tarea; si no lo hay, la última actualización del issue de seguimiento, y la nota lo dice («desde aproximado») | Sin orden; la nota es el «Paso» de la fila (en «local pendiente», «Lánzala con `/implementar N` en local») y el enlace va al issue de seguimiento |
 
 **Formato que no reconoce.** Si algo de Menairos no tiene la forma de la versión 3.2.1 (una marca
 o una tabla de seguimiento que no se puede leer), el proyecto lleva el aviso «Formato de Menairos

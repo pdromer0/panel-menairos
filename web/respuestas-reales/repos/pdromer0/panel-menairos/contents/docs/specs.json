@@ -1,0 +1,38 @@
+[
+  {
+    "name": "hito-1.md",
+    "path": "docs/specs/hito-1.md",
+    "sha": "51a97a2689620769e38cc1b4af60072186ab376c",
+    "size": 30972,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/specs/hito-1.md?ref=main",
+    "html_url": "https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md",
+    "type": "file"
+  },
+  {
+    "name": "hito-1.tareas.yaml",
+    "path": "docs/specs/hito-1.tareas.yaml",
+    "sha": "3881ff431514e2728f3a3a8560def4d91bc052c5",
+    "size": 15520,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/specs/hito-1.tareas.yaml?ref=main",
+    "html_url": "https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.tareas.yaml",
+    "type": "file"
+  },
+  {
+    "name": "hito-1",
+    "path": "docs/specs/hito-1",
+    "sha": "709e5f73d6a43522afb87f42ff65b4ba9804876a",
+    "size": 0,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/specs/hito-1?ref=main",
+    "html_url": "https://github.com/pdromer0/panel-menairos/tree/main/docs/specs/hito-1",
+    "type": "dir"
+  },
+  {
+    "name": "revision-hito-1.md",
+    "path": "docs/specs/revision-hito-1.md",
+    "sha": "127c424e14496079ed0858f9be061c4cdefcfc69",
+    "size": 58763,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/specs/revision-hito-1.md?ref=main",
+    "html_url": "https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/revision-hito-1.md",
+    "type": "file"
+  }
+]

@@ -1,0 +1,1166 @@
+{
+  "total_count": 11,
+  "check_runs": [
+    {
+      "id": 158542029238,
+      "name": "revision",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "51319748889.1.799c2ec399eab7fe",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158542029238",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/runs/158542029238",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-23T11:25:33Z",
+      "completed_at": "2026-12-23T11:25:33Z",
+      "output": {
+        "title": "Revisión: aprobado",
+        "summary": "Veredicto de la revisión: `aprobado` (intento 1), en `dca7df1007b88f4ca1d139b7f3dd922ca95cbe72`. El informe está en el comentario de revisión del PR. Ejecución: https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889",
+        "text": null,
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158542029238/annotations"
+      },
+      "check_suite": {
+        "id": 138659084186
+      },
+      "app": {
+        "id": 5980951,
+        "client_id": "Iv23liH8KjuSHbYB2Cie",
+        "slug": "menairos-agente",
+        "owner": {
+          "login": "pdromer0",
+          "id": 115772852,
+          "url": "https://api.github.com/users/pdromer0",
+          "html_url": "https://github.com/pdromer0",
+          "type": "User"
+        },
+        "name": "menairos-agente",
+        "description": "",
+        "external_url": "https://github.com/pdromer0/menairos",
+        "html_url": "https://github.com/apps/menairos-agente",
+        "created_at": "2026-11-29T18:02:53Z",
+        "updated_at": "2026-12-15T12:40:08Z",
+        "permissions": {
+          "actions": "write",
+          "checks": "write",
+          "contents": "write",
+          "issues": "write",
+          "metadata": "read",
+          "pull_requests": "write"
+        },
+        "events": []
+      },
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/104",
+          "id": 6000671451,
+          "number": 104,
+          "head": {
+            "ref": "chore/h3-cierre",
+            "sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "ddd0cb7857c575e98c38f67fbc89de9041577857",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 158541828842,
+      "name": "publicar / publicar",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "13ca57e2-979b-54de-88a7-bebd3559f86f",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158541828842",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889/job/158541828842",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889/job/158541828842",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-23T11:25:17Z",
+      "completed_at": "2026-12-23T11:25:39Z",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 1,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158541828842/annotations"
+      },
+      "check_suite": {
+        "id": 138659116421
+      },
+      "app": {
+        "id": 15368,
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "slug": "github-actions",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "type": "Organization"
+        },
+        "name": "GitHub Actions",
+        "description": "Automate your workflow from idea to production",
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "created_at": "2018-07-30T09:30:17Z",
+        "updated_at": "2026-06-18T16:17:48Z",
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ]
+      },
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/104",
+          "id": 6000671451,
+          "number": 104,
+          "head": {
+            "ref": "chore/h3-cierre",
+            "sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "ddd0cb7857c575e98c38f67fbc89de9041577857",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 158539987547,
+      "name": "CodeQL",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539987547",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/runs/158539987547",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/runs/158539987547",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-23T11:22:23Z",
+      "completed_at": "2026-12-23T11:22:26Z",
+      "output": {
+        "title": "No new alerts in code changed by this pull request",
+        "summary": "[View all branch alerts](/pdromer0/menairos-prueba/security/code-scanning?query=pr%3A104+tool%3ACodeQL+is%3Aopen).",
+        "text": null,
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539987547/annotations"
+      },
+      "check_suite": {
+        "id": 138659394079
+      },
+      "app": {
+        "id": 57789,
+        "client_id": "Iv1.4643383dd86f00de",
+        "slug": "github-advanced-security",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "type": "Organization"
+        },
+        "name": "GitHub Advanced Security",
+        "description": "",
+        "external_url": "https://github.com/features/security",
+        "html_url": "https://github.com/apps/github-advanced-security",
+        "created_at": "2020-03-17T21:25:09Z",
+        "updated_at": "2026-09-14T08:13:48Z",
+        "permissions": {
+          "actions": "read",
+          "checks": "write",
+          "contents": "read",
+          "copilot_requests": "write",
+          "metadata": "read",
+          "pull_requests": "read"
+        },
+        "events": []
+      },
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/104",
+          "id": 6000671451,
+          "number": 104,
+          "head": {
+            "ref": "chore/h3-cierre",
+            "sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "ddd0cb7857c575e98c38f67fbc89de9041577857",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 158539827070,
+      "name": "sesion / tope",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "8ed6f1c1-b839-5006-b510-b78bebbec3b4",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539827070",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889/job/158539827070",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889/job/158539827070",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-23T11:22:08Z",
+      "completed_at": "2026-12-23T11:22:07Z",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539827070/annotations"
+      },
+      "check_suite": {
+        "id": 138659116421
+      },
+      "app": {
+        "id": 15368,
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "slug": "github-actions",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "type": "Organization"
+        },
+        "name": "GitHub Actions",
+        "description": "Automate your workflow from idea to production",
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "created_at": "2018-07-30T09:30:17Z",
+        "updated_at": "2026-06-18T16:17:48Z",
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ]
+      },
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/104",
+          "id": 6000671451,
+          "number": 104,
+          "head": {
+            "ref": "chore/h3-cierre",
+            "sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "ddd0cb7857c575e98c38f67fbc89de9041577857",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 158539825715,
+      "name": "sesion / sesion",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "e21c0f15-21bf-5ac0-b939-2fd04370fc2f",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539825715",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889/job/158539825715",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889/job/158539825715",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-23T11:22:09Z",
+      "completed_at": "2026-12-23T11:25:14Z",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 2,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539825715/annotations"
+      },
+      "check_suite": {
+        "id": 138659116421
+      },
+      "app": {
+        "id": 15368,
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "slug": "github-actions",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "type": "Organization"
+        },
+        "name": "GitHub Actions",
+        "description": "Automate your workflow from idea to production",
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "created_at": "2018-07-30T09:30:17Z",
+        "updated_at": "2026-06-18T16:17:48Z",
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ]
+      },
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/104",
+          "id": 6000671451,
+          "number": 104,
+          "head": {
+            "ref": "chore/h3-cierre",
+            "sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "ddd0cb7857c575e98c38f67fbc89de9041577857",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 158539801902,
+      "name": "politica",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539801902",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/runs/158539801902",
+      "details_url": "https://github.com/pdromer0/menairos",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-23T11:22:05Z",
+      "completed_at": "2026-12-23T11:22:05Z",
+      "output": {
+        "title": "Retenido: necesita a Pedro",
+        "summary": "- Es el PR de cierre del hito: siempre pasa por Pedro.\n\nRetenido hasta que Pedro ponga `aprobado-pedro` en la cabeza `dca7df1`: un push nuevo lo vuelve a retener.",
+        "text": null,
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539801902/annotations"
+      },
+      "check_suite": {
+        "id": 138659084186
+      },
+      "app": {
+        "id": 5980951,
+        "client_id": "Iv23liH8KjuSHbYB2Cie",
+        "slug": "menairos-agente",
+        "owner": {
+          "login": "pdromer0",
+          "id": 115772852,
+          "url": "https://api.github.com/users/pdromer0",
+          "html_url": "https://github.com/pdromer0",
+          "type": "User"
+        },
+        "name": "menairos-agente",
+        "description": "",
+        "external_url": "https://github.com/pdromer0/menairos",
+        "html_url": "https://github.com/apps/menairos-agente",
+        "created_at": "2026-11-29T18:02:53Z",
+        "updated_at": "2026-12-15T12:40:08Z",
+        "permissions": {
+          "actions": "write",
+          "checks": "write",
+          "contents": "write",
+          "issues": "write",
+          "metadata": "read",
+          "pull_requests": "write"
+        },
+        "events": []
+      },
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/104",
+          "id": 6000671451,
+          "number": 104,
+          "head": {
+            "ref": "chore/h3-cierre",
+            "sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "ddd0cb7857c575e98c38f67fbc89de9041577857",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 158539649744,
+      "name": "calcular / calcular",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "edfd4e08-cbe2-5d31-8af4-df7bab0b9257",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539649744",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748944/job/158539649744",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748944/job/158539649744",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-23T11:21:53Z",
+      "completed_at": "2026-12-23T11:22:12Z",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 1,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539649744/annotations"
+      },
+      "check_suite": {
+        "id": 138659116542
+      },
+      "app": {
+        "id": 15368,
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "slug": "github-actions",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "type": "Organization"
+        },
+        "name": "GitHub Actions",
+        "description": "Automate your workflow from idea to production",
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "created_at": "2018-07-30T09:30:17Z",
+        "updated_at": "2026-06-18T16:17:48Z",
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ]
+      },
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/104",
+          "id": 6000671451,
+          "number": 104,
+          "head": {
+            "ref": "chore/h3-cierre",
+            "sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "ddd0cb7857c575e98c38f67fbc89de9041577857",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 158539649131,
+      "name": "preparar / preparar",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "40b16151-e37c-589f-8e15-dcd09642f78d",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539649131",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889/job/158539649131",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748889/job/158539649131",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-23T11:21:53Z",
+      "completed_at": "2026-12-23T11:22:07Z",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 1,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539649131/annotations"
+      },
+      "check_suite": {
+        "id": 138659116421
+      },
+      "app": {
+        "id": 15368,
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "slug": "github-actions",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "type": "Organization"
+        },
+        "name": "GitHub Actions",
+        "description": "Automate your workflow from idea to production",
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "created_at": "2018-07-30T09:30:17Z",
+        "updated_at": "2026-06-18T16:17:48Z",
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ]
+      },
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/104",
+          "id": 6000671451,
+          "number": 104,
+          "head": {
+            "ref": "chore/h3-cierre",
+            "sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "ddd0cb7857c575e98c38f67fbc89de9041577857",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 158539646370,
+      "name": "ci",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "41233d3f-33b4-5f19-a152-6fd47a5cefc5",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539646370",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748110/job/158539646370",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319748110/job/158539646370",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-23T11:21:52Z",
+      "completed_at": "2026-12-23T11:22:03Z",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539646370/annotations"
+      },
+      "check_suite": {
+        "id": 138659114369
+      },
+      "app": {
+        "id": 15368,
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "slug": "github-actions",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "type": "Organization"
+        },
+        "name": "GitHub Actions",
+        "description": "Automate your workflow from idea to production",
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "created_at": "2018-07-30T09:30:17Z",
+        "updated_at": "2026-06-18T16:17:48Z",
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ]
+      },
+      "pull_requests": [
+        {
+          "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/104",
+          "id": 6000671451,
+          "number": 104,
+          "head": {
+            "ref": "chore/h3-cierre",
+            "sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "ddd0cb7857c575e98c38f67fbc89de9041577857",
+            "repo": {
+              "id": 1473593649,
+              "url": "https://api.github.com/repos/pdromer0/menairos-prueba",
+              "name": "menairos-prueba"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": 158539636212,
+      "name": "Analyze (python)",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "6facdbaf-63cc-5ff4-8ee8-01fda77955d0",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539636212",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319742630/job/158539636212",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319742630/job/158539636212",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-23T11:21:57Z",
+      "completed_at": "2026-12-23T11:22:42Z",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539636212/annotations"
+      },
+      "check_suite": {
+        "id": 138659099180
+      },
+      "app": {
+        "id": 15368,
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "slug": "github-actions",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "type": "Organization"
+        },
+        "name": "GitHub Actions",
+        "description": "Automate your workflow from idea to production",
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "created_at": "2018-07-30T09:30:17Z",
+        "updated_at": "2026-06-18T16:17:48Z",
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ]
+      },
+      "pull_requests": []
+    },
+    {
+      "id": 158539635921,
+      "name": "Analyze (actions)",
+      "head_sha": "dca7df1007b88f4ca1d139b7f3dd922ca95cbe72",
+      "external_id": "f5ead341-1f98-586b-8202-da5f96f25741",
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539635921",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319742630/job/158539635921",
+      "details_url": "https://github.com/pdromer0/menairos-prueba/actions/runs/51319742630/job/158539635921",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-23T11:21:56Z",
+      "completed_at": "2026-12-23T11:22:31Z",
+      "output": {
+        "title": null,
+        "summary": null,
+        "text": null,
+        "annotations_count": 0,
+        "annotations_url": "https://api.github.com/repos/pdromer0/menairos-prueba/check-runs/158539635921/annotations"
+      },
+      "check_suite": {
+        "id": 138659099180
+      },
+      "app": {
+        "id": 15368,
+        "client_id": "Iv1.05c79e9ad1f6bdfa",
+        "slug": "github-actions",
+        "owner": {
+          "login": "github",
+          "id": 9919,
+          "url": "https://api.github.com/users/github",
+          "html_url": "https://github.com/github",
+          "type": "Organization"
+        },
+        "name": "GitHub Actions",
+        "description": "Automate your workflow from idea to production",
+        "external_url": "https://help.github.com/en/actions",
+        "html_url": "https://github.com/apps/github-actions",
+        "created_at": "2018-07-30T09:30:17Z",
+        "updated_at": "2026-06-18T16:17:48Z",
+        "permissions": {
+          "actions": "write",
+          "administration": "read",
+          "artifact_metadata": "write",
+          "attestations": "write",
+          "checks": "write",
+          "code_quality": "write",
+          "contents": "write",
+          "copilot_requests": "write",
+          "deployments": "write",
+          "discussions": "write",
+          "drives": "write",
+          "issues": "write",
+          "merge_queues": "write",
+          "metadata": "read",
+          "models": "read",
+          "packages": "write",
+          "pages": "write",
+          "pull_requests": "write",
+          "repository_hooks": "write",
+          "repository_projects": "write",
+          "security_events": "write",
+          "statuses": "write",
+          "vulnerability_alerts": "read"
+        },
+        "events": [
+          "branch_protection_rule",
+          "check_run",
+          "check_suite",
+          "create",
+          "delete",
+          "deployment",
+          "deployment_status",
+          "discussion",
+          "discussion_comment",
+          "fork",
+          "gollum",
+          "issues",
+          "issue_comment",
+          "label",
+          "merge_group",
+          "milestone",
+          "page_build",
+          "public",
+          "pull_request",
+          "pull_request_review",
+          "pull_request_review_comment",
+          "push",
+          "registry_package",
+          "release",
+          "repository",
+          "repository_dispatch",
+          "status",
+          "watch",
+          "workflow_dispatch",
+          "workflow_run"
+        ]
+      },
+      "pull_requests": []
+    }
+  ]
+}

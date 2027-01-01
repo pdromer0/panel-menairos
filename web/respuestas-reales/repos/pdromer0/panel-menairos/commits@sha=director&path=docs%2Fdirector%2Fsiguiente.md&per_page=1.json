@@ -1,0 +1,45 @@
+[
+  {
+    "sha": "dbbbdf6e7201c4efa326c977f8c369504829c490",
+    "commit": {
+      "author": {
+        "name": "pdromer0",
+        "date": "2027-01-01T17:59:38Z"
+      },
+      "committer": {
+        "name": "pdromer0",
+        "date": "2027-01-01T17:59:38Z"
+      },
+      "message": "director: ronda 2 con T-08 y datos reales; límite a 28 (Pedro)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_018yrPXas3UEbTzdfAGv7k3V",
+      "tree": {
+        "sha": "6c0eb18cb4dc953fbdbefc27655f24e4afd066c0",
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/git/trees/6c0eb18cb4dc953fbdbefc27655f24e4afd066c0"
+      },
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/git/commits/dbbbdf6e7201c4efa326c977f8c369504829c490",
+      "comment_count": 0
+    },
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/commits/dbbbdf6e7201c4efa326c977f8c369504829c490",
+    "html_url": "https://github.com/pdromer0/panel-menairos/commit/dbbbdf6e7201c4efa326c977f8c369504829c490",
+    "author": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "committer": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "parents": [
+      {
+        "sha": "1945913740f471436fc12a56f9a81bfee9f64690",
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/commits/1945913740f471436fc12a56f9a81bfee9f64690",
+        "html_url": "https://github.com/pdromer0/panel-menairos/commit/1945913740f471436fc12a56f9a81bfee9f64690"
+      }
+    ]
+  }
+]

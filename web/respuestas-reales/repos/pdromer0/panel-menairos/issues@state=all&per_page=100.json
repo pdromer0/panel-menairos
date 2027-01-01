@@ -1,0 +1,1073 @@
+[
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/18",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/18",
+    "id": 7433831131,
+    "number": 18,
+    "title": "fix: hitos reales del dueño, una sola pantalla y escala legible",
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2027-01-01T17:25:40Z",
+    "updated_at": "2027-01-01T17:31:44Z",
+    "closed_at": "2027-01-01T17:31:42Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/18",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/18",
+      "merged_at": "2027-01-01T17:31:42Z"
+    },
+    "body": "## Resumen\nCorrige H-03, H-04, H-05 y H-06 de los hallazgos de la revisión del hito 1.\n\n- **H-03.** El panel cree a la App y al dueño del repo (como `is_trusted` de Menairos 3.2.1), también para quien creó un milestone; otros usuarios no cuentan aunque copien las marcas. El milestone de un hito ya no lleva marca (solo la corrección). El hito en curso es el activo más bajo o su corrección publicada, y «Prueba del director» y «Otro» salen de todos los hitos activos. Las respuestas grabadas tienen ahora la forma real.\n- **H-04 y H-05.** `/proyecto/DUEÑO/REPO/PESTAÑA` enseña lo que toca arriba y los proyectos debajo, como `/`, en una sola pantalla (ruta de diseño); elegir proyecto o pestaña no mueve la página ni desmonta el detalle.\n- **H-06.** La escala reparte las etiquetas en carriles de 44 px: con nueve esperas casi iguales ninguna tapa a otra y todas se pueden pulsar, a 1280 y a 400 px.\n- **Test inestable.** «Llega un resumen nuevo sin ese proyecto: se elige el primero de la columna» miraba la petición justo tras ver el título, dos efectos antes de que saliera; ahora espera a la petición. La causa está en el anexo.\n\n## Closes #17\n<code>Closes #17</code>\n\n## Decisiones\n6 decisiones del agente en `docs/specs/hito-1/decisiones/T-07.yaml`: confianza uniforme (App o dueño), hito en curso y la parada de tareas pendientes, ruta de diseño con `preventScrollReset`, escala en carriles, lectura de ejecuciones con un seguimiento abierto y el arreglo del test en el propio test.\n\n## Comprobaciones\n`scripts/n3.sh` (lint, typecheck, test, build y test:e2e, 5 de 5) pasa, con todo en commits. La suite completa de tests pasó de 1056 a más de 1100. Cada versión incorrecta probada hizo fallar su test (ver el anexo).\n\n## Revisión propia\n`/code-review medium`: 5 hallazgos. Corregidos en un commit aparte: ejecuciones y pausa solo se leían con un milestone abierto (ahora también con un seguimiento abierto), la redirección de una pestaña que no existe perdía `?proyecto=` y `rowOf` se rehacía en cada llamada. Sin cambio: un estado final distinto de `hecha` (3.2.1 no lo tiene: la lista de estados es cerrada) y el ancho 0 de la escala (ya cuenta como sin medir).\n\n## Pendiente\nHay un fichero sin seguimiento, `web/src/tmp-regrabar.test.ts`, que quedó de regrabar las respuestas: la sesión no podía borrarlo y lo dejó como un test que no hace nada. No va en ningún commit; hay que borrarlo a mano.\n\n## Métricas\n- Plan aprobado: 2027-01-01T17:00:45Z\n- N3: 16 s\n- PR abierto: 2027-01-01T17:25:40Z\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/17",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/17",
+    "id": 7433335673,
+    "number": 17,
+    "title": "T-07 · Corrige H-03 a H-06: hitos reales, una sola pantalla y escala legible",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13707333825,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13707743303,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/area:toca",
+        "name": "area:toca",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «toca» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "closed",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/milestones/1",
+      "html_url": "https://github.com/pdromer0/panel-menairos/milestone/1",
+      "id": 21185565,
+      "number": 1,
+      "title": "Hito 1 — Lo que me toca y cómo va cada proyecto",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 1,
+      "closed_issues": 6,
+      "state": "open",
+      "created_at": "2026-12-31T12:26:41Z",
+      "updated_at": "2027-01-01T17:31:43Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 4,
+    "created_at": "2027-01-01T16:52:53Z",
+    "updated_at": "2027-01-01T17:31:43Z",
+    "closed_at": "2027-01-01T17:31:43Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Tarea **T-07** del hito 1, área `toca`.\n\n## Especificación\n\n- [hito-1.md#formatos-de-menairos-321](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#formatos-de-menairos-321)\n- [hito-1.md#página-base](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#página-base)\n- [hito-1.md#lo-que-le-toca-a-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#lo-que-le-toca-a-pedro)\n- [hito-1.md#proyectos](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#proyectos)\n\n## Criterios de aceptación\n\n- [ ] Un test reproduce H-03 y pasa tras el arreglo: con respuestas grabadas en las que los issues de tarea y los milestones son del dueño del repo (tipo User) y el milestone del hito no lleva marca, el proyecto tiene su hito en curso con sus tareas y sus cuentas, y salen la «Prueba del director», un escalado con necesita-pedro en un issue de tarea del dueño y una fila «esperando a Pedro» de un hito activo que no es el hito en curso\n- [ ] El juego de respuestas grabadas sigue la forma real de Menairos 3.2.1 de hito-1.md «Formatos de Menairos 3.2.1»: issues de tarea y milestones del dueño, milestone del hito sin marca y solo el de la corrección con la marca menairos:publicado; los tests de T-01 a T-05 siguen pasando con él\n- [ ] Lo de otro usuario que no es el dueño ni la App sigue sin contar, también con marcas de Menairos; con tests\n- [ ] El hito en curso es el activo de número más bajo, o su corrección publicada con el hito N cerrado, según diseno.md «Intérprete de Menairos 3.2.1»; con tests, también con varios hitos activos\n- [ ] Un test reproduce H-04 y pasa tras el arreglo: /proyecto/DUEÑO/REPO/PESTAÑA enseña lo que le toca arriba (titular, filtro, escala y lista) y los proyectos debajo, como /; en las pruebas de Playwright, sin pasar de cinco flujos\n- [ ] Un test reproduce H-05 y pasa tras el arreglo: elegir un proyecto o una pestaña no mueve la página y el detalle sigue a la vista, a 1280 y a 400 px de ancho; en las pruebas de Playwright, sin pasar de cinco flujos\n- [ ] Un test reproduce H-06 y pasa tras el arreglo: con nueve elementos que llevan esperando casi lo mismo, ninguna etiqueta de la escala tapa a otra y cada una se puede pulsar, a 1280 y a 400 px de ancho; en las pruebas de Playwright, sin pasar de cinco flujos\n- [ ] El test «Llega un resumen nuevo sin ese proyecto: se elige el primero de la columna» de web/src/app/projects.test.tsx pasa siempre, también con toda la suite en paralelo como en el CI (falla con la suite en paralelo: comprueba la última petición en cuanto aparece el título «ejemplo/recetas», antes de que salga la del detalle); la causa queda anotada en el anexo\n\n## Datos\n\n- **Rama:** `fix/h1-hitos-reales`\n- **Depende de:** T-05\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-1.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-07 hito=1 huella=d6e7dc056c00c0eb.a8abf887c7eb3231.24675a4d14cc4597 -->",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/16",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/16",
+    "id": 7416644778,
+    "number": 16,
+    "title": "docs: corrige H-03, los hitos y tareas de Menairos 3.2.1 reales",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-31T19:02:39Z",
+    "updated_at": "2027-01-01T16:40:31Z",
+    "closed_at": "2027-01-01T16:40:29Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/16",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/16",
+      "merged_at": "2027-01-01T16:40:29Z"
+    },
+    "body": "## Qué cambia\n\nCorrige el hallazgo H-03 de la «Prueba del director» (T-06).\n\n**El problema.** Al contrastar el panel con los repos reales de Pedro, ningún proyecto tiene hito en curso ni tareas, y faltan tres cosas de las que le tocan a Pedro: la «Prueba del director» de `panel-menairos` (#7), un escalado y una fila «esperando a Pedro» de `menairos-prueba`.\n\n**La causa.** La especificación suponía dos cosas que no hace Menairos 3.2.1:\n- Suponía que solo cuenta lo que publica la App. En Menairos 3.2.1, `is_trusted` acepta a la App y al dueño del repo, y los issues de tarea y los milestones los publica el dueño con `menairos spec publicar`.\n- Suponía que el milestone de un hito lleva la marca `menairos:publicado`. Esa marca solo la lleva el milestone de una corrección.\n\n**Los cambios:**\n- `docs/diseno.md`, «Intérprete de Menairos 3.2.1»: a quién se cree, qué es un hito activo (como `milestone_status.active`), cuál es el hito en curso (el activo de número más bajo, como ya decía) y que lo que le toca a Pedro sale de todos los hitos activos.\n- `docs/specs/hito-1.md`, «Formatos de Menairos 3.2.1»: lo mismo, en el formato.\n- `docs/specs/hito-1.tareas.yaml`: la nueva **T-07**, con un test que reproduce H-03 y el juego de respuestas grabadas con la forma real. T-06 pasa a depender de T-07.\n\n## Lo que hace al publicarlo\n\n`menairos spec publicar --seco` da 4 escrituras:\n- crea el issue de T-07 y su dependencia de T-05;\n- T-06 pasa a depender de T-07;\n- se actualiza el cuerpo de #7.\n\n`menairos spec validar` da ningún error y ningún aviso.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018yrPXas3UEbTzdfAGv7k3V\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/15",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/15",
+    "id": 7416176496,
+    "number": 15,
+    "title": "feat: Documentos, especificación y decisiones (T-05)",
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-31T18:33:16Z",
+    "updated_at": "2026-12-31T18:56:08Z",
+    "closed_at": "2026-12-31T18:56:05Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/15",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/15",
+      "merged_at": "2026-12-31T18:56:05Z"
+    },
+    "body": "## Resumen\n\nTres pestañas nuevas en el detalle de un proyecto, con sus rutas de la API:\n\n- `/api/proyectos/REPO` suma los documentos del director que existan, el extracto de la especificación (objetivo, criterios de salida y validación funcional del hito en curso) y los ADR con número, título, tipo, quién decidió, fecha y ruta.\n- `/api/proyectos/REPO/documento?ruta=RUTA` da título, Markdown y enlace de una ruta de `docs/director/` (rama `director`), `docs/decisiones/` o `docs/specs/`; cualquier otra da 400 `ruta-no-permitida` y una que no existe, 404 `documento-no-encontrado`.\n- Pestañas Documentos (abre el siguiente paso), Especificación y Decisiones (del más reciente al más antiguo), cada una con su dirección `/proyecto/DUEÑO/REPO/PESTAÑA` y su «Ver en GitHub».\n- El Markdown se muestra formateado, sin HTML incrustado, sin imágenes y con enlaces solo `http(s)`.\n- La carga de un documento sigue la tabla «Estados de un documento» de `hito-1.md`, con un test por celda.\n\n## Closes #6\n\n<code>Closes #6</code>\n\n## Decisiones\n\nOcho, en `docs/specs/hito-1/decisiones/T-05.yaml`, todas del agente (el plan no lo aprobó Pedro). Las que cambian con la revisión:\n\n- **D4, ADR sin su formato.** Un ADR sin título, sin alguna de las líneas `Fecha`, `Tipo` o `Decidido por`, o con una fecha que no es un día, da el aviso «Formato de Menairos no reconocido» con lo que falla (`hito-1.md`, «Formatos de Menairos 3.2.1»). Sigue en la lista, con lo que falte a `null`.\n- **D7, caché de fallos.** Un fallo de GitHub se guarda como cualquier lectura, hasta 5 minutos o «Recargar» (tabla «Estados de una lectura»). Consecuencia: «Reintentar» de un documento da el mismo error hasta recargar.\n- **D2, rutas de `/documento`.** Se admite cualquier fichero de las tres carpetas, no solo `.md`, como dice `diseno.md`. Si GitHub contesta con el listado de una carpeta, es 404.\n- **D1, sin cambios (para que Pedro elija).** Un fallo al leer los documentos (un ADR, `hitos.md`) da el 502 del detalle y oculta también las tareas y los hitos cerrados de T-04, que antes se veían. El contrato permite ese 502 y degradar solo las tres pestañas nuevas cambiaría la respuesta y las pestañas; se deja así y se puede pedir como ajuste.\n\n## Comprobaciones\n\n- `scripts/n3.sh` en verde: lint, typecheck, 1056 tests, build y Playwright (5 de 5, el primero recorre las cinco pestañas).\n- Versiones incorrectas aplicadas y deshechas, cada una con su test en rojo (las de la primera sesión y, en la ronda 1: sin avisos de ADR, `.md` obligatorio, sin comprobar el listado de carpeta, listado reconocido sin `html_url` y fallo no guardado).\n\n## Revisión propia\n\n`/code-review medium` en la primera sesión (5 hallazgos, corregidos salvo D1) y otra en la ronda 1 (5 hallazgos): se corrigieron el reconocimiento del listado de carpeta (ahora por `name`, `path`, `type` y `html_url`) y la línea «Y N más de los ADR.» del aviso. No se cambiaron: admitir ficheros que no son `.md` (lo pide `diseno.md`), guardar el fallo 5 minutos (lo dice la tabla de `hito-1.md`) y avisar de un ADR sin `Tipo` o `Decidido por` (lo dice `hito-1.md`).\n\n## Ajustes de la revisión\n\nRonda 1, sobre el informe de la revisión del PR:\n\n- **Importante, ADR sin formato (D4).** Un ADR sin metadatos o con una fecha imposible salía con `null` sin aviso, contra `hito-1.md`. Ahora da el aviso de formato no reconocido, una línea por fallo, sumado al que el proyecto ya tenga (8 líneas de ADR como mucho y «Y N más de los ADR.»). Tests: sin metadatos, sin título, fecha mala (6 valores), más de 8 y la unión con otros avisos; un ADR correcto no da ninguno.\n- **Menor, recuento a mano.** El test «cada ruta del detalle» calcula cuántas rutas hay desde los listados grabados, no con un 7 escrito.\n- **Menor, 502 que oculta las tareas (D1).** No cambiado, ver arriba: es una elección de Pedro.\n- **D2.** Se vuelve al contrato: cualquier fichero de las tres carpetas; un listado de carpeta es «no está».\n- **D7.** Se vuelve a la tabla: el fallo se guarda; se quita `dropFailure()` y su test, y se añade uno de que se descarta a los 5 minutos y otro de que «Recargar» lo descarta.\n\n## Pendiente\n\n- Que Pedro decida D1 (degradar las tres pestañas en vez de dar 502 del detalle).\n- La página solo acepta rutas `.md` en su validación de documentos (`parse-project.ts`): como solo pide las de sus listas, no cambia nada hoy; si un día enseña otros ficheros, hay que ampliarla.\n\n## Métricas\n\n- Plan aprobado: 2026-12-31T18:13:17Z\n- N3: sin dato\n- PR abierto: 2026-12-31T18:33:15Z\n",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/14",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/14",
+    "id": 7415634866,
+    "number": 14,
+    "title": "feat: Proyectos: hito, tareas e hitos cerrados",
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-31T17:59:35Z",
+    "updated_at": "2026-12-31T18:05:43Z",
+    "closed_at": "2026-12-31T18:05:40Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/14",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/14",
+      "merged_at": "2026-12-31T18:05:40Z"
+    },
+    "body": "## Resumen\n\nT-04: la columna de proyectos y el detalle del elegido.\n\n- `/api/resumen` lleva `projects` (hito en curso, tareas hechas y totales, estado de cada tarea en el orden del seguimiento, sesiones con su límite y lo que le toca a Pedro) y nace `GET /api/proyectos/DUEÑO/REPO` (hito, tareas con su issue y su PR, hitos cerrados de las releases de cierre, enlaces y avisos; 404 `repo-fuera-de-la-lista`).\n- La página: la lista de proyectos (primero los que tienen algo para Pedro, cada grupo en el orden de la lista; sin proyecto en la dirección, el primero), el detalle con las pestañas Tareas y Hitos cerrados, «esperando a Pedro» en el color de acento, y la tabla «Estados del detalle de un proyecto» como reductor puro con una prueba por celda.\n- Elegir un proyecto lleva a `/proyecto/DUEÑO/REPO/tareas` y abrir esa dirección lo enseña (Playwright, sin sexto flujo).\n- Una corrección pendiente con el hito N y su seguimiento cerrados enseña solo las tareas de la corrección.\n\n## Closes #5\n\n<code>Closes #5</code>\n\n## Decisiones\n\nSiete, todas del agente, en `docs/specs/hito-1/decisiones/T-04.yaml` (validadas): nombre = `dueño/repo`; sesiones = suma de la tabla y límite solo del `seguimiento.json` del mismo hito; hitos cerrados solo de releases de la App `vX.Y.Z` con cuerpo «Cierre del hito N: título» (enlace construido, no `html_url`); PR de la tarea = el de la App que cierra su issue o el que nombra su «Paso» (abierto > fusionado > cerrado); 502 con el error del propio repo en el detalle; proyecto elegido y recarga; avisos repetidos en el detalle y «N para ti».\n\n## Comprobaciones\n\n- `scripts/n1.sh` antes de cada commit y una sola `scripts/n3.sh` con el árbol limpio: lint, tipos, tests, build y Playwright (5 de 5), todo en verde.\n- Paginación: test con más de 100 elementos en dos páginas (una tarea del hito en curso cuyo issue y cuyo PR solo están en la segunda sale con sus enlaces).\n- Versiones incorrectas aplicadas y deshechas, cada una con su test en rojo: cerrados al revés, sin filtrar las filas por milestone, cualquier autor en las releases, límite de otro hito, PR de una persona, orden de la columna invertido y sin 404.\n\n## Revisión propia\n\n`/code-review medium`: 4 hallazgos. Corregido: claves de React repetibles en los avisos. No cambiados: las `releases` son parte de la lectura del repo como las demás listas; un resumen nuevo pasa por «Cargando…» porque lo dice la tabla de estados; dos releases de un mismo hito no ocurren en 3.2.1.\n\n## Pendiente\n\nLas pestañas Documentos, Especificación y Decisiones siguen para T-05 (dicen «El contenido de esta pestaña llega con otra tarea.»). Sin `seguimiento.json` del director el detalle dice «Sesiones N» sin límite.\n\n## Métricas\n\n- Plan aprobado: 2026-12-31T17:33:50Z\n- N3: 26 s\n- PR abierto: 2026-12-31T17:59:35Z\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/13",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/13",
+    "id": 7414919841,
+    "number": 13,
+    "title": "feat: Lo que le toca a Pedro, con filtro, escala y «Copiar» (T-03)",
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-31T17:16:42Z",
+    "updated_at": "2026-12-31T17:24:49Z",
+    "closed_at": "2026-12-31T17:24:46Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/13",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/13",
+      "merged_at": "2026-12-31T17:24:46Z"
+    },
+    "body": "## Resumen\nT-03 · «Lo que le toca a Pedro». El servidor lee todas las páginas de cada lista de GitHub, interpreta los formatos de Menairos 3.2.1 y devuelve en `/api/resumen` los siete tipos de lo que le toca (Escalado, PR retenido, Cierre listo, Prueba del director, Parada, El director pregunta y Otro) con su «desde», su orden y su nota, más los avisos de cada proyecto («Formato de Menairos no reconocido», «No se pudo leer la pausa»). La página lo enseña: titular (plural, singular, «Nada te espera», proyecto filtrado), filtro por proyecto en `?proyecto=DUEÑO/REPO`, escala logarítmica de 10 min a 3 d con marcas que enlazan con la lista, y la lista con el botón «Copiar» y su nota.\n\n## Closes #4\n<code>Closes #4</code>\n\n## Decisiones\nOnce decisiones, todas del agente y de impacto bajo, en `docs/specs/hito-1/decisiones/T-03.yaml`. Las que conviene mirar:\n\n- **D1.** La caché (5 min) guarda la lectura sin interpretar; se interpreta en cada petición con la hora del servidor, para que los 10 minutos de la Parada y el «desde» no lleguen tarde.\n- **D2.** Los milestones se aceptan por su marca sin comprobar su creador (las grabaciones no lo traen); issues y comentarios, solo si los publica `menairos-agente[bot]` de tipo `Bot`.\n- **D3.** Un Escalado sin evento de la etiqueta usa `updated_at` y la nota dice «desde aproximado».\n- **D5 y D6.** PR retenido con el último check de cada nombre y el SHA de la cabeza en la nota; la carpeta del director va entre comillas simples como un único argumento (probado con `sh -c` y nombres con espacios, comillas y metacaracteres).\n- **D7.** Pausa: 404 es sin pausa; otro error HTTP es pausa ilegible (aviso y sin Paradas pendientes).\n- **D11.** Siguen siendo cinco flujos de Playwright: «sin movimiento» pasó al de los temas y el quinto es el de lo que le toca. `testRepos` suma agenda, clima y notas.\n- No cambia ninguna dependencia ni ningún script de `package.json`.\n\n## Comprobaciones\n- `scripts/n3.sh` en verde con todo commiteado: lint, tipos, 666 tests de Vitest, build y 5 de 5 de Playwright (13 s).\n- Versiones incorrectas aplicadas y deshechas, cada una con su test en rojo (lista en `docs/specs/hito-1/anexo/T-03.md`): `>` en vez de `>=` en los 10 min, cualquier bot como la App, comillas dobles en la carpeta, sin la orden que quita `aprobado-pedro`, sin paginar, 403 de la pausa como sin pausa, escala lineal, sin recortar, plural con 1, limpiar la dirección con push, «Copiada» que no reinicia, un fallo que deja «Copiada» y orden descendente.\n- Corrección al plan: 1 d va en el 79,34 % de la escala (79,3446), no en el 79,35.\n\n## Revisión propia\n`/code-review medium`: 8 hallazgos.\n\n- Corregidos: la marca de tarea como primera línea del issue se tomaba por una marca de comentario mala; los eventos que no dan con la etiqueta en 100 páginas hacían caer el repo (ahora «desde aproximado»); el README de las grabaciones prometía lecturas que no se hacen.\n- No cambiados, por la especificación: la ejecución viva cuenta cualquier ejecución del repo (decisión del director); un PR con `necesita-pedro` y retenido da dos elementos con dos órdenes; la «Prueba del director» sin otras tareas sale al momento; CodeQL `neutral` o `skipped` no es verde; `Closes #N` se busca en todo el cuerpo del PR de la App.\n\n## Pendiente\n- Las órdenes son las de `docs/diseno.md` (`gh issue edit` también para un PR escalado, `gh pr edit` para el retenido) y no se ejecutaron contra GitHub: probar una vez cada una en un repo real durante la «Prueba del director».\n- `releases`, `docs/decisiones` y los demás ficheros del director siguen sin leerse: son de T-04 y T-05.\n\n## Métricas\n- Plan aprobado: 2026-12-31T16:45:14Z\n- N3: 13 s\n- PR abierto: 2026-12-31T17:16:41Z\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/12",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/12",
+    "id": 7413740483,
+    "number": 12,
+    "title": "feat: Página base con el aspecto de la maqueta A (T-02)",
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 3,
+    "created_at": "2026-12-31T16:10:02Z",
+    "updated_at": "2026-12-31T16:34:27Z",
+    "closed_at": "2026-12-31T16:34:25Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/12",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/12",
+      "merged_at": "2026-12-31T16:34:25Z"
+    },
+    "body": "## Resumen\n\nLa página base del panel (T-02): React 19 y React Router 8 en modo SPA, servida por el servidor local. Cabecera con «Panel Menairos», «Leído de GitHub hace …» y «Recargar»; la tabla «Estados de la pantalla» como una función pura con un test por celda; ayuda sin lista de repos y una línea por repo que no se pudo leer; el aspecto de la maqueta A (tema del sistema, Geist con reserva, 44 px, foco visible, sin movimiento si se pide reducirlo, sin desbordamiento a 400 px); cinco flujos de Playwright con `PANEL_RESPUESTAS`, sin llamar nunca a GitHub.\n\n## Closes #3\n\n<code>Closes #3</code>\n\n## Decisiones\n\nEn `docs/specs/hito-1/decisiones/T-02.yaml` (14, todas del agente, de impacto bajo y reversibles). Las de esta ronda: D6 (la hora exacta también llega al teclado), D8 (un HOME de Playwright propio de cada ejecución), D12 (`/api` y `/assets` se reconocen por la ruta decodificada), D13 (nombres nuevos en inglés) y D14 (los tests de teclado no fijan lo que otras tareas amplían).\n\n## Comprobaciones\n\n`scripts/n3.sh` en verde tras la ronda 1: lint, typecheck, 363 tests, build y 5 flujos de Playwright. Cada versión incorrecta nueva hizo fallar su test (CSS sin la regla del foco para la hora exacta, filtro de `/api` por el texto sin decodificar, HOME sin limpieza al salir).\n\n## Revisión propia\n\n`/code-review medium` sobre la ronda 1: 6 hallazgos. Corregidos: la limpieza del HOME de Playwright pasa a un hook `exit` del proceso que lo crea (cubre `--list`, un build fallido y Ctrl-C, y no toca uno que venga de fuera), con test de proceso hijo; el recorrido con Tab cuenta también `summary` y `[contenteditable]` y excluye lo oculto; `/assets` a secas da 404 y queda fijado en un test. No cambiados: `tabindex` en el `span` de la hora (el `title` es su descripción accesible) y el crecimiento del texto al enfocar (crece hacia la izquierda y no mueve el botón).\n\n## Pendiente\n\nLo que se ve en «Con datos» (lo que le toca a Pedro, la escala, el filtro y las pestañas con contenido) llega con T-03 a T-05.\n\n## Ajustes de la revisión\n\n**Ronda 1** (veredicto «cambios»):\n\n- **Tests de teclado sin valores ajenos** (importante, dos hallazgos): `pagina.spec.ts` ya no fija la lista de botones ni el orden de tabulación. Cuenta lo enfocable en la página, lo recorre con Tab una vez y comprueba en cada elemento el anillo de 2 px, los 44 px y la hora exacta; «sin selector de tema» mira que ningún control hable del tema. T-03 puede añadir su filtro y «Copiar» sin tocarlos (T-02-D14).\n- **Hora exacta con el teclado** (menor, T-02-D6): el texto recibe el foco y, con `:focus-visible`, el CSS muestra la hora tras él; el `title` sigue para el ratón. Es lo que pedía la decisión marcada: la especificación sigue cumplida («al pasar por encima») y el criterio 6 («todo se usa con el teclado») también.\n- **HOME de Playwright** (menor, T-02-D8): una carpeta nueva y privada (`mkdtemp`, 0700) de cada ejecución, compartida con los workers por `PANEL_E2E_HOME` y borrada al salir por el proceso que la creó; el test de Vitest ya no escribe en una ruta fija.\n- **Idioma** (menor, T-02-D13): clases, ids y comentarios nuevos en inglés (`site-header`, `read-at`, `reloading`, `repo-notices`, `list-help`, `headline-title`…). Se quedan las clases que vienen de la maqueta (`wrap`, `proy`, `plist`, `pbtn`, `det`, `tabs`).\n- **`/%61pi/otra`** (menor, T-02-D12): `/api` y `/assets` se reconocen por la ruta decodificada y normalizada, y dan el 404 JSON.\n- Aparte: el test «una ruta desconocida lleva a / aunque la pantalla esté cargando» fallaba de vez en cuando con carga (miraba la pantalla antes de pintarla); ahora la espera.\n\n## Métricas\n\n- Plan aprobado: 2026-12-31T15:52:24Z\n- N3: 14 s\n- PR abierto: 2026-12-31T16:10:02Z\n",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/11",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/11",
+    "id": 7413325927,
+    "number": 11,
+    "title": "docs: el panel lee todas las páginas de cada lista de GitHub",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-31T15:46:43Z",
+    "updated_at": "2026-12-31T15:50:57Z",
+    "closed_at": "2026-12-31T15:50:55Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/11",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/11",
+      "merged_at": "2026-12-31T15:50:55Z"
+    },
+    "body": "## Qué cambia\n\n`docs/specs/hito-1.md`, «Formatos de Menairos 3.2.1»: el panel lee **todas las páginas** de cada lista de la API de GitHub (issues, PR, comentarios, milestones, releases y checks), siempre con `GET` y por la única pieza que lee GitHub, sin escribir nada.\n\n- Cada página es una lectura propia, con `&page=N` en la ruta y su fichero en las respuestas grabadas. Se deja de pedir al llegar una página con menos de 100 elementos.\n- `actions/runs` lee solo la primera página.\n- `issues/events` lee hasta saber cuándo se puso cada `necesita-pedro` abierto.\n- Si falla una página, falla la lectura del repo: nunca se enseña una lista a medias.\n- T-03 y T-04 lo comprueban con un test de más de 100 elementos en dos páginas o más.\n\n## Por qué\n\n`menairos` (221 issues y PR, 110 de ellos PR) y `menairos-prueba` (120) pasan de 100, y sus comentarios también. Con `per_page=100` y una sola página, el panel omitiría cosas que le tocan a Pedro.\n\n## Lo que no cambia\n\n- Los issues publicados: `menairos spec publicar --seco` da «Sin cambios: 16 etiquetas, 1 milestone, 6 issues y 12 dependencias».\n- `hito-1.tareas.yaml`: la sección está en el `especificacion` de T-03 y T-04, y `menairos contexto` la lee del disco.\n- `menairos spec validar`: ningún error y ningún aviso.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/10",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/10",
+    "id": 7411103307,
+    "number": 10,
+    "title": "feat: servidor local y lectura de GitHub de solo lectura",
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "labels": [
+      {
+        "id": 13707336883,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/aprobado-pedro",
+        "name": "aprobado-pedro",
+        "color": "0e8a16",
+        "default": false,
+        "description": "Aprobada por Pedro: desbloquea el check politica",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "closed",
+    "assignees": [
+      {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      }
+    ],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-31T13:42:52Z",
+    "updated_at": "2026-12-31T15:45:07Z",
+    "closed_at": "2026-12-31T15:45:04Z",
+    "assignee": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/10",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/10",
+      "merged_at": "2026-12-31T15:45:04Z"
+    },
+    "body": "## Resumen\n\nEl servidor local de T-01:\n\n- `npm start` construye la página y arranca el servidor **solo en 127.0.0.1**, en el puerto 4317 o en el de `PANEL_PUERTO`, y escribe la dirección; con el puerto ocupado termina con un mensaje que lo dice.\n- 403 si el `Host` no es `127.0.0.1:PUERTO` ni `localhost:PUERTO`; 405 (con `Allow: GET`) a todo lo que no sea `GET`; sin CORS.\n- **Una sola pieza ejecuta `gh`** (`web/src/server/github.ts`): solo `GET` y rutas de `repos/DUEÑO/REPO`; otro método o ruta falla antes de ejecutar o leer nada. Un test comprueba que ningún otro módulo ejecuta procesos ni llama a GitHub.\n- Lista de repos de `~/.config/panel-menairos/repos`, leída en cada petición (comentarios, vacías, repetidos y carpeta opcional).\n- Fallos de `gh` traducidos a `gh-no-instalado`, `gh-sin-sesion`, `repo-no-encontrado` y `github-no-responde`; el fallo de un repo no impide leer los demás (en paralelo).\n- Caché por repo con la tabla «Estados de una lectura» (un test por celda).\n- `GET /api/resumen`: hora de lectura y estado de cada repo, también sin lista y con la lista vacía; 500 `lista-no-legible`. La forma de las respuestas está una sola vez en `web/src/shared/api.ts`.\n- `PANEL_RESPUESTAS` y el juego de respuestas grabadas e inventadas en `web/respuestas/` (con su README): cada tipo de lo que le toca a Pedro, sin hito en curso, sin rama `director`, formato no reconocido, una corrección `Hito 1.1 — Corrección` con el seguimiento del hito 1 cerrado, la pausa ilegible y ADR.\n\n## Closes #2\n\n<code>Closes #2</code>\n\n## Decisiones\n\nDiez decisiones del agente en `docs/specs/hito-1/decisiones/T-01.yaml`, todas de impacto bajo y reversibles. Las que más conviene mirar:\n\n- **D1:** Node 26 ejecuta el TypeScript del servidor sin compilar (sin dependencias nuevas); `tsconfig.json` admite importar `.ts`. Se añade el script `start`.\n- **D2:** la barrera: solo `GET` exacto y rutas de `repos/DUEÑO/REPO`; la orden lleva `--method GET` fijo.\n- **D3:** cómo va una ruta a un fichero grabado (`?` como `@`, `.raw`, `.NNN.json`).\n- **D4:** solo un 404 del repo es `repo-no-encontrado`; 403 y 451 son `github-no-responde`.\n- **D5:** `readAt` del resumen es la lectura más antigua de los repos.\n- **D10:** servir la página construida queda para T-02.\n\n## Comprobaciones\n\n- `scripts/n3.sh` en verde: lint, tipos, 149 tests, build y e2e.\n- 15 versiones incorrectas aplicadas y deshechas; cada una hizo fallar su test (anexo).\n- `npm start` no se pudo lanzar a mano en Actions (Node fuera de `npm run` pide permiso); los tests de `server.test.ts` lanzan `main.ts` con Node, con `PATH` vacío y respuestas grabadas.\n\n## Revisión propia\n\nRevisión del plan (`menairos:revisor-plan`, una ronda, sin bloqueantes, todo aceptado). `/code-review high` sobre el diff: 6 hallazgos, todos corregidos (Host sin puerto en el puerto 80, salida grande que no es «tiempo agotado», errores escritos en el terminal, listener de error tras arrancar, reloj hacia atrás, barrido de entradas caducadas).\n\n## Pendiente\n\n- **`politica` retiene este PR** porque cambia `scripts` de `package.json` (añade `start`): hace falta `aprobado-pedro`.\n- T-03 a T-05 amplían la lectura de cada repo y pueden ajustar el juego de respuestas.\n\n## Métricas\n\n- Plan aprobado: 2026-12-31T13:18:10Z\n- N3: 10 s\n- PR abierto: 2026-12-31T13:42:51Z\n",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/9",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/9",
+    "id": 7409869014,
+    "number": 9,
+    "title": "docs: hito 1 publicado",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-31T12:27:53Z",
+    "updated_at": "2026-12-31T12:52:22Z",
+    "closed_at": "2026-12-31T12:52:20Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/9",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/9",
+      "merged_at": "2026-12-31T12:52:20Z"
+    },
+    "body": "## Resumen\n\nAnota en `.menairos/estado-spec.toml` que la especificación del hito 1 está publicada: milestone #1 e issues #2 a #7 (T-01 a T-06), con sus dependencias.\n\n## Closes #N\n\nSin issue: marca de publicación del hito 1\n\n## Decisiones\n\nNinguna: es la marca que deja `menairos spec publicar`.\n\n## Comprobaciones\n\n- `menairos spec publicar --seco`: revisado por Pedro antes de publicar.\n- `menairos spec publicar`: 26 escrituras, sin errores.\n- Hooks de pre-commit en verde.\n\n## Revisión propia\n\nEl diff es una línea en `.menairos/estado-spec.toml`.\n\n## Pendiente\n\n- Lo fusiona Pedro.\n- `MENAIROS_PAUSA` sigue en 1: el orquestador no arranca hasta que Pedro quite la pausa.\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/8",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/8",
+    "id": 7409855508,
+    "number": 8,
+    "title": "Seguimiento del hito 1",
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "labels": [],
+    "state": "open",
+    "assignees": [
+      {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      }
+    ],
+    "milestone": null,
+    "comments": 1,
+    "created_at": "2026-12-31T12:27:02Z",
+    "updated_at": "2027-01-01T17:32:04Z",
+    "closed_at": null,
+    "assignee": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 3,
+      "name": "Todo",
+      "category": "planned"
+    },
+    "body": "<!-- menairos:comentario tipo=seguimiento hito=1 tarea=cierre papel=seguimiento intento=1 ejecucion=52964430742 huella=5c610ee1a5dcf6a2 -->\n### Seguimiento del hito 1\n\n| Tarea | Estado | Paso | Sesiones | Tiempo |\n| --- | --- | --- | ---: | ---: |\n| T-01 · #2 | hecha | PR #10 fusionado | 2 | 0:43:12 |\n| T-02 · #3 | hecha | PR #12 fusionado | 4 | 0:38:01 |\n| T-03 · #4 | hecha | PR #13 fusionado | 2 | 0:44:49 |\n| T-04 · #5 | hecha | PR #14 fusionado | 2 | 0:34:01 |\n| T-05 · #6 | hecha | PR #15 fusionado | 4 | 0:40:19 |\n| T-07 · #17 | hecha | PR #18 fusionado | 2 | 0:33:27 |\n| T-06 · #7 | esperando a Pedro | modo manual: /implementar 7 | 0 | — |\n\n### Avisos\n\n- Hito parado: ninguna de las tareas que quedan puede avanzar sin Pedro.\n",
+    "closed_by": null,
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/7",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/7",
+    "id": 7409853811,
+    "number": 7,
+    "title": "T-06 · Prueba del director",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13707333825,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13707335114,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/modo:manual",
+        "name": "modo:manual",
+        "color": "5319e7",
+        "default": false,
+        "description": "La tarea se hace en modo manual",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13707744381,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/area:general",
+        "name": "area:general",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «general» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/milestones/1",
+      "html_url": "https://github.com/pdromer0/panel-menairos/milestone/1",
+      "id": 21185565,
+      "number": 1,
+      "title": "Hito 1 — Lo que me toca y cómo va cada proyecto",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 1,
+      "closed_issues": 6,
+      "state": "open",
+      "created_at": "2026-12-31T12:26:41Z",
+      "updated_at": "2027-01-01T17:31:43Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 0,
+    "created_at": "2026-12-31T12:26:55Z",
+    "updated_at": "2027-01-01T16:52:57Z",
+    "closed_at": null,
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "body": "Tarea **T-06** del hito 1, área `general`.\n\n## Especificación\n\n- [hito-1.md#validación-funcional](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#validación-funcional)\n- [hito-1.md#v1-r-25-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-25-respuesta-de-pedro)\n- [hito-1.md#v1-r-36-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-36-respuesta-de-pedro)\n\n## Criterios de aceptación\n\n- [ ] Prueba de usuario y de romper sin hallazgos altos ni medios abiertos; con todos los repos de la lista de Pedro al empezar la prueba, lo que le toca a Pedro se contrasta repo a repo con GitHub y con el director y debe dar 0 omisiones y 0 falsos; si un repo no se puede verificar, su contraste queda pendiente; si el repo se puede leer y solo falta verificar algún dato, ese pendiente no impide cerrar la prueba y el anexo anota el repo, el dato y por qué no se pudo verificar; si el repo no se puede leer, la prueba no se cierra hasta que se pueda leer o Pedro lo quite de la lista; el anexo anota el contraste de cada repo\n\n## Datos\n\n- **Rama:** `chore/h1-prueba-director`\n- **Depende de:** T-01, T-02, T-03, T-04, T-05, T-07\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** manual (etiqueta `modo:manual`)\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-1.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-06 hito=1 modo=manual huella=d5e0ca0305a76842.f15f72d4f04ada36.a94e39ecf2e30eb5 -->",
+    "closed_by": null,
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/6",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/6",
+    "id": 7409853131,
+    "number": 6,
+    "title": "T-05 · Documentos, especificación y decisiones",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13707333825,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13707743995,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/area:documentos",
+        "name": "area:documentos",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «documentos» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "closed",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/milestones/1",
+      "html_url": "https://github.com/pdromer0/panel-menairos/milestone/1",
+      "id": 21185565,
+      "number": 1,
+      "title": "Hito 1 — Lo que me toca y cómo va cada proyecto",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 1,
+      "closed_issues": 6,
+      "state": "open",
+      "created_at": "2026-12-31T12:26:41Z",
+      "updated_at": "2027-01-01T17:31:43Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 6,
+    "created_at": "2026-12-31T12:26:53Z",
+    "updated_at": "2026-12-31T18:56:06Z",
+    "closed_at": "2026-12-31T18:56:06Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Tarea **T-05** del hito 1, área `documentos`.\n\n## Especificación\n\n- [hito-1.md#documentos-especificación-y-decisiones](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#documentos-especificación-y-decisiones)\n- [hito-1.md#v1-r-10-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-10-respuesta-de-pedro)\n- [hito-1.md#v1-r-26-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-26-respuesta-de-pedro)\n\n## Criterios de aceptación\n\n- [ ] /api/proyectos/REPO devuelve, según el contrato de diseno.md, los documentos del director que existan, cada uno con su ruta, el extracto de la especificación y los ADR con su número, título, tipo, quién decidió, fecha y ruta, cada ruta tal como la admite /api/proyectos/REPO/documento; /api/proyectos/REPO/documento devuelve título, Markdown y enlace de una ruta de docs/director/ (rama director), docs/decisiones/ o docs/specs/; cualquier otra, también con .. o absoluta, da 400 ruta-no-permitida, y una que no existe, 404 documento-no-encontrado; con tests\n- [ ] La pestaña Documentos lista los documentos del director que existan, en el orden de hito-1.md, abre el siguiente paso (sin él, el primero que exista) y, sin rama director, dice «Este proyecto no tiene director»; con tests\n- [ ] La pestaña Especificación muestra tal cual el objetivo, los criterios de salida y la validación funcional del hito en curso, con el enlace a la especificación completa, y dice en su sitio la sección que falte; con tests\n- [ ] La pestaña Decisiones lista los ADR con número, título, tipo, decidido por y fecha, del más reciente al más antiguo, y al elegir uno se lee entero; con tests\n- [ ] El Markdown se muestra formateado, sin HTML incrustado y con enlaces solo http o https; un test con un documento que lleva <script> y un enlace javascript: lo comprueba\n- [ ] Cada documento lleva «Ver en GitHub» con su enlace; con tests\n- [ ] La carga de un documento sigue la tabla «Estados de un documento» de hito-1.md, con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas; en las celdas que descartan una respuesta, el test hace llegar después la respuesta descartada y comprueba que no cambia lo que se ve (con el proyecto quitado, el documento sigue ausente)\n- [ ] Cada pestaña tiene su dirección (/proyecto/DUEÑO/REPO/PESTAÑA); una prueba de Playwright recorre las cinco\n\n## Datos\n\n- **Rama:** `feat/h1-documentos`\n- **Depende de:** T-04\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-1.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-05 hito=1 huella=90fb4a25790dbde1.c916df43c56a0a45.8b389d894d00607f -->",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/5",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/5",
+    "id": 7409852504,
+    "number": 5,
+    "title": "T-04 · Proyectos: hito, tareas e hitos cerrados",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13707333825,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13707743577,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/area:proyectos",
+        "name": "area:proyectos",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «proyectos» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "closed",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/milestones/1",
+      "html_url": "https://github.com/pdromer0/panel-menairos/milestone/1",
+      "id": 21185565,
+      "number": 1,
+      "title": "Hito 1 — Lo que me toca y cómo va cada proyecto",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 1,
+      "closed_issues": 6,
+      "state": "open",
+      "created_at": "2026-12-31T12:26:41Z",
+      "updated_at": "2027-01-01T17:31:43Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 4,
+    "created_at": "2026-12-31T12:26:50Z",
+    "updated_at": "2026-12-31T18:05:41Z",
+    "closed_at": "2026-12-31T18:05:41Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Tarea **T-04** del hito 1, área `proyectos`.\n\n## Especificación\n\n- [hito-1.md#proyectos](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#proyectos)\n- [hito-1.md#formatos-de-menairos-321](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#formatos-de-menairos-321)\n- [hito-1.md#v1-r-19-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-19-respuesta-de-pedro)\n- [hito-1.md#v1-r-24-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-24-respuesta-de-pedro)\n- [hito-1.md#v1-r-28-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-28-respuesta-de-pedro)\n- [hito-1.md#v1-r-33-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-33-respuesta-de-pedro)\n\n## Criterios de aceptación\n\n- [ ] /api/resumen devuelve por proyecto nombre, hito en curso (el de diseno.md), tareas hechas y totales y el estado de cada tarea en el orden del seguimiento, sesiones gastadas y límite (de seguimiento.json del director, si lo hay) y cuántas cosas le tocan a Pedro; con tests, también de una corrección pendiente con el hito N y su issue de seguimiento ya cerrados, en la que el hito en curso es la corrección y las tareas y sus cuentas son solo las de la corrección\n- [ ] /api/proyectos/REPO devuelve el hito, sus tareas del issue de seguimiento con issue y PR, los hitos cerrados de las releases de cierre y los enlaces a issues y PRs, según el contrato de diseno.md, y 404 repo-fuera-de-la-lista; con tests\n- [ ] La lista de proyectos pone primero los que tienen algo que le toca a Pedro y después los demás, cada grupo en el orden de la lista de repos, y sin proyecto en la dirección se elige el primero de la columna; cada uno con nombre, hito, una barra con un tramo por tarea según su estado y la cuenta de lo que le toca a Pedro; con tests\n- [ ] El detalle y la pestaña Tareas muestran lo que dice hito-1.md «Proyectos», con «esperando a Pedro» en el color de acento; con tests, también de esa corrección pendiente con el hito N cerrado, en la que solo se ven las tareas de la corrección\n- [ ] La pestaña Hitos cerrados lista versión, hito, fecha y enlace, de la más reciente a la más antigua, o «Aún no hay hitos cerrados»; con tests\n- [ ] Sin hito en curso el detalle lo dice y muestra los hitos cerrados, y con un formato no reconocido muestra el aviso; con tests\n- [ ] El detalle sigue la tabla «Estados del detalle de un proyecto» de hito-1.md, con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas\n- [ ] Elegir un proyecto lleva a /proyecto/DUEÑO/REPO/tareas, y abrir esa dirección muestra ese proyecto; prueba de Playwright\n\n## Datos\n\n- **Rama:** `feat/h1-proyectos`\n- **Depende de:** T-01, T-02, T-03\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-1.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-04 hito=1 huella=380704eac0979c08.b6a6ec3e4e27263d.f23c7c4b2f043309 -->",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/4",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/4",
+    "id": 7409851927,
+    "number": 4,
+    "title": "T-03 · Lo que le toca a Pedro",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13707333825,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13707743303,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/area:toca",
+        "name": "area:toca",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «toca» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "closed",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/milestones/1",
+      "html_url": "https://github.com/pdromer0/panel-menairos/milestone/1",
+      "id": 21185565,
+      "number": 1,
+      "title": "Hito 1 — Lo que me toca y cómo va cada proyecto",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 1,
+      "closed_issues": 6,
+      "state": "open",
+      "created_at": "2026-12-31T12:26:41Z",
+      "updated_at": "2027-01-01T17:31:43Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 4,
+    "created_at": "2026-12-31T12:26:48Z",
+    "updated_at": "2026-12-31T17:24:47Z",
+    "closed_at": "2026-12-31T17:24:47Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Tarea **T-03** del hito 1, área `toca`.\n\n## Especificación\n\n- [hito-1.md#lo-que-le-toca-a-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#lo-que-le-toca-a-pedro)\n- [hito-1.md#formatos-de-menairos-321](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#formatos-de-menairos-321)\n- [hito-1.md#v1-r-03-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-03-respuesta-de-pedro)\n- [hito-1.md#v1-r-11-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-11-respuesta-de-pedro)\n- [hito-1.md#v1-r-15-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-15-respuesta-de-pedro)\n- [hito-1.md#v1-r-17-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-17-respuesta-de-pedro)\n- [hito-1.md#v1-r-19-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-19-respuesta-de-pedro)\n- [hito-1.md#v1-r-28-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-28-respuesta-de-pedro)\n- [hito-1.md#v1-r-29-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-29-respuesta-de-pedro)\n- [hito-1.md#v1-r-31-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-31-respuesta-de-pedro)\n- [hito-1.md#v1-r-32-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-32-respuesta-de-pedro)\n\n## Criterios de aceptación\n\n- [ ] /api/resumen devuelve lo que le toca a Pedro con los siete tipos de diseno.md «Intérprete de Menairos 3.2.1», cada uno con su condición y su «desde»; un test por tipo sobre las respuestas grabadas, con un caso en que no debe aparecer y, para «Parada», un caso con la pausa ilegible que comprueba el aviso «No se pudo leer la pausa», que no sale la parada de una tarea pendiente que cumple las demás condiciones y que sí sale la de una tarea en curso que cumple las demás condiciones; y, para «Parada», un caso con solo una de las dos fechas (cuenta desde esa) y otro sin ninguna (cuenta desde la creación del issue y la nota dice «desde aproximado»), cada uno con una tarea por debajo de los 10 minutos que no sale y otra por encima que sí\n- [ ] Solo cuenta lo publicado por menairos-agente[bot] de tipo Bot y, en la rama director, lo de docs/director/, sea cual sea su autor, con los formatos de hito-1.md; lo que no se reconoce da el aviso «Formato de Menairos no reconocido» en su proyecto y no genera elementos; con tests\n- [ ] Cada orden y su nota son las de la tabla de diseno.md, con los valores reales que esa tabla pide para su tipo (número, -R DUEÑO/REPO y, en la nota del PR retenido, el SHA de la cabeza), de la misma lectura; con aprobado-pedro ya puesta, antes va la orden que la quita; sin valores reales no hay orden y la nota dice por qué; la ruta de «El director pregunta» va como un único argumento literal; con tests, también de rutas con espacios, comillas y metacaracteres\n- [ ] La lista va de lo que más espera a lo que menos, y cada elemento muestra tipo, qué hacer, proyecto, referencia con enlace, tiempo esperando con el formato de hito-1.md, orden y «Copiar» (si hay orden) y nota; con tests\n- [ ] «Copiar» copia la orden exacta al portapapeles y sigue la tabla «Estados del botón «Copiar»» de hito-1.md, también cuando falla el portapapeles; prueba de Playwright\n- [ ] El titular sigue hito-1.md «Lo que le toca a Pedro» en plural, en singular, sin ninguna y con un proyecto filtrado; con tests\n- [ ] El filtro por proyecto («Todos» y cada proyecto con su cuenta) cambia titular, escala y lista, queda en la dirección como ?proyecto=DUEÑO/REPO y sigue la tabla «Estados del filtro» de hito-1.md, con cada celda; prueba de Playwright\n- [ ] La escala va de 10 minutos a 3 días en logarítmica, cada elemento en su sitio y los de fuera del rango en los bordes, y su marca lleva a su elemento de la lista; con tests\n\n## Datos\n\n- **Rama:** `feat/h1-lo-que-me-toca`\n- **Depende de:** T-01, T-02\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-1.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-03 hito=1 huella=d4ebbbea04f77a01.ab283e68ab747c02.24675a4d14cc4597 -->",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/3",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/3",
+    "id": 7409851332,
+    "number": 3,
+    "title": "T-02 · Página base con el aspecto de la maqueta A",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13707333825,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13707742975,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/area:pagina",
+        "name": "area:pagina",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «pagina» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "closed",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/milestones/1",
+      "html_url": "https://github.com/pdromer0/panel-menairos/milestone/1",
+      "id": 21185565,
+      "number": 1,
+      "title": "Hito 1 — Lo que me toca y cómo va cada proyecto",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 1,
+      "closed_issues": 6,
+      "state": "open",
+      "created_at": "2026-12-31T12:26:41Z",
+      "updated_at": "2027-01-01T17:31:43Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 6,
+    "created_at": "2026-12-31T12:26:46Z",
+    "updated_at": "2026-12-31T16:34:26Z",
+    "closed_at": "2026-12-31T16:34:26Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Tarea **T-02** del hito 1, área `pagina`.\n\n## Especificación\n\n- [hito-1.md#página-base](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#página-base)\n\n## Criterios de aceptación\n\n- [ ] El servidor sirve en / la página construida con React 19 y React Router 8 en modo SPA; las rutas son las de hito-1.md «Página base» y una desconocida lleva a /; con tests\n- [ ] La cabecera muestra «Panel Menairos», «Leído de GitHub hace …» con la hora exacta al pasar por encima y «Recargar», que pide /api/resumen?recargar=1; con tests\n- [ ] La pantalla sigue la tabla «Estados de la pantalla» de hito-1.md, con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas\n- [ ] Sin lista de repos explica dónde va el fichero y su formato, con un ejemplo; un repo que no se pudo leer sale en una línea con su código y un texto para Pedro; con tests\n- [ ] Colores, tipografía y disposición son los de diseno.md «Aspecto»: tema claro u oscuro según prefers-color-scheme, sin selector, y Geist con fuentes de reserva; una prueba de Playwright comprueba el fondo de los dos temas\n- [ ] Todo se usa con el teclado, con foco visible, objetivos de 44 px y sin movimiento con prefers-reduced-motion, y sin desbordamiento horizontal a 400 px de ancho; con pruebas de Playwright\n- [ ] Las pruebas de Playwright arrancan el servidor con PANEL_RESPUESTAS y nunca llaman a GitHub\n\n## Datos\n\n- **Rama:** `feat/h1-pagina-base`\n- **Depende de:** T-01\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-1.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-02 hito=1 huella=9fcb60fc168850d9.ae67266b9e77dd56.54921ccc4ee91f47 -->",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/2",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/2",
+    "id": 7409850608,
+    "number": 2,
+    "title": "T-01 · Servidor local y lectura de GitHub",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13707333825,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13707334783,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/critica",
+        "name": "critica",
+        "color": "b60205",
+        "default": false,
+        "description": "Tarea crítica: revisión del plan y fusión con Pedro",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13707742562,
+        "url": "https://api.github.com/repos/pdromer0/panel-menairos/labels/area:servidor",
+        "name": "area:servidor",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «servidor» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "closed",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/milestones/1",
+      "html_url": "https://github.com/pdromer0/panel-menairos/milestone/1",
+      "id": 21185565,
+      "number": 1,
+      "title": "Hito 1 — Lo que me toca y cómo va cada proyecto",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 1,
+      "closed_issues": 6,
+      "state": "open",
+      "created_at": "2026-12-31T12:26:41Z",
+      "updated_at": "2027-01-01T17:31:43Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 4,
+    "created_at": "2026-12-31T12:26:43Z",
+    "updated_at": "2026-12-31T15:45:06Z",
+    "closed_at": "2026-12-31T15:45:05Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Tarea **T-01** del hito 1, área `servidor`.\n\n**Crítica:** Es lo único que impide que el panel escriba en GitHub con la sesión de gh de Pedro\n\n## Especificación\n\n- [hito-1.md#servidor-y-lectura-de-github](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#servidor-y-lectura-de-github)\n- [hito-1.md#formatos-de-menairos-321](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#formatos-de-menairos-321)\n- [hito-1.md#v1-r-03-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-03-respuesta-de-pedro)\n- [hito-1.md#v1-r-09-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-09-respuesta-de-pedro)\n- [hito-1.md#v1-r-17-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-17-respuesta-de-pedro)\n- [hito-1.md#v1-r-19-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-19-respuesta-de-pedro)\n- [hito-1.md#v1-r-28-respuesta-de-pedro](https://github.com/pdromer0/panel-menairos/blob/main/docs/specs/hito-1.md#v1-r-28-respuesta-de-pedro)\n\n## Criterios de aceptación\n\n- [ ] «npm start» construye la página y arranca el servidor solo en 127.0.0.1, en el puerto 4317 o en el de PANEL_PUERTO, y escribe la dirección en el terminal; con el puerto ocupado termina con un mensaje que lo dice; con tests\n- [ ] Responde 403 si el Host no es 127.0.0.1:PUERTO ni localhost:PUERTO, y 405 a cualquier método que no sea GET; con tests\n- [ ] Una sola pieza ejecuta gh y solo con métodos de lectura: un test comprueba que pedirle otro método falla sin ejecutar nada\n- [ ] La lista de repos se lee en cada lectura de ~/.config/panel-menairos/repos con el formato de diseno.md «Datos» (comentarios, líneas vacías, repetidos y carpeta opcional); con tests\n- [ ] Los fallos de gh se traducen a gh-no-instalado, gh-sin-sesion, repo-no-encontrado y github-no-responde, y el fallo de un repo no impide leer los demás; con tests\n- [ ] La caché sigue la tabla «Estados de una lectura» de hito-1.md (5 minutos, una sola lectura a la vez por repo, ?recargar=1 la descarta), con un test por cada celda que no sea «Se ignora» y por cada caso «si…» de esas celdas\n- [ ] Con PANEL_RESPUESTAS no se ejecuta gh y cada respuesta sale del fichero de su ruta; el repositorio incluye el juego de respuestas grabadas e inventadas que describe hito-1.md, con cada tipo de lo que le toca, un proyecto sin hito en curso, uno sin rama director, uno con formato no reconocido, uno con una corrección «Hito N.1 — Corrección» con tareas pendientes, el hito N ya cerrado y su issue de seguimiento cerrado, con filas del hito N y de la corrección, cada una con su issue en su milestone (con el formato de hito-1.md «Formatos de Menairos 3.2.1») y un ADR\n- [ ] GET /api/resumen devuelve la hora de lectura y el estado de cada repo de la lista según el contrato de diseno.md, también sin fichero de lista y con la lista vacía, y 500 lista-no-legible si no se entiende; con tests; la forma de las respuestas queda definida una sola vez, para el servidor y para la página\n\n## Datos\n\n- **Rama:** `feat/h1-servidor`\n- **Depende de:** ninguna\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-1.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-01 hito=1 huella=a6e6b0a7031d2ac5.61340f9aec7a5538.b2ff873868a1cd95 -->",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/1",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/1",
+    "id": 7409512454,
+    "number": 1,
+    "title": "chore: dependencias de la página, del servidor y de los tests",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-31T12:05:25Z",
+    "updated_at": "2026-12-31T12:24:00Z",
+    "closed_at": "2026-12-31T12:23:59Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/panel-menairos/pulls/1",
+      "html_url": "https://github.com/pdromer0/panel-menairos/pull/1",
+      "merged_at": "2026-12-31T12:23:59Z"
+    },
+    "body": "## Resumen\n\nInstala las dependencias de la página, del servidor y de los tests del hito 1, como piden el ADR 0001 y `hito-1.md` («ninguna tarea añade dependencias»), y deja los documentos de acuerdo con lo instalado. No trae código del panel.\n\n- **Página:** `react` 19.3.1, `react-dom` 19.3.1, `react-router` 8.5.5 y `@react-router/node` 8.5.5 (la guía de SPA de reactrouter.com lo exige también con `ssr: false`).\n- **Servidor:** `hono` 4.13.28 y `@hono/node-server` 2.1.13.\n- **Markdown:** `markdown-it` 15.2.1 (trae sus propios tipos).\n- **Fuentes:** `@fontsource/geist` 5.3.1 y `@fontsource/geist-mono` 5.3.1.\n- **Construir y probar:** `@react-router/dev` 8.5.5, `@types/react` 19.3.4, `@types/react-dom` 19.3.0, `@testing-library/react` 16.3.3, `@testing-library/dom` 10.4.2, `@testing-library/user-event` 14.6.15 y `jsdom` 31.3.0.\n- **Documentos:** ADR 0001 y `diseno.md` (`@hono/node-server` de la serie 2.x; Geist y Geist Mono en local con Fontsource, sin Google Fonts) y `hito-1.md` (la lista de librerías disponibles, también las de test; las fuentes de la maqueta salen de Fontsource; una tarea que necesite otra librería escala y no la añade).\n\n## Closes #N\n\nSin issue: dependencias que entran con el entorno, antes de publicar el hito 1.\n\n## Decisiones\n\n- `@hono/node-server` 2.1.13 y no 1.19.20: la 2.x es la serie actual y admite `hono ^4`. Lo decidió Pedro.\n- Fontsource en lugar de Google Fonts: el panel no llama a Google y Playwright no depende de la red. Lo decidió Pedro.\n- Versiones exactas, con 7 días o más el 2026-12-31 (`.npmrc`), sin scripts de instalación. Se descartan las versiones más nuevas, que no los tienen: markdown-it 15.3.0, Fontsource 6.x, `@hono/node-server` 2.2.0 y Hono 5.\n- Fuera de la lista: `@vitejs/plugin-react`, que la plantilla oficial de React Router no usa; `@react-router/serve` e `isbot`, solo para SSR; `@types/markdown-it`, que es de la 14; y `tsx`, porque Node 26 ejecuta `.ts`.\n\n## Comprobaciones\n\n- `menairos spec validar`: ningún error ni aviso; la aprobación del 2026-12-31 sigue en pie.\n- `scripts/n1.sh`: verde.\n- `scripts/n3.sh`: verde (lint, tipos, tests, build y e2e).\n- Solo `fsevents` (opcional, de macOS) declara scripts de instalación en el lock.\n\n## Revisión propia\n\nSin hallazgos. El diff de los documentos se limita a lo instalado.\n\n## Pendiente\n\n- Lo fusiona Pedro.\n- Después, publicar la especificación del hito 1 (`/preparar-entorno`, paso 7).\n\n## Métricas\n\n- Plan aprobado: 2026-12-31 (lista de dependencias aprobada por Pedro)\n- N3: 5 s\n- PR abierto: 2026-12-31\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  }
+]

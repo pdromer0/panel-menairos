@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "hito": 1,
+  "desde": "2026-12-30",
+  "limite_sesiones": 28,
+  "resumen_diario": "21:00",
+  "esperas": [
+    {
+      "id": "orq-T-01",
+      "que": "PR de T-01 (orquestador lanzado, run 52969182707)",
+      "para": "2026-12-31T14:31:00Z",
+      "si_no": "mirar gh run list del orquestador y de implementar y relanzar el orquestador",
+      "estado": "cumplida",
+      "tarea": "T-01"
+    },
+    {
+      "id": "orq-T-02",
+      "que": "PR de T-02 (el orquestador la lanzó al fusionarse T-01)",
+      "para": "2026-12-31T17:15:00Z",
+      "si_no": "mirar gh run list del orquestador y relanzarlo",
+      "estado": "cumplida",
+      "tarea": "T-02"
+    },
+    {
+      "id": "pr-11",
+      "que": "Pedro fusiona el PR #11 (paginación en hito-1.md) antes de que empiece T-03",
+      "para": "2026-12-31T17:15:00Z",
+      "si_no": "poner la pausa antes de que se fusione T-02 y avisar a Pedro",
+      "estado": "cumplida"
+    },
+    {
+      "id": "pr-14",
+      "que": "Fusión del PR #14 de T-04 (en revisión)",
+      "para": "2026-12-31T19:30:00Z",
+      "si_no": "mirar sus checks y gh run list; relanzar el orquestador si se paró",
+      "estado": "cumplida",
+      "tarea": "T-04"
+    },
+    {
+      "id": "orq-T-05",
+      "que": "PR de T-05 (el orquestador la lanza al fusionarse T-04)",
+      "para": "2026-12-31T19:45:00Z",
+      "si_no": "mirar gh run list del orquestador y relanzarlo",
+      "estado": "cumplida",
+      "tarea": "T-05"
+    },
+    {
+      "id": "orq-T-07",
+      "que": "PR de T-07 (#17), orquestador lanzado (run 53168994922)",
+      "para": "2027-01-01T18:30:00Z",
+      "si_no": "mirar gh run list del orquestador y relanzarlo",
+      "estado": "cumplida",
+      "tarea": "T-07"
+    }
+  ]
+}

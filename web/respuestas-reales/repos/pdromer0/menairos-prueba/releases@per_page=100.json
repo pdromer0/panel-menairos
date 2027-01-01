@@ -1,0 +1,94 @@
+[
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/releases/504095004",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/releases/tag/v0.3.0",
+    "id": 504095004,
+    "author": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "tag_name": "v0.3.0",
+    "target_commitish": "dbabcd91648324fe0646154116a9f1e6cf66f7f9",
+    "name": "v0.3.0",
+    "draft": false,
+    "immutable": false,
+    "prerelease": false,
+    "created_at": "2026-12-30T15:03:10Z",
+    "updated_at": "2026-12-30T15:03:18Z",
+    "published_at": "2026-12-30T15:03:18Z",
+    "assets": [],
+    "body": "Cierre del hito 5: Hito 5 — La página del saludo\n\n[Informe del hito](https://github.com/pdromer0/menairos-prueba/blob/dbabcd91648324fe0646154116a9f1e6cf66f7f9/docs/specs/hito-5/informe.md)"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/releases/481903472",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/releases/tag/v0.2.0",
+    "id": 481903472,
+    "author": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "tag_name": "v0.2.0",
+    "target_commitish": "b7c4512363cbed8392f1065eb6e2b22cd1a2028e",
+    "name": "v0.2.0",
+    "draft": false,
+    "immutable": false,
+    "prerelease": false,
+    "created_at": "2026-12-14T15:55:00Z",
+    "updated_at": "2026-12-14T15:55:23Z",
+    "published_at": "2026-12-14T15:55:23Z",
+    "assets": [],
+    "body": "Cierre del hito 2: Hito 2 — Prueba de la sesión en Actions\n\n[Informe del hito](https://github.com/pdromer0/menairos-prueba/blob/b7c4512363cbed8392f1065eb6e2b22cd1a2028e/docs/specs/hito-2/informe.md)"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/releases/464667136",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/releases/tag/v0.1.0",
+    "id": 464667136,
+    "author": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "tag_name": "v0.1.0",
+    "target_commitish": "d7b7b881293560b827f31e9f4c858a155afcf17f",
+    "name": "v0.1.0",
+    "draft": false,
+    "immutable": false,
+    "prerelease": false,
+    "created_at": "2026-12-01T11:22:23Z",
+    "updated_at": "2026-12-01T11:22:31Z",
+    "published_at": "2026-12-01T11:22:31Z",
+    "assets": [],
+    "body": "Cierre del hito 1: Hito 1 — Prueba del cierre\n\n[Informe del hito](https://github.com/pdromer0/menairos-prueba/blob/d7b7b881293560b827f31e9f4c858a155afcf17f/docs/specs/hito-1/informe.md)"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/releases/464944851",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/releases/tag/prueba-app-1",
+    "id": 464944851,
+    "author": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "tag_name": "prueba-app-1",
+    "target_commitish": "01fc286176f9521c24fbde8a5ada19cdc5a2297e",
+    "name": "Prueba de la App (T-26)",
+    "draft": false,
+    "immutable": false,
+    "prerelease": true,
+    "created_at": "2026-12-01T14:29:09Z",
+    "updated_at": "2026-12-01T15:02:47Z",
+    "published_at": "2026-12-01T15:02:47Z",
+    "assets": [],
+    "body": "Release de prueba creada con el token de la App (T-26)."
+  }
+]

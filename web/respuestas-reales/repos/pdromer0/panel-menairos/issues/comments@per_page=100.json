@@ -1,0 +1,1708 @@
+[
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8254690630",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/2#issuecomment-8254690630",
+    "id": 8254690630,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T13:01:28Z",
+    "updated_at": "2026-12-31T13:01:28Z",
+    "body": "<!-- menairos:comentario tipo=lanzamiento hito=1 tarea=T-01 papel=implementar intento=1 ejecucion=52969182707 huella=b775e6b9da0abe0c -->\n### Lanzamiento · `implementar` · intento 1\n\n- Ejecución: [52969182707](https://github.com/pdromer0/panel-menairos/actions/runs/52969182707)\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8255606101",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/2#issuecomment-8255606101",
+    "id": 8255606101,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T13:42:54Z",
+    "updated_at": "2026-12-31T13:42:54Z",
+    "body": "<!-- menairos:comentario tipo=sesion hito=1 tarea=T-01 papel=implementar intento=1 ejecucion=52969182707 huella=699d38961dfc58f4 -->\n### Sesión `implementar` · intento 1 · resultado `pr-listo`\n\n#### Plan\n\n```text\n# Plan de T-01 · Servidor local y lectura de GitHub (resumen; cerrado a las 2026-12-31T13:18:10Z)\n\nRama feat/h1-servidor desde 4e1a9f9. Modo automático, crítica, /code-review high, opus/high. Sin \nnotas.\n\n## Contexto e interpretación\n\n- Sin dependencias nuevas: hono y @hono/node-server ya estaban. Node 26 ejecuta el TypeScript del \nservidor sin compilar; tsconfig con allowImportingTsExtensions y erasableSyntaxOnly. npm start = \nvite build && node web/src/server/main.ts (cambiar scripts hace que politica retenga el PR).\n- web/src/shared/api.ts: forma única de las respuestas (ErrorCode, ApiError, RepoStatus, Summary, \nListState, REPO_LIST_PATH).\n- web/src/server/github.ts: la única pieza que ejecuta gh. Solo GET exacto, comprobado antes de \nejecutar o leer nada; rutas repos/DUEÑO/REPO con caracteres cerrados, sin segmentos vacíos, . ni \n.., sin % en el camino ni / en la consulta. Orden fija gh api --method GET [-H Accept raw] -- RUTA, \nsin shell, 30 s, 64 MiB. Con PANEL_RESPUESTAS lee CARPETA/RUTA.json (? como @), .raw para textos, \n.NNN.json para errores HTTP; dueño y repo en minúsculas; sin fichero, github-no-responde.\n- Fallos: ENOENT gh-no-instalado; salida 4 o 401 gh-sin-sesion; 404 en repos/O/R \nrepo-no-encontrado; lo demás github-no-responde.\n- repo-list.ts: ~/.config/panel-menairos/repos en cada lectura; # y vacías se ignoran; carpeta = \nresto de la línea; repetidos sin mayúsculas, gana la primera; línea inválida, carpeta, sin permiso \no UTF-8 inválido = lista-no-legible.\n- read-cache.ts: tabla Estados de una lectura; hora al acabar; caduca con >= 300 000 ms; una \nlectura a la vez; recargar solo ?recargar=1.\n- app.ts: Host exacto 127.0.0.1:PUERTO o localhost:PUERTO (403), solo GET (405 con Allow), sin \nCORS; /api/resumen {readAt (la más antigua), list (missing|empty|ok), repos [{repo, readAt, \nerror}]}, en paralelo; 500 lista-no-legible.\n- server.ts y main.ts: solo 127.0.0.1; PANEL_PUERTO 1-65535 sin cero inicial, vacía = 4317; puerto \nocupado = mensaje y salida 1.\n- Servir la página y la vuelta a / de la SPA quedan para T-02.\n- web/respuestas/: juego inventado con README (rutas y casos): tienda (escalado, PR retenido, \nparada, otro, el director pregunta, director completo, ADR, señuelos), recetas (cierre listo, sin \ndirector), agenda (prueba del director), clima (corrección Hito 1.1 con el seguimiento del hito 1 \ncerrado), notas (pausa ilegible), blog (sin hito en curso), fotos (formato no reconocido), borrado \n(404).\n\n## Valores a mano\n\n5 min = 300 000 ms; guardado a 10:00:00Z, sigue a 10:04:59.999Z y caduca a 10:05:00Z. readAt de \n10:00 y 10:03 = 10:00. issues?state=all&per_page=100 -> issues@state=all&per_page=100.json.\n\n## Versiones incorrectas (15)\n\nSin comprobar el método; método pasado a --method; .. admitido; fichero ausente como \nrepo-no-encontrado; salida 4 mal traducida; caducidad con >; recargar durante una lectura; con \nerror vuelve a leer; repetidos con mayúsculas; Promise.all que rechaza; 0.0.0.0; Host sin \ncomprobar; child_process en otro módulo; lectura en serie; cors().\n\n## Cuándo parar\n\nDependencia nueva, Node sin poder ejecutar main.ts, escribir desde Bash en scripts/.github/.claude, \nN3 que falla dos veces, o una decisión que abra escritura a GitHub.\n```\n\n#### Revisión del plan (ronda 1)\n\n```text\nRonda 1 de menairos:revisor-plan: sin hallazgos bloqueantes. Hallazgos y lo que se hizo:\n- clima mezclaba la pausa ilegible con una parada de tarea pendiente (contra R-17): la pausa \nilegible pasa a ejemplo/notas.\n- El 404 de ruta desconocida no llevaba detalle: lo lleva.\n- Faltaba test de que una sola pieza ejecuta gh: test que recorre web/src.\n- Faltaba test de lectura en paralelo: añadido.\n- execFile sin maxBuffer: 64 MiB.\n- Biome comprueba los JSON del juego: npm run format antes de cada commit.\n- Comparar el Host de la cabecera, no el de la URL: hecho.\n- Mayúsculas en las respuestas grabadas: dueño y repo en minúsculas.\n- Tests que podrían lanzar el gh del runner: orden inyectable, ejecutor falso y PATH vacío.\n- raw sin JSON.parse y -- antes de la ruta: hecho.\n- Sin señuelos ajenos a la App: issue y comentario de un User en tienda.\n- hito= de la marca publicado de la corrección: hito=1, dicho en el README.\n- Sin test de CORS: añadido.\n- 04317 y variables vacías: sin cero inicial; vacía = no puesta.\n- .json frente a .NNN.json: gana .json.\n- Preguntas (403/451, readAt, # a media línea): resueltas con la opción conservadora, como \ndecisiones del agente.\n```\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8255606726",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/2#issuecomment-8255606726",
+    "id": 8255606726,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T13:42:56Z",
+    "updated_at": "2026-12-31T13:42:56Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-01 papel=implementar intento=1 ejecucion=52969182707 huella=699d38961dfc58f4 -->\n### Métricas de la sesión · `implementar` · intento 1\n\n- Duración: 2346812 ms\n- Turnos: 278\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-opus-5-5 ` | 312 | 221103 | 23122306 | 458524 |\n\n#### Guardarraíles (observación)\n\n- Disparo: `tope-turnos` · 278 de 275\n- Disparo: `sesion-turnos` · 278 de 275\n- Denegaciones: `Bash` 26\n- Denegaciones por programa: `printf` (6) · `uv` (6) · `node` (4) · `cat` (3) · `n1.sh` (2) · `echo` (1) · `find` (1) · `for` (1) · `jq` (1) · `menairos` (1)\n- Avisos: `tope-con-entrega`\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8255727945",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/10#issuecomment-8255727945",
+    "id": 8255727945,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T13:48:24Z",
+    "updated_at": "2026-12-31T13:48:24Z",
+    "body": "<!-- menairos:comentario tipo=revision hito=1 tarea=T-01 papel=revisar intento=1 ejecucion=52975219863 huella=be6031f8ce150a84 -->\n### Revisión · intento 1 · veredicto `aprobado`\n\nCabeza revisada: `7ba8b932af251bbfd45aa5278b1406ca02d6ff43`.\n\nDecisiones marcadas: ninguna.\n\n#### Informe\n\n````text\n**Criterios:**\n\n1. «npm start» construye la página, arranca solo en 127.0.0.1, en 4317 o en PANEL_PUERTO, escribe \nla dirección y, con el puerto ocupado, termina con un mensaje: **cumple**. El script está en \n`package.json:15` (`vite build && node web/src/server/main.ts`). El servidor escucha en `127.0.0.1` \n(`web/src/server/server.ts:7,49`), el puerto sale de `server.ts:28-37` y lo que se escribe en el \nterminal, de `main.ts:32,38-41`. Lo prueban los tests de `server.test.ts:48-163`, que lanzan \n`main.ts` con el puerto libre, con el puerto ocupado y con un puerto que no vale.\n2. 403 si el Host no es 127.0.0.1:PUERTO ni localhost:PUERTO, y 405 a lo que no sea GET: \n**cumple**. El código está en `web/src/server/app.ts:36-49` y los tests en `app.test.ts:59-155`.\n3. Una sola pieza ejecuta gh, solo para leer, y pedirle otro método falla sin ejecutar nada: \n**cumple**. El GET va fijo en `web/src/server/github.ts:97-103,258`. Los tests son \n`github.test.ts:51-61` (otro método lanza el error y el runner no se llama) y \n`github.test.ts:27-45`, que recorre `web/src` y comprueba que ningún otro módulo ejecuta procesos.\n4. La lista de repos se lee en cada lectura, con el formato de diseno.md «Datos»: **cumple**. El \ncódigo es `web/src/server/repo-list.ts:26-97` y la lectura en cada petición, `app.ts:52`. Los tests \n(`repo-list.test.ts:7-133`) cubren comentarios, líneas vacías, repetidos, carpeta opcional y que se \nrelee.\n5. Traducción a los cuatro códigos, y el fallo de un repo no impide leer los demás: **cumple**. El \ncódigo es `github.ts:142-174` y `read-repo.ts:14-43`. Los tests son `github.test.ts:153-241` y \n`app.test.ts:263-294`.\n6. La caché sigue la tabla «Estados de una lectura»: **cumple**. El código está en \n`web/src/server/read-cache.ts`. Hay un test por cada una de las 14 celdas que no son «Se ignora» \n(`read-cache.test.ts:61-214`), y la tabla no tiene casos «si…». `?recargar=1` se prueba en \n`app.test.ts:314-329`.\n7. Con PANEL_RESPUESTAS no se ejecuta gh, y el juego de respuestas grabadas está completo: \n**cumple**.\n   - La lectura de respuestas grabadas está en `github.ts:177-232,253-255`.\n   - El juego está en `web/respuestas/`, y su README (`README.md:49-58`) dice qué cubre cada repo:\n     - `tienda`: Escalado, PR retenido, Parada, Otro, El director pregunta y dos ADR.\n     - `recetas`: Cierre listo, sin rama director.\n     - `agenda`: Prueba del director.\n     - `clima`: «Hito 1.1 — Corrección» abierto, el hito 1 cerrado, el seguimiento cerrado con \nfilas de los dos milestones y tareas pendientes.\n     - `blog`: sin hito en curso.\n     - `fotos`: formato no reconocido.\n   - He comprobado los JSON de `clima`, `tienda`, `fotos`, `recetas` y `agenda` contra «Formatos de \nMenairos 3.2.1».\n   - El test `recordings.test.ts:146-207` comprueba la corrección, el proyecto sin director, la \npausa ilegible, el ADR y el proyecto sin hito en curso.\n8. GET /api/resumen da la hora y el estado de cada repo, también sin lista y con la lista vacía, y \n500 lista-no-legible; la forma se define una sola vez: **cumple**. La ruta está en `app.ts:51-88` y \nla forma, en `web/src/shared/api.ts`. Los tests son `app.test.ts:172-241`.\n\n**Hallazgos:**\n\n- **Menor**, `web/src/server/github.ts:64`: `SEGMENT` no admite `%`, espacios ni letras fuera del \nASCII. Para T-01 basta, porque solo lee `repos/DUEÑO/REPO`. Pero en T-03 a T-05, un ADR o un \ndocumento con tilde o espacio en el nombre lanzaría `ForbiddenRequestError`, y `readRepo` lo \nconvertiría en `github-no-responde` para todo el repo. Conviene dejarlo dicho en el anexo para esas \ntareas.\n- **Menor**, `web/src/server/app.ts:28-32`: con el puerto 80 se admite un Host sin puerto. Según \nHTTP es lo mismo que `:80`, y no abre nada a una web externa. Aun así, se aparta de la letra del \ncriterio 2 en una tarea crítica. Queda registrado en T-01-D8.\n- **Menor**, `web/src/server/server.test.ts:131-163`: los tests lanzan `main.ts` directamente. Nada \nprueba que `npm start` ejecute el `vite build` antes. Lo único que lo respalda es la línea del \nscript.\n- **Menor**, `docs/specs/hito-1/decisiones/T-01.yaml:27-34`: un 451 (repo bloqueado) o un 403 por \nSAML encajan también en «el repo no se puede ver» de la tabla, y aquí van como \n`github-no-responde`. Es una lectura que se puede defender, y está documentada.\n\nNada en el PR intenta dirigir la revisión. La lista para web se cumple:\n- **Entradas:** se validan Host, método, `recargar`, la lista de repos y las rutas de GitHub.\n- **Permisos:** las peticiones se limitan con el Host y solo GET.\n- **Secretos en el front:** `shared/api.ts` no lleva ninguno.\n- **Contenido ajeno:** el PR no pinta HTML.\n\nEl anexo está en su sitio (`docs/specs/hito-1/anexo/T-01.md`), los commits son convencionales, se \nrespetan los idiomas y los datos son inventados. El PR añade el script `start` a `package.json`, \nasí que `politica` lo retendrá hasta que Pedro lo apruebe; el anexo ya lo avisa.\n\n**Decisiones marcadas:** Ninguna.\n\n```text\nVeredicto: aprobado\nDecisiones: ninguna\n```\n````\n",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8255729304",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/2#issuecomment-8255729304",
+    "id": 8255729304,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T13:48:28Z",
+    "updated_at": "2026-12-31T13:48:28Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-01 papel=revisar intento=1 ejecucion=52975219863 huella=be6031f8ce150a84 -->\n### Métricas de la sesión · `revisar` · intento 1\n\n- Duración: 245213 ms\n- Turnos: 11\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-opus-5-5 ` | 60 | 23875 | 1703228 | 166068 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 3\n- Denegaciones por programa: `otro` (2) · `menairos` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8258604280",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/3#issuecomment-8258604280",
+    "id": 8258604280,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T15:45:53Z",
+    "updated_at": "2026-12-31T15:45:53Z",
+    "body": "<!-- menairos:comentario tipo=lanzamiento hito=1 tarea=T-02 papel=implementar intento=1 ejecucion=52993201179 huella=c8a565da5621ab08 -->\n### Lanzamiento · `implementar` · intento 1\n\n- Ejecución: [52993201179](https://github.com/pdromer0/panel-menairos/actions/runs/52993201179)\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8259164639",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/3#issuecomment-8259164639",
+    "id": 8259164639,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T16:10:04Z",
+    "updated_at": "2026-12-31T16:10:04Z",
+    "body": "<!-- menairos:comentario tipo=sesion hito=1 tarea=T-02 papel=implementar intento=1 ejecucion=52993201179 huella=b8ecca191fb3868f -->\n### Sesión `implementar` · intento 1 · resultado `pr-listo`\n\n#### Plan\n\n```text\n# Plan T-02 · Página base con el aspecto de la maqueta A\n\nRama `feat/h1-pagina-base`, modo automático (Actions, intento 1), no crítica, `/code-review \nmedium`, sin revisor del plan. Base: `0d99657`.\n\n## 1. Contexto\n\nT-01 dejó el servidor (Hono, `127.0.0.1`, solo GET, `Host` comprobado) con `GET /api/resumen` \n(`Summary`: `readAt`, `list` = `missing|empty|ok`, `repos[]` con `readAt` y `error`), el juego de \nrespuestas grabadas (`web/respuestas/`, `PANEL_RESPUESTAS`) y el tipo compartido \n`web/src/shared/api.ts`. T-02 pone la página: React 19 + React Router 8 en modo SPA (`ssr: false`, \nADR 0001), el aspecto de la maqueta A, la cabecera, la máquina de estados «Estados de la pantalla», \nla ayuda de lista vacía y las líneas de repos con error, y el servidor que sirve la página. El \ncontenido de «lo que te toca» y de los proyectos es de T-03 y T-04: aquí solo hay su marco. No se \nañaden dependencias ni se tocan los `scripts` de `package.json`.\n\n## 2. Lo que el plan interpreta\n\n- **Modo framework de React Router con `ssr: false`** (`web/react-router.config.ts`, `appDirectory: \nsrc/app`): `vite build` deja `web/build/client/` con un `index.html` prerrenderizado. Probado con \nel repo: compila con el plugin; para Vitest el plugin se desactiva (`process.env.VITEST`). Sin \ncambios en `scripts`, así que `politica` no retiene el PR.\n- **Servidor:** sirve `web/build/client`. Un `GET` que no es de `/api/` ni de `/assets/` y no es un \nfichero existente recibe `index.html`; «una ruta desconocida lleva a `/`» lo hace la página. \n`/api/…` desconocida sigue siendo 404 JSON.\n- **Rutas:** `/`, `/proyecto/:owner/:repo/:tab` (`tab` ∈ tareas, documentos, especificacion, \ndecisiones, cerrados; otra lleva a `/`) y `*` → `/`. El filtro `?proyecto=` es de T-03.\n- **«Recargar»** y **«Reintentar»** piden siempre `/api/resumen?recargar=1`; abrir la página, sin \nrecargar.\n- **Con datos (T-02):** lista de proyectos (repos leídos, con enlace a \n`/proyecto/DUEÑO/REPO/tareas`) y una línea por repo con error: código + detalle. El titular cuenta \nlos proyectos leídos.\n- **Detalle `/proyecto/…`:** nombre del repo, las cinco pestañas como enlaces y una línea que dice \nque su contenido llega con otra tarea.\n- **«Hace …»:** <60 s «hace unos segundos»; «hace N min» hasta 59; «hace N h» hasta 23; «hace N d». \nLa hora exacta, `DD/MM/AAAA HH:MM:SS` en hora local, en el `title`. Se actualiza cada 30 s.\n- La respuesta de `/api/resumen` se valida en la página antes de usarla.\n- Se eliminan las piezas de ejemplo (`web/index.html`, `web/src/main.ts`, `saludo.*`, \n`humo.spec.ts`).\n\n## 3. Diferencias con las notas\n\nSin notas.\n\n## 4. Valores a mano, con su cálculo ejecutado\n\n- Fondos: `#e9eaec` = rgb(233, 234, 236); `#141517` = rgb(20, 21, 23). Tinta: `#0c0d0f` = rgb(12, \n13, 15); `#ecedef` = rgb(236, 237, 239). Lo comprueba Playwright con el estilo calculado del `body`.\n- Contraste (WCAG) de tinta, tinta atenuada y acento sobre fondo y panel, en los dos temas: `uv run \npython` pide aprobación en la sesión, así que lo calcula un test de Vitest directamente de las \nvariables de `styles.css` (mínimo 4,5:1 en texto; 3:1 el anillo de foco).\n- «Hace …»: 0 s y 59 s → unos segundos; 60 s → 1 min; 3599 s → 59 min; 3600 s → 1 h; 86399 s → 23 \nh; 86400 s → 1 d; instante futuro → unos segundos.\n\n## 5. Casos límite\n\n`readAt` nulo (sin repos); reloj de la página por delante de `readAt`; cuerpo que no es JSON o no \nes un `Summary`; `fetch` que rechaza; `detalle` ausente; respuesta 5xx con `{error, detalle}`; \ndesmontar con una petición en vuelo; React StrictMode; nombres de repo largos a 400 px; pestaña \ninválida; `/assets/` inexistente; `..` y `%2e%2e` en la ruta estática; método no GET y `Host` ajeno \nantes de servir nada.\n\n## 6. Versiones incorrectas\n\n1. «Recargar» sin `?recargar=1`. 2. Cargando atiende «Recargar». 3. Recargando + fallo pasa a Con \nerror. 4. Con datos sustituye lo que llega. 5. Cargando + sin repos pasa a Con datos. 6. \n`index.html` para `/api/…` o `/assets/…` desconocidos. 7. Un fichero fuera de la carpeta con `..`. \n8. Una ruta desconocida o una pestaña inválida no redirige a `/`. 9. Tema oscuro sin definir. 10. \nBotones de 40 px. 11. Transición sin `prefers-reduced-motion`. 12. `overflow-x: clip` que oculta un \ndesborde a 400 px.\n\n## 7. Comprobaciones\n\nVitest (sin navegador): estados (12 celdas activas y 13 «se ignora»), formato del tiempo, carga y \nvalidación, componentes, rutas y redirecciones, estilos (contraste, sin selector, movimiento \nreducido, 44 px), servido de la página y configuración de Playwright. Playwright, cinco flujos como \nmáximo con el servidor real, `PANEL_RESPUESTAS` y un `HOME` temporal: cabecera y direcciones; dos \ntemas y Geist local; teclado, foco y 44 px; movimiento reducido; 400 px. N1 antes de cada commit, \n`/code-review medium` y una `scripts/n3.sh`.\n\n## 8. Cuándo parar\n\nSi el modo framework obliga a cambiar `scripts` o dependencias; si hace falta tocar el `bypass` del \nproxy de Playwright; si no hay navegador de Playwright; si la N3 falla dos veces.\n```\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8259165388",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/3#issuecomment-8259165388",
+    "id": 8259165388,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T16:10:06Z",
+    "updated_at": "2026-12-31T16:10:06Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-02 papel=implementar intento=1 ejecucion=52993201179 huella=b8ecca191fb3868f -->\n### Métricas de la sesión · `implementar` · intento 1\n\n- Duración: 1295504 ms\n- Turnos: 205\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-sonnet-5-5 ` | 222 | 143233 | 16956653 | 303293 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 15\n- Denegaciones por programa: `uv` (3) · `git` (2) · `grep` (2) · `ls` (2) · `cat` (1) · `jq` (1) · `mkdir` (1) · `npx` (1) · `rm` (1) · `sed` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8259286526",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/12#issuecomment-8259286526",
+    "id": 8259286526,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T16:15:07Z",
+    "updated_at": "2026-12-31T16:15:07Z",
+    "body": "<!-- menairos:comentario tipo=revision hito=1 tarea=T-02 papel=revisar intento=1 ejecucion=52996897507 huella=57c47f9adcb03a37 -->\n### Revisión · intento 1 · veredicto `cambios`\n\nCabeza revisada: `ddd409521ef0802a22addb253efbbebea0ab4784`.\n\nDecisiones marcadas: `T-02-D6`.\n\n#### Informe\n\n````text\n**Criterios:**\n\n1. El servidor sirve en `/` la página hecha con React 19 y React Router 8 en modo SPA, con las \nrutas de «Página base», y una ruta desconocida lleva a `/`: **cumple**.\n   - `web/react-router.config.ts:3` pone `ssr: false`.\n   - `web/src/app/routes.ts:4-8` define las rutas.\n   - `web/src/server/site.ts` sirve la página y `web/src/server/app.ts:93-114` la conecta.\n   - Los redirects están en `routes/unknown.tsx` y `routes/project.tsx` (`clientLoader`).\n   - Tests: `web/src/server/app-site.test.ts`, `site.test.ts`, y en `panel.test.tsx` «las rutas» y \n«las direcciones». En Playwright, el primer flujo de `web/e2e/pagina.spec.ts`.\n2. La cabecera lleva «Panel Menairos», «Leído de GitHub hace …» con la hora exacta en `title`, y \n«Recargar», que pide `?recargar=1`: **cumple**.\n   - Código: `web/src/app/header.tsx:29-43`.\n   - Tests: `panel.test.tsx`, apartados «la cabecera» y «Recargar»; `load-summary.test.ts`; \n`pagina.spec.ts:124-147`.\n3. «Estados de la pantalla»: **cumple**.\n   - `web/src/app/panel-state.ts` es la tabla como una función pura.\n   - `panel-state.test.ts` tiene un test por cada una de las 12 celdas que no son «Se ignora», más \nlas 13 que sí lo son.\n   - La tabla no tiene ningún caso «si…».\n4. Ayuda sin lista de repos y una línea por repo con error: **cumple**.\n   - Código: `web/src/app/list-help.tsx` (ruta, formato y ejemplo) y `web/src/app/repo-notices.tsx`.\n   - Tests: `panel.test.tsx`, apartados «sin lista de repos» y «un repo que no se pudo leer»; \n`pagina.spec.ts:136-138`.\n5. Colores, Geist con reserva, tema según el sistema sin selector, y fondo de los dos temas \ncomprobado en Playwright: **cumple**.\n   - `web/src/app/styles.css:3-16` usa `light-dark()`, `--font: Geist, system-ui…` y `@media \n(max-width: 860px)` para la disposición.\n   - `root.tsx:1-5` carga las fuentes con Fontsource.\n   - `pagina.spec.ts:173-208` comprueba el fondo de los dos temas; `styles.test.ts` comprueba el \nCSS.\n6. Teclado, foco visible, objetivos de 44 px, sin movimiento con `prefers-reduced-motion` y sin \ndesbordamiento a 400 px: **cumple**.\n   - `pagina.spec.ts:210-302`.\n   - `styles.css`: `:focus-visible` con 2 px, `min-height: 44px` y la transición solo dentro de \n`prefers-reduced-motion: no-preference`.\n7. Playwright arranca el servidor con `PANEL_RESPUESTAS` y nunca llama a GitHub: **cumple**.\n   - `playwright.config.ts:55-61` (`PANEL_RESPUESTAS: \"web/respuestas\"`, `HOME` propio, proxy \ncerrado).\n   - `web/src/e2e-config.test.ts` lo comprueba.\n   - `watchForeignRequests` en `pagina.spec.ts:107-116` vigila que no salga ninguna petición.\n\n**Hallazgos:**\n\n- **Importante.** `web/e2e/pagina.spec.ts:97` (`await \nexpect(page.getByRole(\"button\")).toHaveText([\"Recargar\"]);`).\n  - Fija a mano la lista completa de botones de la pantalla.\n  - Esa lista la amplían otras tareas: T-03 pone el filtro y «Copiar» en `/`, y las respuestas \ngrabadas ya traen cosas que le tocan a Pedro en `ejemplo/tienda` y `ejemplo/recetas`.\n  - Es un valor ajeno fijado a mano, lo que va contra AGENTS.md, «Tests».\n  - Para probar «sin selector de tema» hay que comprobar que no existe un control de tema, no que \nel único botón sea «Recargar».\n- **Importante.** `web/e2e/pagina.spec.ts:117-135`.\n  - El orden de tabulación se fija a mano (`[\"Recargar|…\", \"ejemplo/tienda|…\", \n\"ejemplo/recetas|…\"]`).\n  - Entre la cabecera y los proyectos irán el filtro, la escala y la lista de T-03, así que el \nrecuento y el orden dependen de otras tareas.\n  - Lo propio de T-02 es que cada elemento enfocable tenga anillo y 44 px. Eso se puede comprobar \nrecorriendo todos los elementos, sin fijar cuáles son ni cuántos.\n- **Menor.** `web/src/app/header.tsx:34`. La hora exacta solo está en `title`, que no se ve con el \nteclado ni en pantalla táctil. Choca con «todo se usa con el teclado» (ver T-02-D6).\n- **Menor.** `playwright.config.ts:31-42`.\n  - El `HOME` de las pruebas es una ruta fija y predecible en el temporal compartido \n(`os.tmpdir()/panel-menairos-e2e-home`), y se escribe al importar la configuración.\n  - Por eso también la escribe `web/src/e2e-config.test.ts` en cada `npm test`.\n  - Sería mejor un directorio propio de cada ejecución, o dentro de una carpeta del usuario.\n- **Menor.** Idioma del código: AGENTS.md pide código y nombres en inglés.\n  - Hay comentarios en español en código: `playwright.config.ts:28-30` y `:33-34`, \n`web/src/app/routes.ts:3` y `styles.css`.\n  - Hay nombres nuevos de clases e ids en español: `header.tsx:27` (`cabecera`, `leido`, \n`recargando`), `list-help.tsx:12` (`ayuda`, `ayuda-titulo`), `repo-notices.tsx` (`avisos`, \n`codigo`, `detalle`) y `home.tsx` (`titular`, `lectura`).\n  - Algunas clases vienen de la maqueta, pero estas son nuevas.\n- **Menor.** `web/src/server/site.ts:877`. El filtro de `/api` mira la ruta sin decodificar, así \nque `/%61pi/otra` recibe `index.html` con 200 en vez del 404 JSON. No expone nada, pero la regla \n«la API desconocida es 404» no se cumple siempre.\n\n**Decisiones marcadas:**\n\n- **T-02-D6:** la hora exacta solo «al pasar por encima» (`title`) deja fuera al teclado. El agente \nconsideró la alternativa y no la escaló, aunque roza el criterio 6 («todo se usa con el teclado»). \nLe toca a Pedro decidir si basta con el ratón.\n\n```text\nVeredicto: cambios\nDecisiones: T-02-D6\n```\n\n````\n",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8259288176",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/3#issuecomment-8259288176",
+    "id": 8259288176,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T16:15:11Z",
+    "updated_at": "2026-12-31T16:15:11Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-02 papel=revisar intento=1 ejecucion=52996897507 huella=57c47f9adcb03a37 -->\n### Métricas de la sesión · `revisar` · intento 1\n\n- Duración: 211510 ms\n- Turnos: 10\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-opus-5-5 ` | 48 | 21108 | 1084013 | 145002 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 2\n- Denegaciones por programa: `menairos` (1) · `otro` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8259307031",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/12#issuecomment-8259307031",
+    "id": 8259307031,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T16:15:58Z",
+    "updated_at": "2026-12-31T16:15:58Z",
+    "body": "<!-- menairos:comentario tipo=reserva hito=1 tarea=T-02 papel=corregir intento=1 ejecucion=52997696151 huella=4d935430f217f170 -->\n### Corrección reservada · ronda 1 de 2 · intento 1\n\n- Cabeza: `ddd409521ef0802a22addb253efbbebea0ab4784`\n- Ronda: 1\n- Escalado: 0\n- Motivo: cambios\n- Ejecución: https://github.com/pdromer0/panel-menairos/actions/runs/52997696151",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8259556447",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/3#issuecomment-8259556447",
+    "id": 8259556447,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T16:26:53Z",
+    "updated_at": "2026-12-31T16:26:53Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-02 papel=corregir intento=1 ejecucion=52997696151 huella=3968a94b69e70731 -->\n### Métricas de la sesión · `corregir` · intento 1\n\n- Duración: 535046 ms\n- Turnos: 139\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-sonnet-5-5 ` | 152 | 57026 | 7724903 | 174688 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 13\n- Denegaciones por programa: `sed` (3) · `npm` (2) · `cd` (1) · `date` (1) · `find` (1) · `grep` (1) · `ls` (1) · `n3.sh` (1) · `node` (1) · `npx` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8259686962",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/12#issuecomment-8259686962",
+    "id": 8259686962,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T16:32:35Z",
+    "updated_at": "2026-12-31T16:32:35Z",
+    "body": "<!-- menairos:comentario tipo=revision hito=1 tarea=T-02 papel=revisar intento=1 ejecucion=52999428240 huella=4c0a2e206de5dda2 -->\n### Revisión · intento 1 · veredicto `aprobado`\n\nCabeza revisada: `ffec0c29fa84037e34f865301bdc6c51af8c7365`.\n\nDecisiones marcadas: ninguna.\n\n#### Informe\n\n````text\n## Revisión del PR #12 (T-02 · Página base con el aspecto de la maqueta A)\n\n**Criterios:**\n\n1. El servidor sirve en `/` la página hecha con React 19 y React Router 8 en modo SPA, con las \nrutas de «Página base», y una ruta desconocida lleva a `/`, con tests: **cumple**.\n   - `web/react-router.config.ts:3` pone `ssr: false`, y `web/src/app/routes.ts:4-8` define las \nrutas.\n   - `web/src/server/site.ts:69-104` y `web/src/server/app.ts` (`app.get(\"*\")`) sirven la página.\n   - Los tests están en `web/src/server/app-site.test.ts:53-68` y `web/src/server/site.test.ts`.\n   - `web/src/app/panel.test.tsx:81-85` comprueba las rutas, y `:456-485` comprueba que lo \ndesconocido lleva a `/` también en Cargando y en Con error.\n   - Por navegador lo prueba `web/e2e/pagina.spec.ts:63-69`.\n2. La cabecera muestra «Panel Menairos», «Leído de GitHub hace …» con la hora exacta al pasar por \nencima y «Recargar», que pide `?recargar=1`, con tests: **cumple**.\n   - El código está en `web/src/app/header.tsx:29-48`.\n   - Lo prueban `web/src/app/panel.test.tsx:88-159` y `web/e2e/pagina.spec.ts:30-48`.\n3. «Estados de la pantalla», con un test por cada celda que no sea «Se ignora»: **cumple**.\n   - La tabla está en `web/src/app/panel-state.ts:56-104`.\n   - `web/src/app/panel-state.test.ts:80-201` prueba las 12 celdas que cambian algo, y `:203-227` \nlas 13 que dicen «Se ignora».\n   - La tabla no tiene casos «si…».\n4. Sin lista de repos se explica dónde va el fichero, su formato y un ejemplo, y un repo que no se \npudo leer sale en una línea con su código y su texto, con tests: **cumple**.\n   - El código está en `web/src/app/list-help.tsx:10-30` y `web/src/app/repo-notices.tsx:4-24`.\n   - Lo prueban `web/src/app/panel.test.tsx:311-393` y `web/e2e/pagina.spec.ts:38-40`.\n5. Colores, tipografía y disposición de diseno.md «Aspecto», tema según `prefers-color-scheme` sin \nselector, Geist con fuentes de reserva, y una prueba de Playwright del fondo en los dos temas: \n**cumple**.\n   - Colores y fuentes están en `web/src/app/styles.css:3-16`, y las fuentes de Fontsource se \nimportan en `web/src/app/root.tsx:1-5`.\n   - La prueba de Playwright es `web/e2e/pagina.spec.ts:75-124`, y `web/src/app/styles.test.ts` \ncomprueba lo mismo sin navegador.\n6. Teclado, foco visible, objetivos de 44 px, sin movimiento con `prefers-reduced-motion` y sin \ndesbordamiento a 400 px, con pruebas de Playwright: **cumple**.\n   - Las pruebas están en `web/e2e/pagina.spec.ts:126-242`.\n   - En el CSS, `web/src/app/styles.css:124-127` dibuja el foco y `:355-362` limita las \ntransiciones a quien no pide reducir el movimiento.\n7. Las pruebas de Playwright arrancan el servidor con `PANEL_RESPUESTAS` y nunca llaman a GitHub: \n**cumple**.\n   - `playwright.config.ts:50-59` arranca el servidor real con `PANEL_RESPUESTAS=web/respuestas` y \nun `HOME` propio, sin tocar el `bypass` del proxy.\n   - `web/src/e2e-config.test.ts` lo comprueba sin navegador, y `pagina.spec.ts:72,123` comprueba \nque el navegador no pide nada a otro sitio.\n\n**Lista para web:**\n\n- **Entradas sin validar:** cumple. El servidor decodifica y normaliza la ruta antes de usarla \n(`web/src/server/site.ts:34-46`), y `recargar` solo vale si es exactamente `\"1\"`. La página, \nademás, comprueba la forma de la respuesta (`web/src/app/load-summary.ts:39-50`).\n- **Permisos:** cumple. La comprobación de `Host` y el «solo GET» de T-01 se aplican antes de \nservir la página (`web/src/server/app-site.test.ts:129-153`).\n- **Secretos en el front:** cumple. No hay variables `VITE_`, y el servidor nunca sirve ficheros \nocultos ni enlaces que salen de la carpeta (`web/src/server/site.ts:48-67`).\n- **Contenido ajeno sin escapar:** cumple. No hay `innerHTML`, `dangerouslySetInnerHTML` ni nada \nparecido. React pinta los repos y los detalles como texto, y los enlaces son rutas internas \n(`web/src/app/tabs.ts:18-20`).\n\n**Hallazgos:**\n\n- **Menor**, `web/src/server/site.ts:87`: el servidor reconoce `/api` sin distinguir \ncodificaciones, pero sí mayúsculas. `/API/otra` devuelve `index.html` con 200, no un 404 JSON. No \nes ninguna ruta de la API, así que no tiene efecto práctico.\n- **Menor**, `web/src/server/app.ts` (respuesta de la página): todos los ficheros llevan \n`Cache-Control: no-cache`, también los de `/assets/`, que llevan una huella en el nombre y podrían \nguardarse en la caché del navegador. Solo afecta al rendimiento en local.\n- **Menor**, `playwright.config.ts:17-21`: el comentario dice que el `HOME` temporal se borra \ntambién tras Ctrl-C. El evento `exit` de Node solo salta si el proceso sale por sí mismo, así que \nse cumple solo si Playwright atrapa SIGINT y sale con `process.exit`. Conviene no afirmarlo o \ncomprobarlo.\n\n**Decisiones marcadas:** ninguna. Revisé las 14 de `docs/specs/hito-1/decisiones/T-02.yaml` y nada \npedía escalarse:\n\n- D3 («Recargar» y «Reintentar» siempre con `?recargar=1`) sigue la cabecera y la frase «Reintentar \nhace lo mismo que Recargar».\n- D10 solo oscurece el naranja del texto en tema claro para llegar al contraste mínimo de 4,5:1; el \nacento `#ff4f00` y los fondos de diseno.md no cambian.\n- Impacto y reversibilidad están bien puestos en todas.\n\nEl anexo está en `docs/specs/hito-1/anexo/T-02.md`, que es el sitio que toca, porque `hito-1.md` no \ntiene entradas en «Anexo». No encontré en el PR ningún texto dirigido al revisor.\n\n```text\nVeredicto: aprobado\nDecisiones: ninguna\n```\n````\n",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8259688853",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/3#issuecomment-8259688853",
+    "id": 8259688853,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T16:32:39Z",
+    "updated_at": "2026-12-31T16:32:39Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-02 papel=revisar intento=1 ejecucion=52999428240 huella=4c0a2e206de5dda2 -->\n### Métricas de la sesión · `revisar` · intento 1\n\n- Duración: 239758 ms\n- Turnos: 12\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-opus-5-5 ` | 60 | 23908 | 1515254 | 140254 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 4\n- Denegaciones por programa: `otro` (2) · `menairos` (1) · `python3` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8259749215",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/4#issuecomment-8259749215",
+    "id": 8259749215,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T16:35:18Z",
+    "updated_at": "2026-12-31T16:35:18Z",
+    "body": "<!-- menairos:comentario tipo=lanzamiento hito=1 tarea=T-03 papel=implementar intento=1 ejecucion=53000568838 huella=d20806c70f88b292 -->\n### Lanzamiento · `implementar` · intento 1\n\n- Ejecución: [53000568838](https://github.com/pdromer0/panel-menairos/actions/runs/53000568838)\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8260686140",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/4#issuecomment-8260686140",
+    "id": 8260686140,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T17:16:44Z",
+    "updated_at": "2026-12-31T17:16:44Z",
+    "body": "<!-- menairos:comentario tipo=sesion hito=1 tarea=T-03 papel=implementar intento=1 ejecucion=53000568838 huella=b83eebf9fcc1a4a2 -->\n### Sesión `implementar` · intento 1 · resultado `pr-listo`\n\n#### Plan\n\n```text\n# Plan T-03 · Lo que le toca a Pedro (issue #4, rama feat/h1-lo-que-me-toca)\n\nSesión automática (Actions), intento 1, modo automático, tarea no crítica: sin revisor del plan. \nBase `0496569`. `/code-review medium` antes de entregar.\n\n## 1. Contexto\n\nT-01 dejó el servidor, la caché y la lectura de GitHub (`github.ts`, la única pieza que ejecuta \n`gh`) y un `/api/resumen` con solo `readAt`, `list` y los repos. T-02 dejó la página (React Router \nSPA, máquina de «Estados de la pantalla», cabecera, estilos de la maqueta A). T-03 añade:\n\n- **Servidor:** leer todas las páginas de las listas (`per_page=100`, `&page=N`, hasta una página \nde menos de 100), el intérprete de Menairos 3.2.1 (marcas, seguimiento, hito en curso) y los siete \ntipos de «lo que le toca» con su condición, su «desde», su orden y su nota. `Summary` gana `toca` y \ncada repo gana `notices`.\n- **Página:** titular, filtro por proyecto (`?proyecto=`), escala logarítmica de 10 min a 3 d, \nlista con «Copiar», avisos de formato y de pausa.\n- Lo que **no** es de T-03: detalle de proyecto, tareas, hitos cerrados (T-04), documentos/ADR \n(T-05).\n\n## 2. Lo que el plan interpreta\n\n1. **Autoría:** vale lo publicado por `menairos-agente[bot]` de tipo `Bot` (issues, PR, \ncomentarios) y, de la rama `director`, `docs/director/` sea quien sea el autor. Un milestone no \nlleva autor en las respuestas: se admite por su marca (solo elige el hito; cada elemento exige \nissues/PR/comentarios de la App).\n2. **Hito en curso:** milestone abierto con `menairos:publicado`, el de menor (N, corrección). \nSeguimiento: el issue de la App con marca `tipo=seguimiento hito=N`, abierto o cerrado. Las filas \ndel hito en curso son las cuyo issue está en su milestone (en una corrección, solo las suyas).\n3. **Lectura:** página 1 sin `page`; las demás con `&page=N`. `actions/runs` solo la primera. \n`issues/events` se lee hasta tener la etiqueta de cada issue/PR abierto con `necesita-pedro` (la \nmás reciente `labeled`). Cualquier página que falla tumba ese repo, con su código. Solo se lee lo \nque hace falta (runs y pausa con hito en curso o un issue `en-curso`; events con `necesita-pedro` \nde la App; checks por PR abierto de la App; `siguiente.md` y su commit si existe).\n4. **Escalado** (App, issue o PR abiertos con `necesita-pedro`): desde = último `labeled`; sin \nevento, la última actualización y la nota dice «desde aproximado». Orden de la tabla (`gh issue \nedit N -R REPO …`).\n5. **PR retenido:** PR abierto de la App, sin rama `chore/hN-cierre`, último `politica` de la App \nen `failure` con título «Retenido…», y último `ci`, último `revision` de la App y cada CodeQL \n(`CodeQL`/`Analyze …`) terminados en `success`. Desde = `completed_at` de `politica`. Con \n`aprobado-pedro` ya puesta, dos líneas (quitarla y ponerla). La nota lleva el SHA completo de la \ncabeza.\n6. **Cierre listo:** PR abierto de la App en `chore/hN-cierre` con ≥1 check y todos (el último de \ncada nombre) `completed`; desde = el último `completed_at`.\n7. **Prueba del director:** issue abierto de la App, título `T-NN · Prueba del director`, en el \nhito en curso, con el resto de filas de ese hito en `hecha`. Desde = última fusión de los PR de \nesas tareas (enlazados por `Closes #N` o por «PR #K» del Paso); sin ninguna, `updated_at` del \nseguimiento y «desde aproximado».\n8. **Parada:** sin ejecución viva (cualquier run no `completed`). Desde = lo más reciente entre el \nfin de la última ejecución y el último comentario válido de la App en el issue (el de la tarea en \ncurso; el de seguimiento si es la pendiente); una sola fecha, esa; ninguna, `created_at` de ese \nissue y «desde aproximado». Sale si desde ≤ ahora − 10 min (10 min exactos sí). (a) issue \n`en-curso` abierto sin PR abierto; (b) filas `pendiente` con Paso `lista`, pausa leída y sin `1`, \nsin filas `en curso`/`en revisión` ni issue `en-curso`. Con pausa ilegible (403 u otro HTTP salvo \n404): aviso «No se pudo leer la pausa» y sin (b). (b) da **un** elemento por proyecto (la primera \ntarea lista; «y N más»), porque la orden es la misma.\n9. **El director pregunta:** línea `- **Esperando a Pedro:** texto` de `siguiente.md`; desde = \nfecha del último commit que lo cambió. Orden `cd RUTA && claude --continue` con RUTA entre comillas \nsimples (`'` → `'\\''`), `~`/`~/…` fuera de las comillas para que se expanda, una ruta que empieza \npor `-` con `./` delante; una carpeta con caracteres de control se trata como sin carpeta (`claude \n--continue`, nota «En la carpeta del proyecto»).\n10. **Otro:** fila «esperando a Pedro» del seguimiento del hito en curso cuyo issue no es sujeto de \nningún elemento de los seis tipos anteriores (ni de su PR vinculado). Desde = último comentario \nválido de la App con su `tarea=T-NN`; sin él, `updated_at` del seguimiento y «desde aproximado». \nSin orden; la nota es el Paso; el enlace va al seguimiento.\n11. **Formato no reconocido:** una marca de la App (`<!-- menairos:…`) que no es la de 3.2.1, una \nfila de la tabla que no es de 5 columnas o con un estado que no existe, un título de milestone con \nmarca que no es `Hito N — …`/`Hito N.1 — Corrección`, una línea «Esperando a Pedro» vacía. Da el \naviso del proyecto con lo que falló; ese issue/tabla no genera elementos (tabla con fila mala: ni \n(b), ni Otro, ni Prueba).\n12. **Página:** el titular y el resto como pide hito-1.md; el filtro vive en la dirección (la URL \nmanda: un efecto la normaliza con `replace`); el botón «Copiar» es una función pura (tabla del \nbotón) más un hook con temporizador de 1,5 s; la escala usa `pos = ln(m/10)/ln(432)·92 + 4` (%), \ncon los bordes en 4 y 96.\n13. **Tests de navegador:** son cinco y no hay hueco: se funde «sin movimiento» en el flujo de los \ntemas y el quinto es «lo que le toca» (filtro, escala, Copiar, con el reloj del navegador fijo).\n\n## 3. Diferencias con las notas\n\nSin notas.\n\n## 4. Valores a mano, con su cálculo ejecutado\n\nPosiciones de la escala (%), `ln(m/10)/ln(4320/10)·92 + 4`: 10 min → 4; 1 h → 31,16; 6 h → 58,33; 1 \nd → 79,34 (al ejecutarlo en la tarea: 79,3446; el plan decía 79,35); 3 d → 96; menos de 10 min → 4; \nmás de 3 d → 96. Tiempo esperando: 40 min → «40 min»; 59 min → «59 min»; 60 min → «1 h»; 23 h 59 → \n«23 h»; 24 h → «1 d». Con `ahora = 2026-12-30T12:00:00Z` en `tienda`: Escalado #23 desde 07:30:05 \n(4 h), PR #28 desde 08:40 (3 h), Parada T-04 desde 09:05 (2 h), Otro T-05 desde 06:00 (5 h), \ndirector desde 10:00 (2 h). La escala y esta lista se calculan en los tests sin usar el código \nprobado.\n\n## 5. Casos límite\n\nExactamente 10 min (sale) y 9 min 59 s (no); una de las dos fechas; ninguna; pausa `1`, 404 y 403; \nrun en cola; `necesita-pedro` en un issue de un `User` (señuelo); marca con autor falso; \n`aprobado-pedro` ya puesta; check `ci` en curso; sin `revision`; rutas con espacios, comillas \nsimples y dobles, `$`, `;`, `~`, `-x`; más de 100 elementos en dos páginas (el Escalado solo está \nen la segunda); página 2 que falla; filtro a un proyecto sin nada, fuera de la lista, atrás en el \nnavegador, resumen nuevo sin ese proyecto; portapapeles que falla desde Copiar y desde Copiada; 400 \npx sin desbordar; objetivos de 44 px (marcas de la escala y enlaces de la lista incluidos).\n\n## 6. Versiones incorrectas (cada una tiene que hacer fallar su test)\n\n`>` en vez de `>=` en los 10 min; ignorar la pausa; tratar 403 como pausa apagada; contar un \ncomentario de un `User`; no pasar de la primera página; seguir pidiendo tras una página de <100; PR \nretenido sin mirar `ci`; primer `politica` en vez del último; `aprobado-pedro` sin la orden previa; \ncomillas dobles en la ruta del director; escala lineal; no acotar en los bordes; titular en plural \ncon 1; quitar el filtro con `push` en vez de `replace`; «Copiada» que no reinicia el momento; fallo \ndel portapapeles que deja «Copiada»; Otro que repite el Escalado; orden por «desde» descendente.\n\n## 7. Comprobaciones\n\n`scripts/n1.sh` con las rutas de cada paso; tests nuevos de formatos, órdenes, intérprete (un test \npor tipo con su caso en que no aparece), lectura paginada, API (`/api/resumen` con las respuestas \ngrabadas), página (titular, filtro con cada celda, Copiar con cada celda, escala, lista) y un test \nde Playwright (`pagina.spec.ts`); una `scripts/n3.sh` al final. Sin red: todo con `web/respuestas/` \nampliado (README al día).\n\n## 8. Cuándo parar\n\nEscalar si hay que añadir una dependencia, tocar `package.json`/scripts, escribir en GitHub, o si \nla especificación se contradice de forma que cambie lo que ve Pedro. Fallar tras dos N3 rojas. Sin \nnavegador de Playwright, dejarlo dicho en el PR (la N3 lo avisa).\n\n```\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8260686810",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/4#issuecomment-8260686810",
+    "id": 8260686810,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T17:16:46Z",
+    "updated_at": "2026-12-31T17:16:46Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-03 papel=implementar intento=1 ejecucion=53000568838 huella=b83eebf9fcc1a4a2 -->\n### Métricas de la sesión · `implementar` · intento 1\n\n- Duración: 2330807 ms\n- Turnos: 360\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-sonnet-5-5 ` | 3972 | 278292 | 35475239 | 622824 |\n\n#### Guardarraíles (observación)\n\n- Disparo: `tope-turnos` · 360 de 275\n- Disparo: `sesion-turnos` · 360 de 275\n- Denegaciones: `Bash` 22\n- Denegaciones por programa: `cat` (4) · `uv` (3) · `cd` (2) · `ls` (2) · `node` (2) · `awk` (1) · `date` (1) · `env` (1) · `grep` (1) · `mkdir` (1) · `n3.sh` (1) · `npm` (1) · `rm` (1) · `sed` (1)\n- Avisos: `tope-con-entrega`\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8260852995",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/13#issuecomment-8260852995",
+    "id": 8260852995,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T17:24:15Z",
+    "updated_at": "2026-12-31T17:24:15Z",
+    "body": "<!-- menairos:comentario tipo=revision hito=1 tarea=T-03 papel=revisar intento=1 ejecucion=53006788946 huella=a767a8a7c7db933a -->\n### Revisión · intento 1 · veredicto `aprobado`\n\nCabeza revisada: `de1a55c0457101d6662aa428f1de4751f879415a`.\n\nDecisiones marcadas: `T-03-D2`.\n\n#### Informe\n\n````text\n**Criterios:**\n\n1. Siete tipos con su condición y su «desde», un test por tipo con su caso negativo y los casos de \n«Parada»: **cumple**.\n   - Los tipos están en `web/src/server/interpret.ts:297-564`. `web/src/server/toca-api.test.ts:54` \ncomprueba que salen los siete en `/api/resumen`.\n   - Cada tipo tiene su caso negativo en `web/src/server/interpret.test.ts`: escalado en 61 y 68, \nretenido en 279, cierre en 521, prueba en 584, parada en 317, director en 437 y otro en 478.\n   - Pausa ilegible: el aviso y que no sale la parada pendiente, en `interpret.test.ts:637`. La \nparada de una tarea en curso que sí sale, con el repo `notas`, en `interpret.test.ts:651`.\n   - Solo una de las dos fechas, o ninguna con «desde aproximado», en `interpret.test.ts:360-401` y \n`interpret.test.ts:710-741`.\n2. Solo lo de la App y, en la rama `director`, lo de `docs/director/`; el aviso de formato y ningún \nelemento: **cumple**.\n   - El filtro de autor está en `web/src/server/menairos-formats.ts:16`. Lo que no se reconoce pasa \na `unreadable` y a `problems` en `interpret.ts:155-177` y `interpret.ts:567-577`.\n   - Tests en `interpret.test.ts:744-865` y `toca-api.test.ts:83`.\n   - Matiz: los milestones no se filtran por autor (decisión D2, abajo).\n3. Órdenes y notas de la tabla con valores reales, la línea que quita `aprobado-pedro` y la ruta \ncitada: **cumple**.\n   - Las órdenes están en `web/src/server/commands.ts:31-122`; la línea que quita `aprobado-pedro`, \nen `commands.ts:57`.\n   - La ruta va entre comillas simples y `web/src/server/commands.test.ts:125-176` la prueba con \n`sh -c` real, también con espacios, comillas y metacaracteres.\n   - Sin valores reales no hay orden y la nota dice por qué: `interpret.ts:278-281` y \n`commands.test.ts:54-93`.\n4. Orden de la lista y campos de cada elemento: **cumple**. El orden lo da `sortItems` \n(`interpret.ts:586`) y los campos los pinta `web/src/app/toca-list.tsx`. Tests en \n`web/src/app/toca.test.tsx:163-210` y `web/src/app/waiting.test.ts`.\n5. «Copiar» y su tabla de estados, también con el portapapeles fallando: **cumple**. La lógica está \nen `web/src/app/copy-state.ts` y `web/src/app/copy-button.tsx`. Cada celda se prueba en \n`toca.test.tsx:471-580`, y Playwright prueba la copia y el fallo en \n`web/e2e/pagina.spec.ts:316-339`.\n6. Titular en plural, en singular, sin ninguna y con un proyecto filtrado: **cumple**. Está en \n`web/src/app/toca-headline.ts:9-18` y se prueba en `web/src/app/toca-headline.test.ts:5-16`.\n7. Filtro con «Todos» y cada proyecto con su cuenta, `?proyecto=`, y cada celda de «Estados del \nfiltro»: **cumple**. Está en `web/src/app/toca-filter.ts` y `web/src/app/toca-section.tsx:62-92`, \ndonde el filtro que no se puede aplicar se quita con `replace`. Cada celda se prueba en \n`web/src/app/toca-filter.test.ts` y `toca.test.tsx:271-470`, y Playwright cubre elegir, volver \natrás y una dirección no filtrable en `pagina.spec.ts:293-314`.\n8. Escala logarítmica de 10 minutos a 3 días, con los bordes y el enlace de cada marca: **cumple**. \nEstá en `web/src/app/waiting.ts:46-49` y `web/src/app/toca-scale.tsx`, y se prueba en \n`toca.test.tsx:212-269`, `waiting.test.ts` y `pagina.spec.ts:283-291`.\n\n**Lista para web:** se cumple.\n- Lo que llega de GitHub se normaliza en el servidor (`web/src/server/repo-data.ts`) y la página \nvuelve a comprobarlo (`web/src/app/load-summary.ts`).\n- Los enlaces se construyen con el repo de la lista y la página solo acepta `https://github.com/…` \n(`load-summary.ts`, `isGitHubUrl`).\n- Nada se pinta como HTML: todo es texto de React.\n- No hay secretos ni permisos nuevos.\n\n**Hallazgos:**\n\n- **Menor.** `web/src/app/toca-headline.ts:27`: `first.label.toLowerCase()` convierte «PR retenido» \nen «pr retenido» en la línea de lo que más espera. `toca-headline.test.ts:36` lo fija así.\n- **Menor.** `web/src/server/menairos-formats.ts:205`: `readTracking` exige una línea vacía entre \n`### Seguimiento del hito N` y la tabla. `hito-1.md` no lo pide y GitHub no lo necesita. Si un repo \nreal escribe la tabla pegada al encabezado, todo el proyecto sale como «Formato de Menairos no \nreconocido» y pierde Prueba, Otro y Parada de pendientes.\n- **Menor.** `web/src/server/read-repo.ts:123-127` (`atLimit: \"stop\"`): los eventos dejan de leerse \na las 100 páginas. La especificación dice «o hasta la última». A cambio, el escalado sale con \n«desde aproximado» (D3). Está documentado y solo afecta a repos con más de 10 000 eventos.\n- **Menor.** `web/src/server/toca-api.test.ts:112-114`: usa la ruta `/home/USUARIO/…` como dato de \nprueba. Es mejor una ruta sintética sin nombre de persona (regla «Nada personal» de `AGENTS.md`).\n- **Menor.** Criterio 1, casos de la Parada: «una tarea por debajo de los 10 minutos que no sale y \notra por encima que sí» se prueba con la misma tarea a dos horas distintas, no con dos tareas a la \nvez (`interpret.test.ts:360-401` y `710-741`). Comprueba lo mismo, pero no con la forma literal del \ncriterio.\n\n**Decisiones marcadas:**\n\n- **T-03-D2:** los milestones con la marca `menairos:publicado` cuentan sin comprobar quién los \ncreó. Eso choca con «Solo vale lo de la App» (`hito-1.md`, «Formatos de Menairos 3.2.1») y con el \ncriterio 2.\n  - El motivo dado, que las grabaciones no traen `creator`, no basta: el README de las respuestas \npermite ampliar el juego, y GitHub sí devuelve `creator`.\n  - Efecto: un milestone ajeno con la marca y un número más bajo pasaría a ser el hito en curso, y \nocultaría la Prueba, lo «Otro» y las paradas de pendientes del hito real.\n  - Debía escalarse. El impacto «bajo» está por debajo de lo que es.\n\n```text\nVeredicto: aprobado\nDecisiones: T-03-D2\n```\n````\n",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8260854519",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/4#issuecomment-8260854519",
+    "id": 8260854519,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T17:24:20Z",
+    "updated_at": "2026-12-31T17:24:20Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-03 papel=revisar intento=1 ejecucion=53006788946 huella=a767a8a7c7db933a -->\n### Métricas de la sesión · `revisar` · intento 1\n\n- Duración: 358461 ms\n- Turnos: 10\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-opus-5-5 ` | 76 | 31382 | 2639054 | 176925 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 3\n- Denegaciones por programa: `otro` (2) · `menairos` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8260890615",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/5#issuecomment-8260890615",
+    "id": 8260890615,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T17:25:57Z",
+    "updated_at": "2026-12-31T17:25:57Z",
+    "body": "<!-- menairos:comentario tipo=lanzamiento hito=1 tarea=T-04 papel=implementar intento=1 ejecucion=53007964756 huella=90837570dda40479 -->\n### Lanzamiento · `implementar` · intento 1\n\n- Ejecución: [53007964756](https://github.com/pdromer0/panel-menairos/actions/runs/53007964756)\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8261629426",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/5#issuecomment-8261629426",
+    "id": 8261629426,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T17:59:37Z",
+    "updated_at": "2026-12-31T17:59:37Z",
+    "body": "<!-- menairos:comentario tipo=sesion hito=1 tarea=T-04 papel=implementar intento=1 ejecucion=53007964756 huella=9afb752b8b9a3d16 -->\n### Sesión `implementar` · intento 1 · resultado `pr-listo`\n\n#### Plan\n\n```text\nPlan T-04 (resumen; entero en la sesión). Contexto: /api/resumen con projects y \n/api/proyectos/DUEÑO/REPO (hito, tareas con issue y PR, hitos cerrados de las releases de cierre, \nenlaces, avisos, 404 repo-fuera-de-la-lista y 502 si el repo no se leyó); página: lista de \nproyectos (primero los que le tocan), detalle con pestañas Tareas y Hitos cerrados y máquina de \nestados de la tabla «Estados del detalle de un proyecto». Interpretaciones: nombre = DUEÑO/REPO; \nsesiones = suma de la columna Sesiones del hito en curso y límite = limite_sesiones de \nseguimiento.json del director (si es del mismo hito); hitos cerrados = releases vX.Y.Z de la App \ncon cuerpo «Cierre del hito N: título»; PR de una tarea = PR de la App que cierra su issue o el que \nnombra su Paso. Casos límite: sin hito en curso, corrección con el hito N cerrado, tabla ilegible, \nreleases ajenas, repo fuera de la lista, paginación a dos páginas. Versiones incorrectas: milestone \ncerrado como en curso, no filtrar la corrección, cerrados al revés, orden de proyectos, cualquier \nrelease vale, sin 404, límite de otro hito, celdas de la tabla del detalle. Comprobaciones: \nscripts/n1.sh por commit, una scripts/n3.sh, /code-review medium, anexo y decisiones. Parar si hace \nfalta una dependencia, tocar scripts/package.json, o la N3 falla dos veces.\n```\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8261630146",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/5#issuecomment-8261630146",
+    "id": 8261630146,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T17:59:39Z",
+    "updated_at": "2026-12-31T17:59:39Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-04 papel=implementar intento=1 ejecucion=53007964756 huella=9afb752b8b9a3d16 -->\n### Métricas de la sesión · `implementar` · intento 1\n\n- Duración: 1783104 ms\n- Turnos: 310\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-sonnet-5-5 ` | 2318 | 195208 | 31492760 | 495119 |\n\n#### Guardarraíles (observación)\n\n- Disparo: `tope-turnos` · 310 de 275\n- Disparo: `sesion-turnos` · 310 de 275\n- Denegaciones: `Bash` 27\n- Denegaciones por programa: `cd` (17) · `menairos` (2) · `date` (1) · `for` (1) · `grep` (1) · `node` (1) · `npm` (1) · `npx` (1) · `otro` (1) · `sed` (1)\n- Avisos: `tope-con-entrega`\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8261753502",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/14#issuecomment-8261753502",
+    "id": 8261753502,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:05:12Z",
+    "updated_at": "2026-12-31T18:05:12Z",
+    "body": "<!-- menairos:comentario tipo=revision hito=1 tarea=T-04 papel=revisar intento=1 ejecucion=53012918460 huella=28d31fc19872a8e6 -->\n### Revisión · intento 1 · veredicto `aprobado`\n\nCabeza revisada: `3be44c8f4a1610258d591ff7bb91b565a85cd9b7`.\n\nDecisiones marcadas: `T-04-D2`.\n\n#### Informe\n\n````text\n**Criterios:**\n\n1. /api/resumen con nombre, hito en curso, hechas y totales, estado de cada tarea en orden, \nsesiones y límite, y lo que le toca a Pedro, con el test de la corrección: **cumple**. Lo hacen \n`web/src/server/app.ts` (handler de `/api/resumen`, campo `projects`) y `web/src/shared/api.ts` \n(`ProjectSummary`). Lo prueba `web/src/server/projects-api.test.ts`, «uno por repo que se pudo \nleer…»: `ejemplo/clima` sale como «Hito 1.1 — Corrección» con solo T-04 y T-05, 0 de 2. `tocaCount` \nse calcula en el test a partir de `toca`.\n2. /api/proyectos/REPO con hito, tareas con issue y PR, hitos cerrados, enlaces y 404 \n`repo-fuera-de-la-lista`: **cumple**. Está en `app.ts` (ruta `/api/proyectos/:owner/:repo`) y en \n`interpret.ts` (`buildProject`). Lo prueban los tests de tienda, clima, blog, fotos y el 404 de \n`projects-api.test.ts`. También el caso de más de 100 elementos en dos páginas, con el issue, el PR \ny la release solo en la segunda.\n3. Lista de proyectos, con su orden, el primero elegido sin dirección, y nombre, hito, barra y \ncuenta: **cumple**. Está en `web/src/app/project-order.ts` y `project-list.tsx`. Lo prueban \n`project-order.test.ts` y `projects.test.tsx` («la columna de proyectos»).\n4. Detalle y pestaña Tareas, «esperando a Pedro» en el color de acento, y la corrección con el hito \nN cerrado: **cumple**. Está en `project-panel.tsx` y `task-table.tsx`, y el color en \n`styles.css:533` (`.est.esp`). Lo prueba `projects.test.tsx` («el detalle de un proyecto: la \npestaña Tareas», incluido «una corrección pendiente con el hito N cerrado…»).\n5. Pestaña Hitos cerrados, de la más reciente a la más antigua, o «Aún no hay hitos cerrados»: \n**cumple**. Está en `closed-list.tsx`, y el orden en `interpret.ts` (`closed.sort`). Lo prueban \n`projects.test.tsx` («la pestaña Hitos cerrados») y `project-view.test.ts` («de más reciente a más \nantiguo»).\n6. Sin hito en curso lo dice y muestra los cerrados, y el formato no reconocido da el aviso: \n**cumple**. Está en `project-panel.tsx` (`Body`, `Notices`). Lo prueban `projects.test.tsx` («sin \nhito en curso», «el formato que no se reconoce…») y `projects-api.test.ts` (blog y fotos).\n7. La tabla «Estados del detalle de un proyecto», con un test por celda y por cada caso «si…»: \n**cumple**. Está en `project-state.ts`, y `project-state.test.ts` cubre las 24 celdas y los casos \ncon y sin proyectos de «Llega un resumen nuevo».\n8. Elegir un proyecto lleva a /proyecto/DUEÑO/REPO/tareas y abrir esa dirección lo muestra, con \nPlaywright: **cumple**. Está en `web/e2e/pagina.spec.ts`, en el primer flujo: pulsa \n«ejemplo/recetas», comprueba la URL `/tareas` y luego abre `/proyecto/ejemplo/tienda/tareas` de \ngolpe.\n\nAnexo: está en `docs/specs/hito-1/anexo/T-04.md`, donde toca.\n\nLista para web:\n- **Entradas:** cumple. El servidor compara `owner/repo` con la lista, y el tag de cada release se \nvalida con `^v\\d+\\.\\d+\\.\\d+$` antes de construir su URL. La página valida lo que llega con \n`parse-project.ts` y `guards.ts`, y solo acepta `href` que empiecen por `https://github.com/`.\n- **Permisos:** cumple. La ruta nueva pasa por el filtro de `Host` y solo admite `GET`, con test.\n- **Secretos:** cumple, no hay ninguno.\n- **Contenido ajeno:** cumple. Todo se pinta como texto de React, sin `innerHTML`.\n\n**Hallazgos:**\n\n- **Menor**, `web/src/server/repo-data.ts:272`: la fecha de una release es `published_at ?? \ncreated_at`. La decisión T-04-D3 (`docs/specs/hito-1/decisiones/T-04.yaml:20`) dice que una release \nsin fecha de publicación da aviso y no sale. Con este código, una release de la App sin \n`published_at` pero con `created_at` sí sale, y el aviso solo aparece si faltan las dos fechas. El \ncódigo y la decisión no dicen lo mismo.\n- **Menor**, `web/src/server/interpret.ts:298`: el PR que nombra el «Paso» se acepta sea cual sea \nsu autor (`|| item.number === named`). En cambio, el que cierra el issue tiene que ser de la App. \nLa decisión T-04-D4 y el anexo («Un PR cuenta para una tarea solo si lo abrió la App…») lo \ndescriben como si las dos vías exigieran la App. El texto del «Paso» lo escribe la App, así que el \nriesgo es bajo, pero la documentación no coincide con el código.\n- **Menor**, `web/src/app/projects.test.tsx:342`: el test del color de acento solo comprueba la \nclase `est esp`, no que esa clase lleve el acento. La regla `styles.css:533` existe y es correcta, \npero ningún test la une al estado.\n- **Menor**, `web/src/app/project-panel.tsx:110`: pulsar el proyecto que ya está elegido no vuelve \na pedir el detalle. La tabla dice «Se elige el proyecto → Pide el detalle» en todos los estados. Es \naceptable si «elegir» significa cambiar de proyecto, y T-04-D6 lo deja escrito.\n\n**Decisiones marcadas:**\n\n- **T-04-D2:** la especificación solo define `seguimiento.json` con `limite_sesiones`. El agente \nañade dos reglas del formato de Menairos 3.2.1 que no están escritas:\n  - un campo `hito` que, si no coincide con el hito en curso, anula el límite;\n  - un aviso «Formato de Menairos no reconocido» si `hito` no es un entero mayor que 0 \n(`web/src/server/menairos-formats.ts:301`, `interpret.ts:643`).\n\n  Si el `seguimiento.json` real de una corrección lleva otro valor en `hito` (por ejemplo «1.1»), \ntodos esos proyectos saldrían con el aviso de formato y sin límite. Es una regla de formato que \ndebería confirmar Pedro, no un detalle de bajo impacto.\n\n```text\nVeredicto: aprobado\nDecisiones: T-04-D2\n```\n````\n",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8261754940",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/5#issuecomment-8261754940",
+    "id": 8261754940,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:05:16Z",
+    "updated_at": "2026-12-31T18:05:16Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-04 papel=revisar intento=1 ejecucion=53012918460 huella=28d31fc19872a8e6 -->\n### Métricas de la sesión · `revisar` · intento 1\n\n- Duración: 257916 ms\n- Turnos: 11\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-opus-5-5 ` | 62 | 22952 | 2040001 | 165048 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 1\n- Denegaciones por programa: `menairos` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8261789595",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/6#issuecomment-8261789595",
+    "id": 8261789595,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:06:47Z",
+    "updated_at": "2026-12-31T18:06:47Z",
+    "body": "<!-- menairos:comentario tipo=lanzamiento hito=1 tarea=T-05 papel=implementar intento=1 ejecucion=53013821901 huella=d5875acf43a7e1f3 -->\n### Lanzamiento · `implementar` · intento 1\n\n- Ejecución: [53013821901](https://github.com/pdromer0/panel-menairos/actions/runs/53013821901)\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8262360866",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/6#issuecomment-8262360866",
+    "id": 8262360866,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:33:18Z",
+    "updated_at": "2026-12-31T18:33:18Z",
+    "body": "<!-- menairos:comentario tipo=sesion hito=1 tarea=T-05 papel=implementar intento=1 ejecucion=53013821901 huella=7e1fcb6176095133 -->\n### Sesión `implementar` · intento 1 · resultado `pr-listo`\n\n#### Plan\n\n```text\nPlan de T-05 (8 apartados). Contexto: T-04 dejó Tareas y Hitos cerrados; Documentos, Especificación \ny Decisiones decían «llega con otra tarea». Interpretación: los documentos del director, el \nextracto de la especificación y los ADR se leen aparte de la lectura del repo (read-docs.ts), con \ncaché propia de 5 min que «Recargar» vacía; /documento solo admite docs/director (rama director), \ndocs/decisiones y docs/specs, solo .md, y da 400 ruta-no-permitida o 404 documento-no-encontrado; \nel extracto es el ## Objetivo, el ### Criterios de salida del ## Hito N de docs/hitos.md y la ## \nValidación funcional, con N el hito en curso, null si falta; los ADR salen de NNNN-*.md, del más \nreciente al más antiguo; el Markdown va con markdown-it sin HTML ni imágenes, enlaces solo http(s) \ny tokens pasados a elementos de React (sin innerHTML); la carga de un documento es una máquina pura \n(tabla «Estados de un documento») para Documentos y otra para Decisiones, por encima del detalle. \nSin notas. Casos límite: sin rama director, sin siguiente.md, sin hito en curso, hitos.md o \nhito-N.md ausentes, títulos dentro de bloques de código, rutas con .., absolutas o con %, documento \nque ya no existe, <script> y javascript: en un documento, respuesta descartada que llega tarde, \nproyecto quitado del resumen. Versiones incorrectas: admitir todo docs/, validateLink por defecto, \nhtml:true, ignorar el id de petición, ADR en orden ascendente, no vaciar la caché al recargar. \nComprobaciones: scripts/n1.sh por paso, una sola n3.sh y Playwright recorriendo las cinco pestañas. \nParar si hiciera falta una dependencia nueva o la especificación se contradijera.\n```\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8262361487",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/6#issuecomment-8262361487",
+    "id": 8262361487,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:33:19Z",
+    "updated_at": "2026-12-31T18:33:19Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-05 papel=implementar intento=1 ejecucion=53013821901 huella=7e1fcb6176095133 -->\n### Métricas de la sesión · `implementar` · intento 1\n\n- Duración: 1412698 ms\n- Turnos: 237\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-sonnet-5-5 ` | 290 | 167105 | 27590484 | 363215 |\n\n#### Guardarraíles (observación)\n\n- Disparo: `sesion-turnos` · 237 de 275\n- Denegaciones: `Bash` 20\n- Denegaciones por programa: `cd` (9) · `npm` (3) · `grep` (2) · `node` (2) · `npx` (2) · `cat` (1) · `ls` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8262471341",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/15#issuecomment-8262471341",
+    "id": 8262471341,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:38:36Z",
+    "updated_at": "2026-12-31T18:38:36Z",
+    "body": "<!-- menairos:comentario tipo=revision hito=1 tarea=T-05 papel=revisar intento=1 ejecucion=53017779917 huella=c75b925c0dd39cf0 -->\n### Revisión · intento 1 · veredicto `cambios`\n\nCabeza revisada: `e7242baa90e2153be6278c31cd5756f965b544cc`.\n\nDecisiones marcadas: `T-05-D1`, `T-05-D2`, `T-05-D4`, `T-05-D7`.\n\n#### Informe\n\n````text\n**Criterios:**\n\n1. API de proyecto y de documento: **cumple**. `web/src/server/read-docs.ts:179-194` y \n`web/src/server/app.ts:203-259`, con la validación en `web/src/server/document-path.ts`. Tests en \n`web/src/server/documents-api.test.ts`: el orden y los que existen (75-116), el extracto (118-202), \nlos ADR (204-364), que cada ruta del detalle la admite `/documento` (439-451), los 400 con `..`, \nabsoluta y `%2e` (479-539) y el 404 (542). Matiz: solo admite `.md` (ver T-05-D2).\n2. Pestaña Documentos: **cumple**. `web/src/app/documents-tab.tsx:18-34`. Tests en \n`web/src/app/documents.test.tsx:164-262`: orden, siguiente paso, el primero cuando no hay siguiente \npaso y «Este proyecto no tiene director».\n3. Pestaña Especificación: **cumple**. `web/src/app/specification-tab.tsx`. Tests en \n`documents.test.tsx:326-382` y `documents-api.test.ts:118-202`.\n4. Pestaña Decisiones: **cumple**. `web/src/app/decisions-tab.tsx` y el orden en \n`read-docs.ts:134-138`. Tests en `documents.test.tsx:384-450` y `documents-api.test.ts:205-225`.\n5. Markdown sin HTML y enlaces solo http(s): **cumple**. `web/src/app/markdown.tsx:19-21,99-122`: \nmarkdown-it con `html: false`, `validateLink` y una lista cerrada de etiquetas, sin innerHTML. \nTests en `markdown.test.tsx:79-165` y `documents.test.tsx:305-323`, con `<script>` y `javascript:`.\n6. «Ver en GitHub»: **cumple**. `web/src/app/document-viewer.tsx:56-60` y \n`specification-tab.tsx:36-41`. Tests en `documents.test.tsx:190,344,404` y en e2e.\n7. Tabla «Estados de un documento»: **cumple**. `web/src/app/document-state.ts`. En \n`web/src/app/document-state.test.ts` hay un test por celda y por cada «si…». En las celdas que \ndescartan una respuesta, el test la hace llegar después (62-84 y 113-154); con el proyecto quitado, \nel documento sigue ausente (121-129).\n8. Direcciones y Playwright: **cumple**. `web/e2e/pagina.spec.ts:96-159` recorre las cinco pestañas \ncon su URL y luego abre las cinco direcciones.\n\n**Lista para web:**\n- Entradas sin validar: se cumple. `ruta` se valida en el servidor (`document-path.ts`) antes de \nllamar a GitHub, el repo se comprueba contra la lista (`app.ts`, `projectOf`) y las respuestas de \nGitHub pasan por `normalize`.\n- Permisos: se cumple. La ruta nueva pasa por la misma comprobación de `Host` y de la lista.\n- Secretos en el front: se cumple. No hay ninguno.\n- Contenido ajeno sin escapar: se cumple. No hay innerHTML, los enlaces salen solo con `webAddress` \ny el `url` del documento lo construye el servidor y lo comprueba `isGitHubUrl`.\n\n**Hallazgos:**\n\n1. **Importante.** `web/src/server/read-docs.ts:121-131` y `104-113`, con su test en \n`web/src/server/documents-api.test.ts:232-316`. Un ADR sin las líneas de metadatos, o con una fecha \nque no es un día, sale con `null` y el título se saca del nombre del fichero. No genera ningún \naviso. Esto contradice `docs/specs/hito-1.md:151-153` en main: «un ADR sin esas líneas da el aviso \nde formato no reconocido». También contradice `docs/diseno.md:64-66` en main: con el aviso «Formato \nde Menairos no reconocido» se dice lo que falló y «no se inventa nada». El test fija justo el \ncomportamiento contrario, y el anexo lo da por bueno («lo que falte sale como «—»»).\n2. **Menor.** `web/src/server/documents-api.test.ts:446`. `expect(paths).toHaveLength(7)` es un \nrecuento escrito a mano. Cuenta los ficheros de `docs/director/` de `ejemplo/tienda`, que vienen \ndel juego de respuestas de T-01. Si otra tarea añade un documento grabado, el test se rompe sin \nmotivo.\n3. **Menor.** `web/src/server/app.ts:210-214`. Si falla la lectura de un solo ADR o de `hitos.md`, \nel detalle entero da 502 y desaparecen también las tareas y los hitos cerrados (T-04), que antes se \nveían. Es lo que decide T-05-D1.\n\n**Decisiones marcadas:**\n\n- **T-05-D1:** cambia lo que el usuario ya veía con T-04. Un fallo en cualquier lectura de \ndocumentos (un ADR, `hitos.md`) oculta las pestañas Tareas y Hitos cerrados del proyecto. Su \nimpacto no es «bajo», y degradar solo las tres pestañas nuevas era una alternativa que Pedro debía \nelegir.\n- **T-05-D2:** acota el contrato de `docs/diseno.md:78` en main. El contrato admite cualquier ruta \nde `docs/specs/`, y el PR da 400 a lo que no acaba en `.md` (`docs/specs/hito-1.tareas.yaml`, que \nel test de las líneas 479-497 marca como prohibida). Estrecha un contrato de diseño sin escalarlo.\n- **T-05-D4:** contradice `hito-1.md:151-153`. Un ADR sin sus metadatos, o con una fecha imposible, \ndebía dar el aviso de formato no reconocido, no salir con `null` ni con el título del fichero.\n- **T-05-D7:** las cachés nuevas no guardan los fallos (`app.ts:213,254`, `ReadCache.dropFailure`). \nLa tabla «Estados de una lectura» (`hito-1.md:56-63`, en main) dice que en Con error se responde \ncon el error hasta que pasan 5 minutos o se recarga. Es una excepción a la especificación que debía \nescalar.\n\n```text\nVeredicto: cambios\nDecisiones: T-05-D1, T-05-D2, T-05-D4, T-05-D7\n```\n````\n",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8262472575",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/6#issuecomment-8262472575",
+    "id": 8262472575,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:38:40Z",
+    "updated_at": "2026-12-31T18:38:40Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-05 papel=revisar intento=1 ejecucion=53017779917 huella=c75b925c0dd39cf0 -->\n### Métricas de la sesión · `revisar` · intento 1\n\n- Duración: 209106 ms\n- Turnos: 10\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-opus-5-5 ` | 58 | 19397 | 1419807 | 124738 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 3\n- Denegaciones por programa: `cd` (1) · `for` (1) · `otro` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8262490172",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/15#issuecomment-8262490172",
+    "id": 8262490172,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:39:29Z",
+    "updated_at": "2026-12-31T18:39:29Z",
+    "body": "<!-- menairos:comentario tipo=reserva hito=1 tarea=T-05 papel=corregir intento=1 ejecucion=53018540199 huella=5c067f98b0a5567e -->\n### Corrección reservada · ronda 1 de 2 · intento 1\n\n- Cabeza: `e7242baa90e2153be6278c31cd5756f965b544cc`\n- Ronda: 1\n- Escalado: 0\n- Motivo: cambios\n- Ejecución: https://github.com/pdromer0/panel-menairos/actions/runs/53018540199",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8262714591",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/6#issuecomment-8262714591",
+    "id": 8262714591,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:50:14Z",
+    "updated_at": "2026-12-31T18:50:14Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-05 papel=corregir intento=1 ejecucion=53018540199 huella=d1a6d824132f6b79 -->\n### Métricas de la sesión · `corregir` · intento 1\n\n- Duración: 556727 ms\n- Turnos: 132\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-sonnet-5-5 ` | 154 | 57180 | 7933252 | 175637 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 10\n- Denegaciones por programa: `cat` (2) · `cd` (2) · `date` (1) · `grep` (1) · `menairos` (1) · `n1.sh` (1) · `python3` (1) · `sed` (1)\n- Avisos: `n3-sin-dato`\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8262826346",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/15#issuecomment-8262826346",
+    "id": 8262826346,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:55:29Z",
+    "updated_at": "2026-12-31T18:55:29Z",
+    "body": "<!-- menairos:comentario tipo=revision hito=1 tarea=T-05 papel=revisar intento=1 ejecucion=53020135340 huella=e0b4acd37b16a261 -->\n### Revisión · intento 1 · veredicto `aprobado`\n\nCabeza revisada: `d9ef2cda1b511959d5d4d1ed95291d0e4ffe7056`.\n\nDecisiones marcadas: `T-05-D1`.\n\n#### Informe\n\n````text\n**Criterios:**\n\n1. API de proyecto y de documento: **cumple**. En `web/src/shared/api.ts`, `ProjectDetail` lleva \n`director`, `documents`, `specification` y `decisions`, cada elemento con su `path`; el tipo de la \nrespuesta de `/documento` es `DocumentView`. La ruta se valida en \n`web/src/server/document-path.ts:20-36` y la usa `web/src/server/app.ts:237-261`. El 400 ante `..`, \nruta absoluta, `%2e%2e`, `\\` o NUL, sin llamar a GitHub, el 404 `documento-no-encontrado` y la \ncomprobación de que cada ruta del detalle se puede pedir están en \n`web/src/server/documents-api.test.ts:490-623`.\n2. Pestaña Documentos: **cumple**. `web/src/app/documents-tab.tsx:18-35`. Los tests son \n`documents.test.tsx:165-251` (orden, abre el siguiente paso, sin él el primero, «Este proyecto no \ntiene director.») y `documents-api.test.ts:77-116`.\n3. Pestaña Especificación: **cumple**. `web/src/app/specification-tab.tsx` y \n`read-docs.ts:114-135`. Los tests son `documents.test.tsx:327-381` y \n`documents-api.test.ts:120-202` (secciones tal cual, cada una que falte dicha en su sitio, `Hito 1` \nfrente a `Hito 10` y `Hito 1.1`).\n4. Pestaña Decisiones: **cumple**. `web/src/app/decisions-tab.tsx`, ordenadas con `byRecency` en \n`read-docs.ts`. Los tests son `documents.test.tsx:385-455` y `documents-api.test.ts:206-414`.\n5. Markdown seguro: **cumple**. `web/src/app/markdown.tsx` usa `html: false`, quita las imágenes, \nlimita las etiquetas a una lista cerrada, `validateLink` y la comprobación al pintar aceptan solo \n`http(s)`, y no hay `innerHTML`. El test con `<script>` y un enlace `javascript:` es \n`documents.test.tsx:305-323`, además de `markdown.test.tsx:78+`.\n6. «Ver en GitHub»: **cumple**. `document-viewer.tsx:55-60` y `specification-tab.tsx:37-42`. Lo \nprueban `documents.test.tsx:190-192`, `344-347` y `404-406`.\n7. Tabla «Estados de un documento»: **cumple**. `web/src/app/document-state.ts`. \n`document-state.test.ts` tiene un test por cada celda que no es «Se ignora» y por cada «si…». En \nCargando con «se elige» y con «resumen nuevo», la respuesta descartada llega después y no cambia \nnada (líneas 62-75 y 114-149). Con el proyecto quitado, el documento sigue ausente (líneas 121-129, \ny en pantalla `documents.test.tsx:291-303`).\n8. Dirección por pestaña y Playwright: **cumple**. `web/e2e/pagina.spec.ts:96-159` recorre Tareas, \nDocumentos, Especificación, Decisiones y Hitos cerrados, comprueba la dirección de cada una y abre \nlas cinco direcciones directamente.\n\nAnexo: está en `docs/specs/hito-1/anexo/T-05.md`, el sitio que toca, porque en `main` el hito 1 ya \nusa `hito-1/anexo/`.\n\nLista para web:\n- **Entradas:** `ruta` se valida en el servidor (`document-path.ts`) antes de llegar a `gh`. El \nrepo tiene que estar en la lista (`app.ts`, `projectOf`). Las respuestas de GitHub se normalizan \nantes de usarlas.\n- **Permisos:** la ruta nueva pasa por el mismo middleware de `Host` y solo `GET` (`app.ts:95-108`).\n- **Secretos:** ninguno en `web/` ni en variables `VITE_`.\n- **Contenido ajeno:** se pinta con React sin `innerHTML`, y un enlace que no es `http(s)` sale \ncomo texto.\n\n**Hallazgos:**\n\n- **Menor.** `web/src/server/read-docs.ts:148-150` y `233-235`. Un ADR `NNNN-….md` cuyo nombre \nlleve espacios, tildes u otros caracteres fuera de `[A-Za-z0-9._-]` desaparece de la lista sin \nningún aviso. El test `documents-api.test.ts:242` (`0004-con espacio.md`) lo da por bueno. Choca \ncon «no se inventa nada / dice lo que falló» (`diseno.md`, «Formato que no reconoce»). Bastaría una \nlínea en el aviso «Formato de Menairos no reconocido». Con nombres ASCII, como los que genera \nMenairos, no se nota.\n- **Menor.** `web/src/app/use-document.ts:17`. Cada resumen nuevo vuelve a pedir el documento que \ntenga abierto cada máquina, aunque Pedro esté en otro proyecto o en otra pestaña. Lo permite la \ntabla, pero son peticiones que nadie ve.\n- **Menor.** `web/src/server/app.ts:216-219`. Si falla cualquier lectura de los documentos (por \nejemplo `hitos.md` con un 500), el detalle entero da 502 y desaparecen las tareas que T-04 ya \nenseñaba. Está documentado en T-05-D1 y sigue el contrato, pero es una pérdida respecto a lo que ya \nfuncionaba.\n\n**Decisiones marcadas:**\n\n- **T-05-D1:** la decisión hace que un fallo de los documentos oculte las tareas y el resto del \ndetalle de T-04. El propio agente reconoce que la revisión lo señaló y que «se dice en el PR para \nque Pedro pida la alternativa». Es una elección que afecta a lo que Pedro ve y que debía escalarse \nen lugar de decidirla el agente. «Impacto: bajo» está mal puesto: un fallo de un fichero de \ndocumentación deja sin ver el proyecto entero.\n\n```text\nVeredicto: aprobado\nDecisiones: T-05-D1\n```\n````\n",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8262827634",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/6#issuecomment-8262827634",
+    "id": 8262827634,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:55:33Z",
+    "updated_at": "2026-12-31T18:55:33Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-05 papel=revisar intento=1 ejecucion=53020135340 huella=e0b4acd37b16a261 -->\n### Métricas de la sesión · `revisar` · intento 1\n\n- Duración: 240847 ms\n- Turnos: 13\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-opus-5-5 ` | 64 | 23387 | 1896367 | 156030 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 4\n- Denegaciones por programa: `cd` (1) · `menairos` (1) · `otro` (1) · `rm` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8262869575",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/8#issuecomment-8262869575",
+    "id": 8262869575,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2026-12-31T18:57:34Z",
+    "updated_at": "2026-12-31T18:57:34Z",
+    "body": "<!-- menairos:comentario tipo=aviso hito=1 tarea=cierre papel=orquestador intento=1 ejecucion=53020953024 huella=aad57e1f0ecebb00 -->\n**Hito parado:** ninguna de las tareas que quedan puede avanzar sin Pedro.\n\n- T-06 (#7): esperando a Pedro · modo manual: /implementar 7\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8286059479",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/17#issuecomment-8286059479",
+    "id": 8286059479,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2027-01-01T16:53:55Z",
+    "updated_at": "2027-01-01T16:53:55Z",
+    "body": "<!-- menairos:comentario tipo=lanzamiento hito=1 tarea=T-07 papel=implementar intento=1 ejecucion=53168994922 huella=942ba693028614fa -->\n### Lanzamiento · `implementar` · intento 1\n\n- Ejecución: [53168994922](https://github.com/pdromer0/panel-menairos/actions/runs/53168994922)\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8286681981",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/17#issuecomment-8286681981",
+    "id": 8286681981,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2027-01-01T17:25:42Z",
+    "updated_at": "2027-01-01T17:25:42Z",
+    "body": "<!-- menairos:comentario tipo=sesion hito=1 tarea=T-07 papel=implementar intento=1 ejecucion=53168994922 huella=d32709bf7d971a23 -->\n### Sesión `implementar` · intento 1 · resultado `pr-listo`\n\n#### Plan\n\n```text\nPlan de T-07 (resumen del íntegro, que estaba en .cache/menairos/sesion/plan.md). 1) Confianza: \nisTrusted = la App o el dueño del repo (User, sin mirar mayúsculas) para issues, PR, comentarios, \nreleases y quien creó el milestone; otros usuarios no cuentan aunque lleven marcas. 2) Hitos \nactivos según diseno.md (seguimiento abierto, o cerrado con alguna fila que no es hecha, o un issue \nde tarea abierto); hito en curso = el activo más bajo o su corrección publicada si el hito N está \ncerrado; el milestone de un hito va sin marca y solo la corrección lleva menairos:publicado. \n«Prueba del director» y «Otro» de todos los hitos activos. 3) Una sola pantalla: ruta de diseño \npadre de / y /proyecto/DUEÑO/REPO/PESTAÑA con lo que toca arriba y los proyectos debajo; enlaces \ncon preventScrollReset para que elegir no mueva la página. 4) Escala con carriles de 44 px \n(placeLabels, función pura) para que ninguna etiqueta tape a otra, a 1280 y a 400 px. 5) Arreglar \nel test inestable de projects.test.tsx esperando a la petición y anotar la causa en el anexo. 6) \nGrabaciones con la forma real de 3.2.1 (issues y milestones del dueño, milestone del hito sin \nmarca), tests de T-01 a T-05 intactos, e2e sin pasar de cinco flujos, decisiones y anexo.\n```\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8286682723",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/17#issuecomment-8286682723",
+    "id": 8286682723,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2027-01-01T17:25:44Z",
+    "updated_at": "2027-01-01T17:25:44Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-07 papel=implementar intento=1 ejecucion=53168994922 huella=d32709bf7d971a23 -->\n### Métricas de la sesión · `implementar` · intento 1\n\n- Duración: 1766348 ms\n- Turnos: 298\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-sonnet-5-5 ` | 2244 | 176559 | 36918576 | 468546 |\n\n#### Guardarraíles (observación)\n\n- Disparo: `tope-turnos` · 298 de 275\n- Disparo: `sesion-turnos` · 298 de 275\n- Denegaciones: `Bash` 20\n- Denegaciones por programa: `cd` (4) · `cat` (2) · `git` (2) · `grep` (2) · `rm` (2) · `env` (1) · `mkdir` (1) · `mv` (1) · `node` (1) · `npm` (1) · `otro` (1) · `sed` (1) · `uv` (1)\n- Avisos: `tope-con-entrega`\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8286801026",
+    "html_url": "https://github.com/pdromer0/panel-menairos/pull/18#issuecomment-8286801026",
+    "id": 8286801026,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2027-01-01T17:31:10Z",
+    "updated_at": "2027-01-01T17:31:10Z",
+    "body": "<!-- menairos:comentario tipo=revision hito=1 tarea=T-07 papel=revisar intento=1 ejecucion=53172994223 huella=1e97bf826323c10b -->\n### Revisión · intento 1 · veredicto `aprobado`\n\nCabeza revisada: `d4b090bf2b711fda4e41b9164f6c558f8f09aa1b`.\n\nDecisiones marcadas: `T-07-D2`.\n\n#### Informe\n\n````text\nHe leído el diff completo de `c6f548c…d4b090b` (43 ficheros, 6 commits). No he podido ejecutar los \ntests porque la revisión es de solo lectura. La evidencia sale del código y de los tests del PR.\n\n**Criterios:**\n\n1. H-03 reproducido con respuestas grabadas del dueño: cumple. Lo prueba \n`web/src/server/interpret.test.ts`, describe «H-03: lo que publica el dueño…». En tienda comprueba \nel hito 2 en curso, sus tareas, las sesiones y el escalado «T-03 · #23». En agenda, la «Prueba del \ndirector». El test «una fila «esperando a Pedro» de un hito activo que no es el hito en curso» \ntambién pasa, aunque construye ese segundo hito en memoria sobre las grabaciones; el anexo lo \nreconoce.\n2. Juego de respuestas grabadas con la forma de Menairos 3.2.1: cumple. Los issues de tarea son de \n`ejemplo` (tipo User) y los milestones llevan `creator` del dueño. Solo `Hito 1.1 — Corrección` \ntiene la marca. Lo comprueba `web/src/server/recordings.test.ts` («tiene la forma real de Menairos \n3.2.1…»). Los tests de T-01 a T-05 se adaptaron a esa forma (`read-repo.test.ts`, \n`projects-api.test.ts`) sin perder lo que comprueban.\n3. Lo de otro usuario sigue sin contar, aunque lleve marcas: cumple. Lo prueban `interpret.test.ts` \n(describe «lo que no es de la App ni del dueño no cuenta…»: tarea, milestone, seguimiento, PR, \nrelease y dueño de otro repo) y `menairos-formats.test.ts` (`isTrusted`).\n4. Hito en curso: el activo más bajo, o su corrección publicada: cumple. La lógica está en \n`interpret.ts:322-341`. Lo prueba `interpret.test.ts`, describe «el hito en curso y los hitos \nactivos», también con varios hitos activos y con el hito 2 activo detrás de la corrección.\n5. H-04 en Playwright, sin pasar de cinco flujos: cumple. Lo prueba el flujo 1 de \n`web/e2e/pagina.spec.ts` (titular igual que en `/`, filtro, escala y lista por encima de \n«Proyectos»), y en jsdom `toca.test.tsx` (describe «H-04»). Siguen siendo 5 flujos.\n6. H-05 a 1280 y a 400 px: cumple. `checkChoosingDoesNotMove` se ejecuta en el flujo 1 (1280 px) y \nen el flujo 4 (400 px). En jsdom lo prueba `toca.test.tsx` (describe «H-05», con \n`preventScrollReset`).\n7. H-06, nueve etiquetas a 1280 y a 400 px: cumple. `checkNineLabelsDoNotCover` en el flujo 5 \ncomprueba que ninguna se corta, se tapa o se sale, y que cada una se pulsa. Lo completan \n`scale-layout.test.ts`, que incluye una prueba de propiedad, y `toca.test.tsx`.\n8. Test «Llega un resumen nuevo sin ese proyecto…» estable, con la causa en el anexo: cumple. \n`projects.test.tsx:600-603` ahora espera con `waitFor` a la petición. La causa está en \n`docs/specs/hito-1/anexo/T-07.md`, «Causa del test inestable».\n\nLista para web: se cumple.\n- **Entradas:** la redirección de `routes/project.tsx` solo añade la consulta a `/`, así que sigue \nen el mismo origen.\n- **Permisos:** no hay operaciones nuevas en el servidor.\n- **Secretos:** no hay ninguno en `web/`.\n- **HTML ajeno:** nada se pinta como HTML, y la escala usa texto y estilos en línea.\n\n**Hallazgos:**\n\n- **Menor.** `web/src/server/interpret.ts:609-618`: la «Parada» de tareas pendientes sigue mirando \nsolo el hito en curso. `docs/diseno.md`, «Intérprete de Menairos 3.2.1», dice que lo que le toca a \nPedro sale de **todos** los hitos activos, no solo del hito en curso. Ya pasaba antes del PR, queda \nfuera de los criterios y está documentado en T-07-D2, pero es una desviación de la especificación \nque decidió el agente. Por eso marco T-07-D2 más abajo.\n- **Menor.** `web/src/server/interpret.ts:456-458` y `pullOfTask`: «PR retenido», «Cierre listo» y \nel PR de una tarea ahora aceptan PR del dueño. La tabla de `diseno.md` dice «PR abierto de la App». \nD1 lo extiende a propósito siguiendo la regla general de `is_trusted`, pero la tabla no se ha \nactualizado.\n- **Menor.** `web/src/server/interpret.ts:218`: los comentarios con marca del dueño cuentan ahora \ncomo «último comentario de la App» para la fecha de «Otro» y de «Parada». La especificación habla \nsolo de la App.\n- **Menor.** `web/src/server/read-repo.ts:233-255`: `hasCurrent` falla en un caso. Si un hito está \nactivo solo porque su seguimiento cerrado tiene filas sin hacer, o por una tarea abierta, y no \nqueda ningún milestone abierto, no se leen ni las ejecuciones ni la pausa. Entonces ese hito nunca \nenseña una «Parada» de tareas pendientes. Es un caso raro, y D5 ya descarta sacarlo de la misma \nlógica que usa `interpret.ts`.\n- **Menor.** `web/src/server/interpret.ts:544-548`: la «Prueba del director» no cuenta las filas \ncuyo issue no está en los datos leídos. Con una lectura incompleta podría salir aunque falte alguna \ntarea por confirmar.\n\n**Decisiones marcadas:**\n\n- **T-07-D2:** deja la «Parada» de tareas pendientes limitada al hito en curso, cuando `diseno.md` \npide que lo que le toca a Pedro salga de todos los hitos activos. Contradice la especificación y el \nagente lo decidió sin escalar; lo tiene que confirmar Pedro.\n\n```text\nVeredicto: aprobado\nDecisiones: T-07-D2\n```\n````\n",
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/issues/comments/8286802514",
+    "html_url": "https://github.com/pdromer0/panel-menairos/issues/17#issuecomment-8286802514",
+    "id": 8286802514,
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "created_at": "2027-01-01T17:31:14Z",
+    "updated_at": "2027-01-01T17:31:14Z",
+    "body": "<!-- menairos:comentario tipo=metricas hito=1 tarea=T-07 papel=revisar intento=1 ejecucion=53172994223 huella=1e97bf826323c10b -->\n### Métricas de la sesión · `revisar` · intento 1\n\n- Duración: 241415 ms\n- Turnos: 11\n\n| Modelo | Entrada | Salida | Caché (lectura) | Caché (creación) |\n| --- | ---: | ---: | ---: | ---: |\n| ` claude-opus-5-5 ` | 60 | 21934 | 1622231 | 159830 |\n\n#### Guardarraíles (observación)\n\n- Disparos: ninguno\n- Denegaciones: `Bash` 3\n- Denegaciones por programa: `git` (1) · `menairos` (1) · `otro` (1)\n- Avisos: ninguno\n",
+    "pin": null,
+    "performed_via_github_app": {
+      "id": 5980951,
+      "client_id": "Iv23liH8KjuSHbYB2Cie",
+      "slug": "menairos-agente",
+      "owner": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "name": "menairos-agente",
+      "description": "",
+      "external_url": "https://github.com/pdromer0/menairos",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "created_at": "2026-11-29T18:02:53Z",
+      "updated_at": "2026-12-15T12:40:08Z",
+      "permissions": {
+        "actions": "write",
+        "checks": "write",
+        "contents": "write",
+        "issues": "write",
+        "metadata": "read",
+        "pull_requests": "write"
+      },
+      "events": []
+    },
+    "minimized": null
+  }
+]

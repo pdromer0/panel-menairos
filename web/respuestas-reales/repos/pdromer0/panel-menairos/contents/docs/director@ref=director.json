@@ -1,0 +1,56 @@
+[
+  {
+    "name": "acuerdo.md",
+    "path": "docs/director/acuerdo.md",
+    "sha": "22182b842dc5d87e30f18ae265427701cf1a823e",
+    "size": 2515,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/director/acuerdo.md?ref=director",
+    "html_url": "https://github.com/pdromer0/panel-menairos/blob/director/docs/director/acuerdo.md",
+    "type": "file"
+  },
+  {
+    "name": "decisiones.md",
+    "path": "docs/director/decisiones.md",
+    "sha": "30c9e0d713dbb9fa08cf4b0440839e8e0e895676",
+    "size": 14859,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/director/decisiones.md?ref=director",
+    "html_url": "https://github.com/pdromer0/panel-menairos/blob/director/docs/director/decisiones.md",
+    "type": "file"
+  },
+  {
+    "name": "hallazgos.md",
+    "path": "docs/director/hallazgos.md",
+    "sha": "6629e72d120ccea9d8f9ae51c4005f561eff24df",
+    "size": 5235,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/director/hallazgos.md?ref=director",
+    "html_url": "https://github.com/pdromer0/panel-menairos/blob/director/docs/director/hallazgos.md",
+    "type": "file"
+  },
+  {
+    "name": "niveles.md",
+    "path": "docs/director/niveles.md",
+    "sha": "3c230ff34c5e77797d1871f9e7ff5d779831aadc",
+    "size": 372,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/director/niveles.md?ref=director",
+    "html_url": "https://github.com/pdromer0/panel-menairos/blob/director/docs/director/niveles.md",
+    "type": "file"
+  },
+  {
+    "name": "seguimiento.json",
+    "path": "docs/director/seguimiento.json",
+    "sha": "0f7519f4f919e68c9c7b22dcfcd9886f5ab4e280",
+    "size": 1740,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/director/seguimiento.json?ref=director",
+    "html_url": "https://github.com/pdromer0/panel-menairos/blob/director/docs/director/seguimiento.json",
+    "type": "file"
+  },
+  {
+    "name": "siguiente.md",
+    "path": "docs/director/siguiente.md",
+    "sha": "7acc6e52eeeed82040919660bf60080b524ebfdf",
+    "size": 300,
+    "url": "https://api.github.com/repos/pdromer0/panel-menairos/contents/docs/director/siguiente.md?ref=director",
+    "html_url": "https://github.com/pdromer0/panel-menairos/blob/director/docs/director/siguiente.md",
+    "type": "file"
+  }
+]
