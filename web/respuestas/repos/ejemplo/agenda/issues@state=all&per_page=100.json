@@ -21,7 +21,7 @@
       "title": "Hito 1 — Citas",
       "state": "open"
     },
-    "body": "Tarea **T-04** del hito 1.\n\n<!-- menairos:tarea=T-04 hito=1 modo=manual huella=d4d4d4d4d4d4d4d4 -->",
+    "body": "Tarea **T-04** del hito 1.\n\n## Datos\n\n- **Rama:** `feat/h1-t-04`\n- **Necesita el portátil:** sí\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-04 hito=1 modo=manual huella=d4d4d4d4d4d4d4d4 -->",
     "html_url": "https://github.com/ejemplo/agenda/issues/5",
     "created_at": "2026-12-18T09:05:00Z",
     "updated_at": "2026-12-18T09:05:00Z",
@@ -46,7 +46,7 @@
       "title": "Hito 1 — Citas",
       "state": "open"
     },
-    "body": "Tarea **T-03** del hito 1.\n\n<!-- menairos:tarea=T-03 hito=1 huella=c3c3c3c3c3c3c3c4 -->",
+    "body": "Tarea **T-03** del hito 1.\n\n## Datos\n\n- **Rama:** `feat/h1-recordatorios`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-03 hito=1 huella=c3c3c3c3c3c3c3c4 -->",
     "html_url": "https://github.com/ejemplo/agenda/issues/4",
     "created_at": "2026-12-18T09:05:00Z",
     "updated_at": "2026-12-29T16:00:00Z",
@@ -71,7 +71,7 @@
       "title": "Hito 1 — Citas",
       "state": "open"
     },
-    "body": "Tarea **T-02** del hito 1.\n\n<!-- menairos:tarea=T-02 hito=1 huella=b2b2b2b2b2b2b2b3 -->",
+    "body": "Tarea **T-02** del hito 1.\n\n## Datos\n\n- **Rama:** `feat/h1-calendario`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-02 hito=1 huella=b2b2b2b2b2b2b2b3 -->",
     "html_url": "https://github.com/ejemplo/agenda/issues/3",
     "created_at": "2026-12-18T09:05:00Z",
     "updated_at": "2026-12-27T16:00:00Z",
@@ -96,7 +96,7 @@
       "title": "Hito 1 — Citas",
       "state": "open"
     },
-    "body": "Tarea **T-01** del hito 1.\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a2 -->",
+    "body": "Tarea **T-01** del hito 1.\n\n## Datos\n\n- **Rama:** `feat/h1-citas`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a2 -->",
     "html_url": "https://github.com/ejemplo/agenda/issues/2",
     "created_at": "2026-12-18T09:05:00Z",
     "updated_at": "2026-12-25T16:00:00Z",

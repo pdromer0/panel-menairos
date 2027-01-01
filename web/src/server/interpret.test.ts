@@ -2,94 +2,10 @@
 // of «lo que le toca», each with the case in which it must not appear. The dates are written out here
 // (they are the ones of the recordings), not computed with the code that is tested.
 import { describe, expect, it } from "vitest";
-import type { TocaItem } from "../shared/api.ts";
-import { type InterpretInput, interpretRepo } from "./interpret.ts";
+import { interpretRepo } from "./interpret.ts";
 import type { CheckRecord, RepoData } from "./repo-data.ts";
+import { must, OWNER, ofType, read, taskIssue, trackingIssue } from "./testing/interpreted.ts";
 import { iso, loadRecorded, MINUTE, NOW } from "./testing/recorded.ts";
-
-function must<T>(value: T | undefined | null): T {
-  if (value === undefined || value === null) {
-    throw new Error("el test esperaba que existiera");
-  }
-  return value;
-}
-
-async function read(
-  repo: string,
-  change: (data: RepoData) => void = () => {},
-  options: Partial<InterpretInput> = {},
-) {
-  const data = await loadRecorded(repo);
-  change(data);
-  return interpretRepo({ repo, folder: null, data, now: NOW, ...options });
-}
-
-const ofType = (items: TocaItem[], type: TocaItem["type"]) =>
-  items.filter((item) => item.type === type);
-
-/** The owner of the recorded repos (`ejemplo/…`): who publishes the tasks and the milestones. */
-const OWNER: { login: string; type: string } = { login: "ejemplo", type: "User" };
-
-/** The issue of a task, as `menairos spec publicar` leaves it: the owner's, the mark at the end. */
-function taskIssue(
-  number: number,
-  title: string,
-  hito: number,
-  login = "ejemplo",
-  milestone: number | null = null,
-  open = true,
-) {
-  const task = /^(T-\d+)/.exec(title)?.[1] ?? "T-01";
-  return {
-    number,
-    title,
-    open,
-    author: { login, type: "User" },
-    labels: ["tipo:tarea"],
-    milestone: milestone === null ? null : { number: milestone, title: "" },
-    body: `Tarea.\n\n<!-- menairos:tarea=${task} hito=${hito} huella=${String(number).padStart(16, "0")} -->`,
-    createdAt: "2026-12-30T08:00:00Z",
-    updatedAt: "2026-12-30T08:00:00Z",
-    isPull: false,
-  };
-}
-
-/** A tracking issue of the App for `hito`, with the given rows `[task, issue, state, step]`. */
-function trackingIssue(
-  number: number,
-  hito: number,
-  rows: [string, number, string, string][],
-  open = true,
-  milestone: number | null = null,
-) {
-  const table = rows.map(
-    ([task, issue, state, step]) => `| ${task} · #${issue} | ${state} | ${step} | 1 | 0:05:00 |`,
-  );
-  return {
-    number,
-    title: `Seguimiento del hito ${hito}`,
-    open,
-    author: { login: "menairos-agente[bot]", type: "Bot" },
-    labels: [],
-    milestone: milestone === null ? null : { number: milestone, title: "" },
-    body: [
-      `<!-- menairos:comentario tipo=seguimiento hito=${hito} tarea=cierre papel=seguimiento intento=1 ejecucion=1 huella=${String(number).padStart(16, "0")} -->`,
-      `### Seguimiento del hito ${hito}`,
-      "",
-      "| Tarea | Estado | Paso | Sesiones | Tiempo |",
-      "| --- | --- | --- | ---: | ---: |",
-      ...table,
-      "",
-      "### Avisos",
-      "",
-      "- Ninguno.",
-      "",
-    ].join("\n"),
-    createdAt: "2026-12-30T08:00:00Z",
-    updatedAt: "2026-12-30T09:30:00Z",
-    isPull: false,
-  };
-}
 
 describe("ejemplo/tienda: lo que le toca, con cada tipo", () => {
   it("devuelve los cinco tipos del repo, de lo que más espera a lo que menos", async () => {
@@ -372,8 +288,9 @@ describe("ejemplo/tienda: lo que le toca, con cada tipo", () => {
         // El fin de la última ejecución (09:05:00) es posterior al último comentario de la App
         // (09:00:00); el comentario de un User a las 11:55:00 no cuenta.
         since: "2026-12-30T09:05:00Z",
-        command: "gh workflow run orquestador.yml -R ejemplo/tienda",
-        note: "Relanza el orquestador",
+        // H-10: la tarea en curso la recupera el repaso, no el orquestador.
+        command: "gh workflow run repaso.yml -R ejemplo/tienda",
+        note: "Relanza el repaso",
       },
     ]);
   });
@@ -386,7 +303,8 @@ describe("ejemplo/tienda: lo que le toca, con cada tipo", () => {
       expect(ofType(items, "parada"), status).toEqual([]);
     }
     const withPull = await read("ejemplo/tienda", (data) => {
-      must(data.pulls.find((item) => item.number === 28)).body = "Closes #24";
+      // El PR de una tarea es el de su rama (la «Rama» de T-04 es feat/h2-t-04), diga o no «Closes».
+      must(data.pulls.find((item) => item.number === 28)).headRef = "feat/h2-t-04";
     });
     expect(ofType(withPull.items, "parada")).toEqual([]);
     const named = await read("ejemplo/tienda", (data) => {
@@ -401,7 +319,7 @@ describe("ejemplo/tienda: lo que le toca, con cada tipo", () => {
   it("Parada: un PR cerrado de la tarea no la libera", async () => {
     const { items } = await read("ejemplo/tienda", (data) => {
       const closed = must(data.pulls.find((item) => item.number === 27));
-      closed.body = "Closes #24";
+      closed.headRef = "feat/h2-t-04";
     });
     expect(ofType(items, "parada")).toHaveLength(1);
   });
@@ -430,7 +348,7 @@ describe("ejemplo/tienda: lo que le toca, con cada tipo", () => {
       const after = await read("ejemplo/tienda", change, { now: Date.parse(both) + 11 * MINUTE });
       expect(ofType(after.items, "parada")[0]).toMatchObject({
         since: both,
-        note: "Relanza el orquestador",
+        note: "Relanza el repaso",
       });
     });
 
@@ -445,7 +363,7 @@ describe("ejemplo/tienda: lo que le toca, con cada tipo", () => {
       const after = await read("ejemplo/tienda", change, { now: comment + 11 * MINUTE });
       expect(ofType(after.items, "parada")[0]).toMatchObject({
         since: "2026-12-30T09:00:00Z",
-        note: "Relanza el orquestador",
+        note: "Relanza el repaso",
       });
     });
 
@@ -460,7 +378,7 @@ describe("ejemplo/tienda: lo que le toca, con cada tipo", () => {
       const after = await read("ejemplo/tienda", change, { now: created + 11 * MINUTE });
       expect(ofType(after.items, "parada")[0]).toMatchObject({
         since: "2026-12-20T09:05:00Z",
-        note: "Relanza el orquestador · desde aproximado",
+        note: "Relanza el repaso · desde aproximado",
       });
     });
 
@@ -651,15 +569,24 @@ describe("ejemplo/agenda: Prueba del director", () => {
         data.issues.find((item) => item.number === 1),
       ).body.replace("| T-03 · #4 | hecha |", "| T-03 · #4 | en revisión |");
     });
-    expect(pending.items).toEqual([]);
+    expect(ofType(pending.items, "prueba")).toEqual([]);
     const closed = await read("ejemplo/agenda", (data) => {
       must(data.issues.find((item) => item.number === 5)).open = false;
     });
-    expect(closed.items).toEqual([]);
+    expect(ofType(closed.items, "prueba")).toEqual([]);
     const elsewhere = await read("ejemplo/agenda", (data) => {
       must(data.issues.find((item) => item.number === 5)).milestone = { number: 9, title: "Otro" };
     });
-    expect(elsewhere.items).toEqual([]);
+    expect(ofType(elsewhere.items, "prueba")).toEqual([]);
+    // Su fila sigue en «local pendiente» y, sin ser la Prueba, es «Otro» (H-10).
+    for (const { items } of [pending, closed, elsewhere]) {
+      expect(items.map((item) => item.type)).toEqual(["otro"]);
+    }
+  });
+
+  it("con la Prueba del director en pantalla, su fila «local pendiente» no sale también como Otro", async () => {
+    const { items } = await read("ejemplo/agenda");
+    expect(items.map((item) => item.type)).toEqual(["prueba"]);
   });
 });
 
@@ -720,17 +647,15 @@ describe("Parada de una tarea pendiente", () => {
     expect(items[0]?.since).toBe("2026-12-30T08:10:00Z");
   });
 
-  it("con algo en curso, en revisión o con una ejecución viva, tampoco", async () => {
-    for (const row of ["en curso", "en revisión"]) {
-      const { items } = await read("ejemplo/clima", (data) => {
-        const tracking = must(data.issues.find((item) => item.number === 1));
-        tracking.body = tracking.body.replace(
-          "| T-05 · #12 | pendiente |",
-          `| T-05 · #12 | ${row} |`,
-        );
-      });
-      expect(items, row).toEqual([]);
-    }
+  it("con algo en curso o con una ejecución viva, tampoco", async () => {
+    const running = await read("ejemplo/clima", (data) => {
+      const tracking = must(data.issues.find((item) => item.number === 1));
+      tracking.body = tracking.body.replace(
+        "| T-05 · #12 | pendiente |",
+        "| T-05 · #12 | en curso |",
+      );
+    });
+    expect(running.items).toEqual([]);
     const live = await read("ejemplo/clima", (data) => {
       must(data.runs).push({ status: "in_progress", updatedAt: "2026-12-30T11:00:00Z" });
     });
@@ -868,8 +793,10 @@ describe("lo que no es de la App ni del dueño no cuenta, aunque lleve las marca
         milestone.creator = { ...stranger };
       }
     });
+    // El hito 1 está cerrado (su PR de cierre está fusionado) y su corrección no la publicó el dueño:
+    // no hay corrección que enseñar y tampoco nada raro que avisar.
     expect(project.milestone).toBeNull();
-    expect(notices.map((notice) => notice.code)).toEqual(["formato-no-reconocido"]);
+    expect(notices).toEqual([]);
   });
 
   it("una tarea de otro usuario, abierta y con su marca, no activa ningún hito", async () => {
@@ -913,15 +840,29 @@ describe("formato de Menairos que no se reconoce", () => {
     expect(details).toMatch(/T-NN · #N|no tiene 5 columnas/);
   });
 
-  it("una tabla con una fila mala no genera ni Otro, ni Prueba, ni Parada de pendientes", async () => {
-    const { items } = await read("ejemplo/tienda", (data) => {
+  it("una fila mala avisa solo de ella: las demás se leen, con su Otro y su tabla (H-08)", async () => {
+    const { items, notices, project } = await read("ejemplo/tienda", (data) => {
       const tracking = must(data.issues.find((item) => item.number === 20));
       tracking.body = tracking.body.replace("| hecha |", "| terminada |");
-      for (const comment of data.comments) {
-        comment.author = { login: "x", type: "User" };
-      }
     });
+    expect(notices).toHaveLength(1);
+    expect(notices[0]?.details).toEqual([
+      "Seguimiento del hito 2 (#20): la fila de T-01 tiene el estado «terminada», que no es de 3.2.1.",
+    ]);
+    expect(ofType(items, "otro").map((item) => item.shortReference)).toEqual(["T-05"]);
+    expect(project.tasks.map((task) => task.id)).toEqual(["T-02", "T-03", "T-04", "T-05", "T-06"]);
+  });
+
+  it("una cabecera cambiada, en cambio, deja la tabla entera sin leer y lo dice", async () => {
+    const { items, notices, project } = await read("ejemplo/tienda", (data) => {
+      const tracking = must(data.issues.find((item) => item.number === 20));
+      tracking.body = tracking.body.replace("| Paso |", "| Pasos |");
+    });
+    expect(notices[0]?.details).toEqual([
+      "Seguimiento del hito 2 (#20): la cabecera de la tabla no es la de 3.2.1.",
+    ]);
     expect(ofType(items, "otro")).toEqual([]);
+    expect(project.tasks).toEqual([]);
   });
 
   it("un issue de la App cuyo cuerpo es solo la marca de tarea se lee: no es una marca de comentario mala", async () => {
@@ -980,21 +921,14 @@ describe("formato de Menairos que no se reconoce", () => {
         "x\n<!-- menairos:publicado hito=3 huella=6f708192a3b4c5d6 -->";
     });
     expect(otherHito.notices[0]?.details.join(" ")).toMatch(/Hito 1\.1 — Corrección.*\(3\)/);
-    expect(otherHito.project.milestone).toEqual({
-      number: 1,
-      title: "Pronóstico",
-      correction: false,
-    });
+    // El hito 1 está cerrado y su corrección no está publicada: no hay hito en curso.
+    expect(otherHito.project.milestone).toBeNull();
     const badMark = await read("ejemplo/clima", (data) => {
       must(data.milestones.find((item) => item.number === 2)).description =
         "x\n<!-- menairos:publicado hito=1 -->";
     });
     expect(badMark.notices[0]?.details.join(" ")).toMatch(/la marca «<!-- menairos:publicado/);
-    expect(badMark.project.milestone).toEqual({
-      number: 1,
-      title: "Pronóstico",
-      correction: false,
-    });
+    expect(badMark.project.milestone).toBeNull();
   });
 
   it("muestra hasta ocho cosas y dice cuántas más hay", async () => {
@@ -1047,9 +981,12 @@ describe("sin hito en curso", () => {
   });
 
   it("una corrección va después de su hito: con el hito 1 abierto, manda el 1 y no sus filas pendientes", async () => {
-    const { items } = await read("ejemplo/clima", (data) => {
-      must(data.milestones.find((item) => item.number === 1)).open = true;
+    const { items, project } = await read("ejemplo/clima", (data) => {
+      // El hito 1 deja de estar cerrado: su PR de cierre no está fusionado (se cerró sin fusionar).
+      const closing = must(data.pulls.find((item) => item.headRef === "chore/h1-cierre"));
+      closing.mergedAt = null;
     });
+    expect(project.milestone).toEqual({ number: 1, title: "Pronóstico", correction: false });
     // Las tareas de la corrección (T-04, T-05) no son del hito 1: no hay nada parado en él.
     expect(items).toEqual([]);
   });
@@ -1137,6 +1074,7 @@ describe("el hito en curso y los hitos activos", () => {
 
   it("es el activo de menor número, aunque haya otros hitos activos", async () => {
     const { project } = await read("ejemplo/tienda", (data) => {
+      data.specs.push(5);
       data.milestones.push({
         number: 7,
         title: "Hito 5 — Más tarde",
@@ -1152,6 +1090,7 @@ describe("el hito en curso y los hitos activos", () => {
   it("si el de menor número no es activo, manda el siguiente", async () => {
     // Tienda, con el hito 2 terminado: sus tareas cerradas y su tabla entera hecha, y el hito 5 abierto.
     const { project } = await read("ejemplo/tienda", (data) => {
+      data.specs.push(5);
       for (const item of data.issues) {
         if (item.milestone?.number === 2 && !item.isPull) {
           item.open = false;
@@ -1173,22 +1112,21 @@ describe("el hito en curso y los hitos activos", () => {
     expect(state(project)).toEqual({ number: 5, title: "Más tarde", correction: false });
   });
 
-  it("con el hito N cerrado y su corrección publicada, la corrección; sin publicar, el propio hito N", async () => {
+  it("con el hito N cerrado y su corrección publicada, la corrección; sin publicar, el hito N no cuenta", async () => {
     const published = await read("ejemplo/clima");
     expect(state(published.project)).toEqual({ number: 1, title: "Corrección", correction: true });
     const unpublished = await read("ejemplo/clima", (data) => {
       must(data.milestones.find((item) => item.number === 2)).description = "Sin marca";
     });
-    expect(state(unpublished.project)).toEqual({
-      number: 1,
-      title: "Pronóstico",
-      correction: false,
-    });
-    expect(unpublished.project.tasks.map((task) => task.id)).toEqual(["T-01", "T-02", "T-03"]);
+    // El hito 1 está cerrado por su PR `chore/h1-cierre` fusionado: sin corrección publicada, ya no es el
+    // hito en curso ni hay otro.
+    expect(state(unpublished.project)).toBeNull();
+    expect(unpublished.project.tasks).toEqual([]);
   });
 
   it("con el hito 1 cerrado y la corrección publicada, un hito 2 activo no la desplaza", async () => {
     const { project } = await read("ejemplo/clima", (data) => {
+      data.specs.push(2);
       data.milestones.push({
         number: 3,
         title: "Hito 2 — Siguiente",

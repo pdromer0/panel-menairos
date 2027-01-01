@@ -1,12 +1,16 @@
 import { describe, expect, it } from "vitest";
 import {
+  effectiveMode,
   isApp,
   isTrusted,
   ownerOf,
+  readBudgetDays,
   readCommentMark,
+  readConfig,
   readDirectorQuestion,
   readMilestoneMark,
   readMilestoneTitle,
+  readTaskFields,
   readTaskMark,
   readTracking,
 } from "./menairos-formats.ts";
@@ -137,12 +141,135 @@ describe("la marca de una tarea", () => {
     expect(readTaskMark(`cuerpo\n\n${text}`).kind).toBe("bad");
   });
 
-  it("una marca que no es la última línea no se reconoce", () => {
-    expect(readTaskMark(`${mark}\nmás texto`).kind).toBe("bad");
+  const ok = { kind: "ok", value: { task: "T-03", hito: 1, mode: null } };
+
+  it("se reconoce en cualquier línea, no solo en la última (H-10)", () => {
+    expect(readTaskMark(`${mark}\nmás texto`)).toEqual(ok);
+    expect(readTaskMark(`primero\n\n${mark}\n\n## Datos\n\n- **Rama:** \`fix/x\`\n`)).toEqual(ok);
+    expect(readTaskMark(`${mark}\r\nmás texto\r\n`)).toEqual(ok);
+  });
+
+  it("dentro de un bloque de código no cuenta, ni con ``` ni con ~~~", () => {
+    expect(readTaskMark(`Así se escribe:\n\n\`\`\`\n${mark}\n\`\`\`\n`)).toEqual({ kind: "none" });
+    expect(readTaskMark(`~~~md\n${mark}\n~~~\n`)).toEqual({ kind: "none" });
+    // Un bloque más largo no lo cierra una valla más corta, y uno sin cerrar llega hasta el final.
+    expect(readTaskMark(`\`\`\`\`\n\`\`\`\n${mark}\n\`\`\`\`\n`)).toEqual({ kind: "none" });
+    expect(readTaskMark(`\`\`\`\n${mark}\n`)).toEqual({ kind: "none" });
+  });
+
+  it("fuera del bloque sí: la marca de después de un bloque de código se lee", () => {
+    expect(readTaskMark(`\`\`\`\n${mark}\n\`\`\`\n\n${mark}`)).toEqual(ok);
+    expect(readTaskMark(`\`\`\`\nx\n\`\`\`\n${mark}\n`)).toEqual(ok);
+  });
+
+  it("una mal formada fuera de un bloque se avisa; la de dentro, no", () => {
+    expect(readTaskMark("<!-- menairos:tarea=T-01 hito=1 -->\ntexto").kind).toBe("bad");
+    expect(readTaskMark("```\n<!-- menairos:tarea=T-01 hito=1 -->\n```\n")).toEqual({
+      kind: "none",
+    });
   });
 
   it("dos marcas no se reconocen", () => {
     expect(readTaskMark(`${mark}\n${mark}`).kind).toBe("bad");
+    expect(readTaskMark(`${mark}\ntexto\n${mark}`).kind).toBe("bad");
+  });
+});
+
+describe("los datos de un issue de tarea", () => {
+  const body = [
+    "Tarea **T-02** del hito 1, área `general`.",
+    "",
+    "## Datos",
+    "",
+    "- **Rama:** `feat/h1-algo`",
+    "- **Depende de:** T-01",
+    "- **Necesita el portátil:** no",
+    "- **La hace:** Claude",
+    "- **Modo:** manual (etiqueta `modo:manual`)",
+  ].join("\n");
+
+  it("lee la rama, quién la hace y si necesita el portátil", () => {
+    expect(readTaskFields(body)).toEqual({ branch: "feat/h1-algo", byCodex: false, local: false });
+    expect(
+      readTaskFields(
+        body
+          .replace("La hace:** Claude", "La hace:** Codex")
+          .replace("portátil:** no", "portátil:** sí"),
+      ),
+    ).toEqual({ branch: "feat/h1-algo", byCodex: true, local: true });
+    expect(readTaskFields(body.replaceAll("\n", "\r\n")).branch).toBe("feat/h1-algo");
+  });
+
+  it("sin las líneas no hay nada; y las de un bloque de código no cuentan", () => {
+    expect(readTaskFields("Un issue cualquiera")).toEqual({
+      branch: null,
+      byCodex: false,
+      local: false,
+    });
+    expect(readTaskFields(`\`\`\`\n${body}\n\`\`\``).branch).toBeNull();
+    expect(readTaskFields("- **Rama:** sin comillas").branch).toBeNull();
+  });
+});
+
+describe("el modo efectivo de una tarea", () => {
+  it("la etiqueta, si no la marca y si no el valor por defecto; con dos etiquetas, ninguno", () => {
+    expect(effectiveMode(["modo:manual"], "automatico", "didactico")).toBe("manual");
+    expect(effectiveMode(["tipo:tarea"], "didactico", "automatico")).toBe("didactico");
+    expect(effectiveMode([], null, "manual")).toBe("manual");
+    expect(effectiveMode(["modo:manual", "modo:automatico"], "manual", "manual")).toBeNull();
+  });
+});
+
+describe("menairos.toml", () => {
+  it("lee modo.defecto y autonomia.paralelismo; sin ellos, automatico y 1", () => {
+    expect(readConfig("")).toEqual({
+      config: { defaultMode: "automatico", parallelism: 1 },
+      problems: [],
+    });
+    const text = [
+      "[menairos]",
+      'version = "3.2.1"',
+      "",
+      "[modo]",
+      'defecto = "didactico" # el del hito',
+      "",
+      "[autonomia]",
+      "paralelismo = 3",
+      "",
+      "[otra]",
+      "paralelismo = 9",
+      'defecto = "manual"',
+    ].join("\n");
+    expect(readConfig(text)).toEqual({
+      config: { defaultMode: "didactico", parallelism: 3 },
+      problems: [],
+    });
+  });
+
+  it("un valor que no vale da el valor por defecto y un aviso", () => {
+    const result = readConfig('[modo]\ndefecto = "raro"\n[autonomia]\nparalelismo = 0\n');
+    expect(result.config).toEqual({ defaultMode: "automatico", parallelism: 1 });
+    expect(result.problems).toHaveLength(2);
+    expect(readConfig("[autonomia]\nparalelismo = dos").problems[0]).toMatch(/paralelismo = dos/);
+  });
+});
+
+describe("los avisos del seguimiento", () => {
+  const tracking = (avisos: string[]) =>
+    ["### Seguimiento del hito 1", "", "### Avisos", "", ...avisos].join("\n");
+
+  it("el presupuesto agotado dice su día", () => {
+    expect(
+      readBudgetDays(
+        tracking([
+          "- Hito parado: algo.",
+          "- Presupuesto del día agotado (2027-01-01): 30 de 30 sesiones.",
+          "- Presupuesto del día agotado (2026-12-31): 30 de 30 sesiones.",
+        ]),
+      ),
+    ).toEqual(["2027-01-01", "2026-12-31"]);
+    expect(readBudgetDays(tracking(["- Ninguno."]))).toEqual([]);
+    expect(readBudgetDays("sin avisos")).toEqual([]);
   });
 });
 
@@ -220,6 +347,7 @@ describe("la tabla de seguimiento", () => {
     );
     expect(result).toEqual({
       kind: "ok",
+      problems: [],
       rows: [
         {
           task: "T-01",
@@ -249,6 +377,90 @@ describe("la tabla de seguimiento", () => {
     });
   });
 
+  // H-08: los cuatro valores de «Tiempo» que deja Menairos 3.2.1 (hito-1.md, «Formatos»).
+  it.each([
+    ["—", "sin sesiones"],
+    ["sin dato", "con sesiones sin medir"],
+    ["0:43:12", "H:MM:SS"],
+    ["12:05:09", "con horas de dos cifras"],
+    ["0:25:25 (4 sin dato)", "H:MM:SS (N sin dato)"],
+  ])("el tiempo «%s» (%s) se lee y se guarda tal cual", (time) => {
+    const result = readTracking(
+      table([`| T-01 · #2 | hecha | PR #5 fusionado | 2 | ${time} |`]),
+      2,
+      "S",
+    );
+    expect(result).toMatchObject({ kind: "ok", problems: [], rows: [{ task: "T-01", time }] });
+  });
+
+  it.each([
+    "12",
+    "0:43",
+    "0:43:1",
+    "sin datos",
+    "0:25:25 (sin dato)",
+    "0:25:25 (4 sin dato",
+    "0:25:25 4 sin dato",
+    "-",
+    "",
+  ])("el tiempo «%s» no es de 3.2.1: solo avisa su fila", (time) => {
+    const result = readTracking(
+      table([
+        "| T-01 · #2 | hecha | PR #5 fusionado | 2 | 0:06:20 |",
+        `| T-02 · #3 | hecha | PR #6 fusionado | 1 | ${time} |`,
+        "| T-03 · #4 | pendiente | lista | 0 | — |",
+      ]),
+      2,
+      "S",
+    );
+    expect(result).toMatchObject({ kind: "ok" });
+    expect(result.kind === "ok" ? result.rows.map((row) => row.task) : []).toEqual([
+      "T-01",
+      "T-03",
+    ]);
+    expect(result.problems).toEqual([
+      "S: la fila de T-02 no tiene sesiones y tiempo con su forma.",
+    ]);
+  });
+
+  it("una tarea sin issue (paso «sin publicar») se lee, sin número de issue", () => {
+    const result = readTracking(
+      table([
+        "| T-01 · #2 | hecha | PR #5 fusionado | 2 | 0:06:20 |",
+        "| T-05 | pendiente | sin publicar | 0 | — |",
+      ]),
+      2,
+      "S",
+    );
+    expect(result).toMatchObject({
+      kind: "ok",
+      problems: [],
+      rows: [
+        { task: "T-01", issue: 2 },
+        { task: "T-05", issue: null, state: "pendiente", step: "sin publicar", time: "—" },
+      ],
+    });
+  });
+
+  it("un paso que no está en la lista de 3.2.1 se enseña tal cual, sin rechazar la fila", () => {
+    const result = readTracking(
+      table([
+        "| T-01 · #2 | esperando a Pedro | modo manual: /implementar 2 | 0 | — |",
+        "| T-02 · #3 | en curso | un paso que Menairos 3.3 inventó | 1 | sin dato |",
+      ]),
+      2,
+      "S",
+    );
+    expect(result).toMatchObject({
+      kind: "ok",
+      problems: [],
+      rows: [
+        { task: "T-01", step: "modo manual: /implementar 2" },
+        { task: "T-02", step: "un paso que Menairos 3.3 inventó" },
+      ],
+    });
+  });
+
   it("acepta cada estado de 3.2.1", () => {
     const states = [
       "pendiente",
@@ -268,7 +480,7 @@ describe("la tabla de seguimiento", () => {
   });
 
   it("una tabla sin filas es válida y vacía", () => {
-    expect(readTracking(table([]), 2, "S")).toEqual({ kind: "ok", rows: [] });
+    expect(readTracking(table([]), 2, "S")).toEqual({ kind: "ok", rows: [], problems: [] });
   });
 
   it.each([
@@ -279,21 +491,30 @@ describe("la tabla de seguimiento", () => {
     ],
     ["columnas de menos", "| T-03 · #4 | pendiente | espera a T-02 |", /5 columnas/],
     ["columnas de más", "| T-03 · #4 | pendiente | a | 0 | 0:00:00 | x |", /5 columnas/],
-    ["una tarea sin su issue", "| T-03 | pendiente | a | 0 | 0:00:00 |", /T-NN · #N/],
+    ["una tarea sin forma", "| Tarea 3 | pendiente | a | 0 | 0:00:00 |", /T-NN · #N/],
     [
       "sesiones que no son un número",
       "| T-03 · #4 | pendiente | a | x | 0:00:00 |",
       /sesiones y tiempo/,
     ],
     ["un tiempo sin su forma", "| T-03 · #4 | pendiente | a | 0 | 12 |", /sesiones y tiempo/],
-  ])("%s: toda la tabla se rechaza, con lo que falló", (_name, row, message) => {
+  ])("%s: avisa solo de esa fila y las demás se leen", (_name, row, message) => {
     const result = readTracking(
-      table(["| T-01 · #2 | hecha | PR #5 fusionado | 1 | 0:06:20 |", row]),
+      table([
+        "| T-01 · #2 | hecha | PR #5 fusionado | 1 | 0:06:20 |",
+        row,
+        "| T-04 · #5 | pendiente | lista | 0 | — |",
+      ]),
       2,
       "Seguimiento",
     );
-    expect(result.kind).toBe("bad");
-    expect(result.kind === "bad" ? result.problems.join(" ") : "").toMatch(message);
+    expect(result.kind).toBe("ok");
+    expect(result.kind === "ok" ? result.rows.map((item) => item.task) : []).toEqual([
+      "T-01",
+      "T-04",
+    ]);
+    expect(result.problems).toHaveLength(1);
+    expect(result.problems.join(" ")).toMatch(message);
   });
 
   it("sin el encabezado del hito, o con la cabecera cambiada, no se lee", () => {

@@ -5,9 +5,12 @@ import type { RepoError } from "../shared/api.ts";
 import type { GitHub, GitHubFailure, GitHubResult } from "./github.ts";
 import {
   type Author,
+  DEFAULT_CONFIG,
   isTrusted,
+  type MenairosConfig,
   ownerOf,
   readCommentMark,
+  readConfig,
   readMilestoneTitle,
 } from "./menairos-formats.ts";
 import { checkRunsOf, readPages } from "./paginate.ts";
@@ -93,11 +96,15 @@ function runsOf(data: unknown): unknown[] | null {
   return Array.isArray(runs) ? runs : null;
 }
 
-/** The pause: the variable `MENAIROS_PAUSA` with value `1`. 404 is «not set»; other HTTP errors, unreadable. */
+/**
+ * The pause (`pause_state`): the variable `MENAIROS_PAUSA`. Empty or 404 (not set) is no pause; `1` is a
+ * pause; any other value is a pause too (`invalid`: Menairos fails closed); other HTTP errors, unreadable.
+ */
 async function readPause(github: GitHub, base: string): Promise<Pause> {
   const result = await github.getJson("GET", `${base}/actions/variables/MENAIROS_PAUSA`);
   if (result.ok) {
-    return normalize.text(normalize.record(result.data)?.value) === "1" ? "on" : "off";
+    const value = normalize.text(normalize.record(result.data)?.value) ?? "";
+    return value === "" ? "off" : value === "1" ? "on" : "invalid";
   }
   if (isNotFound(result)) {
     return "off";
@@ -142,6 +149,36 @@ async function readChecks(github: GitHub, base: string, sha: string): Promise<Ch
     }),
   );
   return list(items, normalize.check);
+}
+
+/**
+ * The hitos that exist: those with a `hito-N.tareas.yaml` in `docs/specs` of the default branch (`GET
+ * contents/docs/specs` without `ref`). A repo without the folder has none.
+ */
+async function readSpecs(github: GitHub, base: string): Promise<number[]> {
+  const result = await github.getJson("GET", `${base}/contents/docs/specs`);
+  if (isNotFound(result)) {
+    return [];
+  }
+  const entries = unwrap(result);
+  return (Array.isArray(entries) ? entries : []).flatMap((entry) => {
+    const file = normalize.record(entry);
+    const name = normalize.text(file?.name) ?? "";
+    const match = /^hito-(\d+)\.tareas\.yaml$/.exec(name);
+    return file?.type === "file" && match !== null ? [Number(match[1])] : [];
+  });
+}
+
+/** `menairos.toml` of the default branch; without it, the default values. */
+async function readMenairosConfig(
+  github: GitHub,
+  base: string,
+): Promise<{ config: MenairosConfig; problems: string[] }> {
+  const result = await github.getText("GET", `${base}/contents/menairos.toml`);
+  if (isNotFound(result)) {
+    return { config: { ...DEFAULT_CONFIG }, problems: [] };
+  }
+  return readConfig(unwrap(result));
 }
 
 /** `siguiente.md` of the `director` branch with the date of its last commit, and `seguimiento.json`. */
@@ -194,17 +231,22 @@ async function readDirector(github: GitHub, base: string): Promise<DirectorRecor
 async function readAll(github: GitHub, repo: string): Promise<RepoData> {
   const base = `repos/${repo}`;
   const repoData = unwrap(await github.getJson("GET", base), true);
-  const [milestones, issues, pulls, comments, releases, director] = await Promise.all([
-    readPages(github, `${base}/milestones?state=all&per_page=100`),
-    readPages(github, `${base}/issues?state=all&per_page=100`),
-    readPages(github, `${base}/pulls?state=all&per_page=100`),
-    readPages(github, `${base}/issues/comments?per_page=100`),
-    readPages(github, `${base}/releases?per_page=100`),
-    readDirector(github, base).then(
+  const settle = <T>(promise: Promise<T>) =>
+    promise.then(
       (value) => ({ ok: true as const, value }),
       (error: unknown) => ({ ok: false as const, error }),
-    ),
-  ]);
+    );
+  const [milestones, issues, pulls, comments, releases, director, specs, configRead] =
+    await Promise.all([
+      readPages(github, `${base}/milestones?state=all&per_page=100`),
+      readPages(github, `${base}/issues?state=all&per_page=100`),
+      readPages(github, `${base}/pulls?state=all&per_page=100`),
+      readPages(github, `${base}/issues/comments?per_page=100`),
+      readPages(github, `${base}/releases?per_page=100`),
+      settle(readDirector(github, base)),
+      settle(readSpecs(github, base)),
+      settle(readMenairosConfig(github, base)),
+    ]);
   const data: RepoData = {
     repo: repoData,
     milestones: list(unwrap(milestones), normalize.milestone),
@@ -212,6 +254,9 @@ async function readAll(github: GitHub, repo: string): Promise<RepoData> {
     pulls: list(unwrap(pulls), normalize.pull),
     comments: list(unwrap(comments), normalize.comment),
     releases: list(unwrap(releases), normalize.release),
+    specs: [],
+    config: { ...DEFAULT_CONFIG },
+    configProblems: [],
     runs: null,
     pause: null,
     events: [],
@@ -222,6 +267,15 @@ async function readAll(github: GitHub, repo: string): Promise<RepoData> {
     throw director.error;
   }
   data.director = director.value;
+  if (!specs.ok) {
+    throw specs.error;
+  }
+  data.specs = specs.value;
+  if (!configRead.ok) {
+    throw configRead.error;
+  }
+  data.config = configRead.value.config;
+  data.configProblems = configRead.value.problems;
 
   // The runs and the pause only matter with a hito in progress, or with a task in progress. There can be
   // a hito in progress when an open milestone of the owner is titled like one (the milestone of a hito

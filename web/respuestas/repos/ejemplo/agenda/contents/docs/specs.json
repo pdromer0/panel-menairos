@@ -1,0 +1,20 @@
+[
+  {
+    "name": "hito-1.md",
+    "path": "docs/specs/hito-1.md",
+    "sha": "0000000000000000000000000000000000000000",
+    "size": 100,
+    "url": "https://api.github.com/repos/ejemplo/agenda/contents/docs/specs/hito-1.md?ref=main",
+    "html_url": "https://github.com/ejemplo/agenda/blob/main/docs/specs/hito-1.md",
+    "type": "file"
+  },
+  {
+    "name": "hito-1.tareas.yaml",
+    "path": "docs/specs/hito-1.tareas.yaml",
+    "sha": "0000000000000000000000000000000000000000",
+    "size": 100,
+    "url": "https://api.github.com/repos/ejemplo/agenda/contents/docs/specs/hito-1.tareas.yaml?ref=main",
+    "html_url": "https://github.com/ejemplo/agenda/blob/main/docs/specs/hito-1.tareas.yaml",
+    "type": "file"
+  }
+]

@@ -1,7 +1,7 @@
 // What is kept of a repo read, already with the shape the interpreter needs. GitHub answers with much
 // more; each normalizer takes only the fields that are used and drops the element that does not have
 // them (so a strange answer cannot make a strange item). Nothing here interprets Menairos.
-import type { Author } from "./menairos-formats.ts";
+import type { Author, MenairosConfig } from "./menairos-formats.ts";
 
 type Json = Record<string, unknown>;
 
@@ -126,6 +126,8 @@ export interface PullRecord {
   labels: string[];
   body: string;
   headRef: string;
+  /** `owner/repo` (lower case) of the branch of origin, or `""` if GitHub gave none (a deleted fork). */
+  headRepo: string;
   /** The full SHA of the head, or `""` if it did not come in that form. */
   headSha: string;
   mergedAt: string | null;
@@ -162,6 +164,7 @@ export function pull(value: unknown): PullRecord | null {
     labels: labels(item.labels),
     body: text(item.body) ?? "",
     headRef,
+    headRepo: text(record(head?.repo)?.full_name)?.toLowerCase() ?? "",
     headSha: sha !== null && /^[0-9a-f]{40}$/.test(sha) ? sha : "",
     mergedAt: date(item.merged_at),
     createdAt,
@@ -281,8 +284,11 @@ export function release(value: unknown): ReleaseRecord | null {
   };
 }
 
-/** The pause variable of Actions: off, on (`1`), or not readable. */
-export type Pause = "off" | "on" | "unreadable";
+/**
+ * The pause variable of Actions: off (missing or empty), on (`1`), with a value that is neither
+ * (`invalid`: Menairos fails closed, so it is a pause too), or not readable.
+ */
+export type Pause = "off" | "on" | "invalid" | "unreadable";
 
 /** What is read of the `director` branch: `siguiente.md` and `seguimiento.json`, when they exist. */
 export interface DirectorRecord {
@@ -304,6 +310,11 @@ export interface RepoData {
   pulls: PullRecord[];
   comments: CommentRecord[];
   releases: ReleaseRecord[];
+  /** The hitos that have their `docs/specs/hito-N.tareas.yaml` on the default branch: only those exist. */
+  specs: number[];
+  /** The two values of `menairos.toml` the panel needs, and what it did not understand of them. */
+  config: MenairosConfig;
+  configProblems: string[];
   /** The first page of runs; `null` if there was nothing that needed them. */
   runs: RunRecord[] | null;
   /** `null` if it was not read. */

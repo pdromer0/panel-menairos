@@ -26,20 +26,25 @@ import {
   directorCommand,
   escalationCommand,
   orchestratorCommand,
+  sweepCommand,
 } from "./commands.ts";
 import {
   APP_SLUG,
   type Author,
+  effectiveMode,
   isTrusted,
   ownerOf,
+  readBudgetDays,
   readClosingRelease,
   readCommentMark,
   readDirectorQuestion,
   readDirectorTracking,
   readMilestoneMark,
   readMilestoneTitle,
+  readTaskFields,
   readTaskMark,
   readTracking,
+  type TaskFields,
   type TaskMark,
   type TrackingResult,
   type TrackingRow,
@@ -103,6 +108,12 @@ interface Built extends TocaItem {
 interface Task {
   issue: IssueRecord;
   mark: TaskMark;
+  fields: TaskFields;
+  /**
+   * The orchestrator can start it: mode `automatico`, not for Codex and not for the laptop. A task that is
+   * not launchable (manual, didactic, local or Codex) is led by Pedro, and its `en-curso` is no stop.
+   */
+  launchable: boolean;
 }
 
 interface Hito {
@@ -123,13 +134,6 @@ function latest(dates: (string | null)[]): string | null {
     }
   }
   return best;
-}
-
-/** The issues a text closes: «Closes #N», «Fixes #N», «Resolves #N». */
-function closes(body: string): number[] {
-  return [...body.matchAll(/\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)\b/gi)].map(
-    (match) => Number(match[1]),
-  );
 }
 
 /** The last check of each name: the one that started last. */
@@ -202,8 +206,18 @@ export function interpretRepo(input: InterpretInput): Interpretation {
       problem(`Issue #${item.number}: la marca de tarea «${mark.line}» no es la de 3.2.1.`);
       unreadable.add(item.number);
     } else if (mark.kind === "ok") {
-      tasks.set(item.number, { issue: item, mark: mark.value });
+      const fields = readTaskFields(item.body);
+      const mode = effectiveMode(item.labels, mark.value.mode, data.config.defaultMode);
+      tasks.set(item.number, {
+        issue: item,
+        mark: mark.value,
+        fields,
+        launchable: mode === "automatico" && !fields.byCodex && !fields.local,
+      });
     }
+  }
+  for (const text of data.configProblems) {
+    problem(text);
   }
 
   const appComments: { comment: CommentRecord; task: string; hito: number }[] = [];
@@ -267,9 +281,12 @@ export function interpretRepo(input: InterpretInput): Interpretation {
   }
 
   // ---- The tracking tables and the active hitos ----------------------------------------------------
-  // A hito is active (milestone_status.active) if its tracking issue is open, or is closed with a row that
-  // is not `hecha`, or if one of its tasks has an open issue. The tracking issue of a hito is the one with
-  // the lowest number; the correction has none of its own: its rows are in that of hito N.
+  // A hito EXISTS only if `docs/specs/hito-N.tareas.yaml` is on the default branch (`data.specs`): a
+  // milestone or an issue of task without that file is no hito. It is active (milestone_status.active) if
+  // its tracking issue is open, or is closed with a row that is not `hecha`, or if one of its tasks has an
+  // open issue. The tracking issue of a hito is the one with the lowest number; the correction has none of
+  // its own: its rows are in that of hito N.
+  const exists = (hito: number) => data.specs.includes(hito);
   interface Tracking {
     issue: IssueRecord;
     read: TrackingResult;
@@ -278,7 +295,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
   for (const { issue: item, hito } of [...trackingIssues].sort(
     (a, b) => a.issue.number - b.issue.number,
   )) {
-    if (!trackings.has(hito)) {
+    if (exists(hito) && !trackings.has(hito)) {
       trackings.set(hito, {
         issue: item,
         read: readTracking(item.body, hito, `Seguimiento del hito ${hito} (#${item.number})`),
@@ -292,18 +309,16 @@ export function interpretRepo(input: InterpretInput): Interpretation {
     }
   }
   for (const { issue: item, mark } of tasks.values()) {
-    if (item.open) {
+    if (item.open && exists(mark.hito)) {
       activeSet.add(mark.hito);
     }
   }
   const active = [...activeSet].sort((a, b) => a - b);
-  // What cannot be read in the table of an active hito is reported; that of a hito long closed is not.
+  // What cannot be read in the table of an active hito is reported (the whole table, or only its rows that
+  // do not have the form); that of a hito long closed is not.
   for (const hito of active) {
-    const read = trackings.get(hito)?.read;
-    if (read?.kind === "bad") {
-      for (const text of read.problems) {
-        problem(text);
-      }
+    for (const text of trackings.get(hito)?.read.problems ?? []) {
+      problem(text);
     }
   }
   /** The readable rows of the tracking table of an active hito, all of them (hito and correction). */
@@ -311,63 +326,115 @@ export function interpretRepo(input: InterpretInput): Interpretation {
     const read = trackings.get(hito)?.read;
     return read?.kind === "ok" ? read.rows : null;
   };
+  /**
+   * Is the row of the tracking table of a hito one of the tasks of this milestone? A task not published yet
+   * (`T-NN` alone) has no issue, so it is one of the hito itself, never of its correction.
+   */
+  const rowInMilestone = (row: TrackingRow, hito: number, milestoneNumber: number): boolean =>
+    row.issue === null
+      ? hitoMilestones.get(hito)?.milestone.number === milestoneNumber
+      : issueByNumber.get(row.issue)?.milestone?.number === milestoneNumber;
 
-  // ---- The hito in progress: the lowest active, or its published correction if its own is closed -----
+  // A hito is CLOSED when its closing pull request, `chore/hN-cierre`, is merged (Menairos never closes the
+  // milestone of a hito, so an open milestone says nothing).
+  const closedHitos = new Set<number>();
+  for (const item of data.pulls) {
+    const closing = /^chore\/h(\d+)-cierre$/.exec(item.headRef);
+    if (
+      closing !== null &&
+      item.mergedAt !== null &&
+      trusted(item.author) &&
+      item.headRepo === repo.toLowerCase()
+    ) {
+      closedHitos.add(Number(closing[1]));
+    }
+  }
+
+  // ---- The hito in progress (milestone_status): the lowest active hito that is not closed; a closed one with
+  // its correction published and a task of it not done counts as its correction, in its place ----------
   let current: Hito | null = null;
-  const first = active[0];
-  if (first !== undefined) {
-    const own = hitoMilestones.get(first);
-    const correction = corrections.get(first);
-    current =
-      own !== undefined && !own.milestone.open && correction !== undefined
-        ? correction
-        : (own ?? correction ?? null);
-    if (current === null) {
-      problem(
-        `Hito ${first}: no se encuentra su milestone «Hito ${first} — título», publicado por el dueño del repo.`,
-      );
+  for (const hito of active) {
+    const own = hitoMilestones.get(hito);
+    if (!closedHitos.has(hito)) {
+      current = own ?? null;
+      if (current === null) {
+        problem(
+          `Hito ${hito}: no se encuentra su milestone «Hito ${hito} — título», publicado por el dueño del repo.`,
+        );
+      }
+      break;
+    }
+    const correction = corrections.get(hito);
+    if (
+      correction !== undefined &&
+      rowsOfHito(hito)?.some(
+        (row) => row.state !== "hecha" && rowInMilestone(row, hito, correction.milestone.number),
+      ) === true
+    ) {
+      current = correction;
+      break;
     }
   }
 
   let tracking: IssueRecord | null = null;
   let rows: TrackingRow[] | null = null;
   if (current !== null) {
-    tracking = trackings.get(current.hito)?.issue ?? null;
+    const shown = current;
+    tracking = trackings.get(shown.hito)?.issue ?? null;
     // The rows of this hito: those whose issue is in its milestone (a correction has only its own).
     rows =
-      rowsOfHito(current.hito)?.filter(
-        (row) => issueByNumber.get(row.issue)?.milestone?.number === current?.milestone.number,
+      rowsOfHito(shown.hito)?.filter((row) =>
+        rowInMilestone(row, shown.hito, shown.milestone.number),
       ) ?? null;
   }
   // The row of an issue in any tracking table: the first one, as a search in order would find it.
   const rowByIssue = new Map<number, TrackingRow>();
   for (const { read } of trackings.values()) {
     for (const row of read.kind === "ok" ? read.rows : []) {
-      if (!rowByIssue.has(row.issue)) {
+      if (row.issue !== null && !rowByIssue.has(row.issue)) {
         rowByIssue.set(row.issue, row);
       }
     }
   }
   const rowOf = (issue: number) => rowByIssue.get(issue);
 
-  /** The pull requests of an issue: those that close it, or the one its row names in «Paso». */
+  // The pull request of a task (`is_own_pull`): one of the App or the owner, from the branch of the task
+  // (the `Rama` of its issue) in this same repo; never by a «Closes #N» of its body.
+  const ownPulls = new Map<number, PullRecord[]>();
+  for (const [number, { fields }] of tasks) {
+    ownPulls.set(
+      number,
+      fields.branch === null
+        ? []
+        : data.pulls.filter(
+            (item) =>
+              item.headRef === fields.branch &&
+              item.headRepo === repo.toLowerCase() &&
+              trusted(item.author),
+          ),
+    );
+  }
+  /** The tasks a pull request is the own pull request of. */
+  const tasksOfPull = (item: PullRecord): number[] =>
+    [...ownPulls].flatMap(([number, own]) => (own.includes(item) ? [number] : []));
+
+  /** The pull requests of a task: its own, and the one its row names in «Paso». */
   const pullsOf = (issue: number): PullRecord[] => {
     const named = Number(/PR #(\d+)/.exec(rowOf(issue)?.step ?? "")?.[1]);
-    return data.pulls.filter((item) => closes(item.body).includes(issue) || item.number === named);
+    const own = ownPulls.get(issue) ?? [];
+    return [...own, ...data.pulls.filter((item) => item.number === named && !own.includes(item))];
   };
 
   /**
-   * The pull request that shows next to a task: one of the App that closes its issue, or the one its
-   * «Paso» names. The open one first, then the merged one, then the closed one; the latest of each.
+   * The pull request that shows next to a task: its own, or the one its «Paso» names. The open one
+   * first, then the merged one, then the closed one; the latest of each.
    */
   const pullOfTask = (issue: number, step: string): ProjectPull | null => {
     const named = Number(/PR #(\d+)/.exec(step)?.[1]);
+    const own = ownPulls.get(issue) ?? [];
     const rank = (item: PullRecord) => (item.open ? 0 : item.mergedAt !== null ? 1 : 2);
     const best = data.pulls
-      .filter(
-        (item) =>
-          (trusted(item.author) && closes(item.body).includes(issue)) || item.number === named,
-      )
+      .filter((item) => own.includes(item) || item.number === named)
       .sort((a, b) => rank(a) - rank(b) || b.number - a.number)[0];
     return best === undefined
       ? null
@@ -449,7 +516,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
       approximate: labeledAt === null,
       built: escalationCommand(repo, item.number),
       note: "Antes, contesta en el issue",
-      subjects: [item.number, ...closes(pullRecord?.body ?? "")],
+      subjects: [item.number, ...(pullRecord === undefined ? [] : tasksOfPull(pullRecord))],
     });
   }
 
@@ -519,7 +586,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
         item.labels.includes("aprobado-pedro"),
       ),
       note: `Cabeza ${item.headSha}, checks en verde`,
-      subjects: [item.number, ...closes(item.body)],
+      subjects: [item.number, ...tasksOfPull(item)],
     });
   }
 
@@ -544,15 +611,18 @@ export function interpretRepo(input: InterpretInput): Interpretation {
     const others = hitoRows.filter(
       (row) =>
         row.issue !== item.number &&
-        issueByNumber.get(row.issue)?.milestone?.number === item.milestone?.number,
+        item.milestone !== null &&
+        rowInMilestone(row, mark.hito, item.milestone.number),
     );
     if (!others.every((row) => row.state === "hecha")) {
       continue;
     }
     const merged = others.flatMap((row) =>
-      pullsOf(row.issue)
-        .filter((entry) => trusted(entry.author))
-        .map((entry) => entry.mergedAt),
+      row.issue === null
+        ? []
+        : pullsOf(row.issue)
+            .filter((entry) => trusted(entry.author))
+            .map((entry) => entry.mergedAt),
     );
     const mergedAt = latest(merged);
     add("prueba", {
@@ -576,14 +646,30 @@ export function interpretRepo(input: InterpretInput): Interpretation {
       title: "No se pudo leer la pausa",
       details: ["No se muestran las paradas de tareas pendientes de este proyecto."],
     });
+  } else if (data.pause === "invalid") {
+    notices.push({
+      code: "pausa-ilegible",
+      title: "Pausa ilegible",
+      details: [
+        "MENAIROS_PAUSA no está vacía ni vale 1: Menairos la trata como una pausa.",
+        "No se muestran las paradas de tareas pendientes de este proyecto.",
+      ],
+    });
   }
   const runs = data.runs;
   if (runs !== null && !runs.some((run) => run.status !== "completed")) {
     const lastRun = latest(runs.map((run) => run.updatedAt));
     const stuck = (since: string) => now - time(since) >= STUCK_MS;
-    // En curso: an issue with `en-curso`, without an open PR.
-    for (const { issue: item, mark } of tasks.values()) {
-      if (!item.open || !item.labels.includes("en-curso")) {
+    // En curso: an issue of a launchable task with `en-curso`, without `necesita-pedro` and without an
+    // open PR of its branch. The sweep (`repaso.yml`) recovers it, not the orchestrator. A task that is
+    // manual, didactic, local or for Codex is led by Pedro: its `en-curso` is no stop.
+    for (const { issue: item, mark, launchable } of tasks.values()) {
+      if (
+        !item.open ||
+        !launchable ||
+        !item.labels.includes("en-curso") ||
+        item.labels.includes("necesita-pedro")
+      ) {
         continue;
       }
       if (pullsOf(item.number).some((entry) => entry.open)) {
@@ -601,25 +687,42 @@ export function interpretRepo(input: InterpretInput): Interpretation {
         url: issueUrl(item.number),
         since: since ?? item.createdAt,
         approximate,
-        built: orchestratorCommand(repo),
-        note: "Relanza el orquestador",
+        built: sweepCommand(repo),
+        note: "Relanza el repaso",
         subjects: [item.number],
       });
     }
-    // Pendiente: tasks that could start, with nothing in progress, no pause and nothing alive.
-    const inProgress =
-      rows?.some((row) => row.state === "en curso" || row.state === "en revisión") === true ||
-      [...tasks.values()].some(({ issue: item }) => item.open && item.labels.includes("en-curso"));
+    // Pendiente (orchestrator.py, `decide`): the first `pendiente` row with step `lista` of a launchable
+    // task, if there are fewer launchable tasks in progress than `autonomia.paralelismo` allows, no
+    // pause (not even an unreadable one), the budget of today is not spent and nothing is alive.
+    const launchableTask = (issue: number | null) =>
+      issue !== null && tasks.get(issue)?.launchable === true;
+    const running = new Set<number>([
+      ...(rows ?? []).flatMap((row) =>
+        row.state === "en curso" && row.issue !== null && launchableTask(row.issue)
+          ? [row.issue]
+          : [],
+      ),
+      ...[...tasks.values()].flatMap(({ issue: item, launchable }) =>
+        item.open && launchable && item.labels.includes("en-curso") ? [item.number] : [],
+      ),
+    ]);
+    const today = new Date(now).toISOString().slice(0, 10);
+    const budgetSpent = tracking !== null && readBudgetDays(tracking.body).includes(today);
     if (
       current !== null &&
       tracking !== null &&
       rows !== null &&
       data.pause === "off" &&
-      !inProgress
+      !budgetSpent &&
+      running.size < data.config.parallelism
     ) {
-      const ready = rows.filter((row) => row.state === "pendiente" && row.step === "lista");
+      const ready = rows.filter(
+        (row) => row.state === "pendiente" && row.step === "lista" && launchableTask(row.issue),
+      );
       const first = ready[0];
-      if (first !== undefined) {
+      const firstIssue = first?.issue ?? null;
+      if (first !== undefined && firstIssue !== null) {
         const since = latest([lastRun, lastCommentOn(tracking.number)]);
         if (stuck(since ?? tracking.createdAt)) {
           add("parada", {
@@ -627,14 +730,14 @@ export function interpretRepo(input: InterpretInput): Interpretation {
               ready.length === 1
                 ? `${first.task} puede empezar y nada la ha arrancado`
                 : `${first.task} puede empezar y nada la ha arrancado (y ${ready.length - 1} más)`,
-            reference: `${first.task} · #${first.issue}`,
+            reference: `${first.task} · #${firstIssue}`,
             shortReference: first.task,
-            url: issueUrl(first.issue),
+            url: issueUrl(firstIssue),
             since: since ?? tracking.createdAt,
             approximate: since === null,
             built: orchestratorCommand(repo),
             note: "Relanza el orquestador",
-            subjects: [first.issue],
+            subjects: [firstIssue],
           });
         }
       }
@@ -669,16 +772,17 @@ export function interpretRepo(input: InterpretInput): Interpretation {
     }
   }
 
-  // ---- Otro: a row «esperando a Pedro» that is none of the above -----------------------------------
-  // Of every active hito, not only of the one in progress.
+  // ---- Otro: a row «esperando a Pedro» or «local pendiente» that is none of the above --------------------
+  // Of every active hito, not only of the one in progress. Its note is the «Paso» of the row; for a task
+  // that waits for the laptop, the order to launch it.
   const taken = new Set(items.flatMap((item) => item.subjects));
   for (const hito of active) {
     const trackingOfHito = trackings.get(hito)?.issue;
     for (const row of rowsOfHito(hito) ?? []) {
       if (
         trackingOfHito === undefined ||
-        row.state !== "esperando a Pedro" ||
-        taken.has(row.issue)
+        (row.state !== "esperando a Pedro" && row.state !== "local pendiente") ||
+        (row.issue !== null && taken.has(row.issue))
       ) {
         continue;
       }
@@ -687,16 +791,20 @@ export function interpretRepo(input: InterpretInput): Interpretation {
           .filter((entry) => entry.task === row.task && entry.hito === hito)
           .map((entry) => entry.comment.createdAt),
       );
+      const title = row.issue === null ? undefined : issueByNumber.get(row.issue)?.title;
       add("otro", {
-        what: `Te espera ${shorten(issueByNumber.get(row.issue)?.title ?? row.task, 100)}`,
+        what: `Te espera ${shorten(title ?? row.task, 100)}`,
         reference: `${row.task} · seguimiento #${trackingOfHito.number}`,
         shortReference: row.task,
         url: issueUrl(trackingOfHito.number),
         since: commentedAt ?? trackingOfHito.updatedAt,
         approximate: commentedAt === null,
         built: null,
-        note: row.step,
-        subjects: [row.issue],
+        note:
+          row.state === "local pendiente" && row.issue !== null
+            ? `Lánzala con \`/implementar ${row.issue}\` en local`
+            : row.step,
+        subjects: row.issue === null ? [] : [row.issue],
       });
     }
   }
@@ -706,7 +814,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
 
   function buildProject(): ProjectView {
     const tasks: ProjectTask[] = (rows ?? []).map((row) => {
-      const issueRecord = issueByNumber.get(row.issue);
+      const issueRecord = row.issue === null ? undefined : issueByNumber.get(row.issue);
       return {
         id: row.task,
         title: (issueRecord?.title ?? row.task).replace(/^T-\d+ · /, ""),
@@ -714,8 +822,8 @@ export function interpretRepo(input: InterpretInput): Interpretation {
         step: row.step,
         sessions: row.sessions,
         time: row.time,
-        issue: { number: row.issue, url: issueUrl(row.issue) },
-        pull: pullOfTask(row.issue, row.step),
+        issue: row.issue === null ? null : { number: row.issue, url: issueUrl(row.issue) },
+        pull: row.issue === null ? null : pullOfTask(row.issue, row.step),
       };
     });
 

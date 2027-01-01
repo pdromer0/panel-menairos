@@ -73,7 +73,14 @@ export function closeIssueCommand(repo: string, number: number): BuiltCommand {
     : { command: `gh issue close ${number} -R ${repo}`, why: null };
 }
 
-/** Parada: wakes up the orchestrator of the repo. */
+/** Parada of a task in progress: the sweep (`repaso.yml`) recovers it, not the orchestrator. */
+export function sweepCommand(repo: string): BuiltCommand {
+  return REPO.test(repo)
+    ? { command: `gh workflow run repaso.yml -R ${repo}`, why: null }
+    : missing("el repo no tiene la forma dueño/repo");
+}
+
+/** Parada of a task that is pending: wakes up the orchestrator of the repo. */
 export function orchestratorCommand(repo: string): BuiltCommand {
   return REPO.test(repo)
     ? { command: `gh workflow run orquestador.yml -R ${repo}`, why: null }
