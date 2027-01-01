@@ -1,7 +1,19 @@
 # Hallazgos
 
 ## Hito 1
-Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en parte; H-08 alto; H-04 y H-06 corregidos, H-05 sigue en el móvil)
+Rondas: 1 (hecha; T-07, PR #18) · 2 (hecha; T-08, PR #21; contraste real sin omisiones ni falsos y verificación sin altos ni medios)
+
+### H-14 · bajo · Verificación de la ronda 2 (varios)
+- **Observado:** (a) abrir `/proyecto/DUEÑO/REPO` sin pestaña lleva a `/` y enseña el primer
+  proyecto; con la pestaña funciona. (b) En el ordenador, con 8 proyectos, al elegir el último
+  con la página al final, el título y las pestañas del detalle quedan fuera por arriba. (c) En el
+  móvil, una pestaña corta hace que el navegador recoloque la página. (d) La nota del «Cierre
+  listo» enseña comillas invertidas. (e) En la escala, tres etiquetas «T-04» iguales, sin el
+  proyecto. (f) Los datos inventados escriben «0:00:00» en tareas sin sesiones; Menairos escribe
+  «—».
+- **Descartado, sigue la especificación:** la fila «Otro» enlaza al issue de seguimiento; las
+  filas de seguimiento que no se entienden solo dan su aviso.
+- **Estado:** lista de Pedro
 
 ### H-13 · bajo · Aviso de formato por las releases de parche
 - **Observado:** en `pdromer0/menairos`, las releases de parche de Pedro (v3.2.1, v3.1.1,
@@ -14,7 +26,7 @@ Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en part
   dirección al quitar el filtro» de `web/src/app/toca.test.tsx`; en local pasa 5 de 5 y al
   repetir en el CI pasó. Comprueba la dirección antes de que termine la navegación. Un `ci` en
   rojo frena la fusión automática de las tareas.
-- **Estado:** abierto; criterio de T-08 (PR #19)
+- **Estado:** corregido (T-08, PR #21; causa en su anexo)
 
 ### H-11 · bajo · Revisión de «Formatos» contra Menairos 3.2.1
 - **Observado:** la release de cierre repite «Hito N — » en su título; `Hito N — título` es solo
@@ -68,7 +80,7 @@ Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en part
 - **Caso:** elegir un proyecto o una pestaña del detalle.
 - **Observado:** cada pulsación lleva la página arriba del todo; en el móvil el detalle queda
   unos 1 600 px más abajo y hay que volver a bajar tras cada pestaña.
-- **Estado:** corregido en ordenador; en el móvil sigue: al elegir uno de los primeros proyectos, el detalle queda debajo de la pantalla (unos 470 px por debajo del borde). Ronda 2
+- **Estado:** corregido (T-07 en el ordenador, T-08 en el móvil; verificado en la ronda 2)
 
 ### H-04 · medio · De usuario
 - **Caso:** abrir un proyecto (`/proyecto/DUEÑO/REPO/…`).
