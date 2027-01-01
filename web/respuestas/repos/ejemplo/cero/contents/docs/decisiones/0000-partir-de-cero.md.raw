@@ -1,0 +1,15 @@
+# ADR 0000 — Partir de cero
+
+- **Estado:** Aceptada
+- **Fecha:** 2026-12-01
+- **Tipo:** proceso
+- **Decidido por:** pedro
+- **Reversibilidad:** fácil: se puede cambiar cuando haga falta.
+
+## Contexto
+
+El proyecto empieza sin código.
+
+## Decisión
+
+El hito 0 deja los cimientos; el primer hito con funciones es el 1.

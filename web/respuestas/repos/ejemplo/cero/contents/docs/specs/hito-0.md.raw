@@ -1,0 +1,12 @@
+# Hito 0 — Cimientos
+
+> **Estado:** aprobada.
+
+## Objetivo
+
+Dejar el proyecto listo para trabajar: estructura, configuración y guía de contribución.
+
+## Validación funcional
+
+- ✅ Lint sin avisos — `npm run lint`
+- 👁 Pedro abre el proyecto y lo encuentra ordenado.

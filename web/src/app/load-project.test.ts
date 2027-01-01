@@ -209,9 +209,31 @@ describe("la forma de la respuesta", () => {
       { specification: { ...SPEC, url: "https://example.com/x" } },
     ],
     ["un extracto con una sección que no es texto", { specification: { ...SPEC, objective: 3 } }],
-    ["un extracto sin número de hito", { specification: { ...SPEC, hito: 0 } }],
+    ["un extracto con un número de hito negativo", { specification: { ...SPEC, hito: -1 } }],
+    ["un extracto con un número de hito decimal", { specification: { ...SPEC, hito: 1.5 } }],
     ["un extracto con una sección vacía", { specification: { ...SPEC, validation: "" } }],
-    ["un ADR sin número", { decisions: [{ ...ADR, number: 0 }] }],
+    ["un ADR con un número negativo", { decisions: [{ ...ADR, number: -1 }] }],
+    ["un ADR sin número", { decisions: [{ ...ADR, number: undefined }] }],
+    // Un issue o un PR empiezan en 1 (T-09: el 0 solo vale para un hito o un ADR).
+    [
+      "un enlace de tarea con el número 0",
+      {
+        tasks: [{ ...good.tasks[0], issue: { number: 0, url: "https://github.com/a/b/issues/0" } }],
+      },
+    ],
+    [
+      "un PR con el número 0",
+      {
+        tasks: [
+          {
+            ...good.tasks[0],
+            pull: { number: 0, url: "https://github.com/a/b/pull/0", state: "open" },
+          },
+        ],
+      },
+    ],
+    ["un límite de sesiones de 0", { sessions: { spent: 0, limit: 0 } }],
+    ["un hito cerrado con el número negativo", { closed: [{ ...good.closed[0], number: -1 }] }],
     ["un ADR con una fecha que no es fecha", { decisions: [{ ...ADR, date: "ayer" }] }],
     ["un ADR con una ruta fuera de docs", { decisions: [{ ...ADR, path: "../x.md" }] }],
     ["un ADR sin título", { decisions: [{ ...ADR, title: "" }] }],
@@ -227,6 +249,26 @@ describe("la forma de la respuesta", () => {
 
   it("admite la respuesta buena", async () => {
     answer(good);
+    expect((await loadProject("ejemplo/tienda", 1)).type).toBe("data");
+  });
+
+  // H-15 (T-09): el hito 0 y el ADR 0000 existen.
+  it("admite el 0 donde el servidor lo da: hito en curso, hito cerrado, extracto de hito-0.md y ADR 0000", async () => {
+    const zero = {
+      ...good,
+      milestone: { number: 0, title: "Cimientos", correction: false },
+      sessions: { spent: 0, limit: null },
+      closed: [{ ...good.closed[0], number: 0, title: "Cimientos" }],
+      specification: { ...SPEC, hito: 0, path: "docs/specs/hito-0.md" },
+      decisions: [{ ...ADR, number: 0, path: "docs/decisiones/0000-inicio.md" }],
+    };
+    answer(zero);
+    expect(await loadProject("ejemplo/tienda", 1)).toEqual({ type: "data", id: 1, detail: zero });
+  });
+
+  it("admite la corrección del hito 0 como hito en curso", async () => {
+    const zero = { ...good, milestone: { number: 0, title: "Corrección", correction: true } };
+    answer(zero);
     expect((await loadProject("ejemplo/tienda", 1)).type).toBe("data");
   });
 });

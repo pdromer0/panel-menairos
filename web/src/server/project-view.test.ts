@@ -7,6 +7,7 @@ import { loadRecorded, NOW } from "./testing/recorded.ts";
 
 const APP = { login: "menairos-agente[bot]", type: "Bot" };
 const USER = { login: "ejemplo-persona", type: "User" };
+const OWNER = { login: "ejemplo", type: "User" };
 
 async function view(repo: string, change: (data: RepoData) => void = () => {}) {
   const data = await loadRecorded(repo);
@@ -148,9 +149,9 @@ describe("los hitos cerrados", () => {
     expect(one?.url).toBe("https://github.com/ejemplo/blog/releases/tag/v1.2.3");
   });
 
-  it("una release de la App con tag de versión y otro cuerpo da el aviso de formato y no sale", async () => {
+  it("una release de la App con tag de versión que empieza por «Cierre del hito » sin el formato da el aviso y no sale", async () => {
     const result = await view("ejemplo/blog", (data) => {
-      data.releases = [release("v0.9.0", "Notas de la versión\n\nTodo bien")];
+      data.releases = [release("v0.9.0", "Cierre del hito sin número\n\nTodo bien")];
     });
     expect(result.project.closed).toEqual([]);
     expect(result.notices).toHaveLength(1);
@@ -159,6 +160,39 @@ describe("los hitos cerrados", () => {
       title: "Formato de Menairos no reconocido",
     });
     expect(result.notices[0]?.details[0]).toMatch(/v0\.9\.0/);
+  });
+
+  it("H-13: una release vX.Y.Z del dueño de parche no es un hito cerrado ni da aviso", async () => {
+    const result = await view("ejemplo/blog", (data) => {
+      data.releases = [
+        release("v3.2.1", "\nParche de la v3.2.0\n\nCorrige un fallo.", { author: OWNER }),
+        release("v3.0.1", "\r\nParche de la v3.0.0", { author: OWNER }),
+        release("v0.1.0", "Cierre del hito 1: Uno"),
+      ];
+    });
+    expect(result.project.closed.map((one) => [one.version, one.number])).toEqual([["v0.1.0", 1]]);
+    expect(result.notices).toEqual([]);
+  });
+
+  it("H-13: una que empieza por «Cierre del hito » y no sigue el formato sí da el aviso", async () => {
+    const result = await view("ejemplo/blog", (data) => {
+      data.releases = [release("v0.9.0", "\nCierre del hito 9 Nueve\n", { author: OWNER })];
+    });
+    expect(result.project.closed).toEqual([]);
+    expect(result.notices).toHaveLength(1);
+    expect(result.notices[0]?.title).toBe("Formato de Menairos no reconocido");
+    expect(result.notices[0]?.details[0]).toMatch(/v0\.9\.0/);
+  });
+
+  it("H-15: el hito 0 cerrado sale como cualquier otro, con el 0 por delante del resto de su fecha", async () => {
+    const closed = await closedOf([
+      release("v3.0.0", "Cierre del hito 0: Cimientos", { date: "2026-10-01T00:00:00Z" }),
+      release("v3.1.0", "Cierre del hito 1: Uno", { date: "2026-10-01T00:00:00Z" }),
+    ]);
+    expect(closed.map((one) => [one.version, one.number, one.title])).toEqual([
+      ["v3.1.0", 1, "Uno"],
+      ["v3.0.0", 0, "Cimientos"],
+    ]);
   });
 
   it("sin fecha de publicación avisa y no la saca", async () => {
@@ -182,16 +216,30 @@ describe("el límite de sesiones del director", () => {
     return { sessions: result.project.sessions, notices: result.notices };
   };
 
-  it("de seguimiento.json, si es del hito en curso (el 2) o no dice de cuál", async () => {
+  it("de seguimiento.json, si es del hito en curso (el 2)", async () => {
     expect((await limitOf('{"hito": 2, "limite_sesiones": 12}')).sessions).toEqual({
       spent: 6,
       limit: 12,
     });
-    expect((await limitOf('{"limite_sesiones": 9}')).sessions).toEqual({ spent: 6, limit: 9 });
   });
 
   it("el de otro hito no vale: el límite queda sin dato y sin aviso", async () => {
     const { sessions, notices } = await limitOf('{"hito": 1, "limite_sesiones": 20}');
+    expect(sessions).toEqual({ spent: 6, limit: null });
+    expect(notices).toEqual([]);
+  });
+
+  it("sin limite_sesiones las sesiones salen sin límite y sin aviso (como lo valida el vigilante)", async () => {
+    for (const text of ['{"hito": 2}', '{"version": 1, "hito": 2, "desde": "2026-12-30"}']) {
+      const { sessions, notices } = await limitOf(text);
+      expect(sessions, text).toEqual({ spent: 6, limit: null });
+      expect(notices, text).toEqual([]);
+    }
+  });
+
+  it("H-15: un seguimiento.json con hito 0 vale: ni aviso, ni rechazo", async () => {
+    const { sessions, notices } = await limitOf('{"hito": 0, "limite_sesiones": 4}');
+    // El hito en curso es el 2: el fichero es del 0, así que no da límite, pero se lee sin aviso.
     expect(sessions).toEqual({ spent: 6, limit: null });
     expect(notices).toEqual([]);
   });
@@ -201,7 +249,16 @@ describe("el límite de sesiones del director", () => {
   });
 
   it("un seguimiento.json ilegible da el aviso de formato y ningún límite", async () => {
-    for (const text of ["{", '{"limite_sesiones": "veinte"}', "[]", '{"limite_sesiones": 0}']) {
+    for (const text of [
+      "{",
+      '{"hito": 2, "limite_sesiones": "veinte"}',
+      "[]",
+      '{"hito": 2, "limite_sesiones": 0}',
+      '{"hito": 2, "limite_sesiones": null}',
+      // El hito es obligatorio: sin él, el fichero no es de ninguno.
+      '{"limite_sesiones": 9}',
+      "{}",
+    ]) {
       const { sessions, notices } = await limitOf(text);
       expect(sessions, text).toEqual({ spent: 6, limit: null });
       expect(notices, text).toHaveLength(1);
@@ -217,7 +274,7 @@ describe("el límite de sesiones del director", () => {
   it("sin tabla de seguimiento que se pueda leer no hay sesiones, haya o no límite", async () => {
     // Un encabezado cambiado es la tabla entera ilegible; una fila mala, no (H-08).
     const result = await view("ejemplo/fotos", (data) => {
-      data.director.tracking = '{"limite_sesiones": 5}';
+      data.director.tracking = '{"hito": 1, "limite_sesiones": 5}';
       data.issues = data.issues.map((issue) => ({
         ...issue,
         body: issue.body.replace("| Tarea | Estado |", "| Tarea | Situación |"),

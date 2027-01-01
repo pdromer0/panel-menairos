@@ -22,6 +22,16 @@ describe("el hito", () => {
   it("un hito cerrado", () => {
     expect(closedLabel(3, "Catálogo")).toBe("Hito 3 · Catálogo");
   });
+
+  it("el hito 0 se escribe con su 0 (no se pierde como un valor falso)", () => {
+    expect(milestoneLabel({ number: 0, title: "Cimientos", correction: false })).toBe(
+      "Hito 0 · Cimientos",
+    );
+    expect(milestoneLabel({ number: 0, title: "Corrección", correction: true })).toBe(
+      "Hito 0.1 · Corrección",
+    );
+    expect(closedLabel(0, "Cimientos")).toBe("Hito 0 · Cimientos");
+  });
 });
 
 describe("las cuentas", () => {

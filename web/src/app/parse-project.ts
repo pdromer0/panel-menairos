@@ -22,29 +22,36 @@ import { isCount, isDate, isGitHubUrl, isNotice, isRecord } from "./guards.ts";
 const isTaskState = (value: unknown): value is TaskState =>
   (TASK_STATES as readonly unknown[]).includes(value);
 
-const isNumber = (value: unknown): value is number => isCount(value) && value > 0;
+/**
+ * A whole number from 1: the number of an issue or a pull request, and `limite_sesiones`. The number of a
+ * hito or of an ADR is not one of these: the hito 0 and the ADR 0000 exist (hito-1.md, «Formatos de Menairos
+ * 3.2.1», «Hitos y milestones»), so those are `isCount`.
+ */
+const isPositive = (value: unknown): value is number => isCount(value) && value > 0;
 
 function isMilestone(value: unknown): value is ProjectMilestone {
   return (
     isRecord(value) &&
-    isNumber(value.number) &&
+    isCount(value.number) &&
     typeof value.title === "string" &&
     typeof value.correction === "boolean"
   );
 }
 
 function isSessions(value: unknown): value is ProjectSessions {
-  return isRecord(value) && isCount(value.spent) && (value.limit === null || isNumber(value.limit));
+  return (
+    isRecord(value) && isCount(value.spent) && (value.limit === null || isPositive(value.limit))
+  );
 }
 
 function isLink(value: unknown): value is ProjectLink {
-  return isRecord(value) && isNumber(value.number) && isGitHubUrl(value.url);
+  return isRecord(value) && isPositive(value.number) && isGitHubUrl(value.url);
 }
 
 function isPull(value: unknown): value is ProjectPull {
   return (
     isRecord(value) &&
-    isNumber(value.number) &&
+    isPositive(value.number) &&
     isGitHubUrl(value.url) &&
     (value.state === "open" || value.state === "merged" || value.state === "closed")
   );
@@ -87,7 +94,7 @@ function isClosed(value: unknown): value is ClosedMilestone {
     isRecord(value) &&
     typeof value.version === "string" &&
     value.version !== "" &&
-    isNumber(value.number) &&
+    isCount(value.number) &&
     typeof value.title === "string" &&
     isDate(value.date) &&
     isGitHubUrl(value.url)
@@ -116,7 +123,7 @@ const isNullableText = (value: unknown): value is string | null =>
 function isSpecification(value: unknown): value is SpecificationExcerpt {
   return (
     isRecord(value) &&
-    isNumber(value.hito) &&
+    isCount(value.hito) &&
     isDocumentPath(value.path) &&
     isGitHubUrl(value.url) &&
     isNullableText(value.objective) &&
@@ -128,7 +135,7 @@ function isSpecification(value: unknown): value is SpecificationExcerpt {
 function isDecision(value: unknown): value is ProjectDecision {
   return (
     isRecord(value) &&
-    isNumber(value.number) &&
+    isCount(value.number) &&
     typeof value.title === "string" &&
     value.title !== "" &&
     isNullableText(value.type) &&
