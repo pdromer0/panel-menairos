@@ -107,11 +107,24 @@ tareas:
       - "Un test reproduce H-05 en el móvil y pasa tras el arreglo: a 400 px de ancho, al elegir el primer proyecto de la columna y al elegir el último, el principio de su detalle queda dentro de la pantalla; elegir una pestaña no mueve la página; a 1280 px, elegir un proyecto no la mueve; en las pruebas de Playwright, sin pasar de cinco flujos"
       - "El test «conserva otros parámetros de la dirección al quitar el filtro» de web/src/app/toca.test.tsx pasa siempre, también con toda la suite en paralelo como en el CI (falló en el CI del PR #19: comprueba la dirección en cuanto aparece el titular, antes de que termine la navegación que quita el filtro); se revisan los demás tests de web/src/app que comprueban la dirección justo tras un findBy, y la causa queda anotada en el anexo"
       - "El juego de respuestas grabadas inventadas de web/respuestas sigue la forma de hito-1.md «Formatos» (con el listado de docs/specs y menairos.toml de cada repo que lo necesite) y los tests de T-01 a T-07 siguen pasando con él"
+  - id: T-09
+    titulo: "Corrige H-15 y H-13: el hito 0 vale en todas partes y las releases de parche no avisan"
+    rama: fix/h1-hito-cero
+    depende_de: [T-08]
+    area: toca
+    especificacion: ["hito-1.md#formatos-de-menairos-321", "hito-1.md#página-base", "hito-1.md#proyectos"]
+    criterios_aceptacion:
+      - "Un test reproduce H-15 y pasa tras el arreglo: con un repo con el hito 0 cerrado (release «Cierre del hito 0: …»), la página enseña su detalle y sus cinco pestañas, con el hito 0 en «Hitos cerrados», en vez de «El servidor del panel contestó algo que la página no entiende»"
+      - "El hito 0 vale en todas partes, con tests en el servidor y en la página: en curso (en /api/resumen y en el detalle), cerrado, corrección «Hito 0.1 — Corrección», especificación hito-0.md y seguimiento.json con hito 0; ninguno da aviso ni rechaza la respuesta"
+      - "seguimiento.json se lee como lo valida el vigilante del director (hito-1.md «Formatos», «Rama director»): sin limite_sesiones, las sesiones salen sin límite y sin aviso; con tests"
+      - "Un test reproduce H-13 y pasa tras el arreglo: una release vX.Y.Z del dueño cuyo cuerpo empieza por una línea vacía y «Parche de la v3.2.0» no da aviso ni cuenta como hito cerrado; una que empieza por «Cierre del hito » sin seguir el formato sí da el aviso"
+      - "Un test compara lo que la página acepta con lo que el servidor puede devolver: por cada campo numérico o de texto de shared/api.ts, el valor más pequeño y los casos límite que el servidor puede dar con datos válidos de Menairos 3.2.1 (0 donde vale 0, textos con espacios o caracteres no ASCII, listas vacías, null donde el tipo lo permite) pasan las comprobaciones de la página (parse-project.ts, load-summary.ts, load-document.ts y guards.ts); cada rechazo que siga existiendo tiene un motivo escrito en el anexo"
+      - "Las respuestas de web/respuestas-reales no se cambian y su test sigue pasando; el juego inventado de web/respuestas lleva un repo con el hito 0 cerrado y otro con una release de parche"
   - id: T-06
     titulo: "Prueba del director"
     rama: chore/h1-prueba-director
     modo: manual
-    depende_de: [T-01, T-02, T-03, T-04, T-05, T-07, T-08]
+    depende_de: [T-01, T-02, T-03, T-04, T-05, T-07, T-08, T-09]
     area: general
     especificacion: ["hito-1.md#validación-funcional", "hito-1.md#v1-r-25-respuesta-de-pedro", "hito-1.md#v1-r-36-respuesta-de-pedro"]
     criterios_aceptacion:
