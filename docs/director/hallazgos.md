@@ -3,6 +3,13 @@
 ## Hito 1
 Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en parte; H-08 alto; H-04 y H-06 corregidos, H-05 sigue en el móvil)
 
+### H-12 · medio · Test inestable en el CI
+- **Observado:** el `ci` del PR #19 (solo documentos) falló en «conserva otros parámetros de la
+  dirección al quitar el filtro» de `web/src/app/toca.test.tsx`; en local pasa 5 de 5 y al
+  repetir en el CI pasó. Comprueba la dirección antes de que termine la navegación. Un `ci` en
+  rojo frena la fusión automática de las tareas.
+- **Estado:** abierto; criterio de T-08 (PR #19)
+
 ### H-11 · bajo · Revisión de «Formatos» contra Menairos 3.2.1
 - **Observado:** la release de cierre repite «Hito N — » en su título; `Hito N — título` es solo
   una convención; el panel exige `limite_sesiones` y `hito` > 0 en `seguimiento.json`; no lee
