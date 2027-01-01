@@ -1,7 +1,7 @@
 # Hallazgos
 
 ## Hito 1
-Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en parte; H-08 alto; verificación de H-04 a H-06 en curso)
+Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en parte; H-08 alto; H-04 y H-06 corregidos, H-05 sigue en el móvil)
 
 ### H-08 · alto · Prueba del director (contraste repetido tras T-07)
 - **Caso:** con la lista real de Pedro, tras fusionarse T-07.
@@ -24,19 +24,19 @@ Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en part
 - **Caso:** la escala de tiempo de lo que le toca, con varias cosas que llevan esperando lo mismo.
 - **Observado:** las etiquetas se montan unas sobre otras: con los datos de prueba, 7 de 9 no se
   pueden pulsar con el ratón ni leer (con el teclado sí se llega, y la lista tiene lo mismo).
-- **Estado:** en T-07
+- **Estado:** corregido (T-07, verificado)
 
 ### H-05 · medio · De usuario
 - **Caso:** elegir un proyecto o una pestaña del detalle.
 - **Observado:** cada pulsación lleva la página arriba del todo; en el móvil el detalle queda
   unos 1 600 px más abajo y hay que volver a bajar tras cada pestaña.
-- **Estado:** en T-07
+- **Estado:** corregido en ordenador; en el móvil sigue: al elegir uno de los primeros proyectos, el detalle queda debajo de la pantalla (unos 470 px por debajo del borde). Ronda 2
 
 ### H-04 · medio · De usuario
 - **Caso:** abrir un proyecto (`/proyecto/DUEÑO/REPO/…`).
 - **Observado:** desaparece lo que le toca (titular, filtro, escala y lista); queda solo lo de los
   proyectos. El acuerdo y `diseno.md` («Pantalla») piden las dos cosas en una sola pantalla.
-- **Estado:** en T-07
+- **Estado:** corregido (T-07, verificado)
 
 ### H-03 · alto · Prueba del director (contraste con los repos de Pedro)
 - **Caso:** con la lista real de Pedro, lo que le toca y los proyectos.
