@@ -270,6 +270,38 @@ describe("la escala", () => {
     expect((a as number) - (b as number)).toBeCloseTo((b as number) - (c as number), 3);
   });
 
+  it("H-06: nueve cosas que esperan casi lo mismo tienen cada una su carril, y la escala crece con ellos", async () => {
+    const nine = Array.from({ length: 9 }, (_, n) =>
+      item(30 + (n % 3) / 100, {
+        reference: `T-0${n + 1} · #${n + 1}`,
+        shortReference: `T-0${n + 1}`,
+        url: `https://github.com/ejemplo/tienda/issues/${n + 1}`,
+      }),
+    );
+    stubFetch(json(summary(nine)));
+    await open("/");
+    const scale = screen.getByRole("navigation", { name: "Lo que espera, por tiempo" });
+    const needles = [...scale.querySelectorAll<HTMLElement>(".needle")];
+    expect(needles).toHaveLength(9);
+    // Sin pantalla no se mide nada: la escala se reparte como si midiera 1000 px. Las nueve caen a menos
+    // de 52 px unas de otras (el ancho de una etiqueta y el hueco): ninguna comparte carril.
+    expect(scale.style.getPropertyValue("--lanes")).toBe("9");
+    expect(needles.map((needle) => needle.style.getPropertyValue("--lane")).sort()).toEqual(
+      ["0", "1", "2", "3", "4", "5", "6", "7", "8"].sort(),
+    );
+    // Cada etiqueta sigue siendo un enlace a su elemento, con su texto entero.
+    expect(needles.map((needle) => needle.textContent)).toEqual(
+      nine.map((one) => one.shortReference),
+    );
+  });
+
+  it("H-06: con las cosas repartidas en el tiempo basta un carril", async () => {
+    stubFetch(json(summary([item(20), item(120), item(1000), item(3000)])));
+    await open("/");
+    const scale = screen.getByRole("navigation", { name: "Lo que espera, por tiempo" });
+    expect(scale.style.getPropertyValue("--lanes")).toBe("1");
+  });
+
   it("filtrada, solo lleva las marcas de ese proyecto", async () => {
     stubFetch(json(ALL));
     await open("/?proyecto=ejemplo/tienda");
