@@ -114,7 +114,10 @@ con el código, manda el código.
   rama de origen es la `Rama` del issue, en el mismo repo; nunca por un «Closes #N» del cuerpo.
 - **Hitos y milestones** (`spec_validation.py`, `milestones_with_tasks`; `milestone_status.py`,
   `active`): un hito N existe si hay `docs/specs/hito-N.tareas.yaml` en la rama por defecto (el
-  panel lo lee de `contents/docs/specs`). Está **activo** si existe y su issue de seguimiento está
+  panel lo lee de `contents/docs/specs`). **N empieza en 0:** el hito 0 es un hito como los demás
+  (en curso, cerrado, con su especificación `hito-0.md` y su corrección `Hito 0.1 — Corrección`),
+  y en el panel, en el servidor y en la página, ningún número de hito se rechaza por ser 0
+  (`pdromer0/menairos` tiene cerrado el hito 0, con la release `v3.0.0`). Está **activo** si existe y su issue de seguimiento está
   abierto, o cerrado con alguna fila que no está `hecha`, o tiene algún issue de tarea abierto. Su
   milestone se llama como el `titulo` de ese fichero (por convención `Hito N — título`) y no lleva
   marca en la descripción. Menairos **nunca cierra ese milestone**: el hito N está **cerrado**
@@ -185,6 +188,11 @@ con el código, manda el código.
   rama `chore/hN-cierre`, PR `chore: cierre del hito N`; al cerrar, etiqueta y release `vX.Y.Z`
   del dueño cuyo cuerpo empieza por `Cierre del hito N: TITULO`, con el `titulo` del fichero de
   tareas (que ya empieza por `Hito N — `). Su PR lleva `## Closes #N` del issue de seguimiento.
+  Una release `vX.Y.Z` cuya primera línea con texto no empieza por «Cierre del hito » (como los
+  parches que Pedro publica a mano en `pdromer0/menairos`, v3.0.1, v3.1.1 y v3.2.1, cuyo cuerpo
+  empieza por una línea vacía y «Parche de la v…») no es de cierre: no es un hito cerrado y no da
+  aviso. Solo da el aviso de formato no reconocido la que empieza por «Cierre del hito » y no
+  sigue el formato.
 - **Pausa** (`sweep.py`, `pause_state`): la variable de Actions `MENAIROS_PAUSA` vacía o que no
   existe, sin pausa; `1`, pausa; cualquier otro valor, pausa también (Menairos falla cerrado) y el
   aviso «Pausa ilegible». Si no se puede leer (la sesión de Pedro lee el repo pero no sus
@@ -204,7 +212,9 @@ con el código, manda el código.
   aproximado» en la nota.
 - **Rama `director`** (del plugin del director, `referencias/estado.md`): `docs/director/` con
   `acuerdo.md`, `niveles.md`, `decisiones.md`, `siguiente.md`, `hallazgos.md` (si los hay) y
-  `seguimiento.json` (`limite_sesiones`). En `siguiente.md`, la línea `- **Esperando a Pedro:**
+  `seguimiento.json`. De este, el panel lee lo que valida el vigilante del director
+  (`vigilante/vigil/config.py`, `parse`): `hito`, entero desde 0; `limite_sesiones`, opcional,
+  entero desde 1 (sin él, las sesiones se enseñan sin límite). En `siguiente.md`, la línea `- **Esperando a Pedro:**
   pregunta` solo existe si hay pregunta.
 - **ADR:** `docs/decisiones/NNNN-titulo.md`, con las líneas de metadatos de la plantilla de ADR de
   Menairos 3.2.1 (sirve de ejemplo `docs/decisiones/0001-typescript-react-y-hono.md` de este
