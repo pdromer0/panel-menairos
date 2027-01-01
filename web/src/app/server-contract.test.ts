@@ -509,6 +509,79 @@ describe("lo más pequeño que el servidor da de cada campo de shared/api.ts lo 
   });
 });
 
+// Un texto con espacios dobles, al principio y al final, acentos, eñes, un guion largo y un emoji: lo que un título,
+// un paso o una nota de Menairos 3.2.1 puede llevar. Cada campo de texto de shared/api.ts lo pasa tal cual.
+const ODD_TEXT = "  Año  ñandú — ¿qué  tal? 🙂  ";
+
+describe("cada campo de texto de shared/api.ts acepta espacios y caracteres que no son ASCII", () => {
+  it("Summary: el detalle de un error, un aviso, cada texto de «lo que toca» y el repo", () => {
+    const failed: RepoStatus = {
+      ...REPO_MIN,
+      repo: `${ODD_TEXT}/x`,
+      error: { error: "github-no-responde", detalle: ODD_TEXT },
+      notices: [{ code: "formato-no-reconocido", title: ODD_TEXT, details: [ODD_TEXT, ""] }],
+    };
+    const item: TocaItem = {
+      ...TOCA_MIN,
+      label: ODD_TEXT,
+      repo: ODD_TEXT,
+      what: ODD_TEXT,
+      reference: ODD_TEXT,
+      shortReference: ODD_TEXT,
+      command: ODD_TEXT,
+      note: ODD_TEXT,
+    };
+    const summary = {
+      ...SUMMARY_MIN,
+      list: "ok",
+      repos: [failed, { ...REPO_MIN, repo: ODD_TEXT }],
+      toca: [item],
+      projects: [{ ...PROJECT_MIN, repo: ODD_TEXT }],
+    };
+    expect(parseSummary(summary)).toEqual(summary);
+  });
+
+  it("ProjectDetail: cada texto de la tarea, del hito, de lo cerrado, de los documentos y de los ADR", () => {
+    const detail: ProjectDetail = {
+      ...DETAIL_MIN,
+      repo: ODD_TEXT,
+      milestone: { number: 0, title: ODD_TEXT, correction: true },
+      tasks: [
+        {
+          ...TASK_MIN,
+          id: ODD_TEXT,
+          title: ODD_TEXT,
+          step: ODD_TEXT,
+          time: ODD_TEXT,
+        },
+      ],
+      closed: [{ ...CLOSED_MIN, version: ODD_TEXT, title: ODD_TEXT }],
+      notices: [{ code: "pausa-ilegible", title: ODD_TEXT, details: [ODD_TEXT] }],
+      documents: [{ ...DOCUMENT_MIN, title: ODD_TEXT }],
+      specification: {
+        ...SPEC_MIN,
+        objective: ODD_TEXT,
+        exitCriteria: ODD_TEXT,
+        validation: ODD_TEXT,
+      },
+      decisions: [{ ...DECISION_MIN, title: ODD_TEXT, type: ODD_TEXT, decidedBy: ODD_TEXT }],
+    };
+    expect(parseProjectDetail(detail)).toEqual(detail);
+    expect(
+      isProjectSummary({
+        ...PROJECT_MIN,
+        repo: ODD_TEXT,
+        milestone: { ...MILESTONE_MIN, title: ODD_TEXT },
+      }),
+    ).toBe(true);
+  });
+
+  it("DocumentView: el título y el Markdown", () => {
+    const view = { ...DOCUMENT_VIEW_MIN, title: ODD_TEXT, markdown: `${ODD_TEXT}\n\n${ODD_TEXT}` };
+    expect(parseDocument(view)).toEqual(view);
+  });
+});
+
 describe("los rechazos que siguen existiendo, cada uno con su motivo", () => {
   const detail = (change: Partial<ProjectDetail>) =>
     parseProjectDetail({ ...DETAIL_MIN, ...change });
@@ -566,8 +639,91 @@ describe("los rechazos que siguen existiendo, cada uno con su motivo", () => {
       "un estado de tarea que no existe",
       () => detail({ tasks: [{ ...TASK_MIN, state: "atascada" as never }] }),
     ],
+    [
+      "un estado de PR que no existe",
+      () =>
+        detail({
+          tasks: [{ ...TASK_MIN, pull: { ...PULL_MIN, state: "borrador" as never } }],
+        }),
+    ],
+    // Una fecha es lo que GitHub da (ISO 8601): el servidor la pasa tal cual y nunca da un texto que `Date.parse` no lea.
+    ["una fecha de lectura que no se lee", () => detail({ readAt: "ayer" })],
+    [
+      "la fecha de un hito cerrado que no se lee",
+      () => detail({ closed: [{ ...CLOSED_MIN, date: "" }] }),
+    ],
+    [
+      "la fecha de un ADR que no se lee",
+      () => detail({ decisions: [{ ...DECISION_MIN, date: "1 de enero" }] }),
+    ],
+    // Los códigos de aviso son los dos que el servidor conoce (`NoticeCode`).
+    [
+      "un aviso con un código que el servidor no da",
+      () => detail({ notices: [{ ...NOTICE_MIN, code: "otro" as never }] }),
+    ],
+    // Un documento es de uno de los cinco del director (`DIRECTOR_DOCUMENTS`): el servidor no da otra clase.
+    [
+      "un documento de una clase que no es del director",
+      () => detail({ documents: [{ ...DOCUMENT_MIN, kind: "memoria" as never }] }),
+    ],
   ])("%s", (_name, parse) => {
     expect(parse()).toBeNull();
+  });
+
+  it.each<[string, () => unknown]>([
+    // El servidor pone `list` según el fichero de repos: falta, vacío o con repos; no hay otro valor.
+    ["una lista de repos que no es missing, empty ni ok", () => ({ ...SUMMARY_MIN, list: "rota" })],
+    ["una fecha de lectura que no se lee", () => ({ ...SUMMARY_MIN, readAt: "ayer" })],
+    // Un repo se escribe «dueño/repo» y se lee en una fecha; su error es uno de los cuatro del servidor.
+    [
+      "un repo leído sin fecha que se lea",
+      () => ({ ...SUMMARY_MIN, list: "ok", repos: [{ ...REPO_MIN, readAt: "ayer" }] }),
+    ],
+    [
+      "un repo leído sin nombre",
+      () => ({ ...SUMMARY_MIN, list: "ok", repos: [{ ...REPO_MIN, repo: "" }] }),
+    ],
+    [
+      "un error de lectura que el servidor no da",
+      () => ({
+        ...SUMMARY_MIN,
+        list: "ok",
+        repos: [{ ...REPO_MIN, error: { error: "otro", detalle: "x" } }],
+      }),
+    ],
+    [
+      "un aviso de repo con un código que el servidor no da",
+      () => ({
+        ...SUMMARY_MIN,
+        list: "ok",
+        repos: [{ ...REPO_MIN, notices: [{ ...NOTICE_MIN, code: "otro" }] }],
+      }),
+    ],
+    // Lo que le toca a Pedro: uno de los tipos de `TOCA_TYPES`, de un repo con nombre y desde una fecha que se lee.
+    [
+      "algo que toca de un tipo que el servidor no da",
+      () => ({
+        ...SUMMARY_MIN,
+        list: "ok",
+        repos: [REPO_MIN],
+        toca: [{ ...TOCA_MIN, type: "otro-tipo" }],
+      }),
+    ],
+    [
+      "algo que toca de un repo sin nombre",
+      () => ({ ...SUMMARY_MIN, list: "ok", repos: [REPO_MIN], toca: [{ ...TOCA_MIN, repo: "" }] }),
+    ],
+    [
+      "algo que toca desde una fecha que no se lee",
+      () => ({
+        ...SUMMARY_MIN,
+        list: "ok",
+        repos: [REPO_MIN],
+        toca: [{ ...TOCA_MIN, since: "ayer" }],
+      }),
+    ],
+  ])("Summary: %s", (_name, make) => {
+    expect(parseSummary(make())).toBeNull();
   });
 
   it.each([
