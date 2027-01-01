@@ -41,7 +41,7 @@
       "que": "PR de T-05 (el orquestador la lanza al fusionarse T-04)",
       "para": "2026-12-31T19:45:00Z",
       "si_no": "mirar gh run list del orquestador y relanzarlo",
-      "estado": "activa",
+      "estado": "cumplida",
       "tarea": "T-05"
     }
   ]
