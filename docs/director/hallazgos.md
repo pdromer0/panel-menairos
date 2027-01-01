@@ -3,6 +3,12 @@
 ## Hito 1
 Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en parte; H-08 alto; H-04 y H-06 corregidos, H-05 sigue en el móvil)
 
+### H-13 · bajo · Aviso de formato por las releases de parche
+- **Observado:** en `pdromer0/menairos`, las releases de parche de Pedro (v3.2.1, v3.1.1,
+  v3.0.1), que no son de un cierre, dan «Formato de Menairos no reconocido» («»: su cuerpo
+  empieza por una línea vacía). No oculta nada que le toque.
+- **Estado:** lista de Pedro
+
 ### H-12 · medio · Test inestable en el CI
 - **Observado:** el `ci` del PR #19 (solo documentos) falló en «conserva otros parámetros de la
   dirección al quitar el filtro» de `web/src/app/toca.test.tsx`; en local pasa 5 de 5 y al
@@ -25,7 +31,7 @@ Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en part
   como sin pausa; la marca del issue se exige como última línea; el PR de una tarea se asocia
   por cualquier «Closes #N» y no por su rama; la Parada de pendientes es más estricta que el
   orquestador.
-- **Estado:** abierto
+- **Estado:** corregido (T-08, PR #21); contraste real de la ronda 2 sin omisiones ni falsos
 
 ### H-09 · alto · Revisión de «Formatos» contra Menairos 3.2.1
 - **Observado:** una fila sin « · #N» (tarea sin publicar) hace rechazar la tabla; Menairos nunca
@@ -33,7 +39,7 @@ Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en part
   seguimiento cerrado), así que la regla de la corrección no se cumple; un hito solo es activo si
   tiene `docs/specs/hito-N.tareas.yaml` (`milestones_with_tasks`). En `menairos-prueba` el panel
   elige el hito 0 y no enseña la corrección T-11.
-- **Estado:** abierto
+- **Estado:** corregido (T-08, PR #21); contraste real de la ronda 2 sin omisiones ni falsos
 
 ### H-08 · alto · Prueba del director (contraste repetido tras T-07)
 - **Caso:** con la lista real de Pedro, tras fusionarse T-07.
@@ -43,7 +49,7 @@ Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en part
   columna «Tiempo» vale `—` en una tarea sin sesiones. Menairos 3.2.1 escribe `—`, `sin dato`,
   `H:MM:SS` o `H:MM:SS (N sin dato)` (`milestone_status._time`); la especificación solo da
   `0:09:50`.
-- **Estado:** abierto
+- **Estado:** corregido (T-08, PR #21); contraste real de la ronda 2 sin omisiones ni falsos
 
 ### H-07 · bajo · De usuario
 - **Caso:** textos.
@@ -77,7 +83,7 @@ Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en part
   a Pedro» del #109. La especificación supone que solo cuenta lo de la App y que el milestone de un
   hito lleva la marca `menairos:publicado`; en Menairos 3.2.1 los issues de tarea son del dueño del
   repo (`is_trusted`) y esa marca solo la lleva el milestone de una corrección.
-- **Estado:** en parte: sigue en H-08
+- **Estado:** corregido (T-07 y T-08); contraste real de la ronda 2 sin omisiones ni falsos
 
 ### H-02 · bajo · De romper
 - **Caso:** la lista de repos es una tubería con nombre (FIFO) en vez de un fichero.
