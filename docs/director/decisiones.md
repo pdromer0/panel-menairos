@@ -1,5 +1,13 @@
 # Decisiones
 
+## 2027-01-01 · T-07 publicada
+- **Qué:** `menairos spec publicar`: issue #17 (T-07) y T-06 depende de él. Orquestador lanzado.
+  Al fusionarse T-07, el director repite el contraste con los repos reales de Pedro y le avisa.
+- **Por qué:** OK de Pedro.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** que empiece T-07.
+
 ## 2027-01-01 · Límite de sesiones del hito 1: 24
 - **Qué:** el límite de sesiones del hito 1 sube de 20 a 24.
 - **Por qué:** la tarea de corrección T-07 no estaba prevista.

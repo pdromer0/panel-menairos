@@ -1,5 +1,4 @@
 # Siguiente paso
-- **Qué:** publicar T-07 (PR #16 fusionado, `c6f548c`) con `menairos spec publicar`; después, lanzar el orquestador
-- **Quién:** director, con el OK de Pedro
-- **Cómo:** `menairos spec publicar` (en seco: 4 escrituras, el issue de T-07, dos dependencias y el cuerpo de #7)
-- **Esperando a Pedro:** OK para publicar T-07
+- **Qué:** esperar el PR de T-07 (#17); al fusionarse, repetir el contraste con los repos reales de Pedro (y la verificación de H-03 a H-06) y avisarle
+- **Quién:** director (vigilante armado)
+- **Cómo:** si a las 18:30 UTC no hay PR de T-07, mirar `gh run list` y relanzar el orquestador
