@@ -22,6 +22,7 @@ const pull = (number: number, extra: Partial<PullRecord> = {}): PullRecord => ({
   labels: [],
   body: "",
   headRef: `feat/x${number}`,
+  headRepo: "ejemplo/tienda",
   headSha: "",
   mergedAt: null,
   createdAt: "2026-12-01T09:00:00Z",
@@ -39,12 +40,15 @@ const release = (tag: string, body: string, extra: Partial<ReleaseRecord> = {}):
 });
 
 describe("el PR de una tarea", () => {
-  /** The pull request of T-03 of tienda (#23): it has none in the recordings. */
+  /**
+   * The pull request of T-03 of tienda (#23): it has none in the recordings. It is the one of its branch
+   * (`Rama` of the issue), whatever its body says.
+   */
   const pullOf = async (pulls: PullRecord[], repo = "ejemplo/tienda") => {
     const result = await view(repo, (data) => {
-      data.pulls = [...data.pulls, ...pulls];
+      data.pulls = [...data.pulls, ...pulls.map((one) => ({ ...one, headRef: "feat/h2-t-03" }))];
     });
-    return result.project.tasks.find((task) => task.issue.number === 23)?.pull ?? null;
+    return result.project.tasks.find((task) => task.issue?.number === 23)?.pull ?? null;
   };
 
   it("sin PR que la cierre, la tarea no lleva ninguno", async () => {
@@ -211,8 +215,15 @@ describe("el límite de sesiones del director", () => {
   });
 
   it("sin tabla de seguimiento que se pueda leer no hay sesiones, haya o no límite", async () => {
-    const { sessions } = await limitOf('{"limite_sesiones": 5}', "ejemplo/fotos");
-    expect(sessions).toBeNull();
+    // Un encabezado cambiado es la tabla entera ilegible; una fila mala, no (H-08).
+    const result = await view("ejemplo/fotos", (data) => {
+      data.director.tracking = '{"limite_sesiones": 5}';
+      data.issues = data.issues.map((issue) => ({
+        ...issue,
+        body: issue.body.replace("| Tarea | Estado |", "| Tarea | Situación |"),
+      }));
+    });
+    expect(result.project.sessions).toBeNull();
   });
 });
 

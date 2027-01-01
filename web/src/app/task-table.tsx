@@ -24,9 +24,13 @@ export function TaskTable({ tasks }: { tasks: ProjectTask[] }) {
         {tasks.map((task) => (
           <tr key={task.id}>
             <td data-l="Tarea">
-              <a className="ref" href={task.issue.url}>
-                {task.id}
-              </a>{" "}
+              {task.issue === null ? (
+                <span className="ref">{task.id}</span>
+              ) : (
+                <a className="ref" href={task.issue.url}>
+                  {task.id}
+                </a>
+              )}{" "}
               {task.title}
             </td>
             <td data-l="Estado" className={`est ${stateClass(task.state)}`}>

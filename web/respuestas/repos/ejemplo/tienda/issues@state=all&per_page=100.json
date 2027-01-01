@@ -91,7 +91,7 @@
       "title": "Hito 2 — Pagos",
       "state": "open"
     },
-    "body": "Tarea **T-06** del hito 2.\n\n<!-- menairos:tarea=T-06 hito=2 huella=6f6f6f6f6f6f6f6f -->",
+    "body": "Tarea **T-06** del hito 2.\n\n## Datos\n\n- **Rama:** `feat/h2-t-06`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-06 hito=2 huella=6f6f6f6f6f6f6f6f -->",
     "html_url": "https://github.com/ejemplo/tienda/issues/26",
     "created_at": "2026-12-20T09:05:00Z",
     "updated_at": "2026-12-20T09:05:00Z",
@@ -122,7 +122,7 @@
       "title": "Hito 2 — Pagos",
       "state": "open"
     },
-    "body": "Tarea **T-05** del hito 2.\n\n<!-- menairos:tarea=T-05 hito=2 modo=manual huella=5e5e5e5e5e5e5e5e -->",
+    "body": "Tarea **T-05** del hito 2.\n\n## Datos\n\n- **Rama:** `feat/h2-t-05`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-05 hito=2 modo=manual huella=5e5e5e5e5e5e5e5e -->",
     "html_url": "https://github.com/ejemplo/tienda/issues/25",
     "created_at": "2026-12-20T09:05:00Z",
     "updated_at": "2026-12-30T06:00:00Z",
@@ -153,7 +153,7 @@
       "title": "Hito 2 — Pagos",
       "state": "open"
     },
-    "body": "Tarea **T-04** del hito 2.\n\n<!-- menairos:tarea=T-04 hito=2 huella=4d4d4d4d4d4d4d4d -->",
+    "body": "Tarea **T-04** del hito 2.\n\n## Datos\n\n- **Rama:** `feat/h2-t-04`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-04 hito=2 huella=4d4d4d4d4d4d4d4d -->",
     "html_url": "https://github.com/ejemplo/tienda/issues/24",
     "created_at": "2026-12-20T09:05:00Z",
     "updated_at": "2026-12-30T11:55:00Z",
@@ -187,7 +187,7 @@
       "title": "Hito 2 — Pagos",
       "state": "open"
     },
-    "body": "Tarea **T-03** del hito 2.\n\n<!-- menairos:tarea=T-03 hito=2 huella=3c3c3c3c3c3c3c3c -->",
+    "body": "Tarea **T-03** del hito 2.\n\n## Datos\n\n- **Rama:** `feat/h2-t-03`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-03 hito=2 huella=3c3c3c3c3c3c3c3c -->",
     "html_url": "https://github.com/ejemplo/tienda/issues/23",
     "created_at": "2026-12-20T09:05:00Z",
     "updated_at": "2026-12-30T07:30:05Z",
@@ -215,7 +215,7 @@
       "title": "Hito 2 — Pagos",
       "state": "open"
     },
-    "body": "Tarea **T-02** del hito 2.\n\n<!-- menairos:tarea=T-02 hito=2 huella=2b2b2b2b2b2b2b2b -->",
+    "body": "Tarea **T-02** del hito 2.\n\n## Datos\n\n- **Rama:** `feat/h2-pasarela`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-02 hito=2 huella=2b2b2b2b2b2b2b2b -->",
     "html_url": "https://github.com/ejemplo/tienda/issues/22",
     "created_at": "2026-12-20T09:05:00Z",
     "updated_at": "2026-12-30T08:30:00Z",
@@ -243,7 +243,7 @@
       "title": "Hito 2 — Pagos",
       "state": "open"
     },
-    "body": "Tarea **T-01** del hito 2.\n\n<!-- menairos:tarea=T-01 hito=2 huella=1a1a1a1a1a1a1a1a -->",
+    "body": "Tarea **T-01** del hito 2.\n\n## Datos\n\n- **Rama:** `feat/h2-pedidos`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-01 hito=2 huella=1a1a1a1a1a1a1a1a -->",
     "html_url": "https://github.com/ejemplo/tienda/issues/21",
     "created_at": "2026-12-20T09:05:00Z",
     "updated_at": "2026-12-28T17:00:00Z",

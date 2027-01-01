@@ -1,0 +1,29 @@
+[
+  {
+    "name": "hito-1.tareas.yaml",
+    "path": "docs/specs/hito-1.tareas.yaml",
+    "sha": "0000000000000000000000000000000000000000",
+    "size": 100,
+    "url": "https://api.github.com/repos/ejemplo/tienda/contents/docs/specs/hito-1.tareas.yaml?ref=main",
+    "html_url": "https://github.com/ejemplo/tienda/blob/main/docs/specs/hito-1.tareas.yaml",
+    "type": "file"
+  },
+  {
+    "name": "hito-2.md",
+    "path": "docs/specs/hito-2.md",
+    "sha": "0000000000000000000000000000000000000000",
+    "size": 100,
+    "url": "https://api.github.com/repos/ejemplo/tienda/contents/docs/specs/hito-2.md?ref=main",
+    "html_url": "https://github.com/ejemplo/tienda/blob/main/docs/specs/hito-2.md",
+    "type": "file"
+  },
+  {
+    "name": "hito-2.tareas.yaml",
+    "path": "docs/specs/hito-2.tareas.yaml",
+    "sha": "0000000000000000000000000000000000000000",
+    "size": 100,
+    "url": "https://api.github.com/repos/ejemplo/tienda/contents/docs/specs/hito-2.tareas.yaml?ref=main",
+    "html_url": "https://github.com/ejemplo/tienda/blob/main/docs/specs/hito-2.tareas.yaml",
+    "type": "file"
+  }
+]

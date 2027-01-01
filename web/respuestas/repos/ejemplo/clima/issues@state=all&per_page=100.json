@@ -18,7 +18,7 @@
       "title": "Hito 1.1 — Corrección",
       "state": "open"
     },
-    "body": "Tarea **T-05** de la corrección del hito 1.\n\n<!-- menairos:tarea=T-05 hito=1 huella=e5e5e5e5e5e5e5e5 -->",
+    "body": "Tarea **T-05** de la corrección del hito 1.\n\n## Datos\n\n- **Rama:** `feat/h1-t-05`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-05 hito=1 huella=e5e5e5e5e5e5e5e5 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/12",
     "created_at": "2026-12-21T09:05:00Z",
     "updated_at": "2026-12-21T09:05:00Z",
@@ -43,7 +43,7 @@
       "title": "Hito 1.1 — Corrección",
       "state": "open"
     },
-    "body": "Tarea **T-04** de la corrección del hito 1.\n\n<!-- menairos:tarea=T-04 hito=1 huella=d4d4d4d4d4d4d4d5 -->",
+    "body": "Tarea **T-04** de la corrección del hito 1.\n\n## Datos\n\n- **Rama:** `feat/h1-t-04`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-04 hito=1 huella=d4d4d4d4d4d4d4d5 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/11",
     "created_at": "2026-12-21T09:05:00Z",
     "updated_at": "2026-12-21T09:05:00Z",
@@ -89,7 +89,7 @@
       "title": "Hito 1 — Pronóstico",
       "state": "closed"
     },
-    "body": "Tarea **T-03** del hito 1.\n\n<!-- menairos:tarea=T-03 hito=1 huella=c3c3c3c3c3c3c3c5 -->",
+    "body": "Tarea **T-03** del hito 1.\n\n## Datos\n\n- **Rama:** `feat/h1-avisos`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-03 hito=1 huella=c3c3c3c3c3c3c3c5 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/4",
     "created_at": "2026-12-10T09:05:00Z",
     "updated_at": "2026-12-19T12:00:00Z",
@@ -114,7 +114,7 @@
       "title": "Hito 1 — Pronóstico",
       "state": "closed"
     },
-    "body": "Tarea **T-02** del hito 1.\n\n<!-- menairos:tarea=T-02 hito=1 huella=b2b2b2b2b2b2b2b4 -->",
+    "body": "Tarea **T-02** del hito 1.\n\n## Datos\n\n- **Rama:** `feat/h1-pronostico`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-02 hito=1 huella=b2b2b2b2b2b2b2b4 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/3",
     "created_at": "2026-12-10T09:05:00Z",
     "updated_at": "2026-12-17T12:00:00Z",
@@ -139,7 +139,7 @@
       "title": "Hito 1 — Pronóstico",
       "state": "closed"
     },
-    "body": "Tarea **T-01** del hito 1.\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a3 -->",
+    "body": "Tarea **T-01** del hito 1.\n\n## Datos\n\n- **Rama:** `feat/h1-hoy`\n- **Necesita el portátil:** no\n- **La hace:** Claude\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a3 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/2",
     "created_at": "2026-12-10T09:05:00Z",
     "updated_at": "2026-12-14T12:00:00Z",

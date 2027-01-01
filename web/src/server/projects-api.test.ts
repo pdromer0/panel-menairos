@@ -134,10 +134,13 @@ describe("/api/resumen: los proyectos", () => {
         tocaCount: toca("ejemplo/notas"),
       }),
       project({ repo: "ejemplo/blog" }),
-      // Una tabla que no se puede leer: sin tareas ni sesiones; el aviso va en `repos`.
+      // Una tabla con dos filas que no se entienden: solo se lee T-01; el aviso va en `repos`.
       project({
         repo: "ejemplo/fotos",
         milestone: { number: 1, title: "Galería", correction: false },
+        tasksTotal: 1,
+        taskStates: ["pendiente"],
+        sessions: { spent: 0, limit: null },
         tocaCount: toca("ejemplo/fotos"),
       }),
     ]);
@@ -270,7 +273,7 @@ describe("/api/proyectos/DUEÑO/REPO", () => {
     expect(result.milestone).toEqual({ number: 1, title: "Corrección", correction: true });
     // T-01 a T-03 son del hito 1 (milestone 1): no salen. T-04 y T-05 son de la corrección.
     expect(
-      result.tasks.map((task) => [task.id, task.issue.number, task.title, task.state]),
+      result.tasks.map((task) => [task.id, task.issue?.number, task.title, task.state]),
     ).toEqual([
       ["T-04", 11, "Ordenar el pronóstico por fecha", "pendiente"],
       ["T-05", 12, "Unidades en Fahrenheit", "pendiente"],
@@ -307,10 +310,11 @@ describe("/api/proyectos/DUEÑO/REPO", () => {
     expect(result.notices).toEqual([]);
   });
 
-  it("fotos: un formato que no se reconoce da el aviso con lo que falló y ninguna tarea inventada", async () => {
+  it("fotos: una fila que no se reconoce da el aviso con lo que falló y ninguna tarea inventada; las otras se leen", async () => {
     const result = await detail(await recordedApp(), "ejemplo/fotos");
     expect(result.milestone).toEqual({ number: 1, title: "Galería", correction: false });
-    expect(result.tasks).toEqual([]);
+    // T-02 («sin paso») y T-03 (una celda de menos) no se entienden: solo sale T-01.
+    expect(result.tasks.map((task) => task.id)).toEqual(["T-01"]);
     expect(result.notices).toHaveLength(1);
     expect(result.notices[0]).toMatchObject({
       code: "formato-no-reconocido",
@@ -551,6 +555,11 @@ describe("más de 100 elementos en dos páginas", () => {
     await record(`${base}/actions/runs?per_page=100`, { total_count: 0, workflow_runs: [] });
     await record(`${base}/actions/variables/MENAIROS_PAUSA`, {}, "404.json");
     await record(`${base}/contents/docs/director?ref=director`, {}, "404.json");
+    // El hito 1 existe (su `hito-1.tareas.yaml`) y no hay `menairos.toml`: los valores por defecto.
+    await record(`${base}/contents/docs/specs`, [
+      { name: "hito-1.tareas.yaml", type: "file", path: "docs/specs/hito-1.tareas.yaml" },
+    ]);
+    await record(`${base}/contents/menairos.toml`, {}, "404.json");
     // Los documentos del detalle (T-05): ni ADR, ni especificación, ni `hitos.md`.
     await record(`${base}/contents/docs/decisiones`, {}, "404.json");
     await record(`${base}/contents/docs/hitos.md`, {}, "404.json");

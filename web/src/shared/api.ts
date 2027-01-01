@@ -125,9 +125,10 @@ export interface ProjectTask {
   /** The «Paso» cell. */
   step: string;
   sessions: number;
-  /** The «Tiempo» cell, `H:MM:SS`. */
+  /** The «Tiempo» cell as it is written: `—`, `sin dato`, `H:MM:SS` or `H:MM:SS (N sin dato)`. */
   time: string;
-  issue: ProjectLink;
+  /** `null` for a task not published yet (its step says «sin publicar»). */
+  issue: ProjectLink | null;
   /** `null` if the task has no pull request. */
   pull: ProjectPull | null;
 }

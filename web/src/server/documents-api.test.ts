@@ -170,7 +170,8 @@ describe("/api/proyectos/DUEÑO/REPO: el extracto de la especificación", () => 
     expect(result.milestone).toBeNull();
     expect(result.specification).toBeNull();
     expect(
-      asked.filter((route) => route.includes("/docs/specs") || route.endsWith("hitos.md")),
+      // El listado de `docs/specs` sí se pide (dice qué hitos existen); lo que hay dentro, no.
+      asked.filter((route) => route.includes("/docs/specs/") || route.endsWith("hitos.md")),
     ).toEqual([]);
   });
 

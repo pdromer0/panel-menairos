@@ -1,0 +1,10 @@
+# Configuración de Menairos de ejemplo/clima (inventada).
+
+[menairos]
+version = "3.2.1"
+
+[modo]
+defecto = "automatico"
+
+[autonomia]
+paralelismo = 1

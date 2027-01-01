@@ -23,11 +23,84 @@ async function openPanel(page: Page, path = "/") {
   await expect(page.getByText(/Leído de GitHub/)).toBeVisible();
 }
 
+/** Where the page is, and the furthest it can go. */
+const scrollOf = (page: Page) =>
+  page.evaluate(() => ({
+    y: window.scrollY,
+    max: document.documentElement.scrollHeight - window.innerHeight,
+  }));
+
 /**
- * H-05: elegir un proyecto o una pestaña no mueve la página y el detalle sigue a la vista. Se deja la página
- * desplazada (el último proyecto de la columna arriba de la ventana: en ordenador, el detalle está a su lado;
- * en 400 px, justo debajo) y se elige otro proyecto y otra pestaña. La página solo puede cambiar de sitio si
- * el documento se acorta y ya no da para tanto desplazamiento: entonces se queda en el máximo.
+ * H-05: elegir una pestaña no mueve la página, en ordenador ni en 400 px. Solo puede cambiar de sitio si el
+ * documento se acorta y ya no da para tanto desplazamiento: entonces se queda en el máximo.
+ */
+async function checkChoosingATabDoesNotMove(page: Page, name: string) {
+  const heading = page.locator(".det h2");
+  const before = await scrollOf(page);
+  await page
+    .getByRole("navigation", { name: "Pestañas del proyecto" })
+    .getByRole("link", { name: "Decisiones" })
+    .click();
+  await expect(page).toHaveURL(`${ORIGIN}/proyecto/${name}/decisiones`);
+  const after = await scrollOf(page);
+  expect(after.y).toBe(Math.min(before.y, after.max));
+  await expect(heading).toBeInViewport();
+}
+
+/**
+ * H-05, en 400 px: el detalle va debajo de la lista de proyectos. Elegir el primero de la columna y el último
+ * lleva la página, en un solo movimiento (sin ir y venir), hasta el principio de su detalle, que queda dentro
+ * de la pantalla; elegir una pestaña después no la mueve.
+ */
+async function checkChoosingGoesToTheDetail(page: Page) {
+  await openPanel(page);
+  const links = page.locator(".plist a.pbtn");
+  const names = (await links.allTextContents()) as string[];
+  expect(
+    names.length,
+    "hacen falta tres proyectos para elegir otro que no sea ninguno de los dos",
+  ).toBeGreaterThan(2);
+  // Se empieza en uno de en medio: el primero y el último son distintos del elegido.
+  const middle = names[1] as string;
+  await openPanel(page, `/proyecto/${middle}/tareas`);
+  const heading = page.locator(".det h2");
+  await expect(heading).toHaveText(middle);
+  // Lo que se mueve la página desde aquí, en orden.
+  await page.evaluate(() => {
+    const moves: number[] = [];
+    (window as unknown as { moves: number[] }).moves = moves;
+    window.addEventListener("scroll", () => moves.push(window.scrollY));
+  });
+  for (const link of [links.first(), links.last()]) {
+    const name = (await link.textContent()) as string;
+    expect(name).not.toBe(await heading.textContent());
+    // Desde la lista: el proyecto a la vista y el detalle, debajo de todos.
+    await link.evaluate((element) => element.scrollIntoView({ block: "center" }));
+    await page.evaluate(() => {
+      (window as unknown as { moves: number[] }).moves.length = 0;
+    });
+    await link.click();
+    await expect(page).toHaveURL(`${ORIGIN}/proyecto/${name}/tareas`);
+    await expect(heading).toHaveText(name);
+    await expect(heading).toBeInViewport({ ratio: 1 });
+    // Ya no se mueve más, y lo que se movió fue en una sola dirección (hacia el detalle, hacia abajo).
+    await page.waitForTimeout(300);
+    const moves = await page.evaluate(() => (window as unknown as { moves: number[] }).moves);
+    expect(moves.length, `${name}: la página tiene que moverse hasta su detalle`).toBeGreaterThan(
+      0,
+    );
+    expect(moves, `${name}: un solo movimiento`).toEqual([...moves].sort((a, b) => a - b));
+    await checkChoosingATabDoesNotMove(page, name);
+    await page.getByRole("link", { name: "Tareas", exact: true }).click();
+    await expect(page).toHaveURL(`${ORIGIN}/proyecto/${name}/tareas`);
+  }
+}
+
+/**
+ * H-05: en ordenador, elegir un proyecto o una pestaña no mueve la página y el detalle sigue a la vista, a
+ * su lado. Se deja la página desplazada (el último proyecto de la columna arriba de la ventana) y se elige
+ * otro proyecto y otra pestaña. La página solo puede cambiar de sitio si el documento se acorta y ya no da
+ * para tanto desplazamiento: entonces se queda en el máximo.
  */
 async function checkChoosingDoesNotMove(page: Page) {
   await openPanel(page, "/proyecto/ejemplo/tienda/tareas");
@@ -37,12 +110,7 @@ async function checkChoosingDoesNotMove(page: Page) {
   const name = (await last.textContent()) as string;
   expect(name).not.toBe("ejemplo/tienda");
   await last.evaluate((element) => element.scrollIntoView({ block: "start" }));
-  const scroll = () =>
-    page.evaluate(() => ({
-      y: window.scrollY,
-      max: document.documentElement.scrollHeight - window.innerHeight,
-    }));
-  const before = await scroll();
+  const before = await scrollOf(page);
   expect(before.y, "la página tiene que estar desplazada para que la prueba valga").toBeGreaterThan(
     0,
   );
@@ -51,18 +119,11 @@ async function checkChoosingDoesNotMove(page: Page) {
   await last.click();
   await expect(page).toHaveURL(`${ORIGIN}/proyecto/${name}/tareas`);
   await expect(heading).toHaveText(name);
-  const afterProject = await scroll();
+  const afterProject = await scrollOf(page);
   expect(afterProject.y).toBe(Math.min(before.y, afterProject.max));
   await expect(heading).toBeInViewport();
 
-  await page
-    .getByRole("navigation", { name: "Pestañas del proyecto" })
-    .getByRole("link", { name: "Decisiones" })
-    .click();
-  await expect(page).toHaveURL(`${ORIGIN}/proyecto/${name}/decisiones`);
-  const afterTab = await scroll();
-  expect(afterTab.y).toBe(Math.min(afterProject.y, afterTab.max));
-  await expect(heading).toBeInViewport();
+  await checkChoosingATabDoesNotMove(page, name);
 }
 
 interface Box {
@@ -470,8 +531,9 @@ test("a 400 px de ancho no hay desbordamiento horizontal", async ({ page }) => {
   }
   await captura(page, "estrecha");
 
-  // H-05, en 400 px: la lista de proyectos va sobre el detalle y elegir no mueve la página.
-  await checkChoosingDoesNotMove(page);
+  // H-05, en 400 px: la lista de proyectos va sobre el detalle; elegir un proyecto lleva la página a su
+  // detalle y elegir una pestaña no la mueve.
+  await checkChoosingGoesToTheDetail(page);
 });
 
 interface TocaJson {

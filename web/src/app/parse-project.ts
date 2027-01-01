@@ -77,7 +77,7 @@ function isTask(value: unknown): value is ProjectTask {
     typeof value.step === "string" &&
     isCount(value.sessions) &&
     typeof value.time === "string" &&
-    isLink(value.issue) &&
+    (value.issue === null || isLink(value.issue)) &&
     (value.pull === null || isPull(value.pull))
   );
 }

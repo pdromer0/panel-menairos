@@ -285,6 +285,12 @@ describe("una lista de más de 100 elementos en dos páginas", () => {
       ],
     });
     await record(`${base}/contents/docs/director?ref=director`, {}, "404.json");
+    // Los hitos que existen (H-09) y la configuración de Menairos (H-10).
+    await record(`${base}/contents/docs/specs`, [
+      { name: "hito-1.md", type: "file", path: "docs/specs/hito-1.md" },
+      { name: "hito-1.tareas.yaml", type: "file", path: "docs/specs/hito-1.tareas.yaml" },
+    ]);
+    await record(`${base}/contents/menairos.toml`, {}, "404.json");
   }
 
   const app = () =>
@@ -493,6 +499,109 @@ describe("lo que se lee de los repos grabados", () => {
     expect(await readRepo(github, "ejemplo/borrado")).toMatchObject({
       ok: false,
       error: { error: "repo-no-encontrado" },
+    });
+  });
+
+  it("los hitos que existen son los de docs/specs/hito-N.tareas.yaml, y menairos.toml da el modo y las plazas", async () => {
+    const tienda = await readRepo(github, "ejemplo/tienda");
+    expect(tienda).toMatchObject({
+      ok: true,
+      value: { specs: [1, 2], config: { defaultMode: "automatico", parallelism: 1 } },
+    });
+    const blog = await readRepo(github, "ejemplo/blog");
+    expect(blog).toMatchObject({
+      ok: true,
+      value: { specs: [1, 2], config: { defaultMode: "automatico", parallelism: 1 } },
+    });
+  });
+
+  /** El mismo GitHub de grabaciones, con una ruta que responde otra cosa. */
+  function answering(route: string, result: GitHubResult<unknown>): GitHub {
+    return {
+      getJson: async (method, asked) => (asked === route ? result : github.getJson(method, asked)),
+      getText: async (method, asked) =>
+        asked === route ? (result as GitHubResult<string>) : github.getText(method, asked),
+    };
+  }
+
+  it("sin la carpeta docs/specs (404) no hay ningún hito; otro error HTTP falla el repo", async () => {
+    const route = "repos/ejemplo/tienda/contents/docs/specs";
+    const missing = answering(route, { ok: false, failure: { kind: "http", status: 404 } });
+    expect(await readRepo(missing, "ejemplo/tienda")).toMatchObject({
+      ok: true,
+      value: { specs: [] },
+    });
+    const broken = answering(route, { ok: false, failure: { kind: "http", status: 500 } });
+    expect(await readRepo(broken, "ejemplo/tienda")).toMatchObject({
+      ok: false,
+      error: { error: "github-no-responde" },
+    });
+  });
+
+  it("solo son hitos los ficheros hito-N.tareas.yaml: ni el .md, ni una carpeta, ni otro nombre", async () => {
+    const route = "repos/ejemplo/tienda/contents/docs/specs";
+    const listing = [
+      { name: "hito-3.md", type: "file" },
+      { name: "hito-3.tareas.yaml", type: "file" },
+      { name: "hito-4.tareas.yaml", type: "dir" },
+      { name: "hito-5.tareas.yml", type: "file" },
+      { name: "hito-x.tareas.yaml", type: "file" },
+      { name: "hito-10.tareas.yaml", type: "file" },
+      { name: "hito-2.tareas.yaml.bak", type: "file" },
+    ];
+    const outcome = await readRepo(answering(route, { ok: true, data: listing }), "ejemplo/tienda");
+    expect(outcome).toMatchObject({ ok: true, value: { specs: [3, 10] } });
+  });
+
+  it("menairos.toml: 404 son los valores por defecto; su modo y sus plazas se leen; uno que no vale avisa", async () => {
+    const route = "repos/ejemplo/tienda/contents/menairos.toml";
+    const toml = '[modo]\ndefecto = "manual"\n\n[autonomia]\nparalelismo = 3\n';
+    expect(
+      await readRepo(answering(route, { ok: true, data: toml }), "ejemplo/tienda"),
+    ).toMatchObject({
+      ok: true,
+      value: { config: { defaultMode: "manual", parallelism: 3 }, configProblems: [] },
+    });
+    const missing = answering(route, { ok: false, failure: { kind: "http", status: 404 } });
+    expect(await readRepo(missing, "ejemplo/recetas")).toMatchObject({
+      ok: true,
+      value: { config: { defaultMode: "automatico", parallelism: 1 } },
+    });
+    const bad = await readRepo(
+      answering(route, { ok: true, data: "[autonomia]\nparalelismo = 0\n" }),
+      "ejemplo/tienda",
+    );
+    expect(bad).toMatchObject({ ok: true, value: { config: { parallelism: 1 } } });
+    expect(bad.ok && bad.value.configProblems).toHaveLength(1);
+    const broken = answering(route, { ok: false, failure: { kind: "http", status: 500 } });
+    expect(await readRepo(broken, "ejemplo/tienda")).toMatchObject({ ok: false });
+  });
+
+  it.each([
+    ["1", "on"],
+    ["", "off"],
+    ["0", "invalid"],
+    ["true", "invalid"],
+    ["2", "invalid"],
+    [" 1", "invalid"],
+    ["1 ", "invalid"],
+  ])("MENAIROS_PAUSA con el valor «%s» es la pausa «%s»", async (value, pause) => {
+    const route = "repos/ejemplo/clima/actions/variables/MENAIROS_PAUSA";
+    const github = answering(route, { ok: true, data: { name: "MENAIROS_PAUSA", value } });
+    expect(await readRepo(github, "ejemplo/clima")).toMatchObject({ ok: true, value: { pause } });
+  });
+
+  it("MENAIROS_PAUSA que no existe (404) es sin pausa; que no se puede leer (403), no ilegible de valor", async () => {
+    const route = "repos/ejemplo/clima/actions/variables/MENAIROS_PAUSA";
+    const none = answering(route, { ok: false, failure: { kind: "http", status: 404 } });
+    expect(await readRepo(none, "ejemplo/clima")).toMatchObject({
+      ok: true,
+      value: { pause: "off" },
+    });
+    const denied = answering(route, { ok: false, failure: { kind: "http", status: 403 } });
+    expect(await readRepo(denied, "ejemplo/clima")).toMatchObject({
+      ok: true,
+      value: { pause: "unreadable" },
     });
   });
 });
