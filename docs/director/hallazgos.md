@@ -3,6 +3,31 @@
 ## Hito 1
 Rondas: 1 (hecha; T-07 fusionada, PR #18) · 2 (contraste repetido: H-03 en parte; H-08 alto; H-04 y H-06 corregidos, H-05 sigue en el móvil)
 
+### H-11 · bajo · Revisión de «Formatos» contra Menairos 3.2.1
+- **Observado:** la release de cierre repite «Hito N — » en su título; `Hito N — título` es solo
+  una convención; el panel exige `limite_sesiones` y `hito` > 0 en `seguimiento.json`; no lee
+  los issues de cierre `menairos:cierre`; `is_app` no mira el id del bot; los ADR del cierre
+  enseñan barras de escape.
+- **Estado:** abierto
+
+### H-10 · medio · Revisión de «Formatos» contra Menairos 3.2.1
+- **Observado:** situaciones que hoy no se dan en los repos de Pedro pero darían paradas falsas u
+  omisiones: la Parada de una tarea «en curso» propone el orquestador, que no la recupera (es el
+  repaso), y sale en tareas manuales; la tarea `local pendiente` no es ningún tipo; el
+  presupuesto del día agotado da una Parada falsa; `MENAIROS_PAUSA` distinta de `1` se toma
+  como sin pausa; la marca del issue se exige como última línea; el PR de una tarea se asocia
+  por cualquier «Closes #N» y no por su rama; la Parada de pendientes es más estricta que el
+  orquestador.
+- **Estado:** abierto
+
+### H-09 · alto · Revisión de «Formatos» contra Menairos 3.2.1
+- **Observado:** una fila sin « · #N» (tarea sin publicar) hace rechazar la tabla; Menairos nunca
+  cierra el milestone de un hito (el cierre se ve en el PR `chore/hN-cierre` fusionado o en el
+  seguimiento cerrado), así que la regla de la corrección no se cumple; un hito solo es activo si
+  tiene `docs/specs/hito-N.tareas.yaml` (`milestones_with_tasks`). En `menairos-prueba` el panel
+  elige el hito 0 y no enseña la corrección T-11.
+- **Estado:** abierto
+
 ### H-08 · alto · Prueba del director (contraste repetido tras T-07)
 - **Caso:** con la lista real de Pedro, tras fusionarse T-07.
 - **Observado:** ya salen el hito en curso, el escalado #83 y no sale el falso del director, pero
