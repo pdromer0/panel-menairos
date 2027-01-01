@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router";
 import type { ProjectSummary, Summary } from "../shared/api.ts";
 import { barLabel, milestoneLabel, stateClass, tocaCountLabel } from "./project-labels.ts";
 import { orderProjects } from "./project-order.ts";
+import { TO_DETAIL } from "./scroll-to-detail.ts";
 import { projectPath } from "./tabs.ts";
 
 /** One project: its name (the link), its hito, a bar with a segment per task and what waits for Pedro. */
@@ -25,8 +26,11 @@ function ProjectItem({
       <Link
         className="pbtn"
         to={{ pathname: projectPath(project.repo), search }}
-        // Choosing a project does not move the page: the detail stays in view (hito-1.md «Página base»).
+        // Choosing a project does not reset the scroll to the top: on a wide screen the detail stays in view
+        // where it is. On a narrow one (the detail is below the list) the panel takes the page, once, to the
+        // start of the detail: this state is how it knows that a project was chosen (hito-1.md «Elegir sin saltar»).
         preventScrollReset
+        state={TO_DETAIL}
         aria-current={chosen ? (onAddress ? "page" : "true") : undefined}
         aria-describedby={description}
       >

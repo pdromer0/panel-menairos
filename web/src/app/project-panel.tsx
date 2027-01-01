@@ -1,5 +1,5 @@
 import { useEffect, useReducer, useRef } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigationType } from "react-router";
 import type { ProjectDetail, RepoNotice, Summary } from "../shared/api.ts";
 import { ClosedList } from "./closed-list.tsx";
 import { DecisionsTab } from "./decisions-tab.tsx";
@@ -7,6 +7,7 @@ import { DocumentsTab } from "./documents-tab.tsx";
 import { loadProject } from "./load-project.ts";
 import { doneLabel, milestoneLabel, sessionsLabel } from "./project-labels.ts";
 import { detailTransition, initialDetailState } from "./project-state.ts";
+import { asksForDetail, scrollToDetail } from "./scroll-to-detail.ts";
 import { SpecificationTab } from "./specification-tab.tsx";
 import { projectPath, TABS, type TabSlug } from "./tabs.ts";
 import { TaskTable } from "./task-table.tsx";
@@ -116,8 +117,18 @@ export function ProjectPanel({
 }) {
   const [state, dispatch] = useReducer(detailTransition, initialDetailState);
   // The filter of what waits for Pedro lives in the address (`?proyecto=`): choosing a tab keeps it.
-  const { search } = useLocation();
+  const { search, state: linkState, key } = useLocation();
+  const navigation = useNavigationType();
   const seen = useRef<{ summary: Summary; chosen: string | null } | null>(null);
+  const detailBox = useRef<HTMLDivElement>(null);
+  // A project was chosen with its link (not a tab, not «atrás»): on a narrow screen the page goes, once, to
+  // the start of its detail. The key of the navigation tells one choice from the next.
+  const chosenByLink = navigation !== "POP" && asksForDetail(linkState) ? key : null;
+  useEffect(() => {
+    if (chosenByLink !== null) {
+      scrollToDetail(detailBox.current);
+    }
+  }, [chosenByLink]);
   // The machines of the documents live here, above the detail, so a new summary reaches them while the
   // detail is loading again.
   const documents = useDocument(summary);
@@ -162,7 +173,7 @@ export function ProjectPanel({
   // Before the machine has asked for it, the detail is as good as loading.
   const phase = state.phase === "empty" ? "loading" : state.phase;
   return (
-    <div className="det">
+    <div className="det" ref={detailBox}>
       <h2>{chosen}</h2>
       <nav aria-label="Pestañas del proyecto">
         <ul className="tabs">
