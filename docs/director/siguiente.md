@@ -1,4 +1,5 @@
 # Siguiente paso
-- **Qué:** preparar el PR de la ronda 2: T-08, «Formatos» copiados del código de Menairos 3.2.1 y respuestas grabadas reales de `menairos-prueba` y `panel-menairos`
-- **Quién:** director
-- **Cómo:** rama `fix/h1-formatos-reales`; enseñar el PR a Pedro con la orden de fusión
+
+- **Qué:** PR #19 (formatos reales de Menairos 3.2.1, respuestas grabadas reales y T-08) abierto; cuando `ci` esté en verde, Pedro lo revisa y lo fusiona. Después, su OK para `menairos spec publicar` (T-08) y lanzar el orquestador
+- **Quién:** Pedro
+- **Cómo:** la orden de fusión con `--match-head-commit e522231…`, dada en la conversación
