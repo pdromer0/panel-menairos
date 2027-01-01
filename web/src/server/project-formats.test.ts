@@ -66,14 +66,14 @@ describe("la release de cierre", () => {
 });
 
 describe("seguimiento.json del director", () => {
-  it("lee limite_sesiones y, si lo lleva, el hito", () => {
+  it("lee el hito (obligatorio) y limite_sesiones (opcional)", () => {
     expect(readDirectorTracking('{ "hito": 2, "limite_sesiones": 20, "sesiones": 6 }')).toEqual({
       kind: "ok",
       value: { hito: 2, limit: 20 },
     });
-    expect(readDirectorTracking('{"limite_sesiones": 7}')).toEqual({
+    expect(readDirectorTracking('{"hito": 3, "limite_sesiones": 7}')).toEqual({
       kind: "ok",
-      value: { hito: null, limit: 7 },
+      value: { hito: 3, limit: 7 },
     });
   });
 
@@ -93,7 +93,12 @@ describe("seguimiento.json del director", () => {
       kind: "ok",
       value: { hito: 0, limit: null },
     });
-    expect(readDirectorTracking("{}")).toEqual({ kind: "ok", value: { hito: null, limit: null } });
+  });
+
+  it("el hito es obligatorio (hito-1.md: «hito, entero desde 0»): sin él, `bad`", () => {
+    for (const text of ["{}", '{"limite_sesiones": 7}', '{"version": 1, "desde": "2026-12-30"}']) {
+      expect(readDirectorTracking(text).kind, text).toBe("bad");
+    }
   });
 
   it("lo que no es un objeto, o lleva hito o limite_sesiones que no valen, es `bad`", () => {
@@ -103,11 +108,11 @@ describe("seguimiento.json del director", () => {
       "[]",
       "null",
       "7",
-      '{"limite_sesiones": 0}',
-      '{"limite_sesiones": -3}',
-      '{"limite_sesiones": 2.5}',
-      '{"limite_sesiones": "20"}',
-      '{"limite_sesiones": null}',
+      '{"hito": 1, "limite_sesiones": 0}',
+      '{"hito": 1, "limite_sesiones": -3}',
+      '{"hito": 1, "limite_sesiones": 2.5}',
+      '{"hito": 1, "limite_sesiones": "20"}',
+      '{"hito": 1, "limite_sesiones": null}',
       '{"limite_sesiones": 20, "hito": "2"}',
       '{"limite_sesiones": 20, "hito": -1}',
       '{"limite_sesiones": 20, "hito": 1.5}',

@@ -468,8 +468,8 @@ export function readClosingRelease(tag: string, body: string): MarkResult<Closin
 }
 
 export interface DirectorTracking {
-  /** The hito `seguimiento.json` is about, if it says. */
-  hito: number | null;
+  /** The hito `seguimiento.json` is about (`hito`, a whole number from 0: it is required). */
+  hito: number;
   /** `limite_sesiones`; `null` if the file does not have it (the sessions are then shown without a limit). */
   limit: number | null;
 }
@@ -479,8 +479,9 @@ const isWhole = (item: unknown, least: number): item is number =>
 
 /**
  * `docs/director/seguimiento.json`, read as the director's watchman validates it (`vigil/config.py`, `parse`;
- * hito-1.md, «Formatos», «Rama director»): an object where `hito`, if it says, is a whole number from 0 and
- * `limite_sesiones` is optional, a whole number from 1. Anything else it carries is not the panel's business.
+ * hito-1.md, «Formatos», «Rama director»): an object where `hito` is a whole number from 0 (required) and
+ * `limite_sesiones` is optional, a whole number from 1 when it is there (a `null` is not a number: `bad`).
+ * Anything else it carries is not the panel's business.
  */
 export function readDirectorTracking(text: string): MarkResult<DirectorTracking> {
   let value: unknown;
@@ -495,14 +496,10 @@ export function readDirectorTracking(text: string): MarkResult<DirectorTracking>
       : null;
   const limit = object?.limite_sesiones;
   const hito = object?.hito;
-  if (
-    object === null ||
-    (limit !== undefined && !isWhole(limit, 1)) ||
-    (hito !== undefined && !isWhole(hito, 0))
-  ) {
+  if (object === null || (limit !== undefined && !isWhole(limit, 1)) || !isWhole(hito, 0)) {
     return { kind: "bad", line: shorten(text.trim().replace(/\s+/g, " ")) };
   }
-  return { kind: "ok", value: { hito: hito ?? null, limit: limit ?? null } };
+  return { kind: "ok", value: { hito, limit: limit ?? null } };
 }
 
 /** The «Esperando a Pedro» line of `siguiente.md`: `null` if there is none. */

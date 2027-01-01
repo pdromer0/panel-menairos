@@ -216,12 +216,11 @@ describe("el límite de sesiones del director", () => {
     return { sessions: result.project.sessions, notices: result.notices };
   };
 
-  it("de seguimiento.json, si es del hito en curso (el 2) o no dice de cuál", async () => {
+  it("de seguimiento.json, si es del hito en curso (el 2)", async () => {
     expect((await limitOf('{"hito": 2, "limite_sesiones": 12}')).sessions).toEqual({
       spent: 6,
       limit: 12,
     });
-    expect((await limitOf('{"limite_sesiones": 9}')).sessions).toEqual({ spent: 6, limit: 9 });
   });
 
   it("el de otro hito no vale: el límite queda sin dato y sin aviso", async () => {
@@ -231,7 +230,7 @@ describe("el límite de sesiones del director", () => {
   });
 
   it("sin limite_sesiones las sesiones salen sin límite y sin aviso (como lo valida el vigilante)", async () => {
-    for (const text of ['{"hito": 2}', '{"version": 1, "hito": 2, "desde": "2026-12-30"}', "{}"]) {
+    for (const text of ['{"hito": 2}', '{"version": 1, "hito": 2, "desde": "2026-12-30"}']) {
       const { sessions, notices } = await limitOf(text);
       expect(sessions, text).toEqual({ spent: 6, limit: null });
       expect(notices, text).toEqual([]);
@@ -250,7 +249,16 @@ describe("el límite de sesiones del director", () => {
   });
 
   it("un seguimiento.json ilegible da el aviso de formato y ningún límite", async () => {
-    for (const text of ["{", '{"limite_sesiones": "veinte"}', "[]", '{"limite_sesiones": 0}']) {
+    for (const text of [
+      "{",
+      '{"hito": 2, "limite_sesiones": "veinte"}',
+      "[]",
+      '{"hito": 2, "limite_sesiones": 0}',
+      '{"hito": 2, "limite_sesiones": null}',
+      // El hito es obligatorio: sin él, el fichero no es de ninguno.
+      '{"limite_sesiones": 9}',
+      "{}",
+    ]) {
       const { sessions, notices } = await limitOf(text);
       expect(sessions, text).toEqual({ spent: 6, limit: null });
       expect(notices, text).toHaveLength(1);
@@ -266,7 +274,7 @@ describe("el límite de sesiones del director", () => {
   it("sin tabla de seguimiento que se pueda leer no hay sesiones, haya o no límite", async () => {
     // Un encabezado cambiado es la tabla entera ilegible; una fila mala, no (H-08).
     const result = await view("ejemplo/fotos", (data) => {
-      data.director.tracking = '{"limite_sesiones": 5}';
+      data.director.tracking = '{"hito": 1, "limite_sesiones": 5}';
       data.issues = data.issues.map((issue) => ({
         ...issue,
         body: issue.body.replace("| Tarea | Estado |", "| Tarea | Situación |"),
