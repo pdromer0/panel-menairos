@@ -418,6 +418,51 @@ describe("una lista de más de 100 elementos en dos páginas", () => {
       false,
     );
   });
+
+  it("un hito activo con su milestone cerrado también lee ejecuciones y pausa, por su issue de seguimiento", async () => {
+    const tracking = (state: string) => ({
+      number: 7,
+      title: "Seguimiento del hito 1",
+      state,
+      user: APP,
+      labels: [],
+      milestone: null,
+      body: "<!-- menairos:comentario tipo=seguimiento hito=1 tarea=cierre papel=seguimiento intento=1 ejecucion=1 huella=a1a1a1a1a1a1a1a1 -->\n\nSeguimiento.",
+      created_at: "2026-12-01T09:00:00Z",
+      updated_at: "2026-12-01T09:00:00Z",
+      closed_at: state === "open" ? null : "2026-12-02T09:00:00Z",
+    });
+    const asked: string[] = [];
+    const reading = async (state: string) => {
+      asked.length = 0;
+      await recordRepo();
+      await record(`${base}/milestones?state=all&per_page=100`, [
+        {
+          number: 1,
+          title: "Hito 1 — Páginas",
+          state: "closed",
+          description: "",
+          creator: OWNER,
+        },
+      ]);
+      await record(`${base}/releases?per_page=100`, []);
+      await record(`${base}/issues?state=all&per_page=100`, [tracking(state)]);
+      await record(`${base}/actions/runs?per_page=100`, { total_count: 0, workflow_runs: [] });
+      await record(`${base}/actions/variables/MENAIROS_PAUSA`, {}, "404.json");
+      const inner = createGitHub({ recordings: path.join(folder, "respuestas") });
+      const github: GitHub = {
+        getJson: async (method, route) => {
+          asked.push(route);
+          return inner.getJson(method, route);
+        },
+        getText: inner.getText,
+      };
+      await readRepo(github, "ejemplo/paginas");
+      return asked.some((route) => route.includes("actions/runs"));
+    };
+    expect(await reading("open")).toBe(true);
+    expect(await reading("closed")).toBe(false);
+  });
 });
 
 describe("lo que se lee de los repos grabados", () => {

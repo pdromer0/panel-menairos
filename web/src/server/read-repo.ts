@@ -3,7 +3,13 @@
 // all the pages of each list, and keeps it already normalized (`repo-data.ts`).
 import type { RepoError } from "../shared/api.ts";
 import type { GitHub, GitHubFailure, GitHubResult } from "./github.ts";
-import { type Author, isTrusted, ownerOf, readMilestoneTitle } from "./menairos-formats.ts";
+import {
+  type Author,
+  isTrusted,
+  ownerOf,
+  readCommentMark,
+  readMilestoneTitle,
+} from "./menairos-formats.ts";
 import { checkRunsOf, readPages } from "./paginate.ts";
 import type { Outcome } from "./read-cache.ts";
 import {
@@ -222,10 +228,20 @@ async function readAll(github: GitHub, repo: string): Promise<RepoData> {
   // carries no mark: its title is what says it is one).
   const owner = ownerOf(repo);
   const trusted = (item: { author: Author }) => isTrusted(item.author, owner);
-  const hasCurrent = data.milestones.some(
-    (item) =>
-      item.open && isTrusted(item.creator, owner) && readMilestoneTitle(item.title) !== null,
-  );
+  // An open tracking issue of the owner or the App says it too: a hito can be active with its milestone
+  // closed.
+  const hasCurrent =
+    data.milestones.some(
+      (item) =>
+        item.open && isTrusted(item.creator, owner) && readMilestoneTitle(item.title) !== null,
+    ) ||
+    data.issues.some((item) => {
+      if (!item.open || item.isPull || !isTrusted(item.author, owner)) {
+        return false;
+      }
+      const head = readCommentMark(item.body);
+      return head.kind === "ok" && head.value.kind === "seguimiento";
+    });
   const hasTaskInProgress = data.issues.some(
     (item) => item.open && !item.isPull && trusted(item) && item.labels.includes("en-curso"),
   );

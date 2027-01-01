@@ -339,10 +339,16 @@ export function interpretRepo(input: InterpretInput): Interpretation {
         (row) => issueByNumber.get(row.issue)?.milestone?.number === current?.milestone.number,
       ) ?? null;
   }
-  const rowOf = (issue: number) =>
-    [...trackings.values()]
-      .flatMap(({ read }) => (read.kind === "ok" ? read.rows : []))
-      .find((row) => row.issue === issue);
+  // The row of an issue in any tracking table: the first one, as a search in order would find it.
+  const rowByIssue = new Map<number, TrackingRow>();
+  for (const { read } of trackings.values()) {
+    for (const row of read.kind === "ok" ? read.rows : []) {
+      if (!rowByIssue.has(row.issue)) {
+        rowByIssue.set(row.issue, row);
+      }
+    }
+  }
+  const rowOf = (issue: number) => rowByIssue.get(issue);
 
   /** The pull requests of an issue: those that close it, or the one its row names in «Paso». */
   const pullsOf = (issue: number): PullRecord[] => {

@@ -527,4 +527,11 @@ describe("las direcciones", () => {
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
     await screen.findByRole("button", { name: "Reintentar" });
   });
+
+  it("al redirigir una pestaña que no existe se conserva la consulta, donde vive el filtro", async () => {
+    stubFetch(new TypeError("Failed to fetch"));
+    const router = open("/proyecto/ejemplo/tienda/otra?proyecto=ejemplo/tienda");
+    await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+    expect(router.state.location.search).toBe("?proyecto=ejemplo/tienda");
+  });
 });
