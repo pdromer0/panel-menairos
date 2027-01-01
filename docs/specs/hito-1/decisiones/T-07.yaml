@@ -1,0 +1,50 @@
+tarea: T-07
+decisiones:
+  - id: T-07-D1
+    decision: "Una sola regla de confianza, la de Menairos 3.2.1 (is_trusted): cuenta lo publicado por la App (menairos-agente[bot], tipo Bot) o por el dueño del repo (su login, tipo User, sin mirar mayúsculas). Vale igual para issues, PR, comentarios, releases y quien creó un milestone. Los checks siguen siendo los de la App por su slug."
+    motivo: "Los issues de tarea y los milestones de un hito reales los publica el dueño con su cuenta, no la App; con solo la App el panel no veía el hito en curso (H-03). Otros usuarios, aunque copien las marcas, siguen sin contar."
+    decidido_por: agente
+    alternativas: ["Contar a cualquier usuario con la marca", "Contar al dueño solo en issues y milestones, y a la App en el resto"]
+    por_que_no_escalo: "Es lo que hace Menairos 3.2.1 y lo que pide el criterio 3 de la tarea; no hay nada que elegir."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-07-D2
+    decision: "El hito en curso es el activo más bajo (o su corrección publicada, si el hito N está cerrado). La «Prueba del director» y «Otro» se calculan con todos los hitos activos; la «Parada» de tareas pendientes sigue siendo solo la del hito en curso. Un hito cuyo seguimiento está cerrado es activo solo si alguna fila no es «hecha» (los estados son la lista cerrada de 3.2.1: no hay otro final), y lo que no se lee de la tabla de un hito que no es activo no se avisa."
+    motivo: "El issue pide «esperando a Pedro» de un hito activo que no es el en curso; una parada de tarea pendiente sin ese hito en curso no tiene a quién enseñar su milestone."
+    decidido_por: agente
+    alternativas: ["Calcularlo todo con todos los hitos activos", "Mirar solo el hito en curso"]
+    por_que_no_escalo: "El criterio 1 fija qué filas salen (Prueba, escalado, esperando) y el 4 cuál es el hito en curso; la Parada queda como estaba."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-07-D3
+    decision: "La pantalla es una ruta de diseño (screen.tsx) padre de «/», «/proyecto/:dueño/:repo/:pestaña» y «*»: lo que toca, la lista de proyectos y el detalle son los mismos en todas y no se vuelven a montar. Los enlaces de proyecto y de pestaña usan preventScrollReset y conservan ?proyecto= (y la redirección de una pestaña que no existe también)."
+    motivo: "H-04 (lo que toca arriba en cualquier dirección) y H-05 (elegir no mueve la página ni pierde el filtro) salen de que el detalle no se vuelva a montar y de que la navegación no reinicie el scroll."
+    decidido_por: agente
+    alternativas: ["Repetir la cabecera en cada ruta", "Guardar el scroll a mano y restaurarlo tras cada navegación"]
+    por_que_no_escalo: "No cambia direcciones ni contrato de la API; es la forma de React Router pensada para esto."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-07-D4
+    decision: "La escala reparte las etiquetas en carriles de 44 px (función pura placeLabels en scale-layout.ts): cada etiqueta, con su ancho estimado (7,4 px por carácter más 16, mínimo 44) y metida dentro de la escala, va al carril más bajo donde no toca a otra con 6 px de hueco. La escala crece con el número de carriles (nueve etiquetas casi iguales, nueve carriles) y el hilo de cada marca pasa por detrás de las etiquetas de los carriles de abajo."
+    motivo: "H-06: con etiquetas al mismo tiempo, alternar dos alturas (index % 2) las tapaba; con carriles ninguna tapa a otra y todas se pueden pulsar, también a 400 px. Medir el texto real exigiría pintarlo antes de colocarlo."
+    decidido_por: agente
+    alternativas: ["Alternar dos alturas", "Apretar la escala y mostrar solo un número", "Medir cada etiqueta en el DOM antes de colocarla"]
+    por_que_no_escalo: "Lo pide el criterio 7 y es solo presentación: se puede ajustar sin tocar nada más."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-07-D5
+    decision: "La lectura del repo lee ejecuciones y pausa si hay un milestone abierto del dueño o la App con título de hito, o un issue de seguimiento abierto de ellos, o una tarea en curso."
+    motivo: "Un hito puede ser activo con su milestone cerrado (p. ej. con seguimiento abierto); la revisión lo señaló y sin ello no se enseñaba parada, pausa ni ejecución de un hito activo."
+    decidido_por: agente
+    alternativas: ["Leerlas siempre", "Derivarlo de la misma lógica de hitos activos que interpret.ts"]
+    por_que_no_escalo: "Son pocas lecturas más de un caso raro; leerlas siempre rompería los tests de T-01 a T-05, que graban solo lo que se pide."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-07-D6
+    decision: "El test «Llega un resumen nuevo sin ese proyecto: se elige el primero de la columna» espera con waitFor a la petición del detalle, en vez de mirar la última petición justo después de ver el título."
+    motivo: "El título se pinta al llegar el resumen y la petición del detalle sale dos efectos más tarde; con la suite en paralelo el test veía la petición del proyecto anterior. Era un fallo del test, no del código."
+    decidido_por: agente
+    alternativas: ["Retrasar la pintura del título hasta pedir el detalle", "Subir el tiempo del test"]
+    por_que_no_escalo: "El comportamiento de la página es el correcto y está en el diseño; solo el test asumía un orden que nadie promete."
+    impacto: bajo
+    reversibilidad: reversible

@@ -430,6 +430,8 @@ describe("más de 100 elementos en dos páginas", () => {
   const base = "repos/ejemplo/paginas";
   const APP = { login: "menairos-agente[bot]", id: 362780672, type: "Bot" };
   const USER = { login: "ejemplo-persona", id: 9200001, type: "User" };
+  /** The owner of `ejemplo/paginas`: the issues of task and the milestones are his. */
+  const OWNER = { login: "ejemplo", id: 9200000, type: "User" };
 
   async function record(route: string, data: unknown, extension = "json") {
     const file = path.join(folder, "respuestas", `${route.replace("?", "@")}.${extension}`);
@@ -483,7 +485,9 @@ describe("más de 100 elementos en dos páginas", () => {
         number: 1,
         title: "Hito 1 — Páginas",
         state: "open",
-        description: "x\n<!-- menairos:publicado hito=1 huella=1a2b3c4d5e6f7081 -->",
+        // Sin marca: la del milestone de un hito no existe; la lleva solo el de una corrección.
+        description: "Páginas de relleno.",
+        creator: OWNER,
       },
     ]);
     const inMilestone = { number: 1, title: "Hito 1 — Páginas" };
@@ -513,7 +517,7 @@ describe("más de 100 elementos en dos páginas", () => {
       issue(102, {
         title: "T-01 · Tarea de la segunda página",
         state: "open",
-        user: APP,
+        user: OWNER,
         milestone: inMilestone,
         body: "Tarea.\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a1 -->",
       }),

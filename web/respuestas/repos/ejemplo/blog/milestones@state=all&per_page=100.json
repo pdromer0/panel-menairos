@@ -3,22 +3,32 @@
     "number": 1,
     "title": "Hito 1 — Entradas",
     "state": "closed",
-    "description": "Publicar entradas.\n\n<!-- menairos:publicado hito=1 huella=8192a3b4c5d6e7f8 -->",
+    "description": "Publicar entradas.",
     "html_url": "https://github.com/ejemplo/blog/milestone/1",
     "open_issues": 0,
     "closed_issues": 3,
     "created_at": "2026-11-01T09:00:00Z",
-    "closed_at": "2026-11-15T18:00:00Z"
+    "closed_at": "2026-11-15T18:00:00Z",
+    "creator": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    }
   },
   {
     "number": 2,
     "title": "Hito 2 — Comentarios",
     "state": "closed",
-    "description": "Comentarios en las entradas.\n\n<!-- menairos:publicado hito=2 huella=92a3b4c5d6e7f809 -->",
+    "description": "Comentarios en las entradas.",
     "html_url": "https://github.com/ejemplo/blog/milestone/2",
     "open_issues": 0,
     "closed_issues": 2,
     "created_at": "2026-11-20T09:00:00Z",
-    "closed_at": "2026-12-05T18:00:00Z"
+    "closed_at": "2026-12-05T18:00:00Z",
+    "creator": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    }
   }
 ]

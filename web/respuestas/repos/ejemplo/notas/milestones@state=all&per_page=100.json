@@ -3,11 +3,16 @@
     "number": 1,
     "title": "Hito 1 — Notas",
     "state": "open",
-    "description": "Notas con etiquetas.\n\n<!-- menairos:publicado hito=1 huella=708192a3b4c5d6e7 -->",
+    "description": "Notas con etiquetas.",
     "html_url": "https://github.com/ejemplo/notas/milestone/1",
     "open_issues": 3,
     "closed_issues": 1,
     "created_at": "2026-12-22T09:00:00Z",
-    "closed_at": null
+    "closed_at": null,
+    "creator": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    }
   }
 ]

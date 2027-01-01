@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   isApp,
+  isTrusted,
+  ownerOf,
   readCommentMark,
   readDirectorQuestion,
   readMilestoneMark,
@@ -16,6 +18,27 @@ describe("la App", () => {
     expect(isApp({ login: "menairos-agente", type: "Bot" })).toBe(false);
     expect(isApp({ login: "Menairos-Agente[bot]", type: "Bot" })).toBe(false);
     expect(isApp({ login: "", type: "" })).toBe(false);
+  });
+});
+
+describe("lo que se cree (is_trusted): la App y el dueño del repo", () => {
+  it("el dueño es lo que va antes de la barra", () => {
+    expect(ownerOf("ejemplo/tienda")).toBe("ejemplo");
+    expect(ownerOf("sin-barra")).toBe("sin-barra");
+  });
+
+  it("cuenta la App y el dueño (User, sin distinguir mayúsculas); nadie más", () => {
+    expect(isTrusted({ login: "menairos-agente[bot]", type: "Bot" }, "ejemplo")).toBe(true);
+    expect(isTrusted({ login: "ejemplo", type: "User" }, "ejemplo")).toBe(true);
+    expect(isTrusted({ login: "Ejemplo", type: "User" }, "ejemplo")).toBe(true);
+    expect(isTrusted({ login: "ejemplo", type: "User" }, "EJEMPLO")).toBe(true);
+    // Otro usuario, otro tipo con el login del dueño, el login de la App como User y el vacío: no.
+    expect(isTrusted({ login: "ejemplo-persona", type: "User" }, "ejemplo")).toBe(false);
+    expect(isTrusted({ login: "ejemplo", type: "Bot" }, "ejemplo")).toBe(false);
+    expect(isTrusted({ login: "ejemplo", type: "Organization" }, "ejemplo")).toBe(false);
+    expect(isTrusted({ login: "menairos-agente[bot]", type: "User" }, "ejemplo")).toBe(false);
+    expect(isTrusted({ login: "", type: "" }, "")).toBe(false);
+    expect(isTrusted({ login: "", type: "User" }, "")).toBe(false);
   });
 });
 

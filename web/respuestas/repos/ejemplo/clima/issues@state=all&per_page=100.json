@@ -3,9 +3,21 @@
     "number": 12,
     "title": "T-05 · Unidades en Fahrenheit",
     "state": "open",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
-    "labels": [{ "name": "tipo:tarea" }],
-    "milestone": { "number": 2, "title": "Hito 1.1 — Corrección", "state": "open" },
+    "user": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "tipo:tarea"
+      }
+    ],
+    "milestone": {
+      "number": 2,
+      "title": "Hito 1.1 — Corrección",
+      "state": "open"
+    },
     "body": "Tarea **T-05** de la corrección del hito 1.\n\n<!-- menairos:tarea=T-05 hito=1 huella=e5e5e5e5e5e5e5e5 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/12",
     "created_at": "2026-12-21T09:05:00Z",
@@ -16,9 +28,21 @@
     "number": 11,
     "title": "T-04 · Ordenar el pronóstico por fecha",
     "state": "open",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
-    "labels": [{ "name": "tipo:tarea" }],
-    "milestone": { "number": 2, "title": "Hito 1.1 — Corrección", "state": "open" },
+    "user": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "tipo:tarea"
+      }
+    ],
+    "milestone": {
+      "number": 2,
+      "title": "Hito 1.1 — Corrección",
+      "state": "open"
+    },
     "body": "Tarea **T-04** de la corrección del hito 1.\n\n<!-- menairos:tarea=T-04 hito=1 huella=d4d4d4d4d4d4d4d5 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/11",
     "created_at": "2026-12-21T09:05:00Z",
@@ -29,7 +53,11 @@
     "number": 10,
     "title": "chore: cierre del hito 1",
     "state": "closed",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "type": "Bot"
+    },
     "labels": [],
     "milestone": null,
     "body": "Cierre del hito 1: Pronóstico.",
@@ -46,9 +74,21 @@
     "number": 4,
     "title": "T-03 · Avisos de lluvia",
     "state": "closed",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
-    "labels": [{ "name": "tipo:tarea" }],
-    "milestone": { "number": 1, "title": "Hito 1 — Pronóstico", "state": "closed" },
+    "user": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "tipo:tarea"
+      }
+    ],
+    "milestone": {
+      "number": 1,
+      "title": "Hito 1 — Pronóstico",
+      "state": "closed"
+    },
     "body": "Tarea **T-03** del hito 1.\n\n<!-- menairos:tarea=T-03 hito=1 huella=c3c3c3c3c3c3c3c5 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/4",
     "created_at": "2026-12-10T09:05:00Z",
@@ -59,9 +99,21 @@
     "number": 3,
     "title": "T-02 · Pronóstico de cinco días",
     "state": "closed",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
-    "labels": [{ "name": "tipo:tarea" }],
-    "milestone": { "number": 1, "title": "Hito 1 — Pronóstico", "state": "closed" },
+    "user": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "tipo:tarea"
+      }
+    ],
+    "milestone": {
+      "number": 1,
+      "title": "Hito 1 — Pronóstico",
+      "state": "closed"
+    },
     "body": "Tarea **T-02** del hito 1.\n\n<!-- menairos:tarea=T-02 hito=1 huella=b2b2b2b2b2b2b2b4 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/3",
     "created_at": "2026-12-10T09:05:00Z",
@@ -72,9 +124,21 @@
     "number": 2,
     "title": "T-01 · Tiempo de hoy",
     "state": "closed",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
-    "labels": [{ "name": "tipo:tarea" }],
-    "milestone": { "number": 1, "title": "Hito 1 — Pronóstico", "state": "closed" },
+    "user": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "tipo:tarea"
+      }
+    ],
+    "milestone": {
+      "number": 1,
+      "title": "Hito 1 — Pronóstico",
+      "state": "closed"
+    },
     "body": "Tarea **T-01** del hito 1.\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a3 -->",
     "html_url": "https://github.com/ejemplo/clima/issues/2",
     "created_at": "2026-12-10T09:05:00Z",
@@ -85,9 +149,17 @@
     "number": 1,
     "title": "Seguimiento del hito 1",
     "state": "closed",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "type": "Bot"
+    },
     "labels": [],
-    "milestone": { "number": 1, "title": "Hito 1 — Pronóstico", "state": "closed" },
+    "milestone": {
+      "number": 1,
+      "title": "Hito 1 — Pronóstico",
+      "state": "closed"
+    },
     "body": "<!-- menairos:comentario tipo=seguimiento hito=1 tarea=cierre papel=seguimiento intento=1 ejecucion=930001 huella=1212121212121212 -->\n### Seguimiento del hito 1\n\n| Tarea | Estado | Paso | Sesiones | Tiempo |\n| --- | --- | --- | ---: | ---: |\n| T-01 · #2 | hecha | PR #7 fusionado | 1 | 0:07:00 |\n| T-02 · #3 | hecha | PR #8 fusionado | 2 | 0:15:30 |\n| T-03 · #4 | hecha | PR #9 fusionado | 1 | 0:04:45 |\n| T-04 · #11 | pendiente | lista | 0 | 0:00:00 |\n| T-05 · #12 | pendiente | espera a T-04 | 0 | 0:00:00 |\n\n### Avisos\n\n- Ninguno.\n",
     "html_url": "https://github.com/ejemplo/clima/issues/1",
     "created_at": "2026-12-10T09:00:00Z",

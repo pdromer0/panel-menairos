@@ -3,7 +3,13 @@
 // all the pages of each list, and keeps it already normalized (`repo-data.ts`).
 import type { RepoError } from "../shared/api.ts";
 import type { GitHub, GitHubFailure, GitHubResult } from "./github.ts";
-import { isApp } from "./menairos-formats.ts";
+import {
+  type Author,
+  isTrusted,
+  ownerOf,
+  readCommentMark,
+  readMilestoneTitle,
+} from "./menairos-formats.ts";
 import { checkRunsOf, readPages } from "./paginate.ts";
 import type { Outcome } from "./read-cache.ts";
 import {
@@ -217,21 +223,34 @@ async function readAll(github: GitHub, repo: string): Promise<RepoData> {
   }
   data.director = director.value;
 
-  // The runs and the pause only matter with a hito in progress, or with a task in progress.
-  const hasCurrent = data.milestones.some(
-    (milestone) => milestone.open && milestone.description.includes("<!-- menairos:publicado"),
-  );
+  // The runs and the pause only matter with a hito in progress, or with a task in progress. There can be
+  // a hito in progress when an open milestone of the owner is titled like one (the milestone of a hito
+  // carries no mark: its title is what says it is one).
+  const owner = ownerOf(repo);
+  const trusted = (item: { author: Author }) => isTrusted(item.author, owner);
+  // An open tracking issue of the owner or the App says it too: a hito can be active with its milestone
+  // closed.
+  const hasCurrent =
+    data.milestones.some(
+      (item) =>
+        item.open && isTrusted(item.creator, owner) && readMilestoneTitle(item.title) !== null,
+    ) ||
+    data.issues.some((item) => {
+      if (!item.open || item.isPull || !isTrusted(item.author, owner)) {
+        return false;
+      }
+      const head = readCommentMark(item.body);
+      return head.kind === "ok" && head.value.kind === "seguimiento";
+    });
   const hasTaskInProgress = data.issues.some(
-    (item) => item.open && !item.isPull && isApp(item.author) && item.labels.includes("en-curso"),
+    (item) => item.open && !item.isPull && trusted(item) && item.labels.includes("en-curso"),
   );
   const waiting = new Set(
     data.issues
-      .filter((item) => item.open && isApp(item.author) && item.labels.includes("necesita-pedro"))
+      .filter((item) => item.open && trusted(item) && item.labels.includes("necesita-pedro"))
       .map((item) => item.number),
   );
-  const appPulls = data.pulls.filter(
-    (item) => item.open && isApp(item.author) && item.headSha !== "",
-  );
+  const appPulls = data.pulls.filter((item) => item.open && trusted(item) && item.headSha !== "");
   const [runs, pause, events, checks] = await Promise.all([
     hasCurrent || hasTaskInProgress
       ? github.getJson("GET", `${base}/actions/runs?per_page=100`)

@@ -270,6 +270,38 @@ describe("la escala", () => {
     expect((a as number) - (b as number)).toBeCloseTo((b as number) - (c as number), 3);
   });
 
+  it("H-06: nueve cosas que esperan casi lo mismo tienen cada una su carril, y la escala crece con ellos", async () => {
+    const nine = Array.from({ length: 9 }, (_, n) =>
+      item(30 + (n % 3) / 100, {
+        reference: `T-0${n + 1} · #${n + 1}`,
+        shortReference: `T-0${n + 1}`,
+        url: `https://github.com/ejemplo/tienda/issues/${n + 1}`,
+      }),
+    );
+    stubFetch(json(summary(nine)));
+    await open("/");
+    const scale = screen.getByRole("navigation", { name: "Lo que espera, por tiempo" });
+    const needles = [...scale.querySelectorAll<HTMLElement>(".needle")];
+    expect(needles).toHaveLength(9);
+    // Sin pantalla no se mide nada: la escala se reparte como si midiera 1000 px. Las nueve caen a menos
+    // de 52 px unas de otras (el ancho de una etiqueta y el hueco): ninguna comparte carril.
+    expect(scale.style.getPropertyValue("--lanes")).toBe("9");
+    expect(needles.map((needle) => needle.style.getPropertyValue("--lane")).sort()).toEqual(
+      ["0", "1", "2", "3", "4", "5", "6", "7", "8"].sort(),
+    );
+    // Cada etiqueta sigue siendo un enlace a su elemento, con su texto entero.
+    expect(needles.map((needle) => needle.textContent)).toEqual(
+      nine.map((one) => one.shortReference),
+    );
+  });
+
+  it("H-06: con las cosas repartidas en el tiempo basta un carril", async () => {
+    stubFetch(json(summary([item(20), item(120), item(1000), item(3000)])));
+    await open("/");
+    const scale = screen.getByRole("navigation", { name: "Lo que espera, por tiempo" });
+    expect(scale.style.getPropertyValue("--lanes")).toBe("1");
+  });
+
   it("filtrada, solo lleva las marcas de ese proyecto", async () => {
     stubFetch(json(ALL));
     await open("/?proyecto=ejemplo/tienda");
@@ -627,5 +659,104 @@ describe("los avisos de los proyectos", () => {
     stubFetch(json(ALL));
     await open("/");
     expect(screen.queryByRole("region", { name: "Avisos de los proyectos" })).toBeNull();
+  });
+});
+
+describe("H-04: /proyecto/DUEÑO/REPO/PESTAÑA enseña lo mismo que /, con su proyecto elegido", () => {
+  function mustFind<T>(value: T | null | undefined): T {
+    if (value === null || value === undefined) {
+      throw new Error("el test esperaba que existiera");
+    }
+    return value;
+  }
+  const toca = () => mustFind(document.querySelector<HTMLElement>(".toca"));
+
+  it.each(["tareas", "documentos", "especificacion", "decisiones", "cerrados"])(
+    "en la pestaña %s: titular, filtro, escala y lista arriba, y los proyectos debajo",
+    async (tab) => {
+      stubFetch(json(ALL), json(ALL));
+      await open("/");
+      const home = toca().innerHTML;
+      cleanup();
+      await open(`/proyecto/ejemplo/tienda/${tab}`);
+      expect(headline()).toBe("Te tocan 3 cosas");
+      expect(filterButtons().map((button) => button.textContent)).toEqual([
+        "Todos 3",
+        "ejemplo/tienda 2",
+        "ejemplo/recetas 1",
+      ]);
+      expect(screen.getByRole("navigation", { name: "Lo que espera, por tiempo" })).toBeTruthy();
+      expect(listItems()).toHaveLength(3);
+      // Exactamente lo mismo que en `/`, y los proyectos y su detalle debajo de ello.
+      expect(toca().innerHTML).toBe(home);
+      const below = mustFind(toca().nextElementSibling) as HTMLElement;
+      expect(below.className).toContain("proy");
+      expect(within(below).getByRole("navigation", { name: "Proyectos" })).toBeTruthy();
+      expect(
+        (await screen.findByRole("heading", { level: 2, name: "ejemplo/tienda" })).textContent,
+      ).toBe("ejemplo/tienda");
+    },
+  );
+
+  it("con el filtro en la dirección también: solo lo de ese proyecto, y el proyecto de la dirección", async () => {
+    stubFetch(json(ALL));
+    await open("/proyecto/ejemplo/recetas/tareas?proyecto=ejemplo/recetas");
+    expect(headline()).toBe("Te toca 1 en ejemplo/recetas");
+    expect(listItems()).toHaveLength(1);
+    expect(screen.getByRole("heading", { level: 2, name: "ejemplo/recetas" })).toBeTruthy();
+  });
+});
+
+describe("H-05: elegir un proyecto o una pestaña no rehace la pantalla", () => {
+  const click = (name: string) =>
+    act(async () => void fireEvent.click(screen.getByRole("link", { name })));
+
+  it("el detalle es el mismo elemento al pasar de / a un proyecto, a otra pestaña y a otro proyecto, sin pedir otra vez lo ya leído", async () => {
+    const fetchMock = stubFetch(json(ALL));
+    const { router } = await open("/");
+    const detailsAsked = () =>
+      fetchMock.mock.calls
+        .map((call) => call[0])
+        .filter((url) => url.startsWith("/api/proyectos/"));
+    await screen.findByText(/no tiene tareas que se puedan enseñar/);
+    const detail = document.querySelector(".det");
+    const filter = document.querySelector(".filter");
+    expect(detail).not.toBeNull();
+    // El primero de la columna es tienda (tiene cosas que le tocan): al elegirlo no se vuelve a pedir.
+    await click("ejemplo/tienda");
+    expect(address(router)).toBe("/proyecto/ejemplo/tienda/tareas");
+    await click("Hitos cerrados");
+    expect(address(router)).toBe("/proyecto/ejemplo/tienda/cerrados");
+    expect(document.querySelector(".det")).toBe(detail);
+    expect(document.querySelector(".filter")).toBe(filter);
+    expect(detailsAsked()).toEqual(["/api/proyectos/ejemplo/tienda"]);
+    // Otro proyecto: el mismo elemento de detalle, con su proyecto y su petición.
+    await click("ejemplo/recetas");
+    expect(address(router)).toBe("/proyecto/ejemplo/recetas/tareas");
+    expect(document.querySelector(".det")).toBe(detail);
+    expect(detailsAsked()).toEqual([
+      "/api/proyectos/ejemplo/tienda",
+      "/api/proyectos/ejemplo/recetas",
+    ]);
+  });
+
+  it("al elegir se conserva el filtro de lo que le toca, que va en la dirección", async () => {
+    stubFetch(json(ALL));
+    const { router } = await open("/?proyecto=ejemplo/tienda");
+    await click("ejemplo/recetas");
+    expect(address(router)).toBe("/proyecto/ejemplo/recetas/tareas?proyecto=ejemplo/tienda");
+    expect(headline()).toBe("Te tocan 2 en ejemplo/tienda");
+    await click("Documentos");
+    expect(address(router)).toBe("/proyecto/ejemplo/recetas/documentos?proyecto=ejemplo/tienda");
+  });
+
+  it("los enlaces piden no subir la página: preventScrollReset en el estado de la navegación", async () => {
+    stubFetch(json(ALL));
+    const { router } = await open("/");
+    await click("ejemplo/recetas");
+    expect(router.state.navigation.state).toBe("idle");
+    expect(router.state.preventScrollReset).toBe(true);
+    await click("Decisiones");
+    expect(router.state.preventScrollReset).toBe(true);
   });
 });

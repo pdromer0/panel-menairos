@@ -23,9 +23,124 @@ async function openPanel(page: Page, path = "/") {
   await expect(page.getByText(/Leído de GitHub/)).toBeVisible();
 }
 
+/**
+ * H-05: elegir un proyecto o una pestaña no mueve la página y el detalle sigue a la vista. Se deja la página
+ * desplazada (el último proyecto de la columna arriba de la ventana: en ordenador, el detalle está a su lado;
+ * en 400 px, justo debajo) y se elige otro proyecto y otra pestaña. La página solo puede cambiar de sitio si
+ * el documento se acorta y ya no da para tanto desplazamiento: entonces se queda en el máximo.
+ */
+async function checkChoosingDoesNotMove(page: Page) {
+  await openPanel(page, "/proyecto/ejemplo/tienda/tareas");
+  const heading = page.locator(".det h2");
+  await expect(heading).toHaveText("ejemplo/tienda");
+  const last = page.locator(".plist a.pbtn").last();
+  const name = (await last.textContent()) as string;
+  expect(name).not.toBe("ejemplo/tienda");
+  await last.evaluate((element) => element.scrollIntoView({ block: "start" }));
+  const scroll = () =>
+    page.evaluate(() => ({
+      y: window.scrollY,
+      max: document.documentElement.scrollHeight - window.innerHeight,
+    }));
+  const before = await scroll();
+  expect(before.y, "la página tiene que estar desplazada para que la prueba valga").toBeGreaterThan(
+    0,
+  );
+  await expect(heading).toBeInViewport();
+
+  await last.click();
+  await expect(page).toHaveURL(`${ORIGIN}/proyecto/${name}/tareas`);
+  await expect(heading).toHaveText(name);
+  const afterProject = await scroll();
+  expect(afterProject.y).toBe(Math.min(before.y, afterProject.max));
+  await expect(heading).toBeInViewport();
+
+  await page
+    .getByRole("navigation", { name: "Pestañas del proyecto" })
+    .getByRole("link", { name: "Decisiones" })
+    .click();
+  await expect(page).toHaveURL(`${ORIGIN}/proyecto/${name}/decisiones`);
+  const afterTab = await scroll();
+  expect(afterTab.y).toBe(Math.min(afterProject.y, afterTab.max));
+  await expect(heading).toBeInViewport();
+}
+
+interface Box {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/**
+ * H-06: con nueve cosas que esperan casi lo mismo, ninguna etiqueta de la escala tapa a otra, ninguna se sale
+ * de la escala ni se corta, y cada una se puede pulsar (con el ratón, que es lo que comprueba Playwright:
+ * antes de pulsar mira que nada más reciba el clic) y lleva a su elemento de la lista.
+ */
+async function checkNineLabelsDoNotCover(page: Page) {
+  await openPanel(page);
+  const scale = page.getByRole("navigation", { name: "Lo que espera, por tiempo" });
+  const needles = scale.getByRole("link");
+  await expect(needles).toHaveCount(9);
+  const measured = await scale.evaluate((nav) => {
+    const box = (element: Element): Box => {
+      const { left, right, top, bottom } = element.getBoundingClientRect();
+      return { left, right, top, bottom };
+    };
+    const labels = [...nav.querySelectorAll(".needle b")];
+    // Every box is measured before anything is scrolled, so they all are of the same moment.
+    const result = {
+      scale: box(nav),
+      labels: labels.map((label) => ({
+        text: label.textContent,
+        box: box(label),
+        cut: label.scrollWidth > label.clientWidth,
+        hit: false,
+      })),
+    };
+    // What is at the middle of each label: its own needle, or something else. A point outside the window
+    // has nothing, so each label is brought into view first.
+    for (const [index, label] of labels.entries()) {
+      label.scrollIntoView({ block: "center" });
+      const { left, right, top, bottom } = label.getBoundingClientRect();
+      const found = document.elementFromPoint((left + right) / 2, (top + bottom) / 2);
+      (result.labels[index] as { hit: boolean }).hit =
+        found?.closest(".needle") === label.closest(".needle");
+    }
+    return result;
+  });
+  expect(measured.labels).toHaveLength(9);
+  for (const [index, label] of measured.labels.entries()) {
+    expect(label.cut, `${label.text} cortada`).toBe(false);
+    expect(label.hit, `${label.text} tapada por otra marca`).toBe(true);
+    expect(label.box.left, `${label.text} se sale por la izquierda`).toBeGreaterThanOrEqual(
+      measured.scale.left - 0.5,
+    );
+    expect(label.box.right, `${label.text} se sale por la derecha`).toBeLessThanOrEqual(
+      measured.scale.right + 0.5,
+    );
+    for (const other of measured.labels.slice(index + 1)) {
+      const apart =
+        label.box.right <= other.box.left ||
+        other.box.right <= label.box.left ||
+        label.box.bottom <= other.box.top ||
+        other.box.bottom <= label.box.top;
+      expect(apart, `${label.text} y ${other.text} se tapan`).toBe(true);
+    }
+  }
+  // Y cada una se pulsa y lleva a su elemento de la lista.
+  for (let index = 0; index < 9; index += 1) {
+    await needles.nth(index).click();
+    await expect(page).toHaveURL(`${ORIGIN}/#toca-${index}`);
+    await expect(page.locator(`#toca-${index}`)).toBeInViewport();
+  }
+}
+
 test("la cabecera, «Recargar», un repo con error y las direcciones", async ({ page }) => {
   const foreign = watchForeignRequests(page);
   await openPanel(page);
+  const homeHeadline = (await page.locator("#headline-title").textContent()) as string;
+  expect(homeHeadline).toMatch(/^(Te tocan? |Nada te espera)/);
 
   // «Leído de GitHub hace …», con la hora exacta al pasar por encima.
   const read = page.getByText(/Leído de GitHub/);
@@ -86,6 +201,19 @@ test("la cabecera, «Recargar», un repo con error y las direcciones", async ({ 
     "aria-current",
     "page",
   );
+  // H-04: la dirección de un proyecto enseña la misma pantalla que `/`: lo que le toca arriba (titular,
+  // filtro, escala y lista) y los proyectos debajo.
+  await expect(page.locator("#headline-title")).toHaveText(homeHeadline);
+  await expect(page.getByRole("group", { name: "Filtrar por proyecto" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Lo que espera, por tiempo" })).toBeVisible();
+  await expect(page.getByRole("list", { name: "Lo que te toca" })).toBeVisible();
+  const above = (await page.locator("#headline-title").boundingBox()) as { y: number };
+  const below = (await page.getByRole("navigation", { name: "Proyectos" }).boundingBox()) as {
+    y: number;
+  };
+  expect(above.y).toBeLessThan(below.y);
+  // H-05, en ordenador (1280 px): elegir un proyecto o una pestaña no mueve la página.
+  await checkChoosingDoesNotMove(page);
   await openPanel(page, "/proyecto/ejemplo/tienda/cerrados");
   if (tienda.closed.length === 0) {
     await expect(page.getByText("Aún no hay hitos cerrados")).toBeVisible();
@@ -341,6 +469,9 @@ test("a 400 px de ancho no hay desbordamiento horizontal", async ({ page }) => {
     }
   }
   await captura(page, "estrecha");
+
+  // H-05, en 400 px: la lista de proyectos va sobre el detalle y elegir no mueve la página.
+  await checkChoosingDoesNotMove(page);
 });
 
 interface TocaJson {
@@ -442,4 +573,21 @@ test("lo que le toca a Pedro: filtro, escala y «Copiar»", async ({ page, conte
   await copy.click();
   await expect(order.getByText(/No se pudo copiar/)).toBeVisible();
   await expect(copy).toHaveText("Copiar");
+
+  // H-06: nueve cosas que esperan casi lo mismo (30 min, con segundos de diferencia). Se cambia lo que
+  // dice el servidor, no la página: a 1280 y a 400 px de ancho, ninguna etiqueta tapa a otra.
+  const real = await page.evaluate(
+    async () => (await (await fetch("/api/resumen")).json()) as { toca: Record<string, unknown>[] },
+  );
+  const nine = Array.from({ length: 9 }, (_, index) => ({
+    ...(real.toca[0] as Record<string, unknown>),
+    shortReference: `T-0${index + 1}`,
+    reference: `T-0${index + 1} · #${index + 1}`,
+    url: `https://github.com/ejemplo/tienda/issues/${index + 1}`,
+    since: new Date(fixed - 30 * 60_000 - index * 1000).toISOString(),
+  }));
+  await page.route("**/api/resumen**", (route) => route.fulfill({ json: { ...real, toca: nine } }));
+  await checkNineLabelsDoNotCover(page);
+  await page.setViewportSize({ width: 400, height: 800 });
+  await checkNineLabelsDoNotCover(page);
 });

@@ -14,6 +14,8 @@ import { readRepo } from "./read-repo.ts";
 
 const APP = { login: "menairos-agente[bot]", id: 362780672, type: "Bot" };
 const USER = { login: "ejemplo-persona", id: 9200001, type: "User" };
+/** The owner of `ejemplo/…`: who publishes the issues of task and the milestones. */
+const OWNER = { login: "ejemplo", id: 9200000, type: "User" };
 
 describe("readPages", () => {
   /** A GitHub that answers each route with what `answers` says and remembers what was asked. */
@@ -176,7 +178,7 @@ describe("una lista de más de 100 elementos en dos páginas", () => {
       issue(101, {
         title: "T-01 · Elegir la base de datos",
         state: "open",
-        user: APP,
+        user: OWNER,
         labels: [{ name: "necesita-pedro" }],
         body: "Tarea.\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a1 -->",
         closed_at: null,
@@ -386,7 +388,8 @@ describe("una lista de más de 100 elementos en dos páginas", () => {
         number: 1,
         title: "Hito 1 — Páginas",
         state: "open",
-        description: "x\n<!-- menairos:publicado hito=1 huella=1a2b3c4d5e6f7081 -->",
+        description: "Sin marca: el milestone de un hito la lleva solo en la corrección.",
+        creator: OWNER,
       },
     ]);
     const run = (id: number) => ({
@@ -414,6 +417,51 @@ describe("una lista de más de 100 elementos en dos páginas", () => {
     expect(asked.some((route) => route.includes("actions/runs") && /&page=\d+/.test(route))).toBe(
       false,
     );
+  });
+
+  it("un hito activo con su milestone cerrado también lee ejecuciones y pausa, por su issue de seguimiento", async () => {
+    const tracking = (state: string) => ({
+      number: 7,
+      title: "Seguimiento del hito 1",
+      state,
+      user: APP,
+      labels: [],
+      milestone: null,
+      body: "<!-- menairos:comentario tipo=seguimiento hito=1 tarea=cierre papel=seguimiento intento=1 ejecucion=1 huella=a1a1a1a1a1a1a1a1 -->\n\nSeguimiento.",
+      created_at: "2026-12-01T09:00:00Z",
+      updated_at: "2026-12-01T09:00:00Z",
+      closed_at: state === "open" ? null : "2026-12-02T09:00:00Z",
+    });
+    const asked: string[] = [];
+    const reading = async (state: string) => {
+      asked.length = 0;
+      await recordRepo();
+      await record(`${base}/milestones?state=all&per_page=100`, [
+        {
+          number: 1,
+          title: "Hito 1 — Páginas",
+          state: "closed",
+          description: "",
+          creator: OWNER,
+        },
+      ]);
+      await record(`${base}/releases?per_page=100`, []);
+      await record(`${base}/issues?state=all&per_page=100`, [tracking(state)]);
+      await record(`${base}/actions/runs?per_page=100`, { total_count: 0, workflow_runs: [] });
+      await record(`${base}/actions/variables/MENAIROS_PAUSA`, {}, "404.json");
+      const inner = createGitHub({ recordings: path.join(folder, "respuestas") });
+      const github: GitHub = {
+        getJson: async (method, route) => {
+          asked.push(route);
+          return inner.getJson(method, route);
+        },
+        getText: inner.getText,
+      };
+      await readRepo(github, "ejemplo/paginas");
+      return asked.some((route) => route.includes("actions/runs"));
+    };
+    expect(await reading("open")).toBe(true);
+    expect(await reading("closed")).toBe(false);
   });
 });
 

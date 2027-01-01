@@ -3,9 +3,21 @@
     "number": 4,
     "title": "T-03 · Buscar notas",
     "state": "open",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
-    "labels": [{ "name": "tipo:tarea" }],
-    "milestone": { "number": 1, "title": "Hito 1 — Notas", "state": "open" },
+    "user": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "tipo:tarea"
+      }
+    ],
+    "milestone": {
+      "number": 1,
+      "title": "Hito 1 — Notas",
+      "state": "open"
+    },
     "body": "Tarea **T-03** del hito 1.\n\n<!-- menairos:tarea=T-03 hito=1 huella=c3c3c3c3c3c3c3c6 -->",
     "html_url": "https://github.com/ejemplo/notas/issues/4",
     "created_at": "2026-12-22T09:05:00Z",
@@ -16,9 +28,24 @@
     "number": 3,
     "title": "T-02 · Etiquetas",
     "state": "open",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
-    "labels": [{ "name": "tipo:tarea" }, { "name": "en-curso" }],
-    "milestone": { "number": 1, "title": "Hito 1 — Notas", "state": "open" },
+    "user": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "tipo:tarea"
+      },
+      {
+        "name": "en-curso"
+      }
+    ],
+    "milestone": {
+      "number": 1,
+      "title": "Hito 1 — Notas",
+      "state": "open"
+    },
     "body": "Tarea **T-02** del hito 1.\n\n<!-- menairos:tarea=T-02 hito=1 huella=b2b2b2b2b2b2b2b5 -->",
     "html_url": "https://github.com/ejemplo/notas/issues/3",
     "created_at": "2026-12-22T09:05:00Z",
@@ -29,9 +56,21 @@
     "number": 2,
     "title": "T-01 · Crear una nota",
     "state": "closed",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
-    "labels": [{ "name": "tipo:tarea" }],
-    "milestone": { "number": 1, "title": "Hito 1 — Notas", "state": "open" },
+    "user": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    },
+    "labels": [
+      {
+        "name": "tipo:tarea"
+      }
+    ],
+    "milestone": {
+      "number": 1,
+      "title": "Hito 1 — Notas",
+      "state": "open"
+    },
     "body": "Tarea **T-01** del hito 1.\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a4 -->",
     "html_url": "https://github.com/ejemplo/notas/issues/2",
     "created_at": "2026-12-22T09:05:00Z",
@@ -42,9 +81,17 @@
     "number": 1,
     "title": "Seguimiento del hito 1",
     "state": "open",
-    "user": { "login": "menairos-agente[bot]", "id": 362780672, "type": "Bot" },
+    "user": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "type": "Bot"
+    },
     "labels": [],
-    "milestone": { "number": 1, "title": "Hito 1 — Notas", "state": "open" },
+    "milestone": {
+      "number": 1,
+      "title": "Hito 1 — Notas",
+      "state": "open"
+    },
     "body": "<!-- menairos:comentario tipo=seguimiento hito=1 tarea=cierre papel=seguimiento intento=1 ejecucion=940001 huella=1313131313131313 -->\n### Seguimiento del hito 1\n\n| Tarea | Estado | Paso | Sesiones | Tiempo |\n| --- | --- | --- | ---: | ---: |\n| T-01 · #2 | hecha | PR #5 fusionado | 1 | 0:06:20 |\n| T-02 · #3 | en curso | implementar · intento 1 | 1 | 0:02:40 |\n| T-03 · #4 | pendiente | lista | 0 | 0:00:00 |\n\n### Avisos\n\n- Ninguno.\n",
     "html_url": "https://github.com/ejemplo/notas/issues/1",
     "created_at": "2026-12-22T09:00:00Z",

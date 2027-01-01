@@ -4,8 +4,9 @@
 // and `menairos-formats.ts` change. It reads nothing and writes nothing: it takes a `RepoData`, so the
 // command of an item and the item itself come from the same read.
 //
-// Only what the App publishes counts (`isApp`), and from the `director` branch, `docs/director/`. What
-// has the look of Menairos but not its form is reported, never guessed, and makes no item.
+// Only what the App and the owner of the repo publish counts (`isTrusted`, as in Menairos), and from the
+// `director` branch, `docs/director/`. What has the look of Menairos but not its form is reported, never
+// guessed, and makes no item.
 import type {
   ClosedMilestone,
   ProjectMilestone,
@@ -28,7 +29,9 @@ import {
 } from "./commands.ts";
 import {
   APP_SLUG,
-  isApp,
+  type Author,
+  isTrusted,
+  ownerOf,
   readClosingRelease,
   readCommentMark,
   readDirectorQuestion,
@@ -38,6 +41,7 @@ import {
   readTaskMark,
   readTracking,
   type TaskMark,
+  type TrackingResult,
   type TrackingRow,
 } from "./menairos-formats.ts";
 import type {
@@ -165,14 +169,17 @@ export function interpretRepo(input: InterpretInput): Interpretation {
   };
   const issueUrl = (number: number) => `https://github.com/${repo}/issues/${number}`;
   const pullUrl = (number: number) => `https://github.com/${repo}/pull/${number}`;
+  // The App and the owner of the repo: what anyone else writes does not count, marks or not.
+  const owner = ownerOf(repo);
+  const trusted = (author: Author) => isTrusted(author, owner);
 
-  // ---- What the App published: tasks, tracking issues and comments -------------------------------
+  // ---- What Menairos published: tasks, tracking issues and comments ------------------------------
   const issueByNumber = new Map(data.issues.map((item) => [item.number, item]));
   const tasks = new Map<number, Task>();
   const trackingIssues: { issue: IssueRecord; hito: number }[] = [];
   const unreadable = new Set<number>();
   for (const item of data.issues) {
-    if (!isApp(item.author) || item.isPull) {
+    if (!trusted(item.author) || item.isPull) {
       continue;
     }
     const head = readCommentMark(item.body);
@@ -201,7 +208,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
 
   const appComments: { comment: CommentRecord; task: string; hito: number }[] = [];
   for (const comment of data.comments) {
-    if (!isApp(comment.author)) {
+    if (!trusted(comment.author)) {
       continue;
     }
     const mark = readCommentMark(comment.body);
@@ -216,68 +223,132 @@ export function interpretRepo(input: InterpretInput): Interpretation {
       appComments.filter((entry) => entry.comment.issue === issue).map((e) => e.comment.createdAt),
     );
 
-  // ---- The hito in progress and its tracking table ------------------------------------------------
-  const hitos: Hito[] = [];
+  // ---- The milestones of the hitos -----------------------------------------------------------------
+  // The owner publishes them. The one of a hito carries no mark; only the one of a correction
+  // (`Hito N.1 — Corrección`) does, and only with it is it published.
+  const hitoMilestones = new Map<number, Hito>();
+  const corrections = new Map<number, Hito>();
   for (const milestone of data.milestones) {
-    if (!milestone.open) {
-      continue;
-    }
-    const mark = readMilestoneMark(milestone.description);
-    if (mark.kind === "none") {
+    if (!trusted(milestone.creator)) {
       continue;
     }
     const title = readMilestoneTitle(milestone.title);
-    if (mark.kind === "bad") {
-      problem(
-        `Milestone «${shorten(milestone.title, 40)}»: la marca «${mark.line}» no es la de 3.2.1.`,
-      );
-    } else if (title === null || title.hito !== mark.value.hito) {
-      problem(
-        `Milestone «${shorten(milestone.title, 40)}»: su título no es «Hito N — título» ni «Hito N.1 — Corrección», o no es el de su marca.`,
-      );
-    } else {
-      hitos.push({
-        milestone,
-        hito: title.hito,
-        title: title.title,
-        correction: title.correction,
+    const mark = readMilestoneMark(milestone.description);
+    const name = `Milestone «${shorten(milestone.title, 40)}»`;
+    if (title === null) {
+      if (mark.kind !== "none") {
+        problem(
+          `${name}: lleva una marca de Menairos, pero su título no es «Hito N — título» ni «Hito N.1 — Corrección».`,
+        );
+      }
+      continue;
+    }
+    const hito: Hito = {
+      milestone,
+      hito: title.hito,
+      title: title.title,
+      correction: title.correction,
+    };
+    if (!title.correction) {
+      const kept = hitoMilestones.get(title.hito);
+      if (kept === undefined || milestone.number < kept.milestone.number) {
+        hitoMilestones.set(title.hito, hito);
+      }
+    } else if (mark.kind === "bad") {
+      problem(`${name}: la marca «${mark.line}» no es la de 3.2.1.`);
+    } else if (mark.kind === "ok" && mark.value.hito !== title.hito) {
+      problem(`${name}: el hito de su marca (${mark.value.hito}) no es el de su título.`);
+    } else if (mark.kind === "ok") {
+      const kept = corrections.get(title.hito);
+      if (kept === undefined || milestone.number < kept.milestone.number) {
+        corrections.set(title.hito, hito);
+      }
+    }
+  }
+
+  // ---- The tracking tables and the active hitos ----------------------------------------------------
+  // A hito is active (milestone_status.active) if its tracking issue is open, or is closed with a row that
+  // is not `hecha`, or if one of its tasks has an open issue. The tracking issue of a hito is the one with
+  // the lowest number; the correction has none of its own: its rows are in that of hito N.
+  interface Tracking {
+    issue: IssueRecord;
+    read: TrackingResult;
+  }
+  const trackings = new Map<number, Tracking>();
+  for (const { issue: item, hito } of [...trackingIssues].sort(
+    (a, b) => a.issue.number - b.issue.number,
+  )) {
+    if (!trackings.has(hito)) {
+      trackings.set(hito, {
+        issue: item,
+        read: readTracking(item.body, hito, `Seguimiento del hito ${hito} (#${item.number})`),
       });
     }
   }
-  hitos.sort(
-    (a, b) =>
-      a.hito - b.hito ||
-      Number(a.correction) - Number(b.correction) ||
-      a.milestone.number - b.milestone.number,
-  );
-  const current = hitos[0] ?? null;
+  const activeSet = new Set<number>();
+  for (const [hito, { issue: item, read }] of trackings) {
+    if (item.open || (read.kind === "ok" && read.rows.some((row) => row.state !== "hecha"))) {
+      activeSet.add(hito);
+    }
+  }
+  for (const { issue: item, mark } of tasks.values()) {
+    if (item.open) {
+      activeSet.add(mark.hito);
+    }
+  }
+  const active = [...activeSet].sort((a, b) => a - b);
+  // What cannot be read in the table of an active hito is reported; that of a hito long closed is not.
+  for (const hito of active) {
+    const read = trackings.get(hito)?.read;
+    if (read?.kind === "bad") {
+      for (const text of read.problems) {
+        problem(text);
+      }
+    }
+  }
+  /** The readable rows of the tracking table of an active hito, all of them (hito and correction). */
+  const rowsOfHito = (hito: number): TrackingRow[] | null => {
+    const read = trackings.get(hito)?.read;
+    return read?.kind === "ok" ? read.rows : null;
+  };
+
+  // ---- The hito in progress: the lowest active, or its published correction if its own is closed -----
+  let current: Hito | null = null;
+  const first = active[0];
+  if (first !== undefined) {
+    const own = hitoMilestones.get(first);
+    const correction = corrections.get(first);
+    current =
+      own !== undefined && !own.milestone.open && correction !== undefined
+        ? correction
+        : (own ?? correction ?? null);
+    if (current === null) {
+      problem(
+        `Hito ${first}: no se encuentra su milestone «Hito ${first} — título», publicado por el dueño del repo.`,
+      );
+    }
+  }
 
   let tracking: IssueRecord | null = null;
   let rows: TrackingRow[] | null = null;
   if (current !== null) {
-    tracking =
-      trackingIssues
-        .filter((entry) => entry.hito === current.hito)
-        .sort((a, b) => a.issue.number - b.issue.number)[0]?.issue ?? null;
-    if (tracking !== null) {
-      const read = readTracking(
-        tracking.body,
-        current.hito,
-        `Seguimiento del hito ${current.hito} (#${tracking.number})`,
-      );
-      if (read.kind === "ok") {
-        // The rows of this hito: those whose issue is in its milestone (a correction has only its own).
-        rows = read.rows.filter(
-          (row) => issueByNumber.get(row.issue)?.milestone?.number === current.milestone.number,
-        );
-      } else {
-        for (const text of read.problems) {
-          problem(text);
-        }
+    tracking = trackings.get(current.hito)?.issue ?? null;
+    // The rows of this hito: those whose issue is in its milestone (a correction has only its own).
+    rows =
+      rowsOfHito(current.hito)?.filter(
+        (row) => issueByNumber.get(row.issue)?.milestone?.number === current?.milestone.number,
+      ) ?? null;
+  }
+  // The row of an issue in any tracking table: the first one, as a search in order would find it.
+  const rowByIssue = new Map<number, TrackingRow>();
+  for (const { read } of trackings.values()) {
+    for (const row of read.kind === "ok" ? read.rows : []) {
+      if (!rowByIssue.has(row.issue)) {
+        rowByIssue.set(row.issue, row);
       }
     }
   }
-  const rowOf = (issue: number) => rows?.find((row) => row.issue === issue);
+  const rowOf = (issue: number) => rowByIssue.get(issue);
 
   /** The pull requests of an issue: those that close it, or the one its row names in «Paso». */
   const pullsOf = (issue: number): PullRecord[] => {
@@ -295,7 +366,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
     const best = data.pulls
       .filter(
         (item) =>
-          (isApp(item.author) && closes(item.body).includes(issue)) || item.number === named,
+          (trusted(item.author) && closes(item.body).includes(issue)) || item.number === named,
       )
       .sort((a, b) => rank(a) - rank(b) || b.number - a.number)[0];
     return best === undefined
@@ -348,7 +419,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
   for (const item of data.issues) {
     if (
       !item.open ||
-      !isApp(item.author) ||
+      !trusted(item.author) ||
       unreadable.has(item.number) ||
       !item.labels.includes("necesita-pedro")
     ) {
@@ -384,7 +455,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
 
   // ---- PR retenido and Cierre listo: open PRs of the App ------------------------------------------
   for (const item of data.pulls) {
-    if (!item.open || !isApp(item.author)) {
+    if (!item.open || !trusted(item.author)) {
       continue;
     }
     const checks = latestByName(data.checks[item.number] ?? []);
@@ -453,37 +524,48 @@ export function interpretRepo(input: InterpretInput): Interpretation {
   }
 
   // ---- Prueba del director ------------------------------------------------------------------------
-  if (current !== null && tracking !== null && rows !== null) {
-    for (const { issue: item, mark } of tasks.values()) {
-      if (
-        !item.open ||
-        item.milestone?.number !== current.milestone.number ||
-        !/^T-\d+ · Prueba del director$/.test(item.title)
-      ) {
-        continue;
-      }
-      const others = rows.filter((row) => row.issue !== item.number);
-      if (!others.every((row) => row.state === "hecha")) {
-        continue;
-      }
-      const merged = others.flatMap((row) =>
-        pullsOf(row.issue)
-          .filter((entry) => isApp(entry.author))
-          .map((entry) => entry.mergedAt),
-      );
-      const mergedAt = latest(merged);
-      add("prueba", {
-        what: `Prueba el hito ${current.hito} y cierra la tarea si está bien`,
-        reference: `${mark.task} · #${item.number}`,
-        shortReference: mark.task,
-        url: issueUrl(item.number),
-        since: mergedAt ?? tracking.updatedAt,
-        approximate: mergedAt === null,
-        built: closeIssueCommand(repo, item.number),
-        note: "Cuando la hayas probado",
-        subjects: [item.number],
-      });
+  // Of any active hito, not only of the one in progress: the other tasks are the rows of the tracking
+  // table of its hito whose issue is in the same milestone (a correction has its own).
+  for (const { issue: item, mark } of tasks.values()) {
+    const trackingOfTask = trackings.get(mark.hito)?.issue;
+    const hitoRows = rowsOfHito(mark.hito);
+    const inMilestoneOfHito = [hitoMilestones.get(mark.hito), corrections.get(mark.hito)].some(
+      (hito) => hito !== undefined && hito.milestone.number === item.milestone?.number,
+    );
+    if (
+      !item.open ||
+      !inMilestoneOfHito ||
+      trackingOfTask === undefined ||
+      hitoRows === null ||
+      !/^T-\d+ · Prueba del director$/.test(item.title)
+    ) {
+      continue;
     }
+    const others = hitoRows.filter(
+      (row) =>
+        row.issue !== item.number &&
+        issueByNumber.get(row.issue)?.milestone?.number === item.milestone?.number,
+    );
+    if (!others.every((row) => row.state === "hecha")) {
+      continue;
+    }
+    const merged = others.flatMap((row) =>
+      pullsOf(row.issue)
+        .filter((entry) => trusted(entry.author))
+        .map((entry) => entry.mergedAt),
+    );
+    const mergedAt = latest(merged);
+    add("prueba", {
+      what: `Prueba el hito ${mark.hito} y cierra la tarea si está bien`,
+      reference: `${mark.task} · #${item.number}`,
+      shortReference: mark.task,
+      url: issueUrl(item.number),
+      since: mergedAt ?? trackingOfTask.updatedAt,
+      approximate: mergedAt === null,
+      built: closeIssueCommand(repo, item.number),
+      note: "Cuando la hayas probado",
+      subjects: [item.number],
+    });
   }
 
   // ---- Parada ------------------------------------------------------------------------------------
@@ -588,23 +670,29 @@ export function interpretRepo(input: InterpretInput): Interpretation {
   }
 
   // ---- Otro: a row «esperando a Pedro» that is none of the above -----------------------------------
-  if (current !== null && tracking !== null && rows !== null) {
-    const taken = new Set(items.flatMap((item) => item.subjects));
-    for (const row of rows) {
-      if (row.state !== "esperando a Pedro" || taken.has(row.issue)) {
+  // Of every active hito, not only of the one in progress.
+  const taken = new Set(items.flatMap((item) => item.subjects));
+  for (const hito of active) {
+    const trackingOfHito = trackings.get(hito)?.issue;
+    for (const row of rowsOfHito(hito) ?? []) {
+      if (
+        trackingOfHito === undefined ||
+        row.state !== "esperando a Pedro" ||
+        taken.has(row.issue)
+      ) {
         continue;
       }
       const commentedAt = latest(
         appComments
-          .filter((entry) => entry.task === row.task && entry.hito === current.hito)
+          .filter((entry) => entry.task === row.task && entry.hito === hito)
           .map((entry) => entry.comment.createdAt),
       );
       add("otro", {
         what: `Te espera ${shorten(issueByNumber.get(row.issue)?.title ?? row.task, 100)}`,
-        reference: `${row.task} · seguimiento #${tracking.number}`,
+        reference: `${row.task} · seguimiento #${trackingOfHito.number}`,
         shortReference: row.task,
-        url: issueUrl(tracking.number),
-        since: commentedAt ?? tracking.updatedAt,
+        url: issueUrl(trackingOfHito.number),
+        since: commentedAt ?? trackingOfHito.updatedAt,
         approximate: commentedAt === null,
         built: null,
         note: row.step,
@@ -650,7 +738,7 @@ export function interpretRepo(input: InterpretInput): Interpretation {
 
     const closed: ClosedMilestone[] = [];
     for (const release of data.releases) {
-      if (!isApp(release.author) || release.draft) {
+      if (!trusted(release.author) || release.draft) {
         continue;
       }
       const read = readClosingRelease(release.tag, release.body);

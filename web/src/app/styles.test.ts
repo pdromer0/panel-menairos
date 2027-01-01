@@ -132,6 +132,17 @@ describe("accesibilidad mínima", () => {
     },
   );
 
+  it("las etiquetas de la escala van en carriles de 44 px, y la escala y la regla crecen con ellos", () => {
+    expect(rule(".needle")).toMatch(/\bheight:\s*44px/);
+    expect(rule(".needle")).toMatch(
+      /top:\s*calc\(\(var\(--lanes, 1\) - 1 - var\(--lane, 0\)\) \* 44px\)/,
+    );
+    expect(rule(".scale")).toMatch(/height:\s*calc\(var\(--lanes, 1\) \* 44px \+ \d+px\)/);
+    expect(rule(".ruler")).toMatch(/top:\s*calc\(var\(--lanes, 1\) \* 44px \+ \d+px\)/);
+    // El palo de una etiqueta no recibe el clic: lo recibe lo que hay debajo.
+    expect(rule(".needle i")).toMatch(/pointer-events:\s*none/);
+  });
+
   it("con el foco, la hora de lectura enseña la hora exacta (el teclado no ve un title)", () => {
     expect(css).toMatch(/\.read-at:focus-visible::after\s*\{[^}]*attr\(data-exact\)/);
   });

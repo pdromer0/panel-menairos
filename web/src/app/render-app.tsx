@@ -13,15 +13,27 @@ interface RouteModule {
 
 const modules = import.meta.glob<RouteModule>("./routes/*.tsx", { eager: true });
 
-/** The routes of the page, as `routes.ts` lists them, with the module each one points to. */
-export function pageRoutes(): RouteObject[] {
-  return routes.map((entry): RouteObject => {
+/** A route of `routes.ts`, with its children. */
+interface RouteEntry {
+  file: string;
+  path?: string;
+  index?: boolean;
+  children?: RouteEntry[];
+}
+
+/** The routes of the page, as `routes.ts` lists them (layouts included), with the module each one points to. */
+export function pageRoutes(entries: RouteEntry[] = routes): RouteObject[] {
+  return entries.map((entry): RouteObject => {
     const module = modules[entry.file];
     if (module === undefined) {
       throw new Error(`routes.ts apunta a ${entry.file}, que no existe`);
     }
     const common = { Component: module.default, loader: module.clientLoader };
-    return entry.index === true ? { index: true, ...common } : { path: entry.path, ...common };
+    if (entry.index === true) {
+      return { index: true, ...common };
+    }
+    const children = entry.children === undefined ? {} : { children: pageRoutes(entry.children) };
+    return { path: entry.path, ...common, ...children };
   });
 }
 

@@ -103,8 +103,13 @@ afterEach(() => {
 });
 
 describe("las rutas", () => {
-  it("son las de hito-1.md «Página base»", () => {
-    const paths = pageRoutes().map((route) => (route.index ? "(index)" : route.path));
+  it("son las de hito-1.md «Página base»: una sola pantalla, con `/` y la de un proyecto dentro", () => {
+    // La pantalla es el padre sin ruta propia de las tres: así no se rehace al pasar de una a otra.
+    const [screen, ...others] = pageRoutes();
+    expect(others).toEqual([]);
+    expect(screen?.path).toBeUndefined();
+    expect(screen?.index).toBeUndefined();
+    const paths = (screen?.children ?? []).map((route) => (route.index ? "(index)" : route.path));
     expect(paths).toEqual(["(index)", "proyecto/:owner/:repo/:tab", "*"]);
   });
 });
@@ -521,5 +526,12 @@ describe("las direcciones", () => {
     const router = open("/proyecto/ejemplo/tienda/otra");
     await waitFor(() => expect(router.state.location.pathname).toBe("/"));
     await screen.findByRole("button", { name: "Reintentar" });
+  });
+
+  it("al redirigir una pestaña que no existe se conserva la consulta, donde vive el filtro", async () => {
+    stubFetch(new TypeError("Failed to fetch"));
+    const router = open("/proyecto/ejemplo/tienda/otra?proyecto=ejemplo/tienda");
+    await waitFor(() => expect(router.state.location.pathname).toBe("/"));
+    expect(router.state.location.search).toBe("?proyecto=ejemplo/tienda");
   });
 });
