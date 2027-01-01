@@ -47,8 +47,12 @@ página sigue la misma regla de nombres (`issues@state=all&per_page=100&page=2.j
 
 ## Los repos
 
-Autor de la App: `menairos-agente[bot]`, de tipo `Bot`. Las horas, alrededor del
-2026-12-30T12:00:00Z.
+Autor de la App: `menairos-agente[bot]`, de tipo `Bot`; el issue de seguimiento, los comentarios con marca,
+los PR y las releases son suyos. Dueño de cada repo: `ejemplo`, de tipo `User`: es el autor de los
+issues de tarea y el creador (`creator`) de los milestones, como los deja `menairos spec publicar`
+(T-07). El milestone de un hito no lleva marca en la descripción; solo el de una corrección,
+`Hito N.1 — Corrección`, lleva `<!-- menairos:publicado hito=N huella=… -->`. Otra persona,
+`ejemplo-persona` (`User`), es la del señuelo. Las horas, alrededor del 2026-12-30T12:00:00Z.
 
 | Repo              | Qué cubre                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

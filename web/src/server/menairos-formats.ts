@@ -18,6 +18,25 @@ export function isApp(author: Author): boolean {
   return author.login === APP_LOGIN && author.type === APP_TYPE;
 }
 
+/** The owner of a repo written `owner/repo`. */
+export function ownerOf(repo: string): string {
+  return repo.split("/")[0] ?? "";
+}
+
+/**
+ * What Menairos 3.2.1 believes (`is_trusted`): the App, and the owner of the repo (its login, of type
+ * `User`), who publishes the issues of task and the milestones with `menairos spec publicar`. Anyone else
+ * does not count, even with the marks of Menairos. GitHub does not tell logins apart by case.
+ */
+export function isTrusted(author: Author, owner: string): boolean {
+  return (
+    isApp(author) ||
+    (author.type === "User" &&
+      author.login !== "" &&
+      author.login.toLowerCase() === owner.toLowerCase())
+  );
+}
+
 /** What looking for a mark in a text can give. */
 export type MarkResult<T> =
   | { kind: "none" }

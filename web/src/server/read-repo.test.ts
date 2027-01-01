@@ -14,6 +14,8 @@ import { readRepo } from "./read-repo.ts";
 
 const APP = { login: "menairos-agente[bot]", id: 362780672, type: "Bot" };
 const USER = { login: "ejemplo-persona", id: 9200001, type: "User" };
+/** The owner of `ejemplo/…`: who publishes the issues of task and the milestones. */
+const OWNER = { login: "ejemplo", id: 9200000, type: "User" };
 
 describe("readPages", () => {
   /** A GitHub that answers each route with what `answers` says and remembers what was asked. */
@@ -176,7 +178,7 @@ describe("una lista de más de 100 elementos en dos páginas", () => {
       issue(101, {
         title: "T-01 · Elegir la base de datos",
         state: "open",
-        user: APP,
+        user: OWNER,
         labels: [{ name: "necesita-pedro" }],
         body: "Tarea.\n\n<!-- menairos:tarea=T-01 hito=1 huella=a1a1a1a1a1a1a1a1 -->",
         closed_at: null,
@@ -386,7 +388,8 @@ describe("una lista de más de 100 elementos en dos páginas", () => {
         number: 1,
         title: "Hito 1 — Páginas",
         state: "open",
-        description: "x\n<!-- menairos:publicado hito=1 huella=1a2b3c4d5e6f7081 -->",
+        description: "Sin marca: el milestone de un hito la lleva solo en la corrección.",
+        creator: OWNER,
       },
     ]);
     const run = (id: number) => ({

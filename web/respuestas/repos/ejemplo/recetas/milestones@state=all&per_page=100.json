@@ -3,11 +3,16 @@
     "number": 1,
     "title": "Hito 1 — Recetario",
     "state": "open",
-    "description": "Recetario básico.\n\n<!-- menairos:publicado hito=1 huella=3c4d5e6f708192a3 -->",
+    "description": "Recetario básico.",
     "html_url": "https://github.com/ejemplo/recetas/milestone/1",
     "open_issues": 1,
     "closed_issues": 3,
     "created_at": "2026-12-15T09:00:00Z",
-    "closed_at": null
+    "closed_at": null,
+    "creator": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    }
   }
 ]

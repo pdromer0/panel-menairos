@@ -29,6 +29,8 @@ interface Milestone {
   number: number;
   title: string;
   state: string;
+  description: string;
+  creator: { login: string; type: string };
 }
 interface Pull {
   state: string;
@@ -141,6 +143,45 @@ describe("juego de respuestas grabadas", () => {
       }
     }
     expect(run).not.toHaveBeenCalled();
+  });
+
+  it("tiene la forma real de Menairos 3.2.1: tareas y milestones del dueño, y solo la corrección con marca", async () => {
+    const repos = (await readmeRepos()).filter((repo) => repo !== "ejemplo/borrado");
+    let tasksSeen = 0;
+    let correctionsSeen = 0;
+    for (const repo of repos) {
+      const base = `repos/${repo}`;
+      const owner = repo.split("/")[0];
+      const issues = await json<Issue[]>(`${base}/issues?state=all&per_page=100`);
+      const milestones = await json<Milestone[]>(`${base}/milestones?state=all&per_page=100`);
+      for (const issue of issues) {
+        const lines = (issue.body ?? "").split("\n").filter((line) => line !== "");
+        if (issue.pull_request === undefined && lines.at(-1)?.startsWith("<!-- menairos:tarea=")) {
+          tasksSeen += 1;
+          // Los publica el dueño con `menairos spec publicar`; el señuelo de otra persona es el único que no.
+          const decoy = issue.user.login === `${owner}-persona`;
+          if (!decoy) {
+            expect(issue.user, `${repo} #${issue.number}`).toMatchObject({
+              login: owner,
+              type: "User",
+            });
+          }
+        }
+      }
+      for (const milestone of milestones) {
+        expect(milestone.creator, `${repo} «${milestone.title}»`).toMatchObject({
+          login: owner,
+          type: "User",
+        });
+        const correction = /^Hito \d+\.1 — Corrección$/.test(milestone.title);
+        correctionsSeen += correction ? 1 : 0;
+        expect(milestone.description.includes("<!-- menairos:publicado"), milestone.title).toBe(
+          correction,
+        );
+      }
+    }
+    expect(tasksSeen).toBeGreaterThan(0);
+    expect(correctionsSeen).toBeGreaterThan(0);
   });
 
   it("cubre los casos de hito-1.md que se pueden ver sin interpretar", async () => {

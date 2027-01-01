@@ -47,6 +47,8 @@ export interface MilestoneRecord {
   title: string;
   open: boolean;
   description: string;
+  /** Who created it: the owner publishes the milestones of the hitos. */
+  creator: Author;
 }
 
 export function milestone(value: unknown): MilestoneRecord | null {
@@ -57,7 +59,13 @@ export function milestone(value: unknown): MilestoneRecord | null {
   if (item === null || number === null || title === null || state === null) {
     return null;
   }
-  return { number, title, open: state === "open", description: text(item.description) ?? "" };
+  return {
+    number,
+    title,
+    open: state === "open",
+    description: text(item.description) ?? "",
+    creator: author(item.creator),
+  };
 }
 
 export interface IssueRecord {

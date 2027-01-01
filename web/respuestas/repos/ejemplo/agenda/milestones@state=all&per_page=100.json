@@ -3,11 +3,16 @@
     "number": 1,
     "title": "Hito 1 — Citas",
     "state": "open",
-    "description": "Agenda de citas.\n\n<!-- menairos:publicado hito=1 huella=4d5e6f708192a3b4 -->",
+    "description": "Agenda de citas.",
     "html_url": "https://github.com/ejemplo/agenda/milestone/1",
     "open_issues": 2,
     "closed_issues": 3,
     "created_at": "2026-12-18T09:00:00Z",
-    "closed_at": null
+    "closed_at": null,
+    "creator": {
+      "login": "ejemplo",
+      "id": 9200000,
+      "type": "User"
+    }
   }
 ]
