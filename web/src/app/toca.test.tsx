@@ -344,7 +344,7 @@ describe("el filtro", () => {
     stubFetch(json(ALL));
     const { router } = await open("/");
     fireEvent.click(screen.getByRole("button", { name: /^ejemplo\/tienda/ }));
-    expect(address(router)).toBe("/?proyecto=ejemplo%2Ftienda");
+    await waitFor(() => expect(address(router)).toBe("/?proyecto=ejemplo%2Ftienda"));
     expect(router.state.historyAction).toBe("PUSH");
     expect(headline()).toBe("Te tocan 2 en ejemplo/tienda");
     expect(listItems()).toHaveLength(2);
@@ -359,7 +359,7 @@ describe("el filtro", () => {
     stubFetch(json(ALL));
     const { router } = await open("/?proyecto=ejemplo/tienda");
     fireEvent.click(filterButtons()[0] as HTMLElement);
-    expect(address(router)).toBe("/");
+    await waitFor(() => expect(address(router)).toBe("/"));
     expect(headline()).toBe("Te tocan 3 cosas");
   });
 
@@ -367,7 +367,7 @@ describe("el filtro", () => {
     stubFetch(json(ALL));
     const { router } = await open("/?proyecto=ejemplo/tienda");
     fireEvent.click(screen.getByRole("button", { name: /^ejemplo\/recetas/ }));
-    expect(address(router)).toBe("/?proyecto=ejemplo%2Frecetas");
+    await waitFor(() => expect(address(router)).toBe("/?proyecto=ejemplo%2Frecetas"));
     expect(headline()).toBe("Te toca 1 en ejemplo/recetas");
   });
 
@@ -392,7 +392,7 @@ describe("el filtro", () => {
       stubFetch(json(ALL));
       const { router } = await open("/", { entries: ["/?proyecto=ejemplo/agenda", "/"], index: 1 });
       await act(() => router.navigate(-1));
-      expect(address(router)).toBe("/");
+      await waitFor(() => expect(address(router)).toBe("/"));
       expect(headline()).toBe("Te tocan 3 cosas");
     });
 
@@ -413,7 +413,7 @@ describe("el filtro", () => {
         index: 1,
       });
       await act(() => router.navigate(-1));
-      expect(address(router)).toBe("/");
+      await waitFor(() => expect(address(router)).toBe("/"));
       expect(headline()).toBe("Te tocan 3 cosas");
     });
 
@@ -464,17 +464,18 @@ describe("el filtro", () => {
         entries: ["/", "/?proyecto=ejemplo/tienda", "/?proyecto=otro/repo"],
         index: 2,
       });
-      expect(address(router)).toBe("/");
+      await waitFor(() => expect(address(router)).toBe("/"));
       expect(router.state.historyAction).toBe("REPLACE");
       await act(() => router.navigate(-1));
-      expect(address(router)).toBe("/?proyecto=ejemplo/tienda");
+      await waitFor(() => expect(address(router)).toBe("/?proyecto=ejemplo/tienda"));
       expect(headline()).toBe("Te tocan 2 en ejemplo/tienda");
     });
 
     it("conserva otros parámetros de la dirección al quitar el filtro", async () => {
       stubFetch(json(ALL));
       const { router } = await open("/?otro=1&proyecto=otro/repo");
-      expect(address(router)).toBe("/?otro=1");
+      // El titular sale antes que la navegación que quita el filtro (un efecto): se espera a la dirección.
+      await waitFor(() => expect(address(router)).toBe("/?otro=1"));
     });
   });
 
@@ -485,7 +486,8 @@ describe("el filtro", () => {
     expect(headline()).toBe("Te toca 1 en ejemplo/recetas");
     fireEvent.click(screen.getByRole("button", { name: "Recargar" }));
     await screen.findByRole("heading", { level: 2, name: "Te tocan 2 cosas" });
-    expect(address(router)).toBe("/");
+    // El filtro se quita con un efecto, después de pintar el titular: se espera a la dirección.
+    await waitFor(() => expect(address(router)).toBe("/"));
   });
 
   it("llega un resumen sin proyecto filtrado: enseña el nuevo y sigue en Todos", async () => {
