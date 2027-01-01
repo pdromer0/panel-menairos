@@ -1,0 +1,42 @@
+tarea: T-09
+decisiones:
+  - id: T-09-D1
+    decision: "La página acepta el 0 en el número de un hito (en curso, su corrección, cerrado y el de la especificación) y en el de un ADR (0000); solo el número de un issue o de un PR y limite_sesiones siguen pidiendo 1 o más. Una sola función isPositive para lo segundo; lo primero es isCount (entero desde 0)."
+    motivo: "H-15: parse-project.ts rechazaba todo número menor que 1 con un mismo isNumber, y el hito 0 (que Menairos 3.2.1 permite y pdromer0/menairos tiene cerrado) tumbaba la respuesta entera con «El servidor del panel contestó algo que la página no entiende»."
+    decidido_por: agente
+    alternativas: ["Quitar toda comprobación de mínimo a los números", "Aceptar el 0 también en issues y PR"]
+    por_que_no_escalo: "Lo fija «Hitos y milestones» de hito-1.md («ningún número de hito se rechaza por ser 0») y el criterio 2 de la tarea; GitHub numera issues y PR desde 1."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-09-D2
+    decision: "Una release vX.Y.Z solo es de cierre si su primera línea con texto (la primera que no es vacía ni solo blancos) empieza por «Cierre del hito » (con el espacio final, literal de la especificación): si además sigue «Cierre del hito N: título» es un hito cerrado; si no, da el aviso de formato. Si la primera línea con texto es otra («Parche de la v…»), o el cuerpo no tiene texto, no es de cierre y no avisa. «Cierre del hito: título», sin el espacio, tampoco empieza por eso y no avisa."
+    motivo: "H-13: las releases de parche que Pedro publica a mano (v3.0.1, v3.1.1, v3.2.1) empiezan por una línea vacía y «Parche de la v…»; leer solo la primera línea daba un aviso de formato no reconocido por cada una."
+    decidido_por: agente
+    alternativas: ["Avisar de toda release vX.Y.Z que no sea de cierre", "Ignorar las releases cuyo cuerpo empiece por «Parche»", "Aceptar «Cierre del hito» sin espacio como intento de cierre"]
+    por_que_no_escalo: "Lo dice el apartado «Cierre» de Formatos de Menairos 3.2.1 y el criterio 4 de la tarea."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-09-D3
+    decision: "seguimiento.json se lee como lo valida el vigilante del director: limite_sesiones es opcional (sin él, el límite es null y las sesiones salen sin límite y sin aviso) y, si está, un entero desde 1; hito, si está, un entero desde 0. Un limite_sesiones null o un hito null dan el aviso de formato (solo la ausencia de la clave vale). Sigue sin exigirse hito, como hasta ahora."
+    motivo: "H-15 y el criterio 3: el lector exigía limite_sesiones y rechazaba hito 0, y el vigilante admite lo primero que falte y lo segundo desde 0."
+    decidido_por: agente
+    alternativas: ["Exigir hito, como parece decir «hito, entero desde 0» sin «opcional»", "Tratar limite_sesiones null como ausente"]
+    por_que_no_escalo: "El código del vigilante (vigil/config.py) no está en este repo y no se ha podido comprobar si admite null o un fichero sin hito; se elige lo más parecido a lo que ya había (hito opcional) y lo más estricto con null. Queda dicho en el anexo."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-09-D4
+    decision: "El juego inventado de web/respuestas gana ejemplo/cero (el hito 0 cerrado con su PR de cierre y su release v0.1.0, su corrección «Hito 0.1 — Corrección» con T-04 en modo manual, hito-0.md, el ADR 0000 y un seguimiento.json con hito 0 y sin limite_sesiones) y una release de parche del dueño (v0.2.1) en ejemplo/blog. menairos.toml de cero pone el modo manual para que la tarea pendiente no sea una Parada. No entra en las listas de repos de los demás tests."
+    motivo: "Criterio 6: el juego inventado lleva un repo con el hito 0 cerrado y otro con una release de parche. Un repo nuevo que no está en ninguna lista de los tests de la API deja sus resultados como están."
+    decidido_por: agente
+    alternativas: ["Renumerar los hitos de ejemplo/blog a 0 y 1", "Un repo nuevo también para la release de parche"]
+    por_que_no_escalo: "Son respuestas inventadas de un juego de pruebas; web/respuestas-reales no se toca."
+    impacto: bajo
+    reversibilidad: reversible
+  - id: T-09-D5
+    decision: "El test de comparación (server-contract.test.ts) pasa por los cargadores de la página lo que devuelve el servidor de verdad: todas las respuestas grabadas (las inventadas, y las reales sin los documentos del director, que no se grabaron), un repo de casos límite montado en una carpeta temporal y una tabla tipada con el valor más pequeño de cada campo de shared/api.ts (si se añade un campo, no compila). Los rechazos que siguen existiendo están escritos en el mismo test y en el anexo, cada uno con su motivo."
+    motivo: "Criterio 5: H-15 salió de que nadie había comparado lo que la página acepta con lo que el servidor puede dar; pasar el servidor de verdad por la página lo hace sin repetir su lógica en el test."
+    decidido_por: agente
+    alternativas: ["Solo una tabla de valores escritos a mano", "Generar los valores desde los tipos de TypeScript"]
+    por_que_no_escalo: "Es un test nuevo, sin cambio de código ni de contrato."
+    impacto: bajo
+    reversibilidad: reversible
