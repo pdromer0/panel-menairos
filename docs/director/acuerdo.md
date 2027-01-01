@@ -46,3 +46,6 @@ que llama a `gh`.
 
 **Cambio del 2026-12-30 (D-01, Pedro):** el aspecto se elige en la especificación con dos
 maquetas en HTML que hace el director; T-02 ya no escala. El límite baja de 21 a 20 sesiones.
+
+**Cambio del 2027-01-01 (Pedro):** el límite sube de 20 a 24 sesiones por la tarea de corrección
+T-07 (H-03 a H-06), que no estaba prevista.

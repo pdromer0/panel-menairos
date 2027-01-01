@@ -1,5 +1,12 @@
 # Decisiones
 
+## 2027-01-01 · Límite de sesiones del hito 1: 24
+- **Qué:** el límite de sesiones del hito 1 sube de 20 a 24.
+- **Por qué:** la tarea de corrección T-07 no estaba prevista.
+- **Quién:** Pedro
+- **Peso:** importante
+- **Se puede cambiar hasta:** cerrar el hito 1.
+
 ## 2026-12-31 · Los tres medios de la prueba de usuario, dentro de T-07
 - **Qué:** T-07 corrige H-03 y también H-04 (lo que le toca en `/proyecto/…`), H-05 (elegir sin
   saltar) y H-06 (escala legible). PR #16 ampliado antes de publicar.
