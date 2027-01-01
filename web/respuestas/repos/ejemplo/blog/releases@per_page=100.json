@@ -1,5 +1,17 @@
 [
   {
+    "id": 55003,
+    "tag_name": "v0.2.1",
+    "name": "v0.2.1",
+    "body": "\nParche de la v0.2.0\n\nCorrige el orden de los comentarios.\n",
+    "draft": false,
+    "prerelease": false,
+    "author": { "login": "ejemplo", "id": 9200000, "type": "User" },
+    "html_url": "https://github.com/ejemplo/blog/releases/tag/v0.2.1",
+    "created_at": "2026-12-08T18:00:00Z",
+    "published_at": "2026-12-08T18:00:00Z"
+  },
+  {
     "id": 55002,
     "tag_name": "v0.2.0",
     "name": "v0.2.0",
