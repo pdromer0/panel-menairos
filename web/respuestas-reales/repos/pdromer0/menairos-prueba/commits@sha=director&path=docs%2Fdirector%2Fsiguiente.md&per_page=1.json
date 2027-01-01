@@ -1,0 +1,45 @@
+[
+  {
+    "sha": "8ddc9f3257f475fb1cf262f537fc2db2d5b59a05",
+    "commit": {
+      "author": {
+        "name": "pdromer0",
+        "date": "2026-12-30T15:07:26Z"
+      },
+      "committer": {
+        "name": "pdromer0",
+        "date": "2026-12-30T15:07:26Z"
+      },
+      "message": "director: hito 5 cerrado",
+      "tree": {
+        "sha": "072b385756a795e3f52040cee85b7a6553bff00c",
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/git/trees/072b385756a795e3f52040cee85b7a6553bff00c"
+      },
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/git/commits/8ddc9f3257f475fb1cf262f537fc2db2d5b59a05",
+      "comment_count": 0
+    },
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/commits/8ddc9f3257f475fb1cf262f537fc2db2d5b59a05",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/commit/8ddc9f3257f475fb1cf262f537fc2db2d5b59a05",
+    "author": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "committer": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "parents": [
+      {
+        "sha": "f164d7c8b86b0a75aac6a3471ff5dd57613cfdc3",
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/commits/f164d7c8b86b0a75aac6a3471ff5dd57613cfdc3",
+        "html_url": "https://github.com/pdromer0/menairos-prueba/commit/f164d7c8b86b0a75aac6a3471ff5dd57613cfdc3"
+      }
+    ]
+  }
+]

@@ -64,11 +64,8 @@ y de la corrección, cada una con su issue en su milestone, y un ADR.
 
 ## Formatos de Menairos 3.2.1
 
-Lo que el intérprete reconoce, tal como lo deja Menairos 3.2.1. Solo vale lo de la App
-(`menairos-agente[bot]`, tipo `Bot`) y lo del dueño del repo (su login, tipo `User`), como en
-Menairos (`is_trusted`), salvo `docs/director/` en la rama `director`; lo demás se ignora. Los
-issues de tarea y los milestones los publica el dueño con `menairos spec publicar`; el issue de
-seguimiento, los comentarios con marca y los PR de las tareas, la App.
+Lo que el intérprete reconoce, tal como lo deja Menairos 3.2.1. Solo vale lo de un autor de
+confianza («Autor», abajo), salvo `docs/director/` en la rama `director`; lo demás se ignora.
 
 **Listas de más de 100.** Un repo puede tener más de 100 issues, PR, comentarios, milestones,
 releases o checks, y el panel los lee todos: nada que le toque a Pedro ni ninguna tarea se queda
@@ -91,26 +88,46 @@ Cada tarea que lee una de estas listas lo comprueba con un test de respuestas gr
 de issues y PR, que sale en la lista; T-04, con una tarea del hito en curso cuyo issue y cuyo PR
 solo están en la segunda página, que sale con sus enlaces.
 
-- **Etiquetas:** `necesita-pedro` (escalado, en issue o PR), `aprobado-pedro` (en un PR),
-  `en-curso` (issue de una tarea en marcha), `critica`, `modo:manual`, `modo:automatico`,
-  `modo:didactico`, `tipo:*`, `area:*`.
-- **Issue de tarea:** título `T-NN · título`; su cuerpo acaba en la línea
-  `<!-- menairos:tarea=T-NN hito=N [modo=…] huella=… -->`.
-- **Milestone del hito:** título `Hito N — título`, sin marca en la descripción. Un hito está
-  activo si su issue de seguimiento está abierto (o cerrado con alguna fila que no está `hecha`)
-  o si tiene algún issue de tarea abierto (`../diseno.md`, «Intérprete de Menairos 3.2.1»). Solo
-  el milestone de una corrección, `Hito N.1 — Corrección`, lleva en su descripción
-  `<!-- menairos:publicado hito=N huella=HEX16 -->`, y solo con ella está publicada.
-- **Corrección del hito N:** su milestone se llama `Hito N.1 — Corrección`; sus issues llevan la
-  marca `tarea=T-NN hito=N`, con el mismo `N` del hito y con ids que no repiten los del hito, así
-  que lo que separa una tarea de la corrección de una del hito es el milestone de su issue. Sus
-  tareas están en `docs/specs/hito-N/correccion.tareas.yaml`. No tiene PR de cierre propio: se
-  publica después de fusionar el del hito N, así que puede haber tareas de corrección pendientes con
-  el hito N ya cerrado, y el panel las enseña. No tiene issue de seguimiento propio: sus filas
-  están en el issue de seguimiento del hito N, que se cierra al fusionar el PR de cierre del hito N
-  y Menairos sigue usando cerrado para las tareas de la corrección; el panel lo lee también
-  cerrado. De sus filas, son de la corrección las de las tareas cuyo issue está en el milestone de
-  la corrección. Por ejemplo, con el hito 3 cerrado (tareas T-01 a T-06):
+Cada punto de aquí se copió del código de Menairos 3.2.1 (`src/menairos/`), con el fichero y la
+función entre paréntesis, y se contrastó con los repos públicos `pdromer0/menairos-prueba` y
+`pdromer0/panel-menairos` (respuestas grabadas en `web/respuestas-reales/`). Si un punto no cuadra
+con el código, manda el código.
+
+- **Autor:** vale lo de la App o lo del dueño del repo (`task_context.py`, `is_trusted`): la App es
+  `menairos-agente[bot]` de tipo `Bot` (Menairos exige además el id del bot, `is_app`; el panel
+  solo mira login y tipo), y el dueño, su login de tipo `User`. El dueño publica los issues de
+  tarea, los milestones y las releases (`menairos spec publicar`, `cierre --aprobar`); la App, el
+  issue de seguimiento, los comentarios con marca y los PR de las tareas y del cierre.
+- **Etiquetas** (`labels.py`): `necesita-pedro`, `aprobado-pedro`, `en-curso`, `critica`,
+  `tipo:tarea`, `tipo:bug`, `tipo:idea`, `area:*` y `modo:manual`, `modo:didactico`,
+  `modo:automatico`.
+- **Issue de tarea** (`task_issues.py`, `issue_title`, `_content` y `find_markers`): título
+  `T-NN · título` (`T-NNN` desde 100); en el cuerpo, las líneas «- \*\*Rama:\*\* `RAMA`»,
+  «- \*\*La hace:\*\* …» y «- \*\*Modo:\*\* …», y la marca `<!-- menairos:tarea=T-NN hito=N [modo=…]
+  huella=… -->` como **línea entera en cualquier sitio del cuerpo, fuera de bloques de código**
+  (no tiene por qué ser la última). Un cuerpo con `\r\n` se lee igual.
+- **Modo de una tarea** (`labels.py`, `effective_mode`): la etiqueta `modo:*` si hay una; si no,
+  el `modo=` de la marca; si no, `modo.defecto` de `menairos.toml` (`automatico` si falta). Con dos
+  etiquetas `modo:*`, ninguno. Solo una tarea en modo `automatico`, que no es `quien: codex` ni
+  `donde: local`, la lanza el orquestador (`orchestrator.py`, `launchable`).
+- **PR de una tarea** (`milestone_metrics.py`, `is_own_pull`): el PR de autor de confianza cuya
+  rama de origen es la `Rama` del issue, en el mismo repo; nunca por un «Closes #N» del cuerpo.
+- **Hitos y milestones** (`spec_validation.py`, `milestones_with_tasks`; `milestone_status.py`,
+  `active`): un hito N existe si hay `docs/specs/hito-N.tareas.yaml` en la rama por defecto (el
+  panel lo lee de `contents/docs/specs`). Está **activo** si existe y su issue de seguimiento está
+  abierto, o cerrado con alguna fila que no está `hecha`, o tiene algún issue de tarea abierto. Su
+  milestone se llama como el `titulo` de ese fichero (por convención `Hito N — título`) y no lleva
+  marca en la descripción. Menairos **nunca cierra ese milestone**: el hito N está **cerrado**
+  cuando su PR de cierre (`chore/hN-cierre`) está fusionado.
+- **Corrección del hito N** (`milestone_status.py`, `correction_published`): su milestone se
+  llama `Hito N.1 — Corrección`, lo creó el dueño y solo está publicada si su descripción lleva
+  `<!-- menairos:publicado hito=N huella=HEX16 -->` (`task_files.py`, `publication_mark`); sus
+  issues llevan la marca `tarea=T-NN hito=N`, con el mismo `N` del hito y con ids que no repiten
+  los del hito, así que lo que separa una tarea de la corrección de una del hito es el milestone
+  de su issue. Sus tareas están en `docs/specs/hito-N/correccion.tareas.yaml`. No tiene PR de
+  cierre ni issue de seguimiento propios: se publica después de fusionar el PR de cierre del hito
+  N, y sus filas van en el issue de seguimiento del hito N, que se cierra al fusionar ese PR y
+  Menairos sigue usando cerrado. Por ejemplo, con el hito 3 cerrado (tareas T-01 a T-06):
 
   ```text
   Milestone:   Hito 3.1 — Corrección   (abierto, publicado)
@@ -120,39 +137,75 @@ solo están en la segunda página, que sale con sus enlaces.
   Seguimiento: el issue de seguimiento del hito 3 (cerrado), con la fila de T-07
   ```
 
-- **Marca de un comentario o cuerpo de la App** (primera línea, entera):
+- **Hito en curso** (de lo anterior): de los hitos activos que no están cerrados, el de número más
+  bajo; un hito cerrado con su corrección publicada y alguna tarea de la corrección sin hacer
+  cuenta como su corrección (`Hito N.1`), en el sitio de N. En `pdromer0/menairos-prueba`, tal como
+  está grabado: activos 1, 2, 3 y 4; cerrados 1 y 2; el 2 tiene la corrección publicada con T-11
+  sin hacer; así que el hito en curso es la `2.1`. Sin ninguno, el proyecto no tiene hito en
+  curso. Lo que le toca a Pedro sale de **todos** los hitos activos.
+- **Marca de un comentario o cuerpo de la App** (`app_comments.py`, `read_mark`, `KINDS` y
+  `ROLES`), primera línea, entera:
   `<!-- menairos:comentario tipo=K hito=N tarea=T-NN|cierre papel=R intento=I ejecucion=E huella=HEX16 -->`.
   `K` es uno de `sesion`, `escalado`, `metricas`, `fallo`, `revision`, `reserva`, `fusion`,
   `seguimiento`, `aviso`, `lanzamiento`, `recordatorio`.
-- **Issue de seguimiento:** se reconoce por la marca con `tipo=seguimiento`, `tarea=cierre` y
-  `papel=seguimiento` en la primera línea del cuerpo, nunca por el título
-  (`Seguimiento del hito N`), y se lee tanto abierto como cerrado. Debajo,
-  `### Seguimiento del hito N` y la tabla:
+- **Issue de seguimiento** (`tracking.py`, `tracked_milestone` e `is_tracking`;
+  `milestone_status.py`, `render`, `HEADER`, `STATES` y `_time`): se reconoce por la marca con
+  `tipo=seguimiento`, `tarea=cierre` y `papel=seguimiento` en la primera línea, nunca por el
+  título, y se lee abierto o cerrado. Debajo, `### Seguimiento del hito N` y la tabla:
 
   ```text
   | Tarea | Estado | Paso | Sesiones | Tiempo |
   | --- | --- | --- | ---: | ---: |
   | T-01 · #114 | hecha | PR #118 fusionado | 2 | 0:09:50 |
+  | T-05 | pendiente | sin publicar | 0 | — |
+  | T-06 · #7 | esperando a Pedro | modo manual: /implementar 7 | 0 | — |
   ```
 
-  Estados: `pendiente`, `en curso`, `en revisión`, `esperando a Pedro`, `local pendiente`, `hecha`.
-  El paso `lista` es el de una tarea que podría empezar: una tarea `pendiente` tiene sus
-  dependencias hechas si su paso es `lista`. Después, `### Avisos` con una lista.
-- **Checks de un PR de la App:** `politica` y `revision` (de la App), `ci` y, si lo hay, CodeQL.
-  Un `politica` retenido acaba en `failure` con un título que empieza por «Retenido».
-- **Cierre:** rama `chore/hN-cierre`, PR `chore: cierre del hito N`; al cerrar, etiqueta y release
-  `vX.Y.Z` cuyo cuerpo empieza por `Cierre del hito N: título`.
-- **Pausa:** la variable de Actions `MENAIROS_PAUSA` con valor `1`. Si no se puede leer (la sesión
-  de Pedro lee el repo pero no sus variables), el proyecto lleva el aviso «No se pudo leer la
-  pausa» y no muestra paradas de tareas pendientes; lo demás del proyecto se ve igual.
+  - **Tarea:** `T-NN · #N`, o `T-NN` solo si la tarea aún no tiene issue (paso `sin publicar`).
+  - **Estado:** `pendiente`, `en curso`, `en revisión`, `esperando a Pedro`, `local pendiente`,
+    `hecha`.
+  - **Paso:** texto libre sin `|`; `lista` es el de una tarea `pendiente` con sus dependencias
+    hechas. Los que salen en 3.2.1: `lista`, `sin publicar`, `espera a T-…`, `implementar`,
+    `intento N fallido`, `escalado`, `escalado sin responder (…)`, `intentos agotados`,
+    `intentos ilegibles`, `la hace Codex`, `dos etiquetas de modo`, `modo X: /implementar N`,
+    `lanzar /implementar N`, `cerrado sin PR` y los que empiezan por `PR #N` (`fusionado`,
+    `retenido por politica`, `: corrección, ronda R`, `: cambios pedidos`, `: revisado`,
+    `abierto`). Un paso que no está en la lista se enseña tal cual, sin rechazar la fila.
+  - **Sesiones:** un entero.
+  - **Tiempo:** `—` (sin sesiones), `sin dato`, `H:MM:SS` o `H:MM:SS (N sin dato)`.
+  - Después, `### Avisos` con una lista: `- Ninguno.` o avisos, entre ellos
+    «Hito parado: …» (`STOPPED`), «Tarea local pendiente: T-NN (#N). Lánzala con `/implementar N`.»
+    (`row_notices`) y «Presupuesto del día agotado (AAAA-MM-DD): …» (`budget_notice`).
+  - Una fila que no se entiende da el aviso de formato no reconocido **solo de esa fila**: las
+    demás se leen.
+- **Checks de un PR de la App:** `politica` y `revision` (de la App), `ci` y, si lo hay, CodeQL
+  (`CodeQL` o `Analyze (…)`). Un `politica` retenido acaba en `failure` con un título que empieza
+  por «Retenido» (en 3.2.1, «Retenido: necesita a Pedro» o «Retenido: no se pudo calcular»).
+- **Cierre** (`closing_names.py`, `closing_branch` y `closing_title`; `milestone_closing.py`):
+  rama `chore/hN-cierre`, PR `chore: cierre del hito N`; al cerrar, etiqueta y release `vX.Y.Z`
+  del dueño cuyo cuerpo empieza por `Cierre del hito N: TITULO`, con el `titulo` del fichero de
+  tareas (que ya empieza por `Hito N — `). Su PR lleva `## Closes #N` del issue de seguimiento.
+- **Pausa** (`sweep.py`, `pause_state`): la variable de Actions `MENAIROS_PAUSA` vacía o que no
+  existe, sin pausa; `1`, pausa; cualquier otro valor, pausa también (Menairos falla cerrado) y el
+  aviso «Pausa ilegible». Si no se puede leer (la sesión de Pedro lee el repo pero no sus
+  variables), el aviso «No se pudo leer la pausa»; en los dos avisos, no se enseñan paradas de
+  tareas pendientes y lo demás del proyecto se ve igual.
+- **Orquestador y repaso** (`orchestrator.py`, `decide` y `launchable`; `sweep.py`, paso 5):
+  el orquestador lanza la primera fila `pendiente` con paso `lista` cuya tarea es lanzable, si
+  las tareas lanzables `en curso` son menos que `autonomia.paralelismo` de `menairos.toml` (1 si
+  falta), no hay pausa y no está agotado el presupuesto del día. Una tarea lanzable con
+  `en-curso`, sin PR abierto y sin `necesita-pedro` la recupera el repaso (`repaso.yml`), no el
+  orquestador. Una tarea que no es lanzable (manual, didáctica, local o de Codex) la lleva Pedro:
+  su `en-curso` no es una parada.
 - **Ejecución viva:** cualquier ejecución de Actions del repo en cola o en curso. Los 10 minutos de
   una parada cuentan desde lo más reciente entre el fin de la última ejecución del repo y el último
   comentario de la App en el issue (el de la tarea en curso o el de seguimiento); si solo hay una
   de las dos fechas, desde esa, y si no hay ninguna, desde la creación de ese issue, con «desde
   aproximado» en la nota.
-- **Rama `director`:** `docs/director/` con `acuerdo.md`, `niveles.md`, `decisiones.md`,
-  `siguiente.md`, `hallazgos.md` (si los hay) y `seguimiento.json` (`limite_sesiones`). En
-  `siguiente.md`, la línea `- **Esperando a Pedro:** pregunta` solo existe si hay pregunta.
+- **Rama `director`** (del plugin del director, `referencias/estado.md`): `docs/director/` con
+  `acuerdo.md`, `niveles.md`, `decisiones.md`, `siguiente.md`, `hallazgos.md` (si los hay) y
+  `seguimiento.json` (`limite_sesiones`). En `siguiente.md`, la línea `- **Esperando a Pedro:**
+  pregunta` solo existe si hay pregunta.
 - **ADR:** `docs/decisiones/NNNN-titulo.md`, con las líneas de metadatos de la plantilla de ADR de
   Menairos 3.2.1 (sirve de ejemplo `docs/decisiones/0001-typescript-react-y-hono.md` de este
   repositorio); un ADR sin esas líneas da el aviso de formato no reconocido.
@@ -167,7 +220,9 @@ La página de `../diseno.md` («Aspecto»), con React Router en modo SPA:
   filtro de lo que le toca va en la dirección (`?proyecto=DUEÑO/REPO`), así que se puede guardar y
   volver atrás. Una ruta que no existe lleva a `/`.
 - **Elegir sin saltar:** elegir un proyecto o una pestaña no mueve la página: el detalle sigue a
-  la vista, también en el móvil, donde va debajo de la lista de proyectos.
+  la vista. En el móvil, donde el detalle va debajo de la lista de proyectos, elegir un proyecto
+  lleva la página, en un solo movimiento, hasta el principio de su detalle, que queda dentro de la
+  pantalla sea cual sea el proyecto elegido; elegir una pestaña no la mueve.
 - **Cabecera:** «Panel Menairos», «Leído de GitHub hace …» (con la hora exacta al pasar por
   encima) y el botón «Recargar», que pide `/api/resumen?recargar=1`.
 - **Avisos por repo:** el repo que no se pudo leer sale en una línea con su código y un texto

@@ -93,11 +93,24 @@ tareas:
       - "Un test reproduce H-05 y pasa tras el arreglo: elegir un proyecto o una pestaña no mueve la página y el detalle sigue a la vista, a 1280 y a 400 px de ancho; en las pruebas de Playwright, sin pasar de cinco flujos"
       - "Un test reproduce H-06 y pasa tras el arreglo: con nueve elementos que llevan esperando casi lo mismo, ninguna etiqueta de la escala tapa a otra y cada una se puede pulsar, a 1280 y a 400 px de ancho; en las pruebas de Playwright, sin pasar de cinco flujos"
       - "El test «Llega un resumen nuevo sin ese proyecto: se elige el primero de la columna» de web/src/app/projects.test.tsx pasa siempre, también con toda la suite en paralelo como en el CI (falla con la suite en paralelo: comprueba la última petición en cuanto aparece el título «ejemplo/recetas», antes de que salga la del detalle); la causa queda anotada en el anexo"
+  - id: T-08
+    titulo: "Corrige H-05 en el móvil y H-08 a H-10: los formatos reales de Menairos 3.2.1"
+    rama: fix/h1-formatos-reales
+    depende_de: [T-07]
+    area: toca
+    especificacion: ["hito-1.md#formatos-de-menairos-321", "hito-1.md#página-base", "hito-1.md#lo-que-le-toca-a-pedro", "hito-1.md#proyectos"]
+    criterios_aceptacion:
+      - "Un test lee las respuestas grabadas reales de web/respuestas-reales (con el reloj fijado en la hora de su README) y comprueba lo que dice su tabla «Lo que se ve a esa hora»: en pdromer0/panel-menairos, el Hito 1 en curso con 6 de 7 tareas hechas y la «Prueba del director» del issue #7; en pdromer0/menairos-prueba, el hito en curso «Hito 2.1 — Corrección» con su tarea T-11, el escalado #83, la fila «Otro» del #109, el cierre del PR #104 y la pregunta del director; y que no hay nada más en lo que le toca a Pedro de esos dos repos. Las respuestas de web/respuestas-reales no se cambian"
+      - "Un test reproduce H-08 y pasa tras el arreglo: la tabla de seguimiento se lee con cada valor de «Tiempo» de hito-1.md «Formatos» («—», «sin dato», «H:MM:SS» y «H:MM:SS (N sin dato)»), con filas «T-NN» sin issue (paso «sin publicar») y con un paso que no está en la lista; una fila que no se entiende da el aviso solo de esa fila y las demás se leen"
+      - "Un test reproduce H-09 y pasa tras el arreglo: un hito existe solo con su docs/specs/hito-N.tareas.yaml en la rama por defecto (un milestone sin ese fichero no es un hito), un hito está cerrado cuando su PR chore/hN-cierre está fusionado aunque su milestone siga abierto, y el hito en curso y lo que le toca a Pedro siguen «Hitos y milestones», «Corrección del hito N» y «Hito en curso» de hito-1.md «Formatos»; con tests de varios hitos activos, cerrados y con corrección publicada y sin publicar"
+      - "Un test reproduce H-10 y pasa tras el arreglo, un caso por punto: la Parada de una tarea en curso da gh workflow run repaso.yml y no sale para una tarea manual, didáctica, local o de Codex; la fila «local pendiente» sale como «Otro» con su orden /implementar en la nota; con «Presupuesto del día agotado» de hoy no hay Parada de pendiente; un MENAIROS_PAUSA distinto de vacío y de 1 da el aviso «Pausa ilegible» y ninguna Parada de pendiente; la marca de tarea se reconoce en cualquier línea fuera de bloques de código y no dentro de uno; el PR de una tarea es el de su rama aunque no diga Closes; y la Parada de pendiente cuenta las plazas con autonomia.paralelismo de menairos.toml (1 si falta)"
+      - "Un test reproduce H-05 en el móvil y pasa tras el arreglo: a 400 px de ancho, al elegir el primer proyecto de la columna y al elegir el último, el principio de su detalle queda dentro de la pantalla; elegir una pestaña no mueve la página; a 1280 px, elegir un proyecto no la mueve; en las pruebas de Playwright, sin pasar de cinco flujos"
+      - "El juego de respuestas grabadas inventadas de web/respuestas sigue la forma de hito-1.md «Formatos» (con el listado de docs/specs y menairos.toml de cada repo que lo necesite) y los tests de T-01 a T-07 siguen pasando con él"
   - id: T-06
     titulo: "Prueba del director"
     rama: chore/h1-prueba-director
     modo: manual
-    depende_de: [T-01, T-02, T-03, T-04, T-05, T-07]
+    depende_de: [T-01, T-02, T-03, T-04, T-05, T-07, T-08]
     area: general
     especificacion: ["hito-1.md#validación-funcional", "hito-1.md#v1-r-25-respuesta-de-pedro", "hito-1.md#v1-r-36-respuesta-de-pedro"]
     criterios_aceptacion:

@@ -1,0 +1,1109 @@
+[
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/20",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/pull/20",
+    "id": 6831344851,
+    "number": 20,
+    "title": "ci: el fino de implementar llama por SHA a los tres reutilizables (T-06 de Menairos)",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-06T18:55:12Z",
+    "updated_at": "2026-12-06T18:58:06Z",
+    "closed_at": "2026-12-06T18:58:04Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/20",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/pull/20",
+      "merged_at": "2026-12-06T18:58:04Z"
+    },
+    "body": "## Resumen\n\nLa E1 de T-06 (ejecución 47686999097) acabó con *startup failure* y sin jobs. Con `./`, un reutilizable anidado se busca en este repositorio, no en Menairos. Se aplica T-06-D11 (registrada como T-06-D34):\n\n- `.github/workflows/implementar.yml`: el fino llama por `@1f82c8f` a `preparar.yml`, `sesion.yml` y `publicar.yml` de Menairos, con la forma de su `tests/data/fino-implementar.yml`. Solo `pdromer0` lanza `preparar`, y los otros dos jobs dependen de él.\n- `t06-verificar.yml`: el arnés, en el mismo SHA.\n\n## Closes #N\n\nSin issue: preparación de las pruebas de T-06 de Menairos.\n\n## Comprobaciones\n\n- En Menairos, `test_workflow_preparar.py` comprueba esa forma: las tres llamadas por SHA, sin `./`, y las entradas de cada reutilizable.\n- Los hooks de pre-commit, en verde.\n\n## Pendiente\n\nTras la fusión, repetir la E1 (issue #19, intento 1).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018yrPXZPN4GaLe3jtJ9XhZv\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/19",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/19",
+    "id": 6831174024,
+    "number": 19,
+    "title": "T-01 · El saludo con nombre",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13250873652,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250875013,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/critica",
+        "name": "critica",
+        "color": "b60205",
+        "default": false,
+        "description": "Tarea crítica: revisión del plan y fusión con Pedro",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250875426,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/modo:manual",
+        "name": "modo:manual",
+        "color": "5319e7",
+        "default": false,
+        "description": "La tarea se hace en modo manual",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13367996174,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/area:saludo",
+        "name": "area:saludo",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «saludo» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "closed",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/milestones/4",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/milestone/4",
+      "id": 20267812,
+      "number": 4,
+      "title": "Hito 2 — Prueba de la sesión en Actions",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 0,
+      "closed_issues": 10,
+      "state": "open",
+      "created_at": "2026-12-06T18:41:12Z",
+      "updated_at": "2026-12-14T11:00:05Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 19,
+    "created_at": "2026-12-06T18:41:14Z",
+    "updated_at": "2026-12-19T19:55:35Z",
+    "closed_at": "2026-12-14T11:00:05Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Tarea **T-01** del hito 2, área `saludo`.\n\n**Crítica:** Prueba revisor-plan en la sesión de Actions (T-06 de Menairos)\n\n## Especificación\n\n- [hito-2.md#el-saludo-con-nombre](https://github.com/pdromer0/menairos-prueba/blob/main/docs/specs/hito-2.md#el-saludo-con-nombre)\n\n## Criterios de aceptación\n\n- [ ] saludo(nombre) devuelve «Hola, {nombre}.», con el nombre sin los espacios de los extremos\n- [ ] Con un nombre vacío o de solo espacios, saludo lanza ValueError\n- [ ] tests/test_saludo.py tiene un caso de cada\n\n## Datos\n\n- **Rama:** `feat/h2-saludo`\n- **Depende de:** ninguna\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-2.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-01 hito=2 huella=a1c0ca350fd5ab00.ee44e263b8a6550d.a1fb1744d6f41f17 -->",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/18",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/pull/18",
+    "id": 6831121144,
+    "number": 18,
+    "title": "ci: workflow fino de implementar y hito 2 sintético (T-06 de Menairos)",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-06T18:37:00Z",
+    "updated_at": "2026-12-06T18:39:41Z",
+    "closed_at": "2026-12-06T18:39:39Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/18",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/pull/18",
+      "merged_at": "2026-12-06T18:39:39Z"
+    },
+    "body": "## Resumen\n\nPrepara la ejecución real de T-06 de Menairos (2.ª parte):\n\n- `.github/workflows/implementar.yml`: el workflow fino, escrito a mano hasta T-07. Llama a `implementar.yml` de Menairos en `e8fbde7`, con `workflow_dispatch` (issue, intento y un tope de pruebas que solo baja), solo para `pdromer0`.\n- `docs/specs/hito-2.md` y `hito-2.tareas.yaml`: un hito sintético con una tarea crítica pequeña (el saludo con nombre).\n- El arnés `t06-verificar.yml`: lee los pasos de la rama que se lanza (`github.ref_name`) y suma V2b y V11.\n\n## Closes #N\n\nSin issue: preparación de las pruebas de T-06 de Menairos.\n\n## Comprobaciones\n\n- `menairos spec validar --hito 2`: ningún error ni aviso.\n- Los hooks de pre-commit, en verde.\n\n## Pendiente\n\nTras la fusión, `menairos spec publicar --hito 2` crea el issue de la tarea para la E1.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018yrPXZPN4GaLe3jtJ9XhZv\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/17",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/pull/17",
+    "id": 6826392392,
+    "number": 17,
+    "title": "ci: arnés de las verificaciones de T-06 de Menairos",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-06T11:46:57Z",
+    "updated_at": "2026-12-06T11:54:54Z",
+    "closed_at": "2026-12-06T11:54:51Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/17",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/pull/17",
+      "merged_at": "2026-12-06T11:54:51Z"
+    },
+    "body": "## Qué cambia\n\nArnés de las verificaciones de §1.6 de T-06 de Menairos (pdromer0/menairos#79):\n\n- `.github/workflows/t06-verificar.yml`, escrito a mano hasta T-07: `workflow_dispatch` (solo `pdromer0`) que llama a `sesion.yml` de Menairos en el commit de la rama de T-06 (`bb9191f`), con los pasos de `.t06/<prueba>.md`; y un job sin plugin para V7.\n- `.t06/`: los pasos de V1 a V10, una trampa que deja marca si se ejecuta fuera del *sandbox* y el script que la planta.\n- `menairos.toml`: versión `3.1.0-dev` (R-34).\n\nCada SHA nuevo de T-06 se prueba desde una rama `chore/t06-sha-…` sin PR, que solo cambia el SHA. La rama `chore/t06-aflojar` (V8) no se fusiona.\n\n## Cómo se ha comprobado\n\nHooks de pre-commit en verde. El workflow se prueba al lanzarlo, tras la fusión (`workflow_dispatch` necesita el fichero en `main`).\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018yrPXXZBMQf6zxGB5P556S\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/16",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/pull/16",
+    "id": 6825716765,
+    "number": 16,
+    "title": "chore: plantillas de issue y de PR de la plantilla base",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-06T10:40:22Z",
+    "updated_at": "2026-12-06T10:41:59Z",
+    "closed_at": "2026-12-06T10:41:57Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/16",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/pull/16",
+      "merged_at": "2026-12-06T10:41:57Z"
+    },
+    "body": "Añade las 5 plantillas de .github/ que faltaban (menairos entorno repo). Preparación de menairos-prueba para T-06 de Menairos.",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/15",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/pull/15",
+    "id": 6723581363,
+    "number": 15,
+    "title": "test: saludo a través de la shell",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 4,
+    "created_at": "2026-12-01T15:07:48Z",
+    "updated_at": "2026-12-01T19:21:58Z",
+    "closed_at": "2026-12-01T19:21:58Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/15",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/pull/15",
+      "merged_at": null
+    },
+    "body": "Prueba de T-26. No fusionar.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018yrPXbTiZDbKBUZfmznoeF",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/14",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/pull/14",
+    "id": 6722713873,
+    "number": 14,
+    "title": "ci: workflows mínimos de las verificaciones de T-26",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-01T14:26:14Z",
+    "updated_at": "2026-12-01T14:29:12Z",
+    "closed_at": "2026-12-01T14:29:10Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/14",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/pull/14",
+      "merged_at": "2026-12-01T14:29:10Z"
+    },
+    "body": "## Resumen\n\nWorkflows mínimos para las verificaciones de T-26 (pdromer0/menairos, issue 34): la App `menairos-agente`, una sesión de `claude-code-action` y la revisión de Codex como check. Ninguno se ha ejecutado todavía.\n\n**No fusionar antes de la revisión.** Hoy el repo no tiene ningún secreto ni variable, y no se crea ningún secreto hasta que termine.\n\n## Por workflow\n\n### `t26-app.yml`\n\n| | |\n| --- | --- |\n| **Disparadores** | Solo `workflow_dispatch` (entradas `accion`: `instalacion`, `release`, `comentario`; y `pr`) |\n| **Filtro de autor** | En cada job: `github.actor == 'pdromer0'` y `github.triggering_actor == 'pdromer0'` |\n| **Permisos del `GITHUB_TOKEN`** | `contents: read` (lo usa `checkout`) |\n| **Secretos** | `MENAIROS_APP_PRIVATE_KEY`, en los tres jobs. `MENAIROS_APP_CLIENT_ID` es una variable, no un secreto |\n| **Acciones** | `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1), `actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc` (v3.4.0) |\n\n| Job | Credencial de la App | Qué hace |\n| --- | --- | --- |\n| `instalacion` | JWT de la App firmado en el paso (caduca a los 9 minutos) y, aparte, un token de **toda la instalación** con `metadata: read` | Solo lee: instalaciones, permisos y repos |\n| `release` | Token del repo con `contents: write` | Crea la etiqueta `prueba-app-1` y su Release |\n| `comentario` | Token del repo con `issues: write` | Un comentario en el PR que se indique |\n\n### `t26-agente.yml`\n\n| | |\n| --- | --- |\n| **Disparadores** | Solo `workflow_dispatch` (`tarea`: `hola`, `hola-sin-entradas`, `larga`) |\n| **Filtro de autor** | `github.actor == 'pdromer0'` y `github.triggering_actor == 'pdromer0'` |\n| **Permisos del `GITHUB_TOKEN`** | `contents: read` |\n| **Token de la App** | Del repo, con `contents: read` |\n| **Secretos** | `CLAUDE_CODE_OAUTH_TOKEN` (paso de la sesión) y `MENAIROS_APP_PRIVATE_KEY` (paso del token). Variable: `MENAIROS_APP_CLIENT_ID` |\n| **Acciones** | `step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c` (v2.23.0, primer paso, `egress-policy: audit`), `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1), `actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc` (v3.4.0), `astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d` (v10.4.0), `anthropics/claude-code-action@b316733c35db57a22f891345e735bf74e2ed4ac8` (v1.0.291) |\n| **Acción interna** | `claude-code-action` usa `oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6` (v2.2.0) |\n\n### `t26-codex.yml`\n\n| | |\n| --- | --- |\n| **Disparadores** | `pull_request_review` (`submitted`) e `issue_comment` (`created`, `edited`). No se puede lanzar a mano |\n| **Filtro de autor** | Quien dispara el evento (`sender`) es el id `199175422` de tipo `Bot` (`chatgpt-codex-connector[bot]`) **y** el autor de la revisión o del comentario tiene ese id. En las revisiones, además, solo PR del propio repo. El script vuelve a comprobar login, id y tipo de cada texto que cuenta, y rechaza PR de forks |\n| **Permisos del `GITHUB_TOKEN`** | `contents: read`, `pull-requests: read`, `issues: read`, `checks: write` |\n| **Secretos** | **Ninguno del repo**, ni variables, ni token de la App. Solo el `GITHUB_TOKEN` automático del job, necesario para crear el check |\n| **Acciones** | `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1` (v7.0.1), sobre la rama por defecto |\n| **Escribe** | El check `codex-review` en la cabeza del PR: `success` solo con una señal limpia reconocida de ese commit; si no, `failure` |\n\n## Para la revisión: límites\n\n- **El disparador no se puede filtrar por autor.** Cualquier comentario o revisión crea una ejecución de `t26-codex`; si no es del bot, el job sale saltado.\n- **`pull_request_review` toma el fichero del workflow del commit de fusión del PR.** Una rama del propio repo que lo cambie ejecuta su versión; hace falta poder escribir en el repo. Los PR de forks reciben, según GitHub, un token de solo lectura.\n- **El check de Codex lo crea GitHub Actions**, no la App: otro workflow con `checks: write` podría crear uno con el mismo nombre.\n- **En `t26-agente`, `--allowedTools` no es el único límite:** la sesión carga también `.claude/settings.json`, que permite entre otras `Bash(uv run *)` y `Bash(git push *)`. El token de GitHub es de solo lectura, pero el de Claude está en el entorno de la sesión. El prompt es fijo y solo lo lanza `pdromer0`.\n- **`harden-runner` envía telemetría a StepSecurity** (destinos, nombres y argumentos de procesos). La acción de Claude pone el token de la App (`contents: read`, revocado al acabar el job) en la URL del remoto con `git`, así que va en esos argumentos.\n- **`GITHUB_TOKEN` implícito en `t26-agente`:** lo usan `harden-runner`, `checkout`, `setup-uv` y la acción de Claude (de solo lectura).\n- **Sin fijar:** el plugin sale de la rama por defecto de `pdromer0/menairos` (la entrada de la acción no admite una referencia), y la acción descarga Claude Code y sus dependencias al ejecutarse.\n\n## Comprobaciones\n\n- `scripts/n3.sh`: OK. Hooks de pre-commit sobre los ficheros nuevos (incluido gitleaks): OK.\n- 38 tests desechables de los scripts y los workflows, con datos sintéticos y fuera del repo: OK con Python 3.12.\n- 14 variantes incorrectas (permisos de más, token de un solo repo, check que aprueba sin señal, `t26-codex` a mano o con secretos, `harden-runner` sin `audit`…): todas hacen fallar su test.\n\n## Sin issue\n\nLa tarea es el issue 34 de `pdromer0/menairos`.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018yrPXbTiZDbKBUZfmznoeF\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/13",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/13",
+    "id": 6719094916,
+    "number": 13,
+    "title": "Fallo: El saludo se lee bien",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13250874059,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/tipo:bug",
+        "name": "tipo:bug",
+        "color": "d73a4a",
+        "default": false,
+        "description": "Algo no funciona como debería",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/milestones/3",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/milestone/3",
+      "id": 20080472,
+      "number": 3,
+      "title": "Hito 1.1 — Corrección",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 1,
+      "closed_issues": 0,
+      "state": "open",
+      "created_at": "2026-12-01T11:21:02Z",
+      "updated_at": "2026-12-01T11:21:05Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 1,
+    "created_at": "2026-12-01T11:21:04Z",
+    "updated_at": "2026-12-01T18:38:46Z",
+    "closed_at": null,
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "body": "Fallo de la validación funcional del hito 1, visto en su cierre.\n\n## Comprobación\n\n```text\n👁 El saludo se lee bien.\n```\n\n## Qué falla\n\n```text\nprueba\n```\n\n<!-- menairos:cierre hito=1 fallo=293907a5aaa20c00 -->",
+    "closed_by": null,
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/12",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/pull/12",
+    "id": 6718467968,
+    "number": 12,
+    "title": "chore: cierre del hito 1",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-01T10:46:05Z",
+    "updated_at": "2026-12-01T11:22:26Z",
+    "closed_at": "2026-12-01T11:22:24Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/12",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/pull/12",
+      "merged_at": "2026-12-01T11:22:24Z"
+    },
+    "body": "Sin issue: es el PR de cierre del hito 1\n\n## Qué cambia\n\nAñade `docs/specs/hito-1/informe.md`, el informe del hito 1 generado con `menairos informe 1`.\n\n## Resumen del informe\n\n- Decisiones que revisar: 1 de 1 (T-01-D1, del agente, difícil de revertir y de impacto bajo).\n- ✅: 1, y pasa (`uv run --frozen pytest -q tests/test_humo.py`).\n- 👁: 1, pendiente de la persona que dirige el proyecto.\n- Métricas: 1 tarea (T-01), sin PR encontrado para su rama.\n- Desviaciones y pendientes: ninguna.\n\n## Pendiente de marcar en el informe\n\n- La versión (`Versión: X.Y.Z`).\n- El veredicto de T-01-D1: `aceptada`, `corregir` o `elevar-a-adr`.\n- La 👁 «El saludo se lee bien.»: `[x]`, o `[!]` con `fallo: …`.\n- Las lecciones sobre Menairos, o «Ninguna.».\n\n## Comprobaciones\n\n- `scripts/n1.sh`, antes del commit: sale con 0.\n- `scripts/n3.sh`, antes del push: sale con 0.\n\n## Notas\n\n- El repo no tiene `.github/pull_request_template.md`, así que este cuerpo no sigue la plantilla.\n- La fusión la hace `menairos cierre 1 --aprobar`, cuando el informe esté marcado.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018yrPXZXYgWASv6YeVpxQJD\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/11",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/11",
+    "id": 6717207253,
+    "number": 11,
+    "title": "T-01 · El saludo de prueba",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13250873652,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250875013,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/critica",
+        "name": "critica",
+        "color": "b60205",
+        "default": false,
+        "description": "Tarea crítica: revisión del plan y fusión con Pedro",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13296542761,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/area:general",
+        "name": "area:general",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «general» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "closed",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/milestones/2",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/milestone/2",
+      "id": 20077445,
+      "number": 2,
+      "title": "Hito 1 — Prueba del cierre",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 0,
+      "closed_issues": 1,
+      "state": "open",
+      "created_at": "2026-12-01T09:38:36Z",
+      "updated_at": "2026-12-09T09:21:19Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 3,
+    "created_at": "2026-12-01T09:38:39Z",
+    "updated_at": "2026-12-09T09:21:19Z",
+    "closed_at": "2026-12-09T09:21:19Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Tarea **T-01** del hito 1, área `general`.\n\n**Crítica:** Retiene su PR en politica para poner la pausa antes de la fusión (R4 de T-11 de Menairos)\n\n## Especificación\n\n- [hito-1.md#el-saludo](https://github.com/pdromer0/menairos-prueba/blob/main/docs/specs/hito-1.md#el-saludo)\n\n## Criterios de aceptación\n\n- [ ] El saludo se lee bien\n\n## Datos\n\n- **Rama:** `docs/h1-saludo`\n- **Depende de:** ninguna\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-1.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-01 hito=1 huella=e61de11acdccd9b5.b8d905fdad245233.ede9a9824e8b9910 -->",
+    "closed_by": {
+      "login": "menairos-agente[bot]",
+      "id": 362780672,
+      "url": "https://api.github.com/users/menairos-agente%5Bbot%5D",
+      "html_url": "https://github.com/apps/menairos-agente",
+      "type": "Bot"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/10",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/pull/10",
+    "id": 6716667368,
+    "number": 10,
+    "title": "chore: prepara la prueba del cierre de hito",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-12-01T09:08:45Z",
+    "updated_at": "2026-12-01T09:28:15Z",
+    "closed_at": "2026-12-01T09:28:13Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/10",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/pull/10",
+      "merged_at": "2026-12-01T09:28:13Z"
+    },
+    "body": "Prepara la prueba real del cierre de hito de Menairos. Todos los datos son sintéticos.\n\n- **Hito 1:** la tarea T-01, una decisión marcada, una comprobación ✅ y una 👁.\n- **`docs/`:** `abiertas.md` y el ADR 0001 (stack).\n- **`.claude/settings.json`:** la regla `ask` nueva de `menairos cierre … --aprobar` y las dos reglas `deny` de fusión por la API.\n- **`AGENTS.md`:** la excepción de `menairos cierre N --aprobar` a «nunca fusionar un PR», con el texto de la plantilla.\n\nComprobado: `spec validar --hito 1`, `decisiones validar --hito 1` y `scripts/n3.sh`.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018yrPXbBwmQoDTKJmQD19Yr\n",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/9",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/9",
+    "id": 6700574560,
+    "number": 9,
+    "title": "Prueba de T-23: quitar en-curso (se puede cerrar)",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "open",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-30T16:04:34Z",
+    "updated_at": "2026-11-30T16:04:36Z",
+    "closed_at": null,
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "body": "Issue de prueba de menairos sincronizar (T-23). Se puede cerrar.",
+    "closed_by": null,
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/8",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/pull/8",
+    "id": 6678934853,
+    "number": 8,
+    "title": "chore: entorno de Menairos (plantillas, CI y script de la nube)",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-29T12:52:57Z",
+    "updated_at": "2026-11-29T13:35:09Z",
+    "closed_at": "2026-11-29T13:35:06Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "draft": false,
+    "pull_request": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/pulls/8",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/pull/8",
+      "merged_at": "2026-11-29T13:35:06Z"
+    },
+    "body": "## Resumen\nPrueba real de T-12 (pdromer0/menairos#20): `menairos.toml` (3.0.0-dev, `base` y `python-uv`), la composición de las plantillas y `uv.lock`. Trae el workflow `ci`, que corre en este mismo PR.\n\n## Decisiones\n- El único fichero que ya existía, `.claude/settings.json`, se sustituye por el compuesto. Conserva el marketplace y el plugin que tenía, y añade los permisos.\n\n## Comprobaciones\n- `menairos entorno repo`: todo en verde; la segunda ejecución, todo en `ok`.\n- `scripts/n3.sh`: en verde.\n\nLo fusiona Pedro.\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_018yrPXYv1WH4s1tRhdzXqmi",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/7",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/7",
+    "id": 6649595942,
+    "number": 7,
+    "title": "T-04 · Revisión con Codex",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13250873652,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250877950,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/area:entorno",
+        "name": "area:entorno",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «entorno» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/milestones/1",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/milestone/1",
+      "id": 19962258,
+      "number": 1,
+      "title": "Hito 0 — Ejemplo de spec publicar (T-08)",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 4,
+      "closed_issues": 0,
+      "state": "open",
+      "created_at": "2026-11-27T15:40:55Z",
+      "updated_at": "2026-11-27T15:41:06Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 0,
+    "created_at": "2026-11-27T15:41:06Z",
+    "updated_at": "2026-11-27T16:58:19Z",
+    "closed_at": null,
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "body": "Tarea **T-04** del hito 0, área `entorno`.\n\n## Especificación\n\n- [hito-0.md#2-segunda-parte](https://github.com/pdromer0/menairos-prueba/blob/main/docs/specs/hito-0.md#2-segunda-parte)\n\n## Criterios de aceptación\n\n- [ ] Codex revisa la lectura y el entorno\n\n## Datos\n\n- **Rama:** `test/h0-revision`\n- **Depende de:** T-02, T-03\n- **Necesita el portátil:** no\n- **La hace:** Codex\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-0.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-04 hito=0 huella=7cbb55ac53cd2ebf.690b9f7ba2acfcc0.9204a1791163504b -->",
+    "closed_by": null,
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/6",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/6",
+    "id": 6649595165,
+    "number": 6,
+    "title": "T-03 · Entorno local",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13250873652,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250875816,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/modo:didactico",
+        "name": "modo:didactico",
+        "color": "5319e7",
+        "default": false,
+        "description": "La tarea se hace en modo didáctico",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250877950,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/area:entorno",
+        "name": "area:entorno",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «entorno» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/milestones/1",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/milestone/1",
+      "id": 19962258,
+      "number": 1,
+      "title": "Hito 0 — Ejemplo de spec publicar (T-08)",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 4,
+      "closed_issues": 0,
+      "state": "open",
+      "created_at": "2026-11-27T15:40:55Z",
+      "updated_at": "2026-11-27T15:41:06Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 0,
+    "created_at": "2026-11-27T15:41:03Z",
+    "updated_at": "2026-11-27T16:58:16Z",
+    "closed_at": null,
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "body": "Tarea **T-03** del hito 0, área `entorno`.\n\n## Especificación\n\n- [hito-0.md#21-entorno](https://github.com/pdromer0/menairos-prueba/blob/main/docs/specs/hito-0.md#21-entorno)\n\n## Criterios de aceptación\n\n- [ ] El entorno se prepara en local\n\n## Datos\n\n- **Rama:** `chore/h0-entorno`\n- **Depende de:** T-01\n- **Necesita el portátil:** sí (donde: local)\n- **La hace:** Claude\n- **Modo:** didáctico (etiqueta `modo:didactico`)\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-0.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-03 hito=0 modo=didactico huella=89c4e21358f17749.c8747acd4eb1cfa4.1e5cc19043220ead -->",
+    "closed_by": null,
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/5",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/5",
+    "id": 6649594364,
+    "number": 5,
+    "title": "T-02 · Lectura de los datos",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13250873652,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250875013,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/critica",
+        "name": "critica",
+        "color": "b60205",
+        "default": false,
+        "description": "Tarea crítica: revisión del plan y fusión con Pedro",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250877553,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/area:datos",
+        "name": "area:datos",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «datos» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/milestones/1",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/milestone/1",
+      "id": 19962258,
+      "number": 1,
+      "title": "Hito 0 — Ejemplo de spec publicar (T-08)",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 4,
+      "closed_issues": 0,
+      "state": "open",
+      "created_at": "2026-11-27T15:40:55Z",
+      "updated_at": "2026-11-27T15:41:06Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 0,
+    "created_at": "2026-11-27T15:41:00Z",
+    "updated_at": "2026-11-27T16:58:13Z",
+    "closed_at": null,
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "body": "Tarea **T-02** del hito 0, área `datos`.\n\n**Crítica:** Fija el formato que leen las demás tareas\n\n## Especificación\n\n- [hito-0.md#12-lectura](https://github.com/pdromer0/menairos-prueba/blob/main/docs/specs/hito-0.md#12-lectura)\n- [hito-0.md](https://github.com/pdromer0/menairos-prueba/blob/main/docs/specs/hito-0.md)\n\n## Criterios de aceptación\n\n- [ ] Lee los datos de T-01\n\n## Datos\n\n- **Rama:** `feat/h0-lectura`\n- **Depende de:** T-01\n- **Necesita el portátil:** no\n- **La hace:** Claude\n- **Modo:** el del hito\n\n*Generado por `menairos spec publicar` desde `docs/specs/hito-0.tareas.yaml`: los cambios se hacen allí.*\n\n<!-- menairos:tarea=T-02 hito=0 huella=a26eef9c69ca6a2a.8322ddfaa2e11a4c.445cc2ee50b21811 -->",
+    "closed_by": null,
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/4",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/4",
+    "id": 6649593574,
+    "number": 4,
+    "title": "T-01 · Datos de ejemplo",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [
+      {
+        "id": 13250873652,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/tipo:tarea",
+        "name": "tipo:tarea",
+        "color": "1d76db",
+        "default": false,
+        "description": "Unidad de trabajo planificada del método",
+        "archived_at": null,
+        "archived_by": null
+      },
+      {
+        "id": 13250877553,
+        "url": "https://api.github.com/repos/pdromer0/menairos-prueba/labels/area:datos",
+        "name": "area:datos",
+        "color": "c5def5",
+        "default": false,
+        "description": "Área «datos» de las tareas",
+        "archived_at": null,
+        "archived_by": null
+      }
+    ],
+    "state": "open",
+    "assignees": [],
+    "milestone": {
+      "url": "https://api.github.com/repos/pdromer0/menairos-prueba/milestones/1",
+      "html_url": "https://github.com/pdromer0/menairos-prueba/milestone/1",
+      "id": 19962258,
+      "number": 1,
+      "title": "Hito 0 — Ejemplo de spec publicar (T-08)",
+      "description": null,
+      "creator": {
+        "login": "pdromer0",
+        "id": 115772852,
+        "url": "https://api.github.com/users/pdromer0",
+        "html_url": "https://github.com/pdromer0",
+        "type": "User"
+      },
+      "open_issues": 4,
+      "closed_issues": 0,
+      "state": "open",
+      "created_at": "2026-11-27T15:40:55Z",
+      "updated_at": "2026-11-27T15:41:06Z",
+      "due_on": null,
+      "closed_at": null
+    },
+    "comments": 0,
+    "created_at": "2026-11-27T15:40:57Z",
+    "updated_at": "2026-11-27T15:44:28Z",
+    "closed_at": null,
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 2,
+      "name": "Backlog",
+      "category": "backlog"
+    },
+    "body": "Tarea **T-01** del hito 0, área `datos`.\r\n\r\n## Especificación\r\n\r\n- [hito-0.md#11-datos-de-ejemplo](https://github.com/pdromer0/menairos-prueba/blob/main/docs/specs/hito-0.md#11-datos-de-ejemplo)\r\n\r\n## Criterios de aceptación\r\n\r\n- [ ] Los datos de ejemplo existen\r\n- [ ] Se leen con `uv run ejemplo`\r\n\r\n## Datos\r\n\r\n- **Rama:** `feat/h0-datos`\r\n- **Depende de:** ninguna\r\n- **Necesita el portátil:** no\r\n- **La hace:** Claude\r\n- **Modo:** el del hito\r\n\r\n*Generado por `menairos spec publicar` desde `docs/specs/hito-0.tareas.yaml`: los cambios se hacen allí.*\r\n\r\n<!-- menairos:tarea=T-01 hito=0 huella=0735601b7fc1792a.4abaaa0a736e2b35.108ff8eedf4a38e9 -->\r\n",
+    "closed_by": null,
+    "performed_via_github_app": null,
+    "state_reason": null
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/3",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/3",
+    "id": 6649190381,
+    "number": 3,
+    "title": "Prueba de dependencias de T-08 (C)",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-27T15:15:25Z",
+    "updated_at": "2026-11-27T15:15:39Z",
+    "closed_at": "2026-11-27T15:15:39Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Issue de prueba de T-08: verificación de la ruta «blocked by» de la API. Se cierra al terminar.",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/2",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/2",
+    "id": 6649189734,
+    "number": 2,
+    "title": "Prueba de dependencias de T-08 (B)",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-27T15:15:22Z",
+    "updated_at": "2026-11-27T15:16:17Z",
+    "closed_at": "2026-11-27T15:16:17Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Issue de prueba de T-08: verificación de la ruta «blocked by» de la API. Se cierra al terminar.",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  },
+  {
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/issues/1",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/issues/1",
+    "id": 6649188930,
+    "number": 1,
+    "title": "Prueba de dependencias de T-08 (A)",
+    "user": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "labels": [],
+    "state": "closed",
+    "assignees": [],
+    "milestone": null,
+    "comments": 0,
+    "created_at": "2026-11-27T15:15:20Z",
+    "updated_at": "2026-11-27T15:16:14Z",
+    "closed_at": "2026-11-27T15:16:14Z",
+    "assignee": null,
+    "issue_field_values": [],
+    "type": null,
+    "status": {
+      "id": 5,
+      "name": "Done",
+      "category": "completed"
+    },
+    "body": "Issue de prueba de T-08: verificación de la ruta «blocked by» de la API. Se cierra al terminar.",
+    "closed_by": {
+      "login": "pdromer0",
+      "id": 115772852,
+      "url": "https://api.github.com/users/pdromer0",
+      "html_url": "https://github.com/pdromer0",
+      "type": "User"
+    },
+    "performed_via_github_app": null,
+    "state_reason": "completed"
+  }
+]

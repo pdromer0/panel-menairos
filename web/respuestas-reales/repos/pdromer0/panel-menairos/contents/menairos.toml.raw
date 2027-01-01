@@ -1,0 +1,25 @@
+# Configuración de Menairos para panel-menairos (fases 4 y 6 de /crear-spec).
+# El resto de claves toma su valor por defecto de menairos.schema.json.
+
+[menairos]
+version = "3.2.1"
+
+[proyecto]
+nombre = "panel-menairos"
+repo = "pdromer0/panel-menairos"
+visibilidad = "publico"
+
+[stack]
+plantillas = ["base", "typescript-node"]
+
+[modo]
+defecto = "automatico"
+
+# Documentación que pueden leer las sesiones de Actions, además de la de las plantillas.
+[sesion]
+dominios_documentacion = [
+    "react.dev",
+    "reactrouter.com",
+    "hono.dev",
+    "markdown-it.github.io",
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "0001-stack.md",
+    "path": "docs/decisiones/0001-stack.md",
+    "sha": "65f068311a3a777226279ebe1cbc13cef98fdfad",
+    "size": 474,
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/contents/docs/decisiones/0001-stack.md?ref=main",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/blob/main/docs/decisiones/0001-stack.md",
+    "type": "file"
+  },
+  {
+    "name": "0002-el-saludo-se-escribe-siempre-en-espanol.md",
+    "path": "docs/decisiones/0002-el-saludo-se-escribe-siempre-en-espanol.md",
+    "sha": "66a9bb7295aa5386e1c220464b218384a8c4841b",
+    "size": 608,
+    "url": "https://api.github.com/repos/pdromer0/menairos-prueba/contents/docs/decisiones/0002-el-saludo-se-escribe-siempre-en-espanol.md?ref=main",
+    "html_url": "https://github.com/pdromer0/menairos-prueba/blob/main/docs/decisiones/0002-el-saludo-se-escribe-siempre-en-espanol.md",
+    "type": "file"
+  }
+]

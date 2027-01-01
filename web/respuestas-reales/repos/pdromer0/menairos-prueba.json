@@ -1,0 +1,17 @@
+{
+  "id": 1473593649,
+  "name": "menairos-prueba",
+  "full_name": "pdromer0/menairos-prueba",
+  "private": false,
+  "owner": {
+    "login": "pdromer0",
+    "id": 115772852,
+    "url": "https://api.github.com/users/pdromer0",
+    "html_url": "https://github.com/pdromer0",
+    "type": "User"
+  },
+  "html_url": "https://github.com/pdromer0/menairos-prueba",
+  "fork": false,
+  "visibility": "public",
+  "default_branch": "main"
+}
