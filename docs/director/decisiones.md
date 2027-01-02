@@ -1,5 +1,9 @@
 # Decisiones
 
+## 2027-01-02 · Presupuesto al 100 %: pausa puesta (director)
+
+- **Qué:** la revisión de `dde86e5` llevó el hito 1 a 28 de 28 sesiones (27 de Menairos, 1 del director). Pausa puesta (`MENAIROS_PAUSA=1`, 07:47 UTC), como manda `seguimiento.md`: el cierre sigue; no se lanza nada nuevo. La quita Pedro cuando quiera.
+
 ## 2027-01-02 · Cierre del hito 1: A1 rechazado, límite 28 (Pedro)
 
 - **Qué:** Pedro rechaza A1 (`max_turnos.implementacion` 470): el tope de turnos se decide al preparar el hito 2. El límite de sesiones del hito 1 se queda en 28. Subió sus marcas en un solo commit (`dde86e5`): versión 0.1.0, cinco veredictos `aceptada` y T-09-D3 `corregir` (issue de Backlog = H-16), las 4 👁 en `[x]` y cinco lecciones del método.

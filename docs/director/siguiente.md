@@ -1,5 +1,5 @@
 # Siguiente paso
 
-- **Qué:** Pedro rechazó A1 y subió sus marcas al PR #26 (cabeza `dde86e5`). Esperar a que acaben sus checks (`cierre-listo`) y darle la orden de `aprobado-pedro` sobre esa cabeza; después, `/menairos:cerrar-hito 1 --aprobar` en otra sesión
-- **Quién:** director
-- **Cómo:** espera `checks-cierre-marcas` y el vigilante
+- **Qué:** PR #26 con sus checks hechos en la cabeza `dde86e5` (revisión en verde, sin commits después). Pedro pone `aprobado-pedro` y lanza `/menairos:cerrar-hito 1 --aprobar` en otra sesión, en la rama `chore/h1-cierre`. Pausa puesta (28 de 28)
+- **Quién:** Pedro
+- **Cómo:** las órdenes dadas en la conversación
