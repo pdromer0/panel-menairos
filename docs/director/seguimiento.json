@@ -73,7 +73,7 @@
       "que": "PR de cierre del hito 1 (chore/h1-cierre), que abre la App tras la sesión cerrar (lanzada 07:20 UTC)",
       "para": "2027-01-02T08:50:00Z",
       "si_no": "mirar gh run list de cerrar y del publicador; si falló, ver su log y decírselo a Pedro",
-      "estado": "activa"
+      "estado": "cumplida"
     }
   ]
 }
