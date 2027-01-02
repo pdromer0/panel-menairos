@@ -4,7 +4,7 @@
 
 Cambia `Versión: pendiente` por la versión que se publica (`X.Y.Z`): la etiqueta y la Release serán `vX.Y.Z`.
 
-Versión: pendiente
+Versión: 0.1.0
 
 ## Decisiones marcadas
 
@@ -24,7 +24,7 @@ Cambia cada `Veredicto: pendiente` por `aceptada`, `corregir` o `elevar-a-adr`.
 > - Exigir creator = App en los milestones
 > - Ignorar los milestones y sacar el hito de los issues
 
-Veredicto: pendiente
+Veredicto: aceptada
 
 ### T-04-D2
 
@@ -39,7 +39,7 @@ Veredicto: pendiente
 > - Poner un límite por defecto
 > - No enseñar sesiones
 
-Veredicto: pendiente
+Veredicto: aceptada
 
 ### T-05-D1
 
@@ -53,7 +53,7 @@ Veredicto: pendiente
 > - Leerlos dentro de readRepo, con el resto del repo
 > - Degradar: dar las tareas y un campo de error de documentos que las tres pestañas enseñan
 
-Veredicto: pendiente
+Veredicto: aceptada
 
 ### T-07-D2
 
@@ -67,7 +67,7 @@ Veredicto: pendiente
 > - Calcularlo todo con todos los hitos activos
 > - Mirar solo el hito en curso
 
-Veredicto: pendiente
+Veredicto: aceptada
 
 ### T-08-D3
 
@@ -81,7 +81,7 @@ Veredicto: pendiente
 > - Usar la hora local del servidor
 > - Comparar solo el mes y el día
 
-Veredicto: pendiente
+Veredicto: aceptada
 
 ### T-09-D3
 
@@ -95,7 +95,7 @@ Veredicto: pendiente
 > - Dejar hito opcional, como había antes (contradice la letra de la especificación)
 > - Tratar limite_sesiones null como ausente (la especificación dice «entero desde 1»: null no lo es)
 
-Veredicto: pendiente
+Veredicto: corregir
 
 ## Validación funcional
 
@@ -113,10 +113,10 @@ En el PR de cierre de Actions, marca cada ✅ por su id en tu «Request changes�
   Comprobación `V4`: pasa <!-- menairos:comprobacion id=V4 resultado=pasa -->
 - [x] ✅ Recorrido en el navegador con respuestas grabadas: lo que le toca, filtro, copiar, proyectos y pestañas — `npm run test:e2e`
   Comprobación `V5`: pasa <!-- menairos:comprobacion id=V5 resultado=pasa -->
-- [ ] 👁 Con su lista real, Pedro ve todo lo que le espera y nada ya resuelto.
-- [ ] 👁 Una orden copiada del panel funciona en el terminal sin editarla.
-- [ ] 👁 «Recargar» refleja un cambio hecho en GitHub.
-- [ ] 👁 El aspecto es el de la maqueta A en claro y en oscuro, también en una ventana estrecha.
+- [x] 👁 Con su lista real, Pedro ve todo lo que le espera y nada ya resuelto.
+- [x] 👁 Una orden copiada del panel funciona en el terminal sin editarla.
+- [x] 👁 «Recargar» refleja un cambio hecho en GitHub.
+- [x] 👁 El aspecto es el de la maqueta A en claro y en oscuro, también en una ventana estrecha.
 
 ## Capturas
 
@@ -263,4 +263,8 @@ Los propone un script sin modelo. Acepta o rechaza cada uno en tu «Request chan
 
 Cambia «Ninguna.» por una lista, con un elemento `- …` por lección sobre Menairos: `menairos cierre --aprobar` abre un issue por cada una en el repo de Menairos.
 
-Ninguna.
+- /preparar-entorno no instala las librerías que fija el ADR del stack, y la especificación da por hecho que sí.
+- La validación compara los documentos entre sí, pero no con datos reales: no vio los formatos, los volúmenes ni el hito 0 que rompían el producto.
+- Los formatos que Menairos deja en GitHub (seguimiento, marcas, milestones y cierre) no están documentados para quien los lea desde fuera.
+- El revisor bloquea un PR por faltas solo de documentación, y eso agota las rondas de corrección.
+- El tope de 275 turnos de implementación se queda corto: 5 de 8 sesiones lo pasaron y todas entregaron.
