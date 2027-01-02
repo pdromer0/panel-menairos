@@ -1,5 +1,10 @@
 # Decisiones
 
+## 2027-01-02 · Cierre del hito 1: A1 rechazado, límite 28 (Pedro)
+
+- **Qué:** Pedro rechaza A1 (`max_turnos.implementacion` 470): el tope de turnos se decide al preparar el hito 2. El límite de sesiones del hito 1 se queda en 28. Subió sus marcas en un solo commit (`dde86e5`): versión 0.1.0, cinco veredictos `aceptada` y T-09-D3 `corregir` (issue de Backlog = H-16), las 4 👁 en `[x]` y cinco lecciones del método.
+- **Después:** con el `cierre-listo` de `dde86e5`, darle la orden de `aprobado-pedro`; al llegar a 28 sesiones, la pausa.
+
 ## 2027-01-02 · Cierre del hito 1: versión 0.1.0 y los bajos al hito 2 (Pedro)
 
 - **Qué:** Pedro fusionó el PR #22 (`3221406`, 07:20 UTC), que cierra #7 y arranca el cierre. La versión del hito 1 será la **0.1.0** (etiqueta `v0.1.0`, que no existe; `package.json` ya dice 0.1.0 y `--aprobar` no lo compara). No se corrige ningún bajo ahora: H-01, H-02, H-07, H-11, H-14 y H-16 quedan apuntados para el hito 2.

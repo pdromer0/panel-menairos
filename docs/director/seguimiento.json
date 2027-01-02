@@ -74,6 +74,13 @@
       "para": "2027-01-02T08:50:00Z",
       "si_no": "mirar gh run list de cerrar y del publicador; si falló, ver su log y decírselo a Pedro",
       "estado": "cumplida"
+    },
+    {
+      "id": "checks-cierre-marcas",
+      "que": "Checks del PR #26 en la cabeza dde86e5 (marcas de Pedro)",
+      "para": "2027-01-02T08:20:00Z",
+      "si_no": "mirar gh pr checks 26 y gh run list de revisar; si se paró, decírselo a Pedro",
+      "estado": "activa"
     }
   ]
 }
