@@ -1,5 +1,10 @@
 # Decisiones
 
+## 2027-01-02 · Cierre del hito 1: versión 0.1.0 y los bajos al hito 2 (Pedro)
+
+- **Qué:** Pedro fusionó el PR #22 (`3221406`, 07:20 UTC), que cierra #7 y arranca el cierre. La versión del hito 1 será la **0.1.0** (etiqueta `v0.1.0`, que no existe; `package.json` ya dice 0.1.0 y `--aprobar` no lo compara). No se corrige ningún bajo ahora: H-01, H-02, H-07, H-11, H-14 y H-16 quedan apuntados para el hito 2.
+- **Después:** guiar a Pedro paso a paso por `cierre.md` con cada `cierre-listo`.
+
 ## 2027-01-01 · Pedro fusiona el PR #25 (T-09) con --admin (excepción suya)
 
 - **Qué:** T-09 escaló por `fusion` tras sus 2 rondas automáticas. Pedro no eligió A ni B: probó el PR #25 con sus repos y lo fusionó él con `--admin` (`5e1b416`, 22:06 UTC), como excepción suya, porque lo que faltaba era solo documentación (los rechazos de `load-document.ts:57` y `load-project.ts:37` en el anexo).

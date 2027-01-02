@@ -1,5 +1,5 @@
 # Siguiente paso
 
-- **Qué:** T-09 fusionada por Pedro (PR #25). Prueba en la página: 20 vistas (5 pestañas × 4 repos reales) sin error y sin avisos; lo que le toca, 0 omisiones y 0 falsos. Nota del PR #22 corregida. Pedro fusiona el PR #22, que cierra #7 y arranca el cierre del hito 1
-- **Quién:** Pedro
-- **Cómo:** la orden de fusión del PR #22, dada en la conversación
+- **Qué:** PR #22 fusionado (#7 cerrada). Cierre del hito 1 en marcha: la sesión `cerrar` escribe el informe en `chore/h1-cierre` y la App abre el PR. Versión 0.1.0; ningún bajo se corrige ahora (todos al hito 2). Con el primer `cierre-listo`, resumir el informe a Pedro y seguir `cierre.md` (marcas y versión en la rama del PR)
+- **Quién:** director
+- **Cómo:** espera `pr-cierre-h1` y el vigilante

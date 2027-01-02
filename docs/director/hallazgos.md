@@ -26,7 +26,7 @@ Rondas: 1 (hecha; T-07, PR #18) · 2 (hecha; T-08, PR #21; contraste real sin om
   «—».
 - **Descartado, sigue la especificación:** la fila «Otro» enlaza al issue de seguimiento; las
   filas de seguimiento que no se entienden solo dan su aviso.
-- **Estado:** lista de Pedro
+- **Estado:** hito 2 (Pedro, al cerrar el hito 1)
 
 ### H-13 · bajo · Aviso de formato por las releases de parche
 - **Observado:** en `pdromer0/menairos`, las releases de parche de Pedro (v3.2.1, v3.1.1,
@@ -46,7 +46,7 @@ Rondas: 1 (hecha; T-07, PR #18) · 2 (hecha; T-08, PR #21; contraste real sin om
   una convención; el panel exige `limite_sesiones` y `hito` > 0 en `seguimiento.json`; no lee
   los issues de cierre `menairos:cierre`; `is_app` no mira el id del bot; los ADR del cierre
   enseñan barras de escape.
-- **Estado:** abierto
+- **Estado:** hito 2 (Pedro, al cerrar el hito 1)
 
 ### H-10 · medio · Revisión de «Formatos» contra Menairos 3.2.1
 - **Observado:** situaciones que hoy no se dan en los repos de Pedro pero darían paradas falsas u
@@ -81,7 +81,7 @@ Rondas: 1 (hecha; T-07, PR #18) · 2 (hecha; T-08, PR #21; contraste real sin om
 - **Observado:** la nota del cierre listo enseña las comillas invertidas tal cual; la barra de
   tareas dice «3 hecha» o «2 pendiente», sin plural; en una corrección, la pestaña Especificación
   enseña la del hito N.
-- **Estado:** lista de Pedro
+- **Estado:** hito 2 (Pedro, al cerrar el hito 1)
 
 ### H-06 · medio · De usuario
 - **Caso:** la escala de tiempo de lo que le toca, con varias cosas que llevan esperando lo mismo.
@@ -114,11 +114,11 @@ Rondas: 1 (hecha; T-07, PR #18) · 2 (hecha; T-08, PR #21; contraste real sin om
 - **Caso:** la lista de repos es una tubería con nombre (FIFO) en vez de un fichero.
 - **Observado:** `/api/resumen` se queda sin responder mientras exista; el servidor sigue
   atendiendo lo demás. Con una carpeta o sin permiso da `500 lista-no-legible`.
-- **Estado:** lista de Pedro
+- **Estado:** hito 2 (Pedro, al cerrar el hito 1)
 
 ### H-01 · bajo · De romper
 - **Caso:** `/api/resumen` sin fichero de lista o con la lista vacía.
 - **Observado:** `readAt` llega a `null` y la cabecera no muestra «Leído de GitHub hace …»; la
   página explica bien dónde va el fichero. El criterio de T-01 se puede leer como que la hora
   también debería venir.
-- **Estado:** lista de Pedro
+- **Estado:** hito 2 (Pedro, al cerrar el hito 1)
